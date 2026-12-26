@@ -137,7 +137,7 @@ Salons: Sarjapur Road, HSR Layout and Brookfield. Use the single `SALON_ORDER` e
 
 ## Pending tasks from the user
 
-- None yet. Record each new request here, and move it to the change log when it is done.
+- Content trim brief (5 phases): Phase 1 Offers done (commit below). Pending: Phase 2 service pages, Phase 3 salon pages + local SEO, Phase 4 home/nav/other pages, Phase 5 full audit. Rules: max words/screens per page, locked URLs/titles/H1s/alts/analytics, 3 audit rounds per phase, one checkpoint + one phase commit, never push.
 
 ### Office Ready: easy to find + home intro (uncommitted)
 - Main menu: new top-level **Office Ready** item (`content.ts` nav, after Offers). `Header.tsx`: `OFFICE_READY_ID` → `officeReadyPath`, active on `/office-ready-packages` (no longer lights up Offers). Fits at 1024px.
@@ -154,3 +154,11 @@ Salons: Sarjapur Road, HSR Layout and Brookfield. Use the single `SALON_ORDER` e
 - `HomeOfficeReady.tsx`: price line and chips → "For Men, from ₹1,999" / "For Women, from ₹3,499" links to the card anchors (prices from data).
 - `Header.tsx`: desktop nav gap `gap-4 xl:gap-6 2xl:gap-8` so Book Appointment fits at 1024px.
 - Verified: tsc clean; npm test 112/116 (same 4 old failures); Playwright 390/1024/1280 on page and home: both cards, all links, # anchors land, no overflow, no console errors, no form requests.
+
+### Content trim, Phase 1: Offers (commit "Content trim: offers")
+- Checkpoint commit b874c13 first. Baselines: scratchpad only (not in repo).
+- `/offers` (`OffersPage.tsx`): compact cards (96px poster, name, price, one line, Call now + WhatsApp), best 6 then a "Show all offers (16)" disclosure (`aria-expanded`), category chips (`aria-pressed`). All 16 offer links stay in the HTML (`hidden` li). Removed: HomeResults strip, 3-step section, per-card "Book online" (one "Or book online" link under the hero). H2 "Salon Offers in Bangalore". 20.8 → 8.1 screens, 1,074 → ~790 words at 390px.
+- 3 landing pages (`content/offer-pages/*`): new H1s "Hair Colour / Hair Treatment / Skin Care Offers in Bangalore", old slogan as `.hero-slogan`; keyword + 3 areas in first paragraph and offers H2. color→colour in visible text only (alts, values, scripts untouched). Max 4 reviews; filler intros, duplicate form heading and step text cut; FAQ copy that talked about "supplied creatives" rewritten. Expired posters ("valid until 15/30 Sept") swapped for the dateless `/images/offers/*-offer-800.webp` versions; gallery images lazy. Skin page: "client feedback" gallery removed (it showed hair-colour posters). 9.5–10 → 5.7–7.0 screens.
+- `site-theme.css`: 12px floor, 44px links, 16px body on phones, compact phone cards (Call/WhatsApp/Book on one row from 375px), tighter steps/salons, readable review names, desktop body padding for the floating pill.
+- Verified: tsc; tests 112/116 (same 4 old failures); seo/consistency/links/perf/checklist no new errors; mobile:audit 820 → 794 (/offers 11 → 0). Browser 360–1440: no overflow/console errors, Call+WhatsApp+price above the fold, filter/show-all/forms/FAQ/menu/gallery work, no leads sent.
+- Owner to reconfirm: every offer price; nanoplastia ₹5,999 (cards) vs ₹5,499 (treatment hero poster); highlights "was" ₹599 vs ₹499 on old poster; body polish file says 35% off, poster ₹4,999 from ₹7,999; meaning of "*" on Hair Spa ₹1,999* and skin "from ₹1,999*"; real skin-care feedback photos; whether the 12 hair-colour/treatment reviews are verbatim (4 kept each).

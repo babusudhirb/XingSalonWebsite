@@ -117,3 +117,36 @@ export function BeforeAfterSection() {
     </section>
   );
 }
+
+/**
+ * Home page: the transformations and the before & after comparisons as one section, 8 photos at most (4 pairs),
+ * with the link to more on Instagram.
+ */
+export function HomeResults() {
+  return (
+    <section id="transformations" className="scroll-mt-24 bg-cream py-14 lg:py-20">
+      <div className="container-site">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <SectionHeader eyebrow={beforeAfter.eyebrow} title="Real Clients, Real Results" text="Photographed in our salons, on the day." />
+            <ArrowLink href={INSTAGRAM_URL} external className="hidden lg:inline-flex">
+              {transformations.cta}
+            </ArrowLink>
+          </div>
+        </Reveal>
+        <div className="mt-8">
+          <SnapRow className="md:grid-cols-2 md:gap-6 lg:grid-cols-4">
+            {beforeAfter.pairs.slice(0, 4).map((pair) => (
+              <BeforeAfter key={pair.before.src} pair={pair} />
+            ))}
+          </SnapRow>
+        </div>
+        <div className="mt-8 text-center lg:hidden">
+          <ArrowLink href={INSTAGRAM_URL} external>
+            {transformations.cta}
+          </ArrowLink>
+        </div>
+      </div>
+    </section>
+  );
+}

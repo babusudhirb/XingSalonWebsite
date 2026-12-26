@@ -1,6 +1,7 @@
 import { categorySlugs, postSlugs } from 'virtual:blog-routes';
 import { salonById, salonsPath } from '../data/branches';
 import { celebrationOffersPath } from '../data/celebrationOffers';
+import { officeReadyPath } from '../data/officeReady';
 import { bookingPath } from '../data/bookingLinks';
 import { faqPath, referralPath } from '../data/content';
 import { membershipPath } from '../data/membershipLinks';
@@ -77,6 +78,9 @@ export const isMembership = path === membershipPath;
 /** Birthday and anniversary promotion details. */
 export const isCelebrationOffers = path === celebrationOffersPath;
 
+/** /office-ready-packages: grooming packages for working professionals. */
+export const isOfficeReady = path === officeReadyPath;
+
 /** A permanent, shareable appointment form. */
 export const isBooking = path === bookingPath;
 
@@ -91,9 +95,9 @@ const blogNotLiveYet = !hasBlog && /^\/blog(\/|$)/.test(path);
 
 /** An address no page answers to. */
 export const isNotFound =
-  path !== '/' && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !isIndividualOffer && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isBooking && !isSalons && !currentSalon && !(path in redirects) && !isStaticPage && !blogNotLiveYet;
+  path !== '/' && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !isIndividualOffer && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !(path in redirects) && !isStaticPage && !blogNotLiveYet;
 
-export const isHome = !isStaticPage && !isIndividualOffer && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isBooking && !isSalons && !currentSalon && !isNotFound;
+export const isHome = !isStaticPage && !isIndividualOffer && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !isNotFound;
 
 /** Link to a landing-page section such as "#offers", from whichever page we are on. Other paths pass through. */
 export const homeHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);

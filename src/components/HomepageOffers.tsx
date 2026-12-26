@@ -8,12 +8,16 @@ import { SnapRow } from './ui/SnapRow';
 
 const offerLabel = (offer: IndividualOffer) => offer.category;
 
-/** Homepage offer gallery. Visitors control the cards, then either learn the details or book their salon. */
+/** The six offers the home page shows; "View all offers" leads to the rest. */
+const HOME_OFFER_IDS = ['global-hair-colour', 'highlights', 'balayage', 'keratin', 'hydra-facial', 'hair-spa'];
+const homeOffers = HOME_OFFER_IDS.map((id) => individualOffers.find((offer) => offer.id === id)).filter((offer): offer is IndividualOffer => !!offer);
+
+/** Homepage offer gallery: the best six, each with its price and a way to book. */
 export function HomepageOffers() {
   return (
     <Section tone="tint" id="offers">
       <div className="flex flex-wrap items-end justify-between gap-5">
-        <SectionHeader eyebrow="Current Offers" title="Salon Offers, Clearly Explained." text="See the value, choose your offer, then select your preferred salon when you book." />
+        <SectionHeader eyebrow="Current Offers" title="Our Best Offers" text="Prices your salon confirms before you book." />
         <Button variant="outline" href="/offers" arrow={false} className="shrink-0">
           View All Offers
           <ArrowRight aria-hidden className="size-4" />
@@ -21,14 +25,13 @@ export function HomepageOffers() {
       </div>
       <div className="mt-8">
         <SnapRow carousel autoPlayMs={5_000} itemWidth="w-[82%] sm:w-[24rem] lg:w-[23rem]" label="Current salon offers">
-        {individualOffers.map((offer) => (
+        {homeOffers.map((offer) => (
           <article key={offer.id} className="svc-card flex h-full flex-col overflow-hidden bg-white">
             <Picture image={offer.image} sizes="(min-width:1024px) 23rem, (min-width:640px) 24rem, 82vw" className={OFFER_IMAGE_FRAME} />
             <div className="flex flex-1 flex-col p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-berry">{offerLabel(offer)}</p>
               <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-ink">{offer.title}</h3>
               <p className="mt-3 text-lg font-semibold text-berry">{offer.value}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{offer.description}</p>
               <div className="mt-auto flex gap-3 pt-5">
                 <Button variant="outline" href={individualOfferPath(offer.id)} arrow={false} className="min-w-0 flex-1">
                   View Offer
@@ -42,7 +45,7 @@ export function HomepageOffers() {
         ))}
         </SnapRow>
       </div>
-      <p className="mt-4 text-center text-xs text-muted">The carousel pauses while you hover or focus on an offer. Terms apply; your salon confirms final details before your appointment.</p>
+      <p className="mt-4 text-center text-xs text-muted">Terms apply. Your salon confirms final details.</p>
     </Section>
   );
 }

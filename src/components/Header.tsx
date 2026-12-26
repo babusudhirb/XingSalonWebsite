@@ -4,13 +4,14 @@ import { bookingPath } from '../data/bookingLinks';
 import { locations, salonsPath } from '../data/branches';
 import { faqPath, nav, site } from '../data/content';
 import { offersPath } from '../data/offers';
+import { officeReadyPath } from '../data/officeReady';
 import { offersMenu, salonsMenu, type NavMenu } from '../data/navMenus';
 import { servicesHubPath } from '../data/services';
 import { useHistoryClose } from '../hooks/useHistoryClose';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
-import { blogRoute, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
+import { blogRoute, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isOfficeReady, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
 import { bookingWhatsappHref, PICK_CALL, whatsappLink } from '../lib/whatsapp';
 import { StatusDot } from './branch/StatusChip';
 import { Button } from './ui/Button';
@@ -40,6 +41,8 @@ const ABOUT_ID = 'about';
 const SALONS_ID = 'branches';
 const FAQ_ID = 'faq';
 const REFERRAL_ID = 'referral';
+/** Top-level item for the Office Ready packages page. */
+const OFFICE_READY_ID = 'office-ready';
 // "Home" is the home page itself (/), never /#home: a hash link would land below the header.
 const navHref = (id: string) =>
   id === 'home'
@@ -50,6 +53,8 @@ const navHref = (id: string) =>
       ? faqPath
       : id === REFERRAL_ID
         ? '/referral'
+      : id === OFFICE_READY_ID
+        ? officeReadyPath
       : id === OFFERS_ID
         ? offersPath
       : id === GUIDES_ID && hasBlog
@@ -280,7 +285,8 @@ function SalonsMenu({ label, isActive }: { label: string; isActive: boolean }) {
   );
 }
 
-export function Header() {
+/** `utilityBar={false}` leaves out the desktop bar with every salon's number (the offer pages). */
+export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
   const contact = pageContact();
   const spied = useScrollSpy(NAV_IDS);
   // Service pages have no landing sections to spy on: they sit under Services.
@@ -294,6 +300,8 @@ export function Header() {
           ? FAQ_ID
           : isReferral
             ? REFERRAL_ID
+          : isOfficeReady
+            ? OFFICE_READY_ID
         : isOffers || isMembership || isCelebrationOffers || isStaticPage
           ? OFFERS_ID
             : isSalons || currentSalon
@@ -360,11 +368,11 @@ export function Header() {
 
   return (
     <>
-      <UtilityBar hidden={scrolled} />
+      {utilityBar && <UtilityBar hidden={scrolled} />}
       <header
         className={cn(
           'safe-top fixed inset-x-0 top-0 z-40 transition-all duration-300 motion-reduce:transition-none',
-          scrolled ? 'bg-cream/80 shadow-soft backdrop-blur-md' : 'bg-cream lg:top-8',
+          scrolled ? 'bg-cream/80 shadow-soft backdrop-blur-md' : cn('bg-cream', utilityBar && 'lg:top-8'),
           hidden && !menuOpen && 'max-lg:-translate-y-full',
         )}
       >
@@ -377,7 +385,7 @@ export function Header() {
           <Logo priority className={cn('origin-left transition-transform duration-300', scrolled && 'lg:scale-90')} />
 
           <nav aria-label="Primary" className="hidden h-full lg:block">
-            <ul className="flex h-full items-center gap-6 xl:gap-8">
+            <ul className="flex h-full items-center gap-4 xl:gap-6 2xl:gap-8">
               {nav.map((item) => {
                 const isActive = active === item.id;
                 if (item.id === SERVICES_ID) return <ServicesMegaMenu key={item.id} label={item.label} isActive={isActive} underline={UNDERLINE} />;

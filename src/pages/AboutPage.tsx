@@ -186,7 +186,7 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="tint" id="faq">
-        <FAQAccordion title={about.faqTitle} items={about.faqs} askHref={whatsappLink('Hi, I have a question about Xing at Xing ___ (location).')} />
+        <FAQAccordion title={about.faqTitle} items={about.faqs} askHref={whatsappLink('Hi Xing! I have a question.')} />
       </Section>
 
       <CTABand title={about.cta} whatsappHref={bookingWhatsappHref} />

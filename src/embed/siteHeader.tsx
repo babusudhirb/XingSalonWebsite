@@ -17,7 +17,7 @@ function SiteHeader() {
     <LazyMotion features={() => import('../lib/motionFeatures').then((module) => module.default)}>
       <MotionConfig reducedMotion="user">
         <BookingProvider>
-          <Header />
+          <Header utilityBar={false} />
           <BranchPicker />
         </BookingProvider>
       </MotionConfig>

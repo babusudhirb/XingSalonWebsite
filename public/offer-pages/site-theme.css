@@ -168,40 +168,8 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
 .salon-list h3 { font-size: 20px; }
 .salon-list address { margin: 8px 0 12px; line-height: 1.6; }
 
-/* "Choose your salon" (salon-picker.js), as on the rest of the site (src/components/BranchPicker.tsx): a bottom sheet on
-   phones, a modal from 641px. Each salon shows its areas and, for a call or WhatsApp, the number it will reach. */
-.salon-picker { padding: 0; border: 0; background: transparent; width: 100%; max-width: 100%; margin: auto auto 0; color: var(--ink); }
-.salon-picker::backdrop { background: rgb(39 21 28 / 0.45); }
-.salon-picker-panel { background: #fff9f8; border-radius: 22px 22px 0 0; padding: 22px 20px calc(14px + env(safe-area-inset-bottom)); }
-.salon-picker-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.salon-picker-head h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 500; }
-.salon-picker-close { flex: none; min-width: 44px; min-height: 44px; margin: -6px -8px 0 0; border: 0; border-radius: 999px; background: none; font-size: 28px; line-height: 1; color: var(--ink); cursor: pointer; }
-.salon-picker-close:hover { background: #fce4ea; color: #a8325e; }
-.salon-picker-list { display: grid; }
-.salon-picker-list button { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 16px 0; text-align: left; background: none; border: 0; border-top: 1px solid rgb(39 21 28 / 0.1); color: var(--ink); font: inherit; cursor: pointer; }
-.salon-picker-list button:first-child { border-top: 0; }
-.salon-picker-list button:focus-visible { outline: 2px solid #a8325e; outline-offset: 2px; border-radius: 12px; }
-.salon-picker-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: #fce4ea; color: #a8325e; }
-.salon-picker[data-action="whatsapp"] .salon-picker-icon { background: #dff1e6; color: #1faf54; }
-.salon-picker-icon svg { width: 22px; height: 22px; }
-.salon-picker-text { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
-.salon-picker-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 17px; font-weight: 600; }
-.salon-picker-badge { display: none; padding: 2px 8px; border-radius: 999px; background: #d2a445; color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.salon-picker-list button.is-current .salon-picker-badge { display: inline-block; }
-.salon-picker-areas { display: flex; align-items: flex-start; gap: 6px; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.salon-picker-areas svg { flex: none; width: 14px; height: 14px; margin-top: 2px; }
-.salon-picker-phone { font-size: 15px; font-weight: 500; color: var(--ink); }
-.salon-picker-phone:empty { display: none; }
-.salon-picker-chevron { flex: none; width: 20px; height: 20px; color: #a8325e; transition: transform 0.2s; }
-.salon-picker-list button:hover .salon-picker-chevron { transform: translateX(4px); }
-@media (min-width: 641px) {
-  .salon-picker { width: min(560px, calc(100% - 32px)); margin: auto; }
-  .salon-picker-panel { border-radius: 22px; padding: 28px 32px 18px; }
-  .salon-picker-head h2 { font-size: 30px; }
-}
-
 /* The offer cards' action row (offer-actions.js): a large "Call now" across the card, then WhatsApp and a smaller
-   "Book free consultation" side by side. */
+   small "Book" text link under them. */
 .offer-actions.offer-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
 .offer-act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid transparent; font: inherit; font-weight: 700; font-size: 14px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease; }
 .offer-act svg { flex: none; width: 20px; height: 20px; }
@@ -212,10 +180,38 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
 .offer-act-call:hover { background: #87244a; color: #fff; }
 a.offer-act-whatsapp { background: #1faf54; border-color: #1faf54; color: #fff; }
 a.offer-act-whatsapp:hover { background: #1faf54; color: #fff; filter: brightness(1.05); }
-.offer-act-book { background: #fff; border-color: #a8325e; color: #a8325e; font-size: 13px; font-weight: 600; }
-.offer-act-book:hover { background: #fce4ea; color: #87244a; }
-@media (max-width: 360px) { .offer-act { font-size: 13px; padding-inline: 10px; } .offer-act-book { font-size: 12px; } }
+.offer-act.offer-act-book { grid-column: 1 / -1; min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: #a8325e; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.offer-act.offer-act-book:hover { transform: none; color: #87244a; }
+@media (max-width: 360px) { .offer-act { font-size: 13px; padding-inline: 10px; } }
 
 /* Every WhatsApp button on the offer pages in WhatsApp green (hero, offer cards, mobile dock). */
 a.btn[href*="wa.me"], a[class*="-whatsapp"][href*="wa.me"] { background: #1FAF54; border-color: #1FAF54; color: #fff; }
 a.btn[href*="wa.me"]:hover, a[class*="-whatsapp"][href*="wa.me"]:hover { background: #1FAF54; color: #fff; filter: brightness(1.05); }
+
+/* Fewer choices, less text (all three offer pages). The first screen is the headline, one benefit line, the lowest
+   price, the Google rating and Call now + WhatsApp. Cards are image, name, price, one line and the actions. */
+.announcement,
+.limited-offer-badge,
+.location-label,
+.hero-reassurance,
+.hero-trust,
+.hero-visual-top,
+.hero-picker,
+.hero-visual-foot,
+.offer-tabs,
+.offer-category,
+.color-help,
+.enquire-points,
+.results-foot button,
+.dialog-later { display: none !important; }
+.hero-price { margin-top: 6px !important; font-size: 18px; color: var(--ink, #27151c); }
+.hero-price strong { font-size: 26px; color: #a8325e; }
+.hero-actions .btn svg { width: 20px; height: 20px; }
+.form-status { margin: 4px 0 0; font-size: 14px; color: var(--ink, #27151c); }
+.form-status:empty { display: none; }
+.form-status a { color: #a8325e; text-decoration: underline; }
+@media (max-width: 640px) {
+  .hero-visual { display: none !important; }
+  .hero-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-actions .btn { min-height: 52px; justify-content: center; font-size: 15px; }
+}

@@ -74,6 +74,7 @@ export const nav = [
   { label: 'Home', id: 'home' },
   { label: 'Services', id: 'services' },
   { label: 'Offers', id: 'offers' },
+  { label: 'Office Ready', id: 'office-ready' },
   { label: 'Salons', id: 'branches' },
   { label: 'Blogs', id: 'guides' },
   { label: 'FAQ', id: 'faq' },
@@ -85,10 +86,10 @@ export const hero = {
   eyebrow: 'Consultation-led salon care in Bangalore',
   titleLines: ['Beyond Styling.'],
   titleAccent: 'We Craft Confidence.',
-  text: 'Hair care, skin care and nails shaped around you at Xing Premium Unisex Salon, Sarjapur Road, HSR Layout and Brookfield.',
+  text: 'Hair, skin and nails, at Sarjapur Road, HSR Layout and Brookfield.',
   primaryCta: 'Book Appointment',
-  primaryCaption: 'Add. 5% Off on Online Booking',
-  secondaryCta: 'Explore Offers',
+  primaryCaption: 'Extra 5% off when you book online',
+  secondaryCta: 'WhatsApp',
   assurances: ['Free consultation', 'Walk-ins welcome', 'Price confirmed before we start'],
   trust: [
     { icon: 'star', label: ratingHeadline },
@@ -949,6 +950,7 @@ export const footer = {
       links: [
         { label: 'Home', href: '/' },
         { label: 'Services', href: '/services' },
+        { label: 'Office Ready Packages', href: '/office-ready-packages' },
         { label: 'Guides', href: '#guides' },
         { label: 'Blog', href: '/blog' },
         // The three offer pages, as the nav's Offers menu lists them.
@@ -973,7 +975,7 @@ export const footer = {
         { label: 'Hair Colour', href: '/services/global-hair-color' },
         { label: 'Hair Treatments', href: '/services/hair-care#treatments' },
         { label: 'Bridal & Pre-Wedding', href: '/services/womens-haircut-styling#bridal' },
-        { label: 'Salon Experience', href: '#why-xing' },
+        { label: 'Salon Experience', href: '/about' },
       ],
     },
     {

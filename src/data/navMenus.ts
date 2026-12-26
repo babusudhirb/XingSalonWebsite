@@ -2,6 +2,7 @@
 import { locations, salonsPath } from './branches';
 import type { Img } from './content';
 import { celebrationOffersPath } from './celebrationOffers';
+import { officeReady, officeReadyPath } from './officeReady';
 import { membershipPath } from './membershipLinks';
 import { offerPagePaths, type OfferPageId } from './staticOfferPages';
 
@@ -29,7 +30,8 @@ export interface NavMenu {
 }
 
 const GIFT_ITEMS: NavMenuItem[] = [
-  { label: 'Birthday & Anniversary Offers', href: celebrationOffersPath, divider: true },
+  { label: 'Office Ready Packages', href: officeReadyPath, divider: true },
+  { label: 'Birthday & Anniversary Offers', href: celebrationOffersPath },
   { label: 'Membership Offers', href: `${membershipPath}#membership` },
   { label: 'Gift Cards', href: `${membershipPath}#gift-cards` },
 ];
@@ -43,6 +45,8 @@ const OFFER_LINKS: { id: OfferPageId; label: string }[] = [
 /** One flat link per treatment, straight to its offer page; the salon is chosen there, on WhatsApp, Call or Book. */
 export const offersMenu = (): NavMenu => ({
   title: 'Offers',
+  // Phones: the Office Ready packages as the big card at the top of the Offers panel.
+  feature: { image: officeReady.hero.images[0], title: 'XING Office Ready: grooming packages for your workday', button: 'Explore packages', href: officeReadyPath },
   items: [...OFFER_LINKS.map((offer) => ({ label: offer.label, href: offerPagePaths[offer.id] })), ...GIFT_ITEMS],
 });
 

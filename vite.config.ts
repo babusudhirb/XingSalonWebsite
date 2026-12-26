@@ -18,16 +18,18 @@ import { CategoryBody } from './src/pages/ServiceCategoryPage';
 import { BLOG_DIR, loadBlog } from './src/blog/build';
 import { site } from './src/data/content';
 import { servicePages } from './src/data/pages';
-import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, referralMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
+import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, officeReadyMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, referralMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
 import { tagSnippets, type TagEnv } from './src/lib/tags';
 import { novemberCampaign } from './src/data/offers';
 import { categories, categoryOf, redirects, services, servicesHubPath } from './src/data/services';
 import { membershipPath } from './src/data/membershipLinks';
 import { celebrationOffersPath } from './src/data/celebrationOffers';
+import { officeReadyPath } from './src/data/officeReady';
 import { bookingPath } from './src/data/bookingLinks';
 import { offersPath } from './src/data/offers';
 import { staticPages } from './src/data/staticOfferPages';
 import { blendOfferPage, offerPageAssets } from './src/lib/offerPageHtml';
+import { fillRatingTokens } from './src/data/branches';
 
 const SLOT = '<!--seo-->';
 const START = '<!--seo:start-->';
@@ -269,6 +271,7 @@ function routeChunks(bundle: OutputBundle) {
   const privacyPage = files((id) => id.endsWith('/src/pages/PrivacyPage.tsx'));
   const membershipPage = files((id) => id.endsWith('/src/pages/MembershipPage.tsx'));
   const celebrationOffersPage = files((id) => id.endsWith('/src/pages/CelebrationOffersPage.tsx'));
+  const officeReadyPage = files((id) => id.endsWith('/src/pages/OfficeReadyPage.tsx'));
   const bookingPage = files((id) => id.endsWith('/src/pages/BookingPage.tsx'));
   const notFoundPage = files((id) => id.endsWith('/src/pages/NotFoundPage.tsx'));
   const salonsPage = files((id) => id.endsWith('/src/pages/SalonsPage.tsx'));
@@ -285,6 +288,7 @@ function routeChunks(bundle: OutputBundle) {
     if (path === '/privacy') return privacyPage;
     if (path === membershipPath) return membershipPage;
     if (path === celebrationOffersPath) return celebrationOffersPage;
+    if (path === officeReadyPath) return officeReadyPage;
     if (path === bookingPath) return bookingPage;
     if (path.startsWith('/offers/')) return individualOfferPage;
     if (path === '/404') return notFoundPage;
@@ -318,6 +322,7 @@ function contentFiles(path: string) {
   if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/content.ts'];
   if (path === membershipPath) return ['src/data/giftMembership.ts'];
   if (path === celebrationOffersPath) return ['src/data/celebrationOffers.ts'];
+  if (path === officeReadyPath) return ['src/data/officeReady.ts'];
   if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/BookingModal.tsx'];
   if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offersPage.ts'];
   if (path.startsWith('/offers/')) return ['src/data/individualOffers.ts'];
@@ -334,7 +339,8 @@ function contentFiles(path: string) {
 
 /** An offer page as supplied (content/offer-pages/), for /hair-colour-offers and the rest. */
 const OFFER_PAGES = resolve(__dirname, 'content/offer-pages');
-const suppliedOfferPage = (path: string) => readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8');
+// The pages type no rating: {{rating.top}} and {{reviews.total}} come from the salons' Google data (data/branches.ts).
+const suppliedOfferPage = async (path: string) => fillRatingTokens(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'));
 
 /** The offer pages' own CSS and scripts (public/offer-pages/) with ?v=<content hash>. Hostinger caches them for a
  * week under a fixed name, so without it a returning visitor keeps an old copy next to the new page. */
@@ -346,7 +352,7 @@ const versionOfferAssets = (html: string) =>
 
 function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
   let outDir = 'dist';
-  const extra = () => [aboutMeta, faqPageMeta, referralMeta, privacyMeta, membershipMeta, celebrationOffersMeta, bookingMeta, notFoundMeta, ...blogRoutes(state.blog.posts.map((post) => ({ ...post.meta, faqs: post.body.faqs })), state.blog.categories)];
+  const extra = () => [aboutMeta, faqPageMeta, referralMeta, privacyMeta, membershipMeta, celebrationOffersMeta, officeReadyMeta, bookingMeta, notFoundMeta, ...blogRoutes(state.blog.posts.map((post) => ({ ...post.meta, faqs: post.body.faqs })), state.blog.categories)];
 
   return {
     name: 'xing-seo',

@@ -1,10 +1,12 @@
-import { Check } from 'lucide-react';
+import { Check, Phone } from 'lucide-react';
 import type { IndividualOffer } from '../data/individualOffers';
 import { individualOfferPath, individualOffers, OFFER_IMAGE_FRAME } from '../data/individualOffers';
 import { bookingPath } from '../data/bookingLinks';
 import { Button } from '../components/ui/Button';
 import { Eyebrow, Picture } from '../components/ui/Primitives';
 import { serviceHref } from '../lib/route';
+import { PICK_CALL, whatsappLink } from '../lib/whatsapp';
+import { WhatsAppIcon } from '../components/ui/Decor';
 
 export default function IndividualOfferPage({ offer }: { offer: IndividualOffer }) {
   const related = individualOffers.filter((item) => item.category === offer.category && item.id !== offer.id).slice(0, 3);
@@ -13,7 +15,7 @@ export default function IndividualOfferPage({ offer }: { offer: IndividualOffer 
     <>
       <section className="bg-blush pb-14 pt-header-sm lg:pb-20 lg:pt-header">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7"><Eyebrow>{offer.category} offer</Eyebrow><h1 className="mt-3 max-w-3xl text-balance font-display text-hero font-medium leading-[1.05] text-ink">{offer.title}</h1><p className="mt-4 text-xl font-medium text-berry">{offer.value}</p><p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">{offer.description}</p><div className="mt-7 flex flex-col gap-3 sm:flex-row"><Button href={book}>Book this offer</Button><Button href="/offers" variant="outline">See all offers</Button></div></div>
+          <div className="lg:col-span-7"><Eyebrow>{offer.category} offer</Eyebrow><h1 className="mt-3 max-w-3xl text-balance font-display text-hero font-medium leading-[1.05] text-ink">{offer.title}</h1><p className="mt-4 text-xl font-medium text-berry">{offer.value}</p><p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">{offer.description}</p><div className="mt-7 grid grid-cols-2 gap-3 sm:max-w-md"><Button href={PICK_CALL} arrow={false} className="w-full"><Phone aria-hidden className="size-5" />Call now</Button><Button variant="outline" href={whatsappLink(`Hi Xing! I’d like to book the ${offer.title} offer.`)} external arrow={false} className="w-full"><WhatsAppIcon className="size-5 text-whatsapp" />WhatsApp</Button></div><a href={book} className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-berry underline underline-offset-4">Book online</a></div>
           <Picture image={offer.image} eager priority sizes="(min-width:1024px) 40vw, 90vw" className={`${OFFER_IMAGE_FRAME} rounded-card shadow-soft lg:col-span-5`} />
         </div>
       </section>

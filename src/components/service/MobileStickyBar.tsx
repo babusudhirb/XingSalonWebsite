@@ -15,16 +15,18 @@ interface MobileStickyBarProps {
   branch?: string;
   /** Replaces the WhatsApp button's label with a longer one, e.g. a campaign's. */
   whatsappLabel?: string;
+  /** Offer pages: exactly two buttons, Call now and WhatsApp (no Directions). */
+  contactOnly?: boolean;
 }
 
 /**
  * Phones: a bar fixed to the foot of every page with WhatsApp, Call and Directions. On a salon's page all three
- * go to that salon; elsewhere they open the branch picker (or go straight to the visitor's remembered salon).
+ * go to that salon; elsewhere Call rings Sarjapur Road, WhatsApp opens HSR Layout, and Directions asks which salon.
  * It steps aside while the hair colour section shows its own booking bar (which sets `data-bookbar`), and while
  * the gift form sheet is open (`data-sheet-open`). The
  * footer leaves room for it (`clear-action-bar`), so it never covers the end of the page.
  */
-export function MobileStickyBar({ whatsappHref, phoneHref = PICK_CALL, directionsHref = PICK_DIRECTIONS, branch, whatsappLabel }: MobileStickyBarProps) {
+export function MobileStickyBar({ whatsappHref, phoneHref = PICK_CALL, directionsHref = PICK_DIRECTIONS, branch, whatsappLabel, contactOnly = false }: MobileStickyBarProps) {
   const external = (href: string) => href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' };
 
   return (
@@ -49,15 +51,17 @@ export function MobileStickyBar({ whatsappHref, phoneHref = PICK_CALL, direction
         <li className="flex flex-1">
           <a href={phoneHref} className={cn(BUTTON, 'text-berry')}>
             <Phone aria-hidden className="size-5" />
-            <span className="text-ink">Call</span>
+            <span className="text-ink">{contactOnly ? 'Call now' : 'Call'}</span>
           </a>
         </li>
-        <li className="flex flex-1">
-          <a href={directionsHref} {...external(directionsHref)} className={cn(BUTTON, 'text-berry')}>
-            <Navigation aria-hidden className="size-5" />
-            <span className="text-ink">Directions</span>
-          </a>
-        </li>
+        {!contactOnly && (
+          <li className="flex flex-1">
+            <a href={directionsHref} {...external(directionsHref)} className={cn(BUTTON, 'text-berry')}>
+              <Navigation aria-hidden className="size-5" />
+              <span className="text-ink">Directions</span>
+            </a>
+          </li>
+        )}
       </ul>
     </nav>
   );

@@ -51,9 +51,106 @@ Salons: Sarjapur Road, HSR Layout and Brookfield. Use the single `SALON_ORDER` e
 
 ## Change log (newest first)
 
+- **2026-12-26, Office Ready page redo (not committed):**
+  - **Photos:** the user supplied 6 editorial photos.
+    - Originals moved from Downloads to `media-originals/office-ready/*.jpeg`. That folder is gitignored, as the README says originals stay out of git.
+    - Web copies are in `public/images/office-ready-*.webp`, with `-480` versions and a `srcSet`.
+    - `office-ready-men-light` is cropped above the "FOLLOW LIGHT" text printed on the original.
+    - Where they're used: hero = men-suit + women-blazer; Men cards = men-light, men-chair, men-suit; Women cards = women-laptop, women-blazer, plus `reel-haircut-1-poster` (a real Xing photo) until a third women's photo arrives; corporate section = team.
+    - Tall photos use `object-top`, so heads aren't cropped.
+  - **Corporate Enquiry** is now a real form. `QuickEnquiry` with `type="corporate"` collects name, phone, company, team size (optional), "Interested in" and preferred salon. It sends `type: 'corporate'` and `corporate.company` to the existing `/api/form-submit.php`, which already accepts corporate leads. No new endpoint. WhatsApp stays as a secondary link.
+  - **Booking context:** package and hero booking links now carry the visitor's remembered salon (`useBranch()` → `?salon=<id>`), for example `/book-appointment?service=Office+Ready+Workday+Essential+(Women)&salon=brookfield&offer=XING+Office+Ready`.
+  - **Analytics:** new events `office_ready_tab` and `office_ready_package_click`, added to the `AnalyticsEvent` union in `src/lib/analytics.ts`. Call and WhatsApp clicks are still tracked globally.
+  - **Design:** a cleaner hero with two portraits, the tabs beside the packages heading, numbered package and occasion lists, and a dark corporate section with the photo and the form side by side.
+  - **Verified:**
+    - `tsc` is clean and the build passes (129 pages prerendered).
+    - 112 of 116 tests pass; the same 4 failures as before.
+    - At 390px and 1280px: no horizontal scroll, CLS 0.000, no console errors, one H1, and no enquiry submitted.
+  - **Open:**
+    - The supplied photos look like stock or AI images taken from Pinterest. Their licence must be confirmed before publishing.
+    - A third editorial women's photo is still needed.
+    - Package prices and durations are still to come.
+
+- **2026-12-26, XING Office Ready landing page (not committed):** new page at `/office-ready-packages`.
+  - **Data:** `src/data/officeReady.ts` holds the typed content.
+    - 3 Men + 3 Women packages. Each has `id`, `title`, `description`, `includes` and `image`, plus optional `price` and `duration`. These two are left empty on purpose and show only when filled.
+    - Also holds the occasions, Why Xing, corporate, FAQ and final CTA copy.
+    - `officeReadyBookingHref()` opens `/book-appointment?service=Office Ready <Package> (Men|Women)&offer=XING Office Ready`.
+  - **Page:** `src/pages/OfficeReadyPage.tsx` (lazy-loaded).
+    - Sections: breadcrumb, hero with 2 CTAs and men's and women's photos, Men/Women tabs (both panels are prerendered), occasions, Why Xing (existing claims only, hours from `allHoursText`), corporate section, compact `BranchesSection`, `FAQAccordion`, final CTA.
+    - Corporate Enquiry opens the general WhatsApp (HSR) with a prefilled company and team-size message. The existing corporate lead form only sells Diwali gift cards, so it wasn't reused. A secondary link goes to corporate gift cards on `/membership-gift-cards#gift-cards`.
+  - **Wiring:**
+    - `src/lib/route.ts` (`isOfficeReady`, plus the not-found and home checks).
+    - `src/App.tsx` (preload and render).
+    - `src/components/Header.tsx` (Offers stays highlighted on this page).
+    - `src/data/navMenus.ts` (an "Office Ready Packages" item under Offers, in both the desktop dropdown and the mobile drawer).
+    - `src/data/seo.ts` (`officeReadyMeta`: the requested title, description and canonical, plus BreadcrumbList, WebPage and FAQPage schema).
+    - `vite.config.ts` (head, sitemap and prerender). The sitemap and prerender pick it up automatically: 129 pages are prerendered.
+  - **Tests:** `tests/campaign.test.ts` now expects the extra nav item.
+  - **Verified:**
+    - `tsc` is clean and the build passes.
+    - 112 of 116 tests pass; the same 4 failures as before, none involving this page.
+    - At 390px and 1280px: one H1, no horizontal scroll, no console errors, every internal link returns 200, and every image has a width and height.
+    - Tabs work, the nav works on desktop and mobile, and the booking page shows the package and offer.
+  - **Still needed from the business:**
+    - Package prices and durations.
+    - Confirmation that all 3 salons offer the packages.
+    - Corporate terms and an email address for corporate leads.
+    - Dedicated men's and women's photos. The current ones are reused: the women's photo has an Instagram banner behind it, and one men's card photo is a stock-style image.
+
+- **2026-12-26, conversion pass (not committed):** the goal was fewer choices, less text, and more calls and WhatsApp chats.
+  - **One-tap contact.** General Call buttons go to `tel:+918970007440` (Sarjapur Road). General WhatsApp buttons go to `https://wa.me/919380812348` (HSR Layout). Neither asks which salon.
+    - The defaults live in `src/data/branches.ts` (`DEFAULT_CALL_HREF`, `DEFAULT_WHATSAPP_HREF`).
+    - `PICK_CALL` and `PICK_WHATSAPP` in `src/lib/whatsapp.ts` now equal these defaults.
+    - `generalMessage()` rewrites general texts to "Hi Xing! I'd like to book X. Preferred salon: ". The old `___ (location)` blanks are gone.
+    - `BranchPicker` now handles Directions only.
+    - Links for one named salon keep that salon's number. So do the tattoo and gym numbers.
+  - **Booking.** `/book` gets a "Preferred salon" choice with a "Not sure" option. Not sure is sent as "HSR Layout (not sure)", so every lead still names a salon.
+  - **Offer HTML pages** (`content/offer-pages/*`, `public/offer-pages/*`, `src/lib/offerPageHtml.ts`):
+    - Hero: one benefit line, the lowest existing price, the real rating via `{{rating.top}}` and `{{reviews.total}}` (now filled by `vite.config.ts`), and Call now + WhatsApp.
+    - Cards: one line each, Call now, WhatsApp and a small Book link.
+    - Order: results > reviews > how it works > form > 4 FAQs > locations.
+    - The form drops email and adds Preferred salon. It now sends JSON to `/api/form-submit.php`. The old `send-enquiry.php` never existed.
+    - The auto-opening lead popup and the salon picker are off. Enquire buttons scroll to the inline form.
+    - One 2-button sticky bar. The `.mobile-dock` is removed.
+    - The announcement bar and the 3-number utility bar are hidden (`<Header utilityBar={false}>` in the embed).
+  - **`/offers`** (`src/pages/OffersPage.tsx`):
+    - Rebuilt in the order hero > offers > results > 3 reviews > 3 steps > short form (`components/offers/QuickEnquiry.tsx`) > 4 FAQs > locations.
+    - The sticky bar has 2 buttons (`MobileStickyBar contactOnly`).
+    - The single offer pages' hero has Call now + WhatsApp.
+  - **Site-wide.** `OfferPopup` is no longer mounted; its file is kept.
+  - **Home** (`src/routes/Landing.tsx`):
+    - New order: Hero > 6 offers > Services > `HomeResults` (4 before/after pairs = 8 images) > 3 reviews > compact salons > CtaBand.
+    - WhyChoose, Reels, SignatureColor, FromOurBlog and MembershipBanner are off the home page; their files are kept.
+    - The Hero has 1 sentence, 2 buttons and 1 rating line. The leaf drawing and the spinning badge are removed. The "Add. 5% Off" caption now reads "Extra 5% off when you book online".
+  - **Tests.**
+    - Added `tests/contact.test.ts`. The `pageClaimMessage` test is updated for the new message.
+    - `tsc` is clean. 112 of 116 tests pass.
+    - These 4 failures were already there and are not from this pass: `booking` "no network request" and `campaign` "nav LinksMenu" (both fail on untouched UAT code), plus `polish` "vocabulary" and `polish` "breadcrumb" (the book and birthday pages, which this pass didn't touch).
+  - **Open questions for the owner:**
+    - The offer pages' 12 review quotes have no source. Keep them only if they are real.
+    - The offer pages' FAQ answers are still over 20 words.
+    - The home hero kept "Book Appointment" as its primary button, alongside WhatsApp.
+
 - **2026-12-26:** Ran `npm ci` and started `npm run dev`. It serves at http://localhost:5173 and returns 200. Vite prints about 70 non-blocking `xing-blog` warnings. Most are blog posts that link to service pages that don't exist (`hair-spa`, `cysteine`, `tattoo`, `hair-straightening`). The rest are meta titles over 60 characters and featured image alt texts missing the primary keyword. These warnings were already there, and nothing has been fixed yet.
 - **2026-12-26:** Switched the local clone to `UAT`, tracking `origin/UAT`. Added this handoff file. No site code has changed yet.
 
 ## Pending tasks from the user
 
 - None yet. Record each new request here, and move it to the change log when it is done.
+
+### Office Ready: easy to find + home intro (uncommitted)
+- Main menu: new top-level **Office Ready** item (`content.ts` nav, after Offers). `Header.tsx`: `OFFICE_READY_ID` → `officeReadyPath`, active on `/office-ready-packages` (no longer lights up Offers). Fits at 1024px.
+- Phone menu: Offers panel opens with an Office Ready feature card (`navMenus.ts` `offersMenu().feature`, men-suit photo). The Offers list still has "Office Ready Packages".
+- Footer Quick Links: "Office Ready Packages".
+- Home: new `src/components/HomeOfficeReady.tsx` (`#office-ready`), placed after `HomepageOffers` in `Landing.tsx`. Uses the same two hero photos as the page (men-suit, women-blazer), the 3 package names, "Explore Packages" (`#packages`) and "For Teams" (`#corporate`). No prices.
+- Images: no new images were found on Desktop, OneDrive Desktop, Downloads or Pictures; the 6 in `media-originals/office-ready/` are the only ones.
+- Verified: tsc clean, build (129 pages), vitest 112/116 (same 4 old failures), Playwright 390/1024/1280: no overflow, no console errors, images load, nav/drawer/footer links work.
+- Open: photo licensing, a third women's photo (placeholder still on one card), package prices/durations.
+
+### Office Ready: 2 packages (uncommitted)
+- `officeReady.ts`: 6 packages → 2 (`office-ready-men` ₹1,999 from, men-chair photo; `office-ready-women` ₹3,499 from, women-laptop photo), each with `category`. Section "One Visit. Office Ready."; hero/FAQ/final copy no longer implies several packages. `officeReadyBookingHref(pkg?, salonId)` uses the title as the service ("Office Ready for Men"); new `officeReadyWhatsappText`.
+- `OfficeReadyPage.tsx`: tabs, their state and `office_ready_tab` (analytics.ts) removed. 2 centred cards (max-w-4xl, side by side from md, men first): Call now (`PICK_CALL`), WhatsApp (`whatsappLink`), "Book online" link (tracked `office_ready_package_click`).
+- `HomeOfficeReady.tsx`: price line and chips → "For Men, from ₹1,999" / "For Women, from ₹3,499" links to the card anchors (prices from data).
+- `Header.tsx`: desktop nav gap `gap-4 xl:gap-6 2xl:gap-8` so Book Appointment fits at 1024px.
+- Verified: tsc clean; npm test 112/116 (same 4 old failures); Playwright 390/1024/1280 on page and home: both cards, all links, # anchors land, no overflow, no console errors, no form requests.

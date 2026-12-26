@@ -15,6 +15,9 @@ type Form = typeof EMPTY;
 type Errors = Partial<Record<keyof Form, string>>;
 
 const SUCCESS_STEP = booking.steps.length;
+/** "Not sure" in the salon choice: HSR Layout gets the request, marked so the team knows the visitor hasn't chosen. */
+const NOT_SURE = 'Not sure';
+const salonNamed = (name: string) => locations.find((loc) => loc.name === name) ?? (name === NOT_SURE ? primaryLocation : undefined);
 const PHONE_PATTERN = /^(\+?91)?[6-9]\d{9}$/;
 const MIN_NAME_LENGTH = 2;
 const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
@@ -288,13 +291,15 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
       return;
     }
 
+    // The lead always names a salon: "Not sure" goes to HSR Layout, marked as not chosen.
+    const leadSalon = form.location === NOT_SURE ? `${primaryLocation.name} (not sure)` : form.location;
     setSending(true);
     setNotice('');
     try {
       const response = await fetch('/api/form-submit.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'appointment', ...form, service: form.services.join(' · '), detail, offer: selectedOffer }),
+        body: JSON.stringify({ type: 'appointment', ...form, location: leadSalon, salon: leadSalon, service: form.services.join(' · '), detail, offer: selectedOffer }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) throw new Error(body.code ?? 'mail_failed');
@@ -307,10 +312,11 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
   };
 
   const serviceLabel = form.services.join(' · ');
+  const notSure = form.location === NOT_SURE;
   const offerLine = selectedOffer ? ` Offer: ${selectedOffer}.` : '';
-  const whatsappText = `Hi ${site.name}, I'd like to book ${serviceLabel || 'an appointment'} at ${form.location} on ${form.date} at ${form.time}.${offerLine} Name: ${form.name.trim()}, Phone: ${form.phone.trim()}`;
+  const whatsappText = `Hi ${site.name}, I'd like to book ${serviceLabel || 'an appointment'}${notSure ? '' : ` at ${form.location}`} on ${form.date} at ${form.time}.${offerLine} Name: ${form.name.trim()}, Phone: ${form.phone.trim()}`;
   // The confirmation message goes to the salon the client picked.
-  const salon = locations.find((loc) => loc.name === form.location) ?? primaryLocation;
+  const salon = salonNamed(form.location) ?? primaryLocation;
   const summary = [
     ...(selectedOffer ? [['Offer', selectedOffer]] : []),
     ['Service', serviceLabel],
@@ -421,16 +427,16 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                 {step === 1 && (
                   <div className="space-y-5">
                     <ChoiceGroup
-                      legend="Choose your salon"
+                      legend="Preferred salon"
                       name="location"
-                      options={locations.map((loc) => loc.name)}
+                      options={[...locations.map((loc) => loc.name), NOT_SURE]}
                       value={form.location}
                       error={errors.location}
-                      columns="sm:grid-cols-3"
+                      columns="sm:grid-cols-4"
                       onChange={(value: string) => {
                         update('location')(value);
                         // Hours differ by salon, so a chosen time may not exist at the new one.
-                        if (!booking.slotsFor(locations.find((loc) => loc.name === value)).includes(form.time)) update('time')('');
+                        if (!booking.slotsFor(salonNamed(value)).includes(form.time)) update('time')('');
                       }}
                     />
                     <div>
@@ -453,7 +459,7 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                     <ChoiceGroup
                       legend="Preferred time"
                       name="time"
-                      options={booking.slotsFor(locations.find((loc) => loc.name === form.location))}
+                      options={booking.slotsFor(salonNamed(form.location))}
                       value={form.time}
                       error={errors.time}
                       columns="grid-cols-3 sm:grid-cols-5"

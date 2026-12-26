@@ -21,12 +21,14 @@ function Stars({ size }: { size: string }) {
   );
 }
 
-export function Reviews() {
+/** `limit` shows only the first reviews (the home page shows 3). */
+export function Reviews({ limit }: { limit?: number } = {}) {
+  const items = limit ? reviews.items.slice(0, limit) : reviews.items;
   const reduceMotion = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const isTablet = useMediaQuery('(min-width: 768px)');
   const perView = isDesktop ? 3 : isTablet ? 2 : 1;
-  const lastIndex = Math.max(0, reviews.items.length - perView);
+  const lastIndex = Math.max(0, items.length - perView);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const current = Math.min(index, lastIndex);
@@ -81,11 +83,11 @@ export function Reviews() {
               transition={{ type: 'spring', stiffness: 260, damping: 32 }}
               className={cn('flex', canSlide && 'cursor-grab touch-pan-y active:cursor-grabbing')}
             >
-              {reviews.items.map((review, i) => (
+              {items.map((review, i) => (
                 <li
                   key={review.name}
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${reviews.items.length}`}
+                  aria-label={`${i + 1} of ${items.length}`}
                   style={{ flexBasis: `${100 / perView}%` }}
                   className="shrink-0 p-2"
                 >

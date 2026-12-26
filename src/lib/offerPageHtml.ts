@@ -6,6 +6,7 @@
 //   - logo: the site's logo in place of the "xing." wordmark in the footer;
 //   - header: the site's own header (src/embed/siteHeader.tsx) in place of the page's.
 // Used by the build (vite.config.ts writes dist/<slug>.html) and by the dev server, which serves the same result.
+import { DEFAULT_CALL_HREF, DEFAULT_WHATSAPP_HREF } from '../data/branches';
 
 /** Colours the pages use as their accents, set to the site's own exactly. */
 const EXACT: Record<string, string> = {
@@ -95,12 +96,14 @@ interface Inject {
   body: string;
 }
 
-const offerContact = (path: string) => {
-  const hsr = path.startsWith('/hsr');
-  const phone = hsr ? '+919380812348' : '+918970007440';
-  const label = hsr ? 'HSR Layout' : 'Sarjapur Road';
-  const message = encodeURIComponent(`Hi Xing ${label}! I’d like to know about the offer on this page.`);
-  return `<aside class="xing-offer-contact" aria-label="Contact Xing ${label}"><span>Questions about this offer?</span><a href="https://wa.me/${phone.replace('+', '')}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp ${label}</a><a href="tel:${phone}">Call ${label}</a></aside><style>.xing-offer-contact{position:fixed;z-index:999;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border:1px solid rgba(39,21,28,.12);border-radius:999px;background:#fff9f8;box-shadow:0 12px 30px rgba(39,21,28,.18);font:500 13px Poppins,Arial,sans-serif;color:#27151c}.xing-offer-contact span{color:#6b5b5e}.xing-offer-contact a{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:999px;background:#a8325e;color:#fff9f8;text-decoration:none}.xing-offer-contact a:last-child{background:transparent;border:1px solid #a8325e;color:#a8325e}@media(max-width:640px){.xing-offer-contact{left:10px;right:10px;bottom:10px;justify-content:center;gap:6px;padding:8px}.xing-offer-contact span{display:none}.xing-offer-contact a{flex:1;justify-content:center;font-size:12px;padding:0 8px}}</style>`;
+/**
+ * The one contact bar on the offer pages: Call now (Sarjapur Road) and WhatsApp (HSR Layout), the site's defaults
+ * (data/branches.ts). A pill at the bottom right on desktop; on phones a bar across the foot with exactly these two
+ * buttons, and the page keeps room for it so it covers nothing.
+ */
+const offerContact = () => {
+  const message = encodeURIComponent('Hi Xing! I’d like to book an offer on this page. Preferred salon: ');
+  return `<nav class="xing-offer-contact" aria-label="Contact Xing"><a href="${DEFAULT_CALL_HREF}">Call now</a><a href="${DEFAULT_WHATSAPP_HREF}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><style>.xing-offer-contact{position:fixed;z-index:999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(39,21,28,.12);border-radius:999px;background:#fff9f8;box-shadow:0 12px 30px rgba(39,21,28,.18);font:600 14px Poppins,Arial,sans-serif}.xing-offer-contact a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;background:#a8325e;color:#fff9f8;text-decoration:none}.xing-offer-contact a:last-child{background:#1f8a4c}@media(max-width:640px){body{padding-bottom:76px}.xing-offer-contact{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.xing-offer-contact a{flex:1;min-height:48px;font-size:15px}}</style>`;
 };
 
 const must = (html: string, pattern: RegExp, what: string) => {
@@ -108,7 +111,7 @@ const must = (html: string, pattern: RegExp, what: string) => {
 };
 
 /** A supplied offer page with the site's colours, fonts, logo and header. */
-export function blendOfferPage(html: string, inject: Inject, path = '') {
+export function blendOfferPage(html: string, inject: Inject) {
   const header = /<header class="header">[\s\S]*?<\/header>\s*/;
   const wordmark = /(<footer[\s\S]*?)<span class="wordmark">[\s\S]*?<\/span>(<span class="brand-detail">)/;
   must(html, header, 'header');
@@ -132,7 +135,7 @@ export function blendOfferPage(html: string, inject: Inject, path = '') {
       // image directory. Make every image reference root-relative in the generated page, including gallery scripts.
       .replace(/(["'(])images\//g, '$1/images/')
       .replace('</head>', `${inject.head}\n</head>`)
-      .replace(/<\/body>(?![\s\S]*<\/body>)/, `${offerContact(path)}${inject.body}\n</body>`)
+      .replace(/<\/body>(?![\s\S]*<\/body>)/, `${offerContact()}${inject.body}\n</body>`)
   );
 }
 

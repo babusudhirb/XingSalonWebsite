@@ -2,6 +2,7 @@
 import { about } from './about';
 import { salonsPath, type Salon } from './branches';
 import { celebrationOffersPath } from './celebrationOffers';
+import { officeReady, officeReadyPath } from './officeReady';
 import { bookingPath } from './bookingLinks';
 import { offersPage } from './offersPage';
 import { offersPath } from './offers';
@@ -659,6 +660,37 @@ export const bookingMeta: PageMeta = {
       description: 'Choose a service, salon, date and preferred time, then confirm your appointment request with Xing on WhatsApp.',
       inLanguage: 'en-IN',
       isPartOf: { '@id': `${site.url}/#website` },
+    },
+  ],
+};
+
+/** /office-ready-packages: grooming packages for working professionals, with its FAQ. No prices in the schema. */
+export const officeReadyMeta: PageMeta = {
+  path: officeReadyPath,
+  title: officeReady.seo.title,
+  description: officeReady.seo.description,
+  image: { src: officeReady.hero.images[0].src, width: officeReady.hero.images[0].width, height: officeReady.hero.images[0].height, alt: officeReady.hero.images[0].alt },
+  preload: { src: officeReady.hero.images[0].src, srcSet: officeReady.hero.images[0].srcSet, sizes: '(min-width:1024px) 24vw, 45vw', type: 'image/webp' },
+  jsonLd: [
+    crumbs([
+      ['Home', '/'],
+      ['Offers', '/offers'],
+      [officeReady.seo.crumb, officeReadyPath],
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${abs(officeReadyPath)}#webpage`,
+      url: abs(officeReadyPath),
+      name: officeReady.seo.title,
+      description: officeReady.seo.description,
+      isPartOf: { '@id': `${site.url}/#website` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: officeReady.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
     },
   ],
 };

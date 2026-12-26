@@ -43,7 +43,7 @@ const ICON_ACTION =
  * One salon at a glance, leading to its own page. The whole card links there (through the main link, stretched
  * over the card); the WhatsApp, Call and Directions buttons sit above that link and go straight to the salon.
  */
-function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance?: number; eager?: boolean }) {
+function BranchCard({ salon, distance, eager = false, compact = false }: { salon: Salon; distance?: number; eager?: boolean; compact?: boolean }) {
   const book = whatsappLink(`Hi Xing ${salon.name}! I’d like to book an appointment. Preferred day/time: `, salon.whatsappHref);
 
   return (
@@ -100,8 +100,8 @@ function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance
           </p>
         )}
 
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden">Serving within a 5 km radius</p>
-        <ul className="mt-2 flex flex-wrap gap-2 max-sm:hidden">
+        <p className={cn('mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden', compact && 'hidden')}>Serving within a 5 km radius</p>
+        <ul className={cn('mt-2 flex flex-wrap gap-2 max-sm:hidden', compact && 'hidden')}>
           {salon.areasServed.map((area) => (
             <li key={area} className="rounded-full bg-blush px-3 py-1 text-xs text-berrydark">
               {area}
@@ -146,6 +146,8 @@ interface BranchesSectionProps {
   children?: ReactNode;
   /** The section's heading level and copy, e.g. for /salons where the page has its own H1. */
   header?: ReactNode;
+  /** Home page: the cards without their area lists, and without the sister businesses. */
+  compact?: boolean;
 }
 
 /**
@@ -154,7 +156,7 @@ interface BranchesSectionProps {
  * is remembered and shared with the branch picker and the sticky bar; links like "/#branches?b=hsr-layout"
  * choose one.
  */
-export function BranchesSection({ id = 'branches', tone = 'cream', className, children, header }: BranchesSectionProps) {
+export function BranchesSection({ id = 'branches', tone = 'cream', className, children, header, compact = false }: BranchesSectionProps) {
   const remembered = useBranch();
   const selectedIndex = Math.max(0, locations.findIndex((salon) => salon.id === remembered));
   const [distances, setDistances] = useState<Record<string, number>>({});
@@ -273,7 +275,7 @@ export function BranchesSection({ id = 'branches', tone = 'cream', className, ch
                 )}
               >
                 <Reveal delay={isPhone ? 0 : i * 0.08} className="h-full">
-                  <BranchCard salon={salon} distance={distances[salon.id]} eager={i === 0} />
+                  <BranchCard salon={salon} distance={distances[salon.id]} eager={i === 0} compact={compact} />
                 </Reveal>
               </li>
             );
@@ -289,7 +291,7 @@ export function BranchesSection({ id = 'branches', tone = 'cream', className, ch
           ))}
         </div>
 
-        <SisterBusinesses />
+        {!compact && <SisterBusinesses />}
       </div>
     </section>
   );

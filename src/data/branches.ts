@@ -261,6 +261,12 @@ export const salonById = (id: string) => locations.find((loc) => loc.id === id);
 /** Default salon for the booking form. Booking buttons ask the visitor to choose instead. */
 export const primaryLocation = salonById('hsr-layout')!;
 
+/** One-tap contact: every general "Call" button rings Sarjapur Road, every general WhatsApp button opens HSR Layout. */
+export const defaultCallSalon = salonById('sarjapur-road')!;
+export const defaultWhatsappSalon = salonById('hsr-layout')!;
+export const DEFAULT_CALL_HREF = defaultCallSalon.phoneHref;
+export const DEFAULT_WHATSAPP_HREF = defaultWhatsappSalon.whatsappHref;
+
 /** A review count rounded down with a plus (1,638 → "1,600+"), so it stays true as the count grows. */
 export const reviewsLabel = (count: number) => {
   const step = count >= 1000 ? 50 : 10;

@@ -8,6 +8,7 @@ import { BranchesSection } from '../components/BranchesSection';
 import { QuickEnquiry } from '../components/offers/QuickEnquiry';
 import { Reviews } from '../components/Reviews';
 import { FAQAccordion } from '../components/service/FAQAccordion';
+import { Section } from '../components/service/SectionHeader';
 import { Button } from '../components/ui/Button';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Eyebrow, Picture } from '../components/ui/Primitives';
@@ -142,7 +143,9 @@ export default function OffersPage() {
         </div>
       </section>
 
-      <FAQAccordion title={offersPage.faqTitle} items={offersPage.faqs.filter((faq) => FAQ_KEEP.includes(faq.q))} askHref={whatsappLink('Hi Xing! I have a question about an offer.')} />
+      <Section tone="white" id="faq">
+        <FAQAccordion title={offersPage.faqTitle} items={offersPage.faqs.filter((faq) => FAQ_KEEP.includes(faq.q))} askHref={whatsappLink('Hi Xing! I have a question about an offer.')} />
+      </Section>
       <BranchesSection id="locations" tone="cream" compact />
     </>
   );

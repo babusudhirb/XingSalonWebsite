@@ -1,7 +1,6 @@
 // XING Office Ready: grooming packages for working professionals (/office-ready-packages). Everything the page shows
 // comes from here. One package for men and one for women; starting prices confirmed by the salon. Durations are left
 // out until confirmed: add `duration` to a package and the card shows it.
-import { allHoursText } from './branches';
 import { bookingHref } from './bookingLinks';
 import { img, type Img } from './content';
 
@@ -15,6 +14,12 @@ const photo = (name: string, alt: string, width: number, height: number): Img =>
 
 export type OfficeReadyCategory = 'men' | 'women';
 
+/** A campaign photo with where its face sits (a Tailwind object-position), so no crop cuts a head. */
+export interface OfficeReadyPhoto {
+  image: Img;
+  focus: string;
+}
+
 export interface OfficeReadyPackage {
   /** Also the card's anchor (#office-ready-men). */
   id: string;
@@ -25,6 +30,10 @@ export interface OfficeReadyPackage {
   /** The services in the package, in the order they are done. */
   includes: string[];
   image: Img;
+  /** Where the face sits in the photo (Tailwind object-position). */
+  focus: string;
+  /** "For Men": the label on the hero tile. */
+  label: string;
   /** e.g. "About 90 minutes". Not shown when missing. */
   duration?: string;
   /** e.g. "₹2,499". Not shown when missing. Never fill in without the salon's confirmation. */
@@ -39,19 +48,20 @@ export const officeReady = {
   },
   hero: {
     eyebrow: 'XING Office Ready',
-    title: 'Your Workday. Your Style.',
-    text: 'One grooming package for men, one for women, built around your work schedule.',
-    explore: 'Explore Packages',
-    book: 'Book Appointment',
+    title: 'Office-Ready Grooming for Men and Women',
+    text: 'Hair, skin and finishing touches in one visit. Open daily till 9:30 PM.',
+    /** The hero tiles, men then women: matching pale-wall, full-length photos. Home and the menu use them too. */
     images: [
-      photo('office-ready-men-suit', 'Well-groomed man in a black suit and white shirt with neatly styled curly hair', 736, 1104),
-      photo('office-ready-women-blazer', 'Professional woman in a brown blazer with her hair in a polished low bun', 736, 1392),
+      photo('office-ready-men-suit', 'Man in a black suit and open-collar white shirt standing against a pale wall', 736, 1104),
+      photo('office-ready-women-laptop', 'Woman in a black trouser suit holding a laptop beside a chair against a pale wall', 736, 1308),
     ],
+    focus: ['object-[50%_0%]', 'object-[50%_20%]'],
   },
   packagesIntro: {
     eyebrow: 'Packages',
     title: 'One Visit. Office Ready.',
-    text: 'One package for men, one for women. Your price is confirmed before we start.',
+    text: 'Your price is confirmed before we start.',
+    note: 'Great for interviews, client meetings, events and every Monday.',
   },
   /** Men first: the order the cards show in. */
   packages: [
@@ -59,71 +69,62 @@ export const officeReady = {
       id: 'office-ready-men',
       category: 'men',
       title: 'Office Ready for Men',
+      label: 'For Men',
       price: 'From ₹1,999',
-      description: 'Sharp hair, neat beard and fresh skin in one visit.',
+      description: 'Sharp hair, neat beard and fresh skin.',
       includes: ['Haircut with wash and styling', 'Beard trim or shave', 'Facial clean-up', 'Head massage'],
-      image: photo('office-ready-men-chair', 'Man with a short, styled haircut and trimmed beard in a black coat and turtleneck', 704, 1252),
+      image: photo('office-ready-men-chair', 'Bearded man in a black coat and turtleneck seated on a director’s chair against a dark wall', 704, 1252),
+      focus: 'object-[50%_40%]',
     },
     {
       id: 'office-ready-women',
       category: 'women',
       title: 'Office Ready for Women',
+      label: 'For Women',
       price: 'From ₹3,499',
-      description: 'Hair, skin and nails, ready for the workweek.',
+      description: 'Smooth hair, neat brows and fresh skin.',
       includes: ['Haircut', 'Wash and blow-dry', 'Eyebrow threading', 'Facial clean-up', 'Basic nail care'],
-      image: photo('office-ready-women-laptop', 'Professional woman in a black trouser suit holding a laptop, hair sleek and polished', 736, 1308),
+      image: photo('office-ready-women-blazer', 'Woman in a brown blazer and wide black trousers with her hair in a low bun, against a dark wall', 736, 1392),
+      focus: 'object-[50%_14%]',
     },
   ] satisfies OfficeReadyPackage[],
-  occasions: {
-    eyebrow: 'For Your Work Life',
-    title: 'Ready for Every Workday',
-    items: [
-      { title: 'Everyday office', text: 'A tidy, easy look that lasts the working week.' },
-      { title: 'Interviews', text: 'Look sharp and feel confident walking in.' },
-      { title: 'Meetings and presentations', text: 'Polished for clients, calls and the big pitch.' },
-      { title: 'Corporate events', text: 'Offsites, awards nights and office parties.' },
-      { title: 'Regular upkeep', text: 'Book your package every few weeks and stay ready.' },
+  how: {
+    title: 'Booked in Three Easy Steps',
+    steps: [
+      { title: 'Pick your package', text: 'Men’s or women’s.' },
+      { title: 'Call or WhatsApp', text: 'Tell us your salon and time.' },
+      { title: 'Walk in', text: 'We confirm the plan and price, then start.' },
     ],
-  },
-  why: {
-    eyebrow: 'Why Xing',
-    title: 'Grooming That Fits Your Schedule',
-    items: [
-      { title: 'Consultation first', text: 'We talk through your look before every service.' },
-      { title: 'Easy to schedule', text: allHoursText },
-      { title: 'Clear pricing', text: 'Your price is confirmed before we start.' },
-      { title: 'Three Bangalore salons', text: 'Sarjapur Road, HSR Layout and Brookfield.' },
-    ],
+    photo: {
+      image: photo('office-ready-men-light', 'Man in a cream suit jacket with styled curly hair, looking up in warm window light', 736, 790),
+      focus: 'object-[55%_40%]',
+    } satisfies OfficeReadyPhoto,
   },
   corporate: {
     eyebrow: 'For Companies',
-    title: 'Office Ready for Your Team',
-    text: 'Talk to us about grooming for your employees.',
-    items: [
-      { title: 'Employee grooming packages', text: 'Office Ready packages for your team.' },
-      { title: 'Corporate memberships', text: 'Regular care for employees across the year.' },
-      { title: 'Employee benefits', text: 'Grooming as a perk your team will use.' },
-      { title: 'Gift cards', text: 'Xing gift cards for rewards and festivals.' },
-    ],
+    title: 'Get Your Whole Team Office Ready',
+    text: 'Grooming for employee perks, events and rewards. Share your team size and we’ll call you back.',
     cta: 'Corporate Enquiry',
-    formTitle: 'Send a corporate enquiry',
-    formText: 'Our team will call you back to discuss your requirements.',
     /** What the company is interested in: the form's "Interested in" options. */
     interests: ['Employee grooming packages', 'Corporate membership', 'Employee benefits', 'Corporate gift cards'],
     whatsappText: 'Hi Xing! I’d like to enquire about Office Ready packages for our team. Company: , Team size: .',
     giftCards: { label: 'See corporate gift cards', href: '/membership-gift-cards#gift-cards' },
-    image: photo('office-ready-team', 'Colleagues in business wear discussing a presentation around a laptop', 736, 1041),
+    photo: {
+      image: photo('office-ready-team', 'Four colleagues in business wear discussing charts around a laptop in an office', 736, 1041),
+      focus: 'object-[50%_32%]',
+    } satisfies OfficeReadyPhoto,
   },
   faqTitle: 'Office Ready Questions',
+  /** Also the page's FAQPage schema (seo.ts). */
   faqs: [
-    { q: 'What is included in the package?', a: 'The men’s and women’s cards each list their services. Your stylist confirms the final plan with you before starting.' },
-    { q: 'Can I customise a package?', a: 'Tell us what you would like to change when you book. Your salon confirms what is possible and the price before starting.' },
-    { q: 'How long does a package take?', a: 'It depends on the services and your hair. Your salon gives you an estimate when you book.' },
-    { q: 'Which salons offer Office Ready packages?', a: 'Ask at any of our three salons: Sarjapur Road, HSR Layout or Brookfield. Your salon confirms availability when you book.' },
-    { q: 'Can my company book packages for employees?', a: 'Yes. Send a corporate enquiry with your company name and team size, and our team will get back to you.' },
-    { q: 'How do I book an appointment?', a: `Book online, call or WhatsApp us. ${allHoursText}` },
+    { q: 'Can I change my package?', a: 'Yes. Tell us what you’d like to swap, and we’ll confirm what’s possible and the price first.' },
+    { q: 'How long does it take?', a: 'It depends on your package and hair. We’ll give you a time estimate when you book.' },
+    { q: 'Which salon can I visit?', a: 'Sarjapur Road, HSR Layout or Brookfield. We’ll confirm availability when you book.' },
+    { q: 'Can my company book for a team?', a: 'Yes. Send the enquiry form with your company name and team size.' },
   ],
-  finalCta: { title: 'Book Your Office Ready Appointment', text: 'Pick the men’s or women’s package and your preferred salon.', book: 'Book Appointment' },
+  finalCta: { title: 'Look Ready Before Your Next Meeting' },
+  /** The general WhatsApp message (hero, steps, final call to action). */
+  whatsappText: 'Hi Xing! I’d like to book an Office Ready package.',
 };
 
 /**

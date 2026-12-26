@@ -670,7 +670,7 @@ export const officeReadyMeta: PageMeta = {
   title: officeReady.seo.title,
   description: officeReady.seo.description,
   image: { src: officeReady.hero.images[0].src, width: officeReady.hero.images[0].width, height: officeReady.hero.images[0].height, alt: officeReady.hero.images[0].alt },
-  preload: { src: officeReady.hero.images[0].src, srcSet: officeReady.hero.images[0].srcSet, sizes: '(min-width:1024px) 24vw, 45vw', type: 'image/webp' },
+  preload: { src: officeReady.hero.images[0].src, srcSet: officeReady.hero.images[0].srcSet, sizes: '(min-width:1024px) 17rem, 46vw', type: 'image/webp' },
   jsonLd: [
     crumbs([
       ['Home', '/'],

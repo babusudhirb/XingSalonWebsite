@@ -76,7 +76,7 @@ export function QuickEnquiry({
         <input name="phone" type="tel" inputMode="tel" required maxLength={20} autoComplete="tel" placeholder="98765 43210" onInput={(e) => e.currentTarget.setCustomValidity('')} className={FIELD} />
       </label>
       {corporate && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <label className="text-sm font-medium text-ink">
             Company
             <input name="company" required maxLength={80} autoComplete="organization" className={FIELD} />

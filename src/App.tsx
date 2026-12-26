@@ -202,7 +202,7 @@ export default function App() {
           <FloatingActions />
           {/* Service pages, salon pages, the offers page and the membership page render the buttons themselves,
               with their own prefilled message (and, on a salon's page, that salon's numbers). */}
-          {!currentPage && !currentSalon && !isMembership && !isCelebrationOffers && !isBooking && !isReferral && <MobileStickyBar whatsappHref={bookingWhatsappHref} contactOnly={isOffers || !!currentIndividualOffer} />}
+          {!currentPage && !currentSalon && !isMembership && !isCelebrationOffers && !isBooking && !isReferral && <MobileStickyBar whatsappHref={bookingWhatsappHref} contactOnly={isOffers || isOfficeReady || !!currentIndividualOffer} />}
           {/* Not on the offers page, which already shows every offer, nor on the membership page, whose own
               form and the quick-actions bar are the only things allowed at the foot of the screen there. */}
           {/* No popup opens by itself: the offer toast (components/offers/OfferPopup.tsx) is kept but not shown. */}

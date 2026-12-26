@@ -51,6 +51,7 @@ Salons: Sarjapur Road, HSR Layout and Brookfield. Use the single `SALON_ORDER` e
 
 ## Change log (newest first)
 
+- **2026-12-26:** Ran `npm ci` and started `npm run dev`. It serves at http://localhost:5173 and returns 200. Vite prints about 70 non-blocking `xing-blog` warnings. Most are blog posts that link to service pages that don't exist (`hair-spa`, `cysteine`, `tattoo`, `hair-straightening`). The rest are meta titles over 60 characters and featured image alt texts missing the primary keyword. These warnings were already there, and nothing has been fixed yet.
 - **2026-12-26:** Switched the local clone to `UAT`, tracking `origin/UAT`. Added this handoff file. No site code has changed yet.
 
 ## Pending tasks from the user

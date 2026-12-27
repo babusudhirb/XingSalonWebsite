@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: Build and test the SSH connection only. Nothing on the server is changed.
+        type: boolean
+        default: true
 
 # Deployments must finish in order. Cancelling an upload midway can leave a
 # half-published website at public_html.
@@ -68,24 +73,76 @@ jobs:
       - name: Install the secure SSH transfer helper
         run: sudo apt-get update && sudo apt-get install --yes sshpass php-cli && php -l dist/api/form-submit.php
 
-      # Hostinger's SSH service uses port 65002. First make an unauthenticated
-      # handshake (password and interactive login are disabled), save the public
-      # host key, and verify the hPanel fingerprint before sending credentials.
+      # Read-only. Stops the job before any upload if the secrets, DNS, host key, login or server folders are wrong.
+      # The HOSTINGER_SSH_* secrets hold the details shown in hPanel under Advanced > SSH Access.
+      # Hostinger's SSH service uses port 65002. Its public host key is pinned below, so no key is accepted on
+      # trust: SHA256:XQQLhQE5nX/8jCp35U3StskSjy+r4ncFsnJufIu6QII, the fingerprint verified in hPanel.
+      - name: Check the Hostinger SSH connection without changing the server
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_USERNAME: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          HOSTINGER_PASSWORD: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+          HOSTINGER_SMTP_PASSWORD: ${{ secrets.HOSTINGER_SMTP_PASSWORD }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ -n "$HOSTINGER_HOST" ]] || fail 'Secret HOSTINGER_SSH_HOST is missing or empty.'
+          [[ -n "$HOSTINGER_USERNAME" ]] || fail 'Secret HOSTINGER_SSH_USERNAME is missing or empty.'
+          [[ -n "$HOSTINGER_PASSWORD" ]] || fail 'Secret HOSTINGER_SSH_PASSWORD is missing or empty.'
+
+          label='[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?'
+          [[ "$HOSTINGER_HOST" =~ ^$label(\.$label)+$ ]] ||
+            fail 'HOSTINGER_SSH_HOST must be only a hostname or IPv4 address: no ftp://, user@, :port, slash or spaces.'
+          [[ "$HOSTINGER_HOST" != smtp.* ]] || fail 'HOSTINGER_SSH_HOST holds a mail server, not the SSH server.'
+          [[ "$HOSTINGER_USERNAME" =~ ^u[0-9]+$ ]] ||
+            fail 'HOSTINGER_SSH_USERNAME must be the main hosting account (u followed by digits), not an email or extra FTP user.'
+          if [[ "$HOSTINGER_PASSWORD" == "$HOSTINGER_SMTP_PASSWORD" ]]; then
+            echo '::warning::The SSH and mailbox passwords are identical. Check that they were not mixed up.'
+          fi
+          getent ahosts "$HOSTINGER_HOST" >/dev/null || fail 'The hostname in HOSTINGER_SSH_HOST does not resolve in DNS.'
+
+          install -m 700 -d ~/.ssh
+          echo 'xingsalons-production ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9geLjIg7D3zYLF5CYi4gbnonl0fU0JoU7NVtkdRpFw' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host xingsalons-production
+            HostName $HOSTINGER_HOST
+            User $HOSTINGER_USERNAME
+            Port 65002
+            HostKeyAlias xingsalons-production
+            HostKeyAlgorithms ssh-ed25519
+            StrictHostKeyChecking yes
+            PreferredAuthentications password
+            PubkeyAuthentication no
+            NumberOfPasswordPrompts 1
+            ConnectTimeout 20
+            ServerAliveInterval 15
+            ServerAliveCountMax 4
+          EOF
+          chmod 600 ~/.ssh/config ~/.ssh/known_hosts
+
+          export SSHPASS="$HOSTINGER_PASSWORD"
+          sshpass -e ssh xingsalons-production true ||
+            fail 'SSH connection or login failed. Check that SSH access is enabled in hPanel and that the secrets hold the SSH details.'
+          sshpass -e ssh xingsalons-production 'bash -s' <<'REMOTE_CHECK' || fail 'The server folders are not ready for a deployment.'
+          set -eu
+          site_root="$HOME/domains/xingsalons.com"
+          stop() { echo "$1" >&2; exit 1; }
+          [ -d "$site_root/public_html" ] && [ ! -L "$site_root/public_html" ] || stop 'public_html is missing or is a link.'
+          [ -w "$site_root" ] && [ -w "$site_root/public_html" ] || stop 'The site folders are not writable.'
+          [ ! -e "$site_root/.xingsalons-uat-preserved" ] || stop 'An interrupted deployment left the UAT site in .xingsalons-uat-preserved. Restore it first.'
+          echo 'SSH login and server folders verified. Nothing was changed.'
+          REMOTE_CHECK
+
       # Hostinger stores this domain at domains/xingsalons.com/public_html under
       # the SSH home directory. The archive is unpacked beside public_html, then
       # published by an atomic directory rename—visitors never see a partly
-      # copied bundle.
+      # copied bundle. Manual check-only runs and other branches never get here.
       - name: Replace Hostinger public_html with the verified build over SSH
+        if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}
         env:
-          HOSTINGER_HOST: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          HOSTINGER_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
-          HOSTINGER_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          HOSTINGER_PASSWORD: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
           HOSTINGER_SMTP_PASSWORD: ${{ secrets.HOSTINGER_SMTP_PASSWORD }}
         run: |
           test -n "$HOSTINGER_SMTP_PASSWORD"
-          install -m 700 -d ~/.ssh
-          ssh -p 65002 -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=none -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o GSSAPIAuthentication=no "$HOSTINGER_USERNAME@$HOSTINGER_HOST" 'true' || true
-          ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | grep -F 'SHA256:XQQLhQE5nX/8jCp35U3StskSjy+r4ncFsnJufIu6QII'
           tar -C dist -czf "$RUNNER_TEMP/xingsalons-build.tar.gz" .
           smtp_password_b64="$(printf %s "$HOSTINGER_SMTP_PASSWORD" | base64 -w0)"
           cat > "$RUNNER_TEMP/xingsalons-mail-config.php" <<EOF
@@ -100,9 +157,9 @@ jobs:
           ];
           EOF
           export SSHPASS="$HOSTINGER_PASSWORD"
-          sshpass -e scp -P 65002 -o StrictHostKeyChecking=yes "$RUNNER_TEMP/xingsalons-build.tar.gz" "$HOSTINGER_USERNAME@$HOSTINGER_HOST:xingsalons-build.tar.gz"
-          sshpass -e scp -P 65002 -o StrictHostKeyChecking=yes "$RUNNER_TEMP/xingsalons-mail-config.php" "$HOSTINGER_USERNAME@$HOSTINGER_HOST:xingsalons-mail-config.php"
-          sshpass -e ssh -p 65002 -o StrictHostKeyChecking=yes "$HOSTINGER_USERNAME@$HOSTINGER_HOST" 'bash -s' <<'REMOTE_SCRIPT'
+          sshpass -e scp "$RUNNER_TEMP/xingsalons-build.tar.gz" xingsalons-production:xingsalons-build.tar.gz
+          sshpass -e scp "$RUNNER_TEMP/xingsalons-mail-config.php" xingsalons-production:xingsalons-mail-config.php
+          sshpass -e ssh xingsalons-production 'bash -s' <<'REMOTE_SCRIPT'
           set -eu
           site_root="$HOME/domains/xingsalons.com"
           deploy_root="$site_root/public_html"
@@ -116,6 +173,8 @@ jobs:
 
           test -d "$deploy_root"
           test -f "$mail_config"
+          # If this exists, an interrupted run left the only copy of UAT in it.
+          test ! -e "$uat_hold"
           install -d -m 700 "$private_root"
           mv "$mail_config" "$private_root/mail.php"
           chmod 600 "$private_root/mail.php"
@@ -123,16 +182,25 @@ jobs:
           mkdir "$staging_root"
           tar -xzf "$archive" -C "$staging_root"
           test -f "$staging_root/index.html"
-          rm -rf "$backup_root"
+          # Hostinger's own Git deployment needs this folder to keep working.
+          if [ -d "$deploy_root/.git" ]; then
+            cp -a "$deploy_root/.git" "$staging_root/.git"
+          fi
+          # A leftover backup means the live release never passed verification. Keep
+          # that last good copy and set the unverified release aside instead.
+          previous_root="$backup_root"
+          if [ -d "$backup_root" ]; then
+            previous_root="$site_root/.xingsalons-unverified"
+            rm -rf "$previous_root"
+          fi
           # hPanel hosts uat.xingsalons.com inside public_html/uat. Preserve it
           # outside the atomic production swap, then restore it unchanged.
-          rm -rf "$uat_hold"
           if [ -d "$uat_root" ]; then
             mv "$uat_root" "$uat_hold"
           fi
-          mv "$deploy_root" "$backup_root"
+          mv "$deploy_root" "$previous_root"
           if ! mv "$staging_root" "$deploy_root"; then
-            mv "$backup_root" "$deploy_root"
+            mv "$previous_root" "$deploy_root"
             if [ -d "$uat_hold" ]; then
               mv "$uat_hold" "$deploy_root/uat"
             fi
@@ -141,10 +209,13 @@ jobs:
           if [ -d "$uat_hold" ]; then
             mv "$uat_hold" "$deploy_root/uat"
           fi
-          rm -rf "$backup_root" "$archive"
+          # .xingsalons-previous stays until the live site has been verified below.
+          rm -rf "$site_root/.xingsalons-unverified"
+          rm -f "$archive"
           REMOTE_SCRIPT
 
       - name: Verify the deployed homepage and legacy offer pages
+        if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}
         run: |
           for attempt in {1..12}; do
             homepage="$(curl --fail --silent --show-error https://xingsalons.com/ || true)"
@@ -161,3 +232,11 @@ jobs:
             /skin-care-offers; do
             curl --fail --silent --show-error "https://xingsalons.com$path" | grep -q 'data-site-header'
           done
+
+      - name: Remove the backup now that the live site is verified
+        if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}
+        env:
+          SSHPASS: ${{ secrets.HOSTINGER_SSH_PASSWORD }}
+        run: |
+          sshpass -e ssh xingsalons-production 'rm -rf "$HOME/domains/xingsalons.com/.xingsalons-previous"' ||
+            echo '::warning::The site is live and verified, but the old backup could not be removed.'

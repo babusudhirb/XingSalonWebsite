@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowRight, Instagram } from 'lucide-react';
 import { guides as blogGuides } from 'virtual:blog-picks';
-import { BridalCareSection } from '../components/BridalCareSection';
 import { BlogCard } from '../components/blog/BlogCard';
 import { FAQAccordion } from '../components/service/FAQAccordion';
 import { HeroSplit } from '../components/service/HeroSplit';
@@ -19,18 +18,18 @@ import {
   TipsChecklist,
 } from '../components/service/Sections';
 import { FeaturedComboCard, ServiceCardGrid, ServiceCards } from '../components/service/ServiceCards';
-import { ArrowLink } from '../components/ui/Button';
+import { ArrowLink, Button } from '../components/ui/Button';
+import { WhatsAppIcon } from '../components/ui/Decor';
 import { Picture, Reveal } from '../components/ui/Primitives';
-import { Fold } from '../components/ui/Fold';
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
-import { offerPage, offerPageForService } from '../data/offerPages';
 import { ReelRow } from '../components/Reels';
 import { SnapRow } from '../components/ui/SnapRow';
 import { locationsSection } from '../data/content';
 import { reels, reelsFor } from '../data/media';
 import { combos, isCampaignOpen } from '../data/offers';
-import { ReadMore } from '../components/ui/ReadMore';
-import { QuickAnswers } from '../components/service/QuickAnswers';
+import { ServiceEssentials } from '../components/service/ServiceEssentials';
+import { HydraFacialGoodToKnow, HydraFacialOutcomes } from '../components/service/HydraFacialDetails';
+import { ServiceGoodToKnow, ServiceOutcomes } from '../components/service/ServiceDecisionSupport';
 import { NovemberServiceLink } from '../components/offers/NovemberBits';
 import { servicePages } from '../data/pages';
 import type { SectionKey, ServicePageContent } from '../data/pages/types';
@@ -55,7 +54,6 @@ const DEFAULT_ORDER: SectionKey[] = [
   'occasions',
   'process',
   'aftercare',
-  'bridal',
   'offers',
   'locations',
   'faq',
@@ -76,10 +74,10 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
   const hero = { ...page.hero, h1: service.h1 ?? page.hero.h1 };
   // Home › Services › Hair Care › this page. Tattoo's category page is this page, so it stops at Services.
   const trail = [{ label: 'Services', href: servicesHubPath }, ...(category.hasPage ? [{ label: category.title, href: category.path }] : [])];
-  const offerPageId = offerPageForService(page.slug);
   const related = page.related.items.filter((item) => hasPage(item.slug));
   // Blog posts written for this service, best match first (the post's main service before its extras).
   const guides = blogGuides[page.slug] ?? [];
+  const isCompact = page.layout === 'compact';
 
   // Prefilled WhatsApp messages. The client fills in the blanks; location cards send the salon name instead.
   // A page about a separate venue (e.g. the tattoo studio) sends every message to that venue instead.
@@ -94,6 +92,16 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
   const askHref = wa(`Hi, I have a question about ${service.label} at Xing.`);
 
   const { benefits, lengthGuide, compare, miniCompare, crossNote, combo, highlight, audience, goals, occasions, gallery, picks } = page;
+  const resolvedBenefits = benefits ?? {
+    title: `Why Choose Xing for ${service.label}`,
+    text: `A considered ${service.label.toLowerCase()} begins with a consultation and ends with clear care guidance.`,
+    items: [],
+    paragraphs: [
+      { title: 'A plan around your starting point', text: 'Your stylist or therapist first understands your hair, skin or nail condition, preferences and the result you have in mind.' },
+      { title: 'Clarity before we begin', text: 'We discuss the recommended approach, expected appointment time and any care considerations before the service starts.' },
+      { title: 'Care beyond the appointment', text: 'You leave with practical aftercare and a clear sense of when to revisit if you want to maintain the result.' },
+    ],
+  };
   const HighlightIcon = highlight && ICONS[highlight.icon];
   const clips = reelsFor(page.slug);
 
@@ -103,7 +111,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
       <Section key="intro" tone={tone}>
         <SectionHeader eyebrow={page.intro.eyebrow ?? category.title} title={page.intro.title} align="center" />
         <Reveal className="mx-auto mt-6 max-w-3xl space-y-4 text-center">
-          <ReadMore paragraphs={page.intro.paragraphs} />
+          {page.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </Reveal>
       </Section>
     ),
@@ -243,14 +251,23 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           </SectionHeader>
         </Section>
       )),
-    benefits:
-      benefits &&
-      ((tone) => (
+    benefits: (tone) => (
         <Section key="benefits" tone={tone}>
-          <SectionHeader eyebrow="Benefits" title={benefits.title} text={benefits.text} />
-          <BenefitGrid items={benefits.items} />
+          <SectionHeader eyebrow="Benefits" title={resolvedBenefits.title} text={resolvedBenefits.text} />
+          {resolvedBenefits.paragraphs ? (
+            <div className="mt-10 max-w-3xl divide-y divide-ink/10 border-y border-ink/10">
+              {resolvedBenefits.paragraphs.map((benefit) => (
+                <article key={benefit.title} className="py-6 first:pt-0 last:pb-0">
+                  <h3 className="font-display text-2xl font-medium text-ink">{benefit.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{benefit.text}</p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <BenefitGrid items={resolvedBenefits.items} />
+          )}
         </Section>
-      )),
+      ),
     combo:
       combo &&
       ((tone) => (
@@ -296,9 +313,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
       ((tone) => (
         <Section key="audience" tone={tone}>
           <SectionHeader eyebrow="Who Is It For?" title={audience.title} />
-          <Fold>
-            <TipsChecklist tips={audience.items} />
-          </Fold>
+          <TipsChecklist tips={audience.items} />
           <p className="mt-6 text-sm leading-relaxed text-muted">{audience.note}</p>
         </Section>
       )),
@@ -362,35 +377,45 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           {occasions.note && <p className="mt-6 text-sm leading-relaxed text-muted">{occasions.note}</p>}
         </Section>
       )),
-    process:
-      page.process &&
-      ((tone) => (
+    process: (tone) => {
+      const visit = page.process ?? {
+        title: `Your ${service.label} Visit`,
+        text: 'A simple, consultation-led appointment shaped around your goals.',
+        steps: [
+          { title: 'Consultation', text: 'Tell us about your starting point, preferences and the result you want.' },
+          { title: 'Your tailored service', text: 'Your stylist or therapist follows the plan agreed during consultation.' },
+          { title: 'Finish & aftercare', text: 'We share practical guidance to help you care for the result after your visit.' },
+        ],
+      };
+      return (
         <Section key="process" tone={tone}>
-          <SectionHeader eyebrow="Your Visit" title={page.process!.title} text={page.process!.text} />
-          <Fold>
-            <ProcessStepper steps={page.process!.steps} />
-          </Fold>
-          {page.process!.duration && <p className="mt-8 text-sm text-ink">{page.process!.duration}</p>}
+          <SectionHeader eyebrow="Your Visit" title={visit.title} text={visit.text} />
+          <ProcessStepper steps={visit.steps} />
+          {visit.duration && <p className="mt-8 text-sm text-ink">{visit.duration}</p>}
+          {isCompact && (
+            <div className="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-medium text-ink">Ready to book?</h3>
+                <p className="mt-1 text-sm text-muted">Choose your preferred Xing salon when you message us.</p>
+              </div>
+              <Button href={bookHref} external arrow={false}>
+                <WhatsAppIcon className="size-4" />
+                Book Hydra Facial
+              </Button>
+            </div>
+          )}
         </Section>
-      )),
+      );
+    },
     aftercare: (tone) => (
       <Section key="aftercare" tone={tone}>
         <SectionHeader eyebrow={page.aftercare.eyebrow ?? 'Aftercare'} title={page.aftercare.title} text={page.aftercare.text} />
-        <Fold>
-          {page.aftercare.groups ? <TipGroups groups={page.aftercare.groups} /> : <TipsChecklist tips={page.aftercare.tips ?? []} />}
-          {page.aftercare.closing && <p className="mt-6 text-sm leading-relaxed text-muted">{page.aftercare.closing}</p>}
-        </Fold>
+        {page.aftercare.groups ? <TipGroups groups={page.aftercare.groups} /> : <TipsChecklist tips={page.aftercare.tips ?? []} />}
+        {page.aftercare.closing && <p className="mt-6 text-sm leading-relaxed text-muted">{page.aftercare.closing}</p>}
       </Section>
     ),
-    bridal:
-      page.bridalCare &&
-      ((tone) => (
-        <Section key="bridal" id="bridal" tone={tone}>
-          <BridalCareSection compact={!!page.bridalCare!.cards} cards={page.bridalCare!.cards} />
-        </Section>
-      )),
-    // The offer page that fits this service, as one card; none where no offer page does.
-    offers: offerPageId && ((tone) => <OfferPagesSection key="offers" tone={tone} only={[offerPageId]} title={`${offerPage(offerPageId).name} at All 3 Salons`} />),
+    // The complete offer range stays visible on every service page; the visitor chooses a salon when booking.
+    offers: (tone) => <OfferPagesSection key="offers" tone={tone} hideSalonTabs title="Current Offers" />,
     locations: (tone) => (
       <Section key="locations" id="locations" tone={tone}>
         <SectionHeader eyebrow={contact ? 'Our Studio' : 'Our Salons'} title={page.locationsTitle ?? locationsSection.eyebrow} />
@@ -408,7 +433,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         <Section key="guides" tone={tone}>
           <SectionHeader eyebrow="Helpful Guides" title={`Read Before Your ${service.label} Visit`} />
           <ul data-swipe className="mt-10 no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-            {guides.map((post) => (
+            {(isCompact ? guides.slice(0, 1) : guides).map((post) => (
               <li key={post.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
                 <BlogCard post={post} compact />
               </li>
@@ -461,22 +486,48 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     );
   }
 
-  // Every page gets its guides strip just before Related, whatever its own order.
-  const order: SectionKey[] = (page.order ?? DEFAULT_ORDER).filter((key) => key !== 'guides' && key !== 'videos');
-  // Clips sit right after the photo gallery, or after the intro on a page without one.
-  order.splice(Math.max(order.indexOf('gallery'), order.indexOf('intro')) + 1, 0, 'videos');
-  const at = order.includes('related') ? order.indexOf('related') : order.length;
-  order.splice(at, 0, 'guides');
-  const sections = order.map((key) => blocks[key]).filter((block) => !!block);
+  // One shared Hydra-style journey for every service. Page-specific menus, galleries and comparisons stay together
+  // between explanation and visit steps, preserving their service detail without changing the decision flow.
+  const declared = page.order ?? DEFAULT_ORDER;
+  const coreKeys = new Set<SectionKey>(['intro', 'benefits', 'process', 'aftercare', 'offers', 'locations', 'faq', 'guides', 'related', 'videos']);
+  const serviceDetails = declared.filter((key) => !coreKeys.has(key));
+  const order: SectionKey[] = [
+    'intro',
+    ...serviceDetails,
+    'process',
+    'aftercare',
+    'offers',
+    'locations',
+    'faq',
+    ...(guides.length > 0 ? ['guides' as SectionKey] : []),
+    'related',
+  ];
+  // Clips sit with the service's visual detail, directly after its gallery when there is one.
+  const galleryAt = order.indexOf('gallery');
+  order.splice(galleryAt >= 0 ? galleryAt + 1 : 1, 0, 'videos');
+  const sections = order
+    .map((key) => ({ key, render: blocks[key] }))
+    .filter((section): section is { key: SectionKey; render: (tone: Tone) => ReactNode } => typeof section.render === 'function');
 
   return (
     <div className="group/page" data-theme={page.theme}>
       <NovemberServiceLink slug={page.slug} />
       <HeroSplit page={{ hero }} label={service.label} trail={trail} whatsappHref={bookHref} phone={phone || undefined} />
-      <QuickAnswers faqs={page.faqs} slug={page.slug} />
+      {blocks.benefits && blocks.benefits('white')}
+      <ServiceEssentials page={page} category={category} compact={isCompact} />
       {/* Backgrounds alternate down the page, whichever sections it has. */}
-      {sections.map((render, i) => render(i % 2 === 0 ? 'white' : 'tint'))}
-      <CTABand title={page.cta} whatsappHref={bookHref} phone={phone || undefined} secondary={page.ctaSecondary} />
+      {sections.map(({ key, render }, i) => (
+        <div key={key}>
+          {render(i % 2 === 0 ? 'white' : 'tint')}
+          {key === 'intro' && (page.slug === 'hydra-facial'
+            ? <HydraFacialGoodToKnow />
+            : <ServiceGoodToKnow page={page} serviceLabel={service.label} categoryTitle={category.title} />)}
+          {key === 'process' && (page.slug === 'hydra-facial'
+            ? <HydraFacialOutcomes />
+            : <ServiceOutcomes page={page} serviceLabel={service.label} categoryTitle={category.title} />)}
+        </div>
+      ))}
+      {!isCompact && <CTABand title={page.cta} whatsappHref={bookHref} phone={phone || undefined} secondary={page.ctaSecondary} />}
       <MobileStickyBar whatsappHref={bookHref} phoneHref={contact?.phoneHref} whatsappLabel={COLOUR_SLUGS.includes(page.slug) && isCampaignOpen() ? 'Claim Nov offer' : undefined} />
     </div>
   );

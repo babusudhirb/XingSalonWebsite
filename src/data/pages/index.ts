@@ -1,21 +1,26 @@
 import { bodyPolish } from './body-polish';
-import { tattoo } from './tattoo';
 import { threadingDetan } from './threading-detan';
 import { waxing } from './waxing';
 import { facialCleanup } from './facial-cleanup';
-import { cysteine } from './cysteine';
 import { nanoplastia } from './nanoplastia';
 import { balayage, fashionColor, globalHairColor, highlights } from './hair-color';
-import { hairSpa } from './hair-spa';
 import { hydraFacial } from './hydra-facial';
 import { kidsHaircut } from './kids-haircut';
-import { manicure, nailCuttingFiling, nailPolish, pedicure, quickNailCare } from './nail-care';
-import { nailArt } from './nail-art';
-import { nailExtensions } from './nail-extensions';
+import { nailCuttingFiling, nailPolish, quickNailCare } from './nail-care';
+import { acrylicGelPolish, catEyeNailArt, chromeNailArt, extensionRemoval, frenchNailArt, hardGelExtensions, hardGelOverlay, marbleNailArt, nailRefilling, polyGelOverlay, temporaryNailExtensions, uvBuilderOverlay } from './nailAddons';
 import { mensHaircutBeardGrooming } from './mens-haircut-beard-grooming';
-import { hairSmoothening, hairStraightening, keratinTreatment } from './smoothing';
+import { hairSmoothening, keratinTreatment } from './smoothing';
 import type { ServicePageContent } from './types';
 import { womensHaircutStyling } from './womens-haircut-styling';
+import { algaManiPedi, armsLegsBodyPolish, crystalManiPedi, deTan, deluxeManiPedi, expressFacial, heelPeelTreatment, premiumFacial, ultraPremiumFacial } from './skinBodyAddons';
+import {
+  antiDandruffHairSpa,
+  antiHairfallHairSpa,
+  blowDryingStyling,
+  moroccanHairSpa,
+  olaplexBondRepair,
+  tribondHairSpa,
+} from './hairCareAddons';
 
 /** Published service pages, keyed by slug. A service without an entry here has no page yet. */
 export const servicePages: Record<string, ServicePageContent> = Object.fromEntries(
@@ -23,29 +28,48 @@ export const servicePages: Record<string, ServicePageContent> = Object.fromEntri
     mensHaircutBeardGrooming,
     womensHaircutStyling,
     kidsHaircut,
+    blowDryingStyling,
     globalHairColor,
     highlights,
     balayage,
     fashionColor,
     keratinTreatment,
     hairSmoothening,
-    hairStraightening,
-    hairSpa,
+    olaplexBondRepair,
+    antiDandruffHairSpa,
+    antiHairfallHairSpa,
+    moroccanHairSpa,
+    tribondHairSpa,
     nanoplastia,
-    cysteine,
     hydraFacial,
     facialCleanup,
+    deTan,
+    ultraPremiumFacial,
+    premiumFacial,
+    expressFacial,
     bodyPolish,
+    armsLegsBodyPolish,
     waxing,
     threadingDetan,
-    manicure,
-    pedicure,
-    nailExtensions,
-    nailArt,
+    deluxeManiPedi,
+    heelPeelTreatment,
+    algaManiPedi,
+    crystalManiPedi,
+    acrylicGelPolish,
+    chromeNailArt,
+    temporaryNailExtensions,
+    hardGelExtensions,
+    extensionRemoval,
+    uvBuilderOverlay,
+    hardGelOverlay,
+    nailRefilling,
+    polyGelOverlay,
+    catEyeNailArt,
+    marbleNailArt,
+    frenchNailArt,
     nailCuttingFiling,
     nailPolish,
     quickNailCare,
-    tattoo,
   ].map((page) => [page.slug, page]),
 );
 

@@ -5,7 +5,6 @@ const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
 
 export const womensHaircutStyling: ServicePageContent = {
   slug: 'womens-haircut-styling',
-  bridalCare: {},
   seo: {
     title: "Women's Haircut & Styling in Bangalore – Xing Salon",
     description:
@@ -100,10 +99,6 @@ export const womensHaircutStyling: ServicePageContent = {
   faqTitle: 'Women’s Haircut & Styling FAQs',
   faqs: [
     {
-      q: 'Do you do bridal hair styling?',
-      a: 'Yes. We offer bridal and wedding-guest hair styling, including blow dries, sleek ironed looks and curls, at all three Xing salons. Book in advance on WhatsApp for your wedding date.',
-    },
-    {
       q: 'Which is the best salon for a women’s haircut in HSR Layout?',
       a: 'Xing Premium Unisex Salon in HSR Layout offers consultation-led women’s haircuts and professional styling, with more than 10,000 advanced haircuts delivered. We also have salons in Sarjapur Road and Brookfield.',
     },
@@ -135,7 +130,7 @@ export const womensHaircutStyling: ServicePageContent = {
   related: {
     title: 'Complete Your Hair Care',
     items: [
-      { slug: 'hair-spa', text: 'Nourishing spas to keep lengths soft and manageable.' },
+      { slug: 'moroccan-hair-spa', text: 'A nourishing spa to keep lengths soft and manageable.' },
       { slug: 'global-hair-color', text: 'Global colour, highlights and balayage.' },
       { slug: 'keratin-treatment', text: 'Keratin, smoothening and straightening for frizz-free hair.' },
       { slug: 'kids-haircut', text: 'Haircuts for boys and girls up to 10 years.' },

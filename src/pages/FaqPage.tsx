@@ -14,7 +14,7 @@ import { bookingWhatsappHref, PICK_CALL, whatsappLink } from '../lib/whatsapp';
 
 const GROUPS = faqGroups();
 const GROUP_IDS = GROUPS.map((group) => group.id);
-const ASK_HREF = whatsappLink('Hi Xing ___ (location)! I have a question: ');
+const ASK_HREF = whatsappLink('Hi Xing! I have a question.');
 
 /** /faq: the site's questions in one place, by topic, with a search box. */
 export default function FaqPage() {

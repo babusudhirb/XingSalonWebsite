@@ -2,6 +2,7 @@
 // and nowhere otherwise.
 
 type AnalyticsEvent =
+  | 'office_ready_package_click'
   | 'offer_view'
   | 'offer_switch'
   | 'form_step1'
@@ -92,7 +93,7 @@ export function trackContactClicks() {
       track('whatsapp_click', params);
       track('generate_lead', { ...params, method: 'whatsapp' });
       adsConversion();
-    } else if (href.startsWith('tel:') || href === '#call-a-salon') {
+    } else if (href.startsWith('tel:')) {
       track('call_click', params);
       track('generate_lead', { ...params, method: 'phone' });
       adsConversion();

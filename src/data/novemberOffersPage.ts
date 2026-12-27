@@ -146,4 +146,4 @@ export const novemberOffersPage = {
 };
 
 /** The prefilled WhatsApp message for this page, for the campaign's stage. */
-export const pageClaimMessage = (claimText: string) => `Hi Xing ___ (location)! ${claimText} My name: `;
+export const pageClaimMessage = (claimText: string) => `Hi Xing! ${claimText} Preferred salon: `;

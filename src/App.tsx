@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { LazyMotion, MotionConfig } from 'framer-motion';
 import { BranchPicker } from './components/BranchPicker';
 import { Boundary } from './components/ui/Boundary';
@@ -10,10 +10,11 @@ import { BookingProvider } from './context/booking';
 import { MobileStickyBar } from './components/service/MobileStickyBar';
 import { OfferSheetsProvider } from './components/offers/OfferSheets';
 import { trackContactClicks } from './lib/analytics';
-import { blogRoute, currentCategory, currentPage, currentSalon, isAbout, isBooking, isCelebrationOffers, isFaq, isPrivacy, isServicePage, loadCurrentPage, isMembership, isNotFound, isSalons, isServicesHub } from './lib/route';
+import { blogRoute, currentCategory, currentIndividualOffer, currentPage, currentSalon, isAbout, isBooking, isCelebrationOffers, isOfficeReady, isFaq, isIndividualOffer, isPrivacy, isReferral, isServicePage, loadCurrentPage, isMembership, isNotFound, isSalons, isServicesHub } from './lib/route';
 import { whenHydrated } from './lib/hydration';
 import { isPrerender, readyLazy, wasPrerendered } from './lib/prerender';
 import { bookingWhatsappHref } from './lib/whatsapp';
+import { isOffers } from './lib/route';
 
 // Each page type is its own chunk, so a page downloads only its own code and content. The build also
 // preloads the right chunk in each page's HTML, so it arrives alongside the main bundle.
@@ -24,16 +25,19 @@ const ServicesHubPage = readyLazy(() => import('./pages/ServicesHubPage'));
 const BlogRoutes = readyLazy(() => import('./pages/blog/BlogRoutes'));
 const AboutPage = readyLazy(() => import('./pages/AboutPage'));
 const FaqPage = readyLazy(() => import('./pages/FaqPage'));
+const ReferralPage = readyLazy(() => import('./pages/ReferralPage'));
 const PrivacyPage = readyLazy(() => import('./pages/PrivacyPage'));
 const MembershipPage = readyLazy(() => import('./pages/MembershipPage'));
 const CelebrationOffersPage = readyLazy(() => import('./pages/CelebrationOffersPage'));
+const OfficeReadyPage = readyLazy(() => import('./pages/OfficeReadyPage'));
 const BookingPage = readyLazy(() => import('./pages/BookingPage'));
 const SalonsPage = readyLazy(() => import('./pages/SalonsPage'));
 const BranchPage = readyLazy(() => import('./pages/BranchPage'));
 const NotFoundPage = readyLazy(() => import('./pages/NotFoundPage'));
+const OffersPage = readyLazy(() => import('./pages/OffersPage'));
+const IndividualOfferPage = readyLazy(() => import('./pages/IndividualOfferPage'));
 // Neither is needed to show a page, so both load later: the booking form on its first use, the offer popup
 // once the page has settled.
-const OfferPopup = lazy(() => import('./components/offers/OfferPopup'));
 
 const loadMotion = () => import('./lib/motionFeatures').then((module) => module.default);
 let motionFeatures: Awaited<ReturnType<typeof loadMotion>> | undefined;
@@ -52,7 +56,9 @@ async function loadPage() {
     const { preloadBlog } = await import('./pages/blog/BlogRoutes');
     return preloadBlog(blogRoute);
   }
-  const page = isServicePage
+  const page = isIndividualOffer
+    ? IndividualOfferPage
+    : isServicePage
     ? ServicePage
     : currentCategory
       ? ServiceCategoryPage
@@ -64,10 +70,14 @@ async function loadPage() {
                 ? PrivacyPage
               : isFaq
                 ? FaqPage
+                : isReferral
+                  ? ReferralPage
                 : isMembership
                   ? MembershipPage
                   : isCelebrationOffers
                     ? CelebrationOffersPage
+                  : isOfficeReady
+                    ? OfficeReadyPage
                     : isBooking
                       ? BookingPage
                   : currentSalon
@@ -80,9 +90,8 @@ async function loadPage() {
   return page.preload();
 }
 
-const POPUP_AFTER_MS = 3000;
+const isUat = import.meta.env.VITE_DEPLOY_ENV === 'uat';
 
-/** Loads the offer popup a few seconds after the page has finished loading. */
 /** The page's place while its code loads: a blush hero with the heading's and buttons' outlines, softly pulsing. */
 function PageSkeleton() {
   return (
@@ -98,25 +107,6 @@ function PageSkeleton() {
       </div>
     </div>
   );
-}
-
-function OfferPopupWhenIdle() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let timer = 0;
-    const start = () => (timer = window.setTimeout(() => setReady(true), POPUP_AFTER_MS));
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
-    return () => {
-      window.removeEventListener('load', start);
-      window.clearTimeout(timer);
-    };
-  }, []);
-  return ready ? (
-    <Suspense fallback={null}>
-      <OfferPopup />
-    </Suspense>
-  ) : null;
 }
 
 export default function App() {
@@ -160,29 +150,42 @@ export default function App() {
         >
           Skip to content
         </a>
+        {isUat && (
+          <div role="status" className="sticky top-0 z-[60] bg-amber-200 px-4 py-2 text-center text-xs font-semibold text-stone-900">
+            UAT — Test Environment. Changes here are not live on xingsalons.com.
+          </div>
+        )}
         <Header />
         {/* The footer waits with the page, so it never shows first and then jumps down. Meanwhile a branded
             placeholder stands in for the hero, instead of a blank page. */}
         <Boundary fallback={<PageSkeleton />}>
           <main id="main">
-            {currentPage ? (
+            {currentIndividualOffer ? (
+              <IndividualOfferPage offer={currentIndividualOffer} />
+            ) : currentPage ? (
               <ServicePage page={currentPage} />
             ) : currentCategory ? (
               <ServiceCategoryPage category={currentCategory} />
             ) : isServicesHub ? (
               <ServicesHubPage />
+            ) : isOffers ? (
+              <OffersPage />
             ) : blogRoute ? (
               <BlogRoutes route={blogRoute} />
             ) : isAbout ? (
               <AboutPage />
             ) : isFaq ? (
               <FaqPage />
+            ) : isReferral ? (
+              <ReferralPage />
             ) : isPrivacy ? (
               <PrivacyPage />
             ) : isMembership ? (
               <MembershipPage />
             ) : isCelebrationOffers ? (
               <CelebrationOffersPage />
+            ) : isOfficeReady ? (
+              <OfficeReadyPage />
             ) : isBooking ? (
               <BookingPage />
             ) : currentSalon ? (
@@ -195,14 +198,14 @@ export default function App() {
               <Landing />
             )}
           </main>
-          <Footer />
+          <Footer bookingOnly={isBooking} />
           <FloatingActions />
           {/* Service pages, salon pages, the offers page and the membership page render the buttons themselves,
               with their own prefilled message (and, on a salon's page, that salon's numbers). */}
-          {!currentPage && !currentSalon && !isMembership && !isCelebrationOffers && !isBooking && <MobileStickyBar whatsappHref={bookingWhatsappHref} />}
+          {!currentPage && !currentSalon && !isMembership && !isCelebrationOffers && !isBooking && !isReferral && <MobileStickyBar whatsappHref={bookingWhatsappHref} contactOnly={isOffers || isOfficeReady || !!currentIndividualOffer} />}
           {/* Not on the offers page, which already shows every offer, nor on the membership page, whose own
               form and the quick-actions bar are the only things allowed at the foot of the screen there. */}
-          {!isFaq && !isPrivacy && !isNotFound && !isMembership && !isCelebrationOffers && !isBooking && !isPrerender && <OfferPopupWhenIdle />}
+          {/* No popup opens by itself: the offer toast (components/offers/OfferPopup.tsx) is kept but not shown. */}
         </Boundary>
         {/* Asks which salon for every general WhatsApp, Call and Directions button. */}
         <BranchPicker />

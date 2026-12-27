@@ -11,8 +11,7 @@ const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
 
 export const bodyPolish: ServicePageContent = {
   slug: 'body-polish',
-  order: ['intro', 'gallery', 'combo', 'menu', 'benefits', 'occasions', 'compare', 'process', 'aftercare', 'bridal', 'offers', 'locations', 'faq', 'related'],
-  bridalCare: { cards: ['glow', 'waxing', 'nails'] },
+  order: ['intro', 'gallery', 'combo', 'menu', 'benefits', 'occasions', 'compare', 'process', 'aftercare', 'offers', 'locations', 'faq', 'related'],
   seo: {
     title: 'Body Polishing in Bangalore for Women – Xing Salon',
     description:
@@ -24,7 +23,7 @@ export const bodyPolish: ServicePageContent = {
     providerType: 'BeautySalon',
   },
   hero: {
-    eyebrow: 'Skin & Body · Women Only',
+    eyebrow: 'Skin Care · Women Only',
     h1: 'Body Polishing in Bangalore for Soft, Glowing Skin',
     sub: 'A full-body refresh of shower, scrub, polish and nourishing lotion that leaves your skin soft, smooth and glowing from head to toe.',
     cta: 'Book Body Polish on WhatsApp',
@@ -144,8 +143,8 @@ export const bodyPolish: ServicePageContent = {
       a: 'Our body polish service is currently available for female clients only.',
     },
     {
-      q: 'When should I get a body polish before my wedding?',
-      a: 'Book your final session 1–3 days before the occasion. Many brides also start a few weeks earlier for the best glow.',
+      q: 'When should I get a body polish before an event?',
+      a: 'Book your final session 1–3 days before the occasion. If you are trying body polish for the first time, ask your therapist about a plan a few weeks earlier so your skin has time to settle.',
     },
     {
       q: 'Can I polish just my arms or legs?',

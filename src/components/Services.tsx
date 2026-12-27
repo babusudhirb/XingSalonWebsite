@@ -12,26 +12,17 @@ import { ArrowLink, Button } from './ui/Button';
 import { Eyebrow, Picture, Reveal, SectionIntro } from './ui/Primitives';
 
 type Service = (typeof services.items)[number];
-type Category = (typeof serviceMenu)[number];
+type Category = (typeof serviceMenu)[number] & { page?: string };
 
 const MENU_ID = 'service-menu';
 const SEARCH_ID = 'service-search';
 
 /** Icon on each category card, by `serviceMenu` id. */
 const CATEGORY_ICONS: Record<string, IconKey> = {
-  haircuts: 'scissors',
-  styling: 'wind',
-  'hair-color': 'palette',
-  'hair-treatments': 'waves',
-  'hair-spa': 'droplets',
+  'hair-care': 'scissors',
   'skin-care': 'sparkles',
-  'body-polish': 'sun',
-  waxing: 'zap',
-  'beauty-essentials': 'brush',
-  'mani-pedi': 'heart',
-  nails: 'nail-almond',
-  'men-grooming': 'users',
-  tattoo: 'flame',
+  'nail-care': 'nail-almond',
+  others: 'users',
 };
 
 const countItems = (category: Category) => category.sections.reduce((n, section) => n + section.items.length, 0);
@@ -290,7 +281,8 @@ function ServiceMenu({ openId, query, scrollTo, onToggle, onQuery }: ServiceMenu
   );
 }
 
-export function Services() {
+/** On the homepage, lead with categories; the complete searchable catalogue belongs on /services. */
+export function Services({ showMenu = false }: { showMenu?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(serviceMenu[0].id);
   const [query, setQuery] = useState('');
   const scrollTo = useRef<string | null>(null);
@@ -313,7 +305,7 @@ export function Services() {
           <SectionIntro eyebrow={services.eyebrow} title={services.title} text={services.text} className="lg:col-span-3">
             <ArrowLink href={servicesHubPath}>{services.cta}</ArrowLink>
           </SectionIntro>
-          <ul className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:col-span-9 lg:gap-5">
+          <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:col-span-9 lg:gap-5">
             {services.items.map((service, i) => (
               <li key={service.title}>
                 <Reveal delay={i * 0.08} className="h-full">
@@ -324,7 +316,7 @@ export function Services() {
           </ul>
         </div>
 
-        <ServiceMenu openId={openId} query={query} scrollTo={scrollTo} onToggle={toggle} onQuery={search} />
+        {showMenu && <ServiceMenu openId={openId} query={query} scrollTo={scrollTo} onToggle={toggle} onQuery={search} />}
       </div>
     </section>
   );

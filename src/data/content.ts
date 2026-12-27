@@ -1,10 +1,8 @@
 // Single source of truth for all site copy, links and image references.
 // Keep this file free of React/asset imports: vite.config.ts also reads it to build SEO tags.
 import { CTA } from './style';
-import { allHoursText, bookingSlots, locations as salons, ratingHeadline, SALON_HOURS, topRating, totalReviewsLabel, totalReviewsRounded } from './branches';
-import { tattooWork } from './media';
-import type { BranchId } from './offers';
-import { salonOfferPages } from './staticOfferPages';
+import { allHoursText, bookingSlots, ratingHeadline, SALON_HOURS, topRating, totalReviewsLabel, totalReviewsRounded } from './branches';
+import { offerPagePaths } from './staticOfferPages';
 import type { IconKey } from './pages/types';
 
 export interface Img {
@@ -70,28 +68,32 @@ export const seo = {
 };
 
 export const faqPath = '/faq';
+export const referralPath = '/referral';
 
 export const nav = [
   { label: 'Home', id: 'home' },
   { label: 'Services', id: 'services' },
   { label: 'Offers', id: 'offers' },
+  { label: 'Office Ready', id: 'office-ready' },
   { label: 'Salons', id: 'branches' },
   { label: 'Blogs', id: 'guides' },
   { label: 'FAQ', id: 'faq' },
+  { label: 'Referral', id: 'referral' },
   { label: 'About Us', id: 'about' },
 ] as const;
 
 export const hero = {
-  eyebrow: 'Premium Unisex Salon',
-  titleLines: ['Expert Beauty', 'Guidance.'],
-  titleAccent: 'Beautiful Results.',
-  text: 'Hair, skin, nails and bridal hair care designed around you.',
+  eyebrow: 'Consultation-led salon care in Bangalore',
+  titleLines: ['Beyond Styling.'],
+  titleAccent: 'We Craft Confidence.',
+  text: 'Hair, skin and nails, at Sarjapur Road, HSR Layout and Brookfield.',
   primaryCta: 'Book Appointment',
-  secondaryCta: 'Chat on WhatsApp',
+  primaryCaption: 'Extra 5% off when you book online',
+  secondaryCta: 'WhatsApp',
   assurances: ['Free consultation', 'Walk-ins welcome', 'Price confirmed before we start'],
   trust: [
     { icon: 'star', label: ratingHeadline },
-    { icon: 'expert', label: 'Expert professionals' },
+    { icon: 'expert', label: 'Consultation before every transformation' },
     { icon: 'shield', label: 'Hygienic & safe' },
     { icon: 'pin', label: '3 salons in Bangalore' },
   ],
@@ -123,7 +125,7 @@ export const services = {
       image: img('svc-hair', 'Styling stations with round lit mirrors at Xing HSR Layout', 640, 480),
     },
     {
-      title: 'Skin & Body',
+      title: 'Skin Care',
       text: 'Facials, clean-ups, body polish, waxing, threading and de-tan.',
       href: '/services/skin-body',
       // Shown over the card photo.
@@ -136,18 +138,12 @@ export const services = {
       href: '/services/nail-care',
       image: img('svc-nails', 'The Nail Bar with neon signs at Xing HSR Layout', 640, 480),
     },
-    {
-      title: 'Tattoo',
-      text: 'Custom, fine-line, realistic and cover-up tattoos in Brookfield.',
-      href: '/services/tattoo',
-      image: tattooWork,
-    },
   ],
 };
 
 // The full service catalog. Names only: prices are intentionally not shown on the site.
 // `bookAs` must match an entry in `booking.services`. `page` is the slug of the category's service page, if it has one.
-export const serviceMenu = [
+const serviceMenuSource = [
   {
     id: 'haircuts',
     label: 'Haircuts',
@@ -335,13 +331,66 @@ export const serviceMenu = [
       { title: 'Colour', items: ['Global Colour', 'Global Colour (Ammonia Free)', 'Crazy Fashion Colour', 'Highlights'] },
     ],
   },
+];
+
+const menuItems = (id: string, title?: string) =>
+  serviceMenuSource.find((category) => category.id === id)?.sections
+    .filter((section) => title === undefined || section.title === title)
+    .flatMap((section) => section.items) ?? [];
+
+/**
+ * The all-services catalogue follows the same top-level structure as the Services navigation.
+ * `serviceMenuSource` above retains every individual offering from the original salon menu.
+ */
+export const serviceMenu = [
   {
-    id: 'tattoo',
-    label: 'Tattoo',
-    bookAs: 'Tattoo',
-    page: 'tattoo',
+    id: 'hair-care',
+    label: 'Hair Care',
+    bookAs: 'Haircut & Styling',
+    note: 'Kids haircuts are for children up to 10 years. Hair services are available for short, shoulder, below-shoulder and waist-length hair.',
+    sections: [
+      { title: 'Haircuts & Styling', items: [...menuItems('haircuts'), ...menuItems('styling')] },
+      { title: 'Hair Colour', items: menuItems('hair-color') },
+      { title: 'Hair Treatments', items: menuItems('hair-treatments') },
+      { title: 'Hair Spa', items: menuItems('hair-spa') },
+    ],
+  },
+  {
+    id: 'skin-care',
+    label: 'Skin Care',
+    bookAs: 'Skin & Facial',
+    note: 'Body polish is available for female clients only.',
+    sections: [
+      { title: 'Monthly Essentials', items: menuItems('skin-care', 'Clean-up') },
+      { title: 'Facials', items: ['Anti-Aging Facial', 'Skin Brightening / Vit E Facial', 'Ultra Premium Facial', 'Hydra Facial'] },
+      { title: 'Body Polish', items: menuItems('body-polish') },
+      { title: 'Waxing', items: menuItems('waxing') },
+      { title: 'Threading & De-tan', items: menuItems('beauty-essentials') },
+      { title: 'Manicure & Pedicure', items: menuItems('mani-pedi') },
+    ],
+  },
+  {
+    id: 'nail-care',
+    label: 'Nail Care',
+    bookAs: 'Nails',
     note: '',
-    sections: [{ title: '', items: ['Black & Grey Tattoo', 'Coloured Tattoo'] }],
+    sections: [
+      { title: 'File & Polish', items: menuItems('nails', 'File & Polish') },
+      { title: 'Extensions', items: [...menuItems('nails', 'Extensions'), ...menuItems('nails', 'Removal').map((item) => `Removal: ${item}`)] },
+      { title: 'Overlays', items: menuItems('nails', 'Overlays') },
+      { title: 'Nail Art', items: menuItems('nails', 'Nail Art') },
+    ],
+  },
+  {
+    id: 'others',
+    label: 'Others',
+    bookAs: 'Men Grooming',
+    note: '',
+    sections: [
+      { title: 'Men Grooming · Hair', items: menuItems('men-grooming', 'Hair') },
+      { title: 'Men Grooming · Beard', items: menuItems('men-grooming', 'Beard') },
+      { title: 'Men Grooming · Colour', items: menuItems('men-grooming', 'Colour') },
+    ],
   },
 ];
 
@@ -414,19 +463,6 @@ export const guides = {
       image: img('guide-balayage-last', 'Honey balayage waves seen from behind at Xing Salon Bangalore', 640, 400),
     },
     {
-      title: 'Planning Your Bridal Hair',
-      category: 'Bridal',
-      page: 'womens-haircut-styling',
-      anchor: 'bridal',
-      excerpt: 'When to book treatments, colour and styling before the wedding.',
-      points: [
-        'Book hair treatments and colour six to eight weeks ahead, so your hair has settled by the big day.',
-        'A hair spa three to four weeks before keeps lengths soft and glossy.',
-        'Share your outfit, jewellery and reference photos with your stylist when you book your wedding-day styling.',
-      ],
-      image: img('svc-hair', 'Styling stations with round lit mirrors at Xing HSR Layout, where bridal hair is styled', 640, 480),
-    },
-    {
       title: 'How Often Should You Get a Hair Spa?',
       category: 'Hair Spa',
       page: 'hair-spa',
@@ -475,7 +511,7 @@ export const hairColor = {
       description:
         'Lighter strands woven through your hair with foils, or painted freehand, so your natural base still shows through. Go full, or add a few face-framing pieces.',
       idealFor: 'Brightness and movement without a full colour change',
-      // No duration: the highlights page doesn't give one.
+      duration: '2 – 3 hours',
       maintenance: 'Refresh every 2–3 months',
       bookAs: 'Highlights',
       image: img('work-highlights-1', 'Hair highlights at Xing Salon Bangalore', 640, 480),
@@ -542,6 +578,7 @@ export const transformations = {
         work('work-haircut-7', 'Layers with golden highlights'),
         work('work-haircut-3', 'Side-swept layers'),
         work('work-haircut-5', 'Layered cut, back view'),
+        work('work-haircut-8', 'Soft layered cut with a polished blow-dry'),
       ],
     },
     {
@@ -579,6 +616,8 @@ export const transformations = {
         work('work-smoothing-4', 'Extra-long hair, smooth from root to tip'),
         work('work-smoothing-5', 'Soft, natural-looking smoothness'),
         work('work-smoothing-6', 'Extra-long hair, sleek back view'),
+        work('work-smoothing-7', 'Silky, glossy keratin finish'),
+        work('work-smoothing-8', 'Smooth, polished keratin lengths'),
       ],
     },
     {
@@ -601,7 +640,9 @@ export const transformations = {
         work('work-men-2', 'Brushed-up quiff with taper fade'),
         work('work-men-3', 'Mid fade with full beard'),
         work('work-men-4', 'Side-swept top with low fade'),
-        work('work-men-5', 'Textured crop with taper fade'),
+        work('work-men-6', 'Tapered side-part with a shaped beard'),
+        work('work-men-7', 'Classic groomed look with beard'),
+        work('work-men-8', 'Skin fade with line detail'),
       ],
     },
   ],
@@ -633,11 +674,11 @@ export const why = {
   eyebrow: 'Why Choose Xing',
   titleLines: ['More Than a Salon', 'A Complete Beauty Experience'],
   features: [
+    { icon: 'hygiene', label: 'Hygiene & Care' },
     { icon: 'consult', label: 'Expert Consultation' },
+    { icon: 'pin', label: 'International Procedures' },
     { icon: 'products', label: 'Premium Products' },
     { icon: 'personal', label: 'Personalised Service' },
-    { icon: 'hygiene', label: 'Hygiene & Care' },
-    { icon: 'pin', label: 'Multiple Locations' },
   ],
   journeyEyebrow: 'Your Xing Experience',
   journey: [
@@ -807,8 +848,6 @@ export const signatureColor = {
     },
   ],
   pageLink: { label: 'All hair colour, highlights and balayage services', slug: 'global-hair-color' },
-  // The bridal section lives on this service page.
-  bridalLink: { label: 'Getting married? Explore bridal hair', href: '/services/womens-haircut-styling#bridal' },
 } as const satisfies { benefits: ReadonlyArray<{ icon: IconKey; title: string }>; [key: string]: unknown };
 
 export const gallery = {
@@ -842,7 +881,7 @@ export const faq = {
   items: [
     {
       q: 'What services does Xing offer?',
-      a: 'Xing offers haircuts, styling, hair colour, hair treatments and hair spa, along with skin care, body polish, waxing, threading, de-tan, manicure and pedicure, nails, men’s grooming and tattoo services — all with professional consultation and premium products. See the full list in our service menu.',
+      a: 'Xing offers haircuts, styling, hair colour, hair treatments and hair spa, alongside skin care, body polish, waxing, threading, de-tan, manicures, pedicures, nail services and men’s grooming. Every visit starts with a professional consultation; explore the full salon menu to choose a service.',
     },
     {
       q: 'How do I choose the right hair colour?',
@@ -853,12 +892,12 @@ export const faq = {
       a: `Yes. You can visit us at Sarjapur Road, HSR Layout and AECS Layout, Brookfield in Bangalore. ${allHoursText}`,
     },
     {
-      q: 'Do you offer bridal services?',
-      a: 'Yes. We offer bridal hair styling and pre-wedding salon care, including hair spas and treatments, facials, body polish, waxing, manicures, pedicures and nail art.',
-    },
-    {
       q: 'Can I book a consultation first?',
       a: 'Absolutely. Choose “Consultation” when booking and one of our experts will guide you on the right service before you commit to anything.',
+    },
+    {
+      q: 'How long does a salon appointment usually take?',
+      a: 'Timing depends on the service and your hair or skin needs. Haircuts and grooming are usually shorter visits, while colour, keratin and smoothing need more time. Each service page shows a guide, and your Xing professional confirms the expected duration before starting.',
     },
     {
       q: 'How can I see the latest offers?',
@@ -911,10 +950,13 @@ export const footer = {
       links: [
         { label: 'Home', href: '/' },
         { label: 'Services', href: '/services' },
+        { label: 'Office Ready Packages', href: '/office-ready-packages' },
         { label: 'Guides', href: '#guides' },
         { label: 'Blog', href: '/blog' },
-        // Each salon's offers, as the nav's Offers menu lists them.
-        ...salons.map((salon) => ({ label: `Offers · ${salon.name}`, href: salonOfferPages[salon.id as BranchId]['hair-colour'] })),
+        // The three offer pages, as the nav's Offers menu lists them.
+        { label: 'Hair Colour Offers', href: offerPagePaths['hair-colour'] },
+        { label: 'Hair Treatment Offers', href: offerPagePaths['hair-treatment'] },
+        { label: 'Skin Care Offers', href: offerPagePaths['skin-care'] },
         { label: 'Gift Cards & Membership', href: '/membership-gift-cards' },
       ],
     },
@@ -922,9 +964,8 @@ export const footer = {
       title: 'Our Services',
       links: [
         { label: 'Hair Care', href: '/services/hair-care' },
-        { label: 'Skin & Body', href: '/services/skin-body' },
+        { label: 'Skin Care', href: '/services/skin-body' },
         { label: 'Nail Care', href: '/services/nail-care' },
-        { label: 'Tattoo', href: '/services/tattoo' },
         { label: 'All Services', href: '/services' },
       ],
     },
@@ -934,7 +975,7 @@ export const footer = {
         { label: 'Hair Colour', href: '/services/global-hair-color' },
         { label: 'Hair Treatments', href: '/services/hair-care#treatments' },
         { label: 'Bridal & Pre-Wedding', href: '/services/womens-haircut-styling#bridal' },
-        { label: 'Salon Experience', href: '#why-xing' },
+        { label: 'Salon Experience', href: '/about' },
       ],
     },
     {
@@ -955,27 +996,8 @@ export const footer = {
 export const booking = {
   title: 'Book Your Appointment',
   steps: ['Service', 'Visit', 'Details'],
-  services: [
-    'Haircut & Styling',
-    'Hair Colour',
-    'Global Hair Colour',
-    'Balayage',
-    'Highlights',
-    'Crazy Fashion Colour',
-    'Hair Treatment',
-    'Keratin Treatment',
-    'Hair Spa',
-    'Skin & Facial',
-    'Body Polish',
-    'Waxing',
-    'Threading & De-tan',
-    'Manicure & Pedicure',
-    'Nails',
-    'Men Grooming',
-    'Tattoo',
-    'Bridal Hair Styling',
-    'Consultation',
-  ],
+  /** Legacy CTA names retained for offer validation; the appointment builder renders the detailed menu above. */
+  services: ['Haircut & Styling', 'Hair Colour', 'Global Hair Colour', 'Balayage', 'Highlights', 'Crazy Fashion Colour', 'Hair Treatment', 'Keratin Treatment', 'Hair Spa', 'Skin & Facial', 'Body Polish', 'Waxing', 'Threading & De-tan', 'Manicure & Pedicure', 'Nails', 'Men Grooming', 'Consultation'],
   // Each salon's hourly slots; with no salon chosen, the widest range.
   slotsFor: (salon?: Parameters<typeof bookingSlots>[0]) => bookingSlots(salon),
   successTitle: 'Request received!',

@@ -51,7 +51,6 @@ export type SectionKey =
   | 'occasions'
   | 'process'
   | 'aftercare'
-  | 'bridal'
   | 'offers'
   | 'locations'
   | 'faq'
@@ -85,6 +84,8 @@ export interface StudioContact {
 /** Copy for one service page. The list of services itself comes from services.ts. No prices anywhere. */
 export interface ServicePageContent {
   slug: string;
+  /** A shorter, decision-first page for high-intent services. */
+  layout?: 'compact';
   /** `kids` gives the page rounder cards and wavy section dividers. */
   theme?: 'kids';
   /** Section order for this page; defaults to the template's order. Sections without content are skipped. */
@@ -168,7 +169,13 @@ export interface ServicePageContent {
     compact?: boolean;
     steps?: string[];
   }>;
-  benefits?: { title: string; text?: string; items: Array<{ icon: IconKey; title: string; text?: string }> };
+  benefits?: {
+    title: string;
+    text?: string;
+    items: Array<{ icon: IconKey; title: string; text?: string }>;
+    /** Editorial benefits for a service where explanation is more useful than feature tiles. */
+    paragraphs?: Array<{ title: string; text: string }>;
+  };
   lengthGuide?: { title: string; text: string };
   compare?: {
     title: string;
@@ -218,8 +225,6 @@ export interface ServicePageContent {
   audience?: { title: string; items: string[]; note: string };
   /** "Pick by goal": each goal points to the service that fits it. `slug` sends the row to that service's own page. */
   goals?: { title: string; items: Array<{ goal: string; service: string; slug?: string }>; note: string };
-  /** Shows the bridal & pre-wedding section; `cards` picks a compact set of three. */
-  bridalCare?: { cards?: Array<'hair-styling' | 'hair-spa' | 'glow' | 'body-polish' | 'waxing' | 'nails'> };
   /** "Perfect for": occasions shown as a wrapping row of icon chips. */
   occasions?: {
     /** Defaults to "Perfect For". */

@@ -2,10 +2,14 @@
 import { about } from './about';
 import { salonsPath, type Salon } from './branches';
 import { celebrationOffersPath } from './celebrationOffers';
+import { officeReady, officeReadyPath } from './officeReady';
 import { bookingPath } from './bookingLinks';
+import { offersPage } from './offersPage';
+import { offersPath } from './offers';
+import { individualOfferPath, individualOffers } from './individualOffers';
 import { branchPages, salonsPage, type BranchPageContent } from './branchPages';
 import { allFaqs, faqGroups, faqPage } from './faqPage';
-import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, seo, SERVICE_HERO_SIZES, signatureColor, site } from './content';
+import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, referralPath, seo, SERVICE_HERO_SIZES, signatureColor, site } from './content';
 import { faqs as gmFaqs, gmPage, howToVideo, membershipPath, occasions, tiers } from './giftMembership';
 import { notFound } from './notFound';
 import {
@@ -168,6 +172,47 @@ const home: PageMeta = {
     },
   ],
 };
+
+const offersMeta: PageMeta = {
+  path: offersPath,
+  title: offersPage.seo.title,
+  description: offersPage.seo.description,
+  image: OG_IMAGE,
+  jsonLd: [
+    crumbs([['Home', '/'], ['Offers', offersPath]]),
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Xing salon offers in Bangalore', url: abs(offersPath), isPartOf: { '@id': `${site.url}/#website` } },
+  ],
+};
+
+/** Each evergreen offer has its own crawlable, shareable URL; campaign landing pages remain separate below. */
+const individualOfferMetas: PageMeta[] = individualOffers.map((offer) => {
+  const path = individualOfferPath(offer.id);
+  return {
+    path,
+    title: `${offer.title} in Bangalore | Xing Premium Salon`,
+    description: offer.description,
+    image: offer.image,
+    preload: { src: offer.image.src, srcSet: offer.image.srcSet, sizes: '(min-width:1024px) 40vw, 90vw' },
+    jsonLd: [
+      crumbs([['Home', '/'], ['Offers', offersPath], [offer.title, path]]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Offer',
+        name: offer.title,
+        description: offer.description,
+        url: abs(path),
+        seller: { '@id': `${site.url}/#organization` },
+        itemOffered: { '@type': 'Service', name: offer.title },
+        eligibleRegion: { '@type': 'City', name: 'Bengaluru' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: offer.faqs.map((faq) => ({ '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a } })),
+      },
+    ],
+  };
+});
 
 const DAY_NAMES: Record<string, string> = {
   Mon: 'Monday',
@@ -478,6 +523,8 @@ function categoryMeta(category: ServiceCategory): PageMeta {
 /** Every page the build writes to disk and lists in sitemap.xml. */
 export const routes: PageMeta[] = [
   home,
+  offersMeta,
+  ...individualOfferMetas,
   servicesHubMeta,
   ...categories.filter((category) => category.hasPage).map(categoryMeta),
   ...Object.values(servicePages).map(serviceMeta),
@@ -536,7 +583,7 @@ export const aboutMeta: PageMeta = {
       foundingDate: String(about.founded),
       sameAs: footer.socials.map((social) => social.href),
       // No prices and no ratings: only who and where each business is.
-      subOrganization: [...locations.map((loc) => salonNode(loc)), venueNode(servicePages.tattoo, abs('/services/tattoo'))],
+      subOrganization: locations.map((loc) => salonNode(loc)),
     },
     {
       '@context': 'https://schema.org',
@@ -566,6 +613,30 @@ export const faqPageMeta: PageMeta = {
   ],
 };
 
+/** /referral: a direct conversion page for existing guests sharing Xing with a friend. */
+export const referralMeta: PageMeta = {
+  path: referralPath,
+  title: 'Refer a Friend & Get 10% Off | Xing Premium Salon Bangalore',
+  description: 'Refer a friend to Xing Premium Unisex Salon. Existing and new guests each receive 10% off after referral confirmation at Sarjapur Road, HSR Layout or Brookfield.',
+  image: OG_IMAGE,
+  jsonLd: [
+    crumbs([
+      ['Home', '/'],
+      ['Referral rewards', referralPath],
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${abs(referralPath)}#webpage`,
+      url: abs(referralPath),
+      name: 'Xing Refer a Friend Rewards',
+      description: 'Refer a friend to Xing Premium Unisex Salon. Both the existing and new guest receive 10% off after confirmation.',
+      isPartOf: { '@id': `${site.url}/#website` },
+      inLanguage: 'en-IN',
+    },
+  ],
+};
+
 /** Places the gift cards and memberships serve, named in the schema. */
 const GM_AREAS = ['Bengaluru', 'Sarjapur Road', 'HSR Layout', 'Brookfield', 'Koramangala', 'Bellandur', 'Whitefield', 'Marathahalli', 'ITPL', 'Electronic City'];
 
@@ -589,6 +660,37 @@ export const bookingMeta: PageMeta = {
       description: 'Choose a service, salon, date and preferred time, then confirm your appointment request with Xing on WhatsApp.',
       inLanguage: 'en-IN',
       isPartOf: { '@id': `${site.url}/#website` },
+    },
+  ],
+};
+
+/** /office-ready-packages: grooming packages for working professionals, with its FAQ. No prices in the schema. */
+export const officeReadyMeta: PageMeta = {
+  path: officeReadyPath,
+  title: officeReady.seo.title,
+  description: officeReady.seo.description,
+  image: { src: officeReady.hero.images[0].src, width: officeReady.hero.images[0].width, height: officeReady.hero.images[0].height, alt: officeReady.hero.images[0].alt },
+  preload: { src: officeReady.hero.images[0].src, srcSet: officeReady.hero.images[0].srcSet, sizes: '(min-width:1024px) 17rem, 46vw', type: 'image/webp' },
+  jsonLd: [
+    crumbs([
+      ['Home', '/'],
+      ['Offers', '/offers'],
+      [officeReady.seo.crumb, officeReadyPath],
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${abs(officeReadyPath)}#webpage`,
+      url: abs(officeReadyPath),
+      name: officeReady.seo.title,
+      description: officeReady.seo.description,
+      isPartOf: { '@id': `${site.url}/#website` },
+      inLanguage: 'en-IN',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: officeReady.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
     },
   ],
 };

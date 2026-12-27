@@ -3,19 +3,19 @@
 // only adds the chip bar's moving highlight and edge fades.
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
 import { StaticFaq } from '../components/services/StaticFaq';
-import type { OfferPageId } from '../data/offerPages';
+import type { IndividualOfferCategory } from '../data/individualOffers';
 import { categoryFaqs } from '../data/hubFaqs';
 import { useEffect, useMemo } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { CategoryHero } from '../components/services/CatalogueHero';
 import { ServiceListingCard } from '../components/services/ServiceListingCard';
-import { categories, type ServiceCategory } from '../data/services';
+import { type ServiceCategory, visibleCategories } from '../data/services';
 import { useHasShell } from '../hooks/useHasShell';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { cn } from '../lib/cn';
 
 /** The offer pages for each category's services. Nail care has none. */
-const CATEGORY_OFFERS: Record<string, OfferPageId[] | undefined> = { 'hair-care': ['hair-colour', 'hair-treatment'], 'skin-body': ['skin-care'] };
+const CATEGORY_OFFERS: Record<string, IndividualOfferCategory[] | undefined> = { 'hair-care': ['Hair Colour', 'Hair Treatments'], 'skin-body': ['Skin & Care'] };
 
 const CHIP = 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-base font-medium transition-colors duration-150 motion-reduce:transition-none md:text-sm';
 const CHIP_ON = 'border-berry bg-berry text-cream';
@@ -24,7 +24,8 @@ const CHIP_OFF = 'border-ink/15 bg-white text-ink hover:border-berry';
 /** Everything below the hero: the chip bar (for a category with several groups), each group's cards, and links on. */
 export function CategoryBody({ category }: { category: ServiceCategory }) {
   const grouped = category.groups.length > 1;
-  const others = categories.filter((entry) => entry.key !== category.key);
+  const others = visibleCategories.filter((entry) => entry.key !== category.key);
+  const compactCards = category.key === 'hair';
   return (
     <>
       {grouped && (
@@ -44,16 +45,16 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
 
       {category.groups.map((group, i) => (
         // scroll-mt: room for the chip bar, on top of the header's own room, when a chip jumps here.
-        <section key={group.key} id={group.key} aria-labelledby={`${group.key}-title`} className={cn('scroll-mt-16 py-12 lg:py-16', i % 2 === 0 ? 'bg-cream' : 'bg-blush')}>
+        <section key={group.key} id={group.key} aria-labelledby={`${group.key}-title`} className={cn('scroll-mt-16', compactCards ? 'py-8 lg:py-10' : 'py-12 lg:py-16', i % 2 === 0 ? 'bg-cream' : 'bg-blush')}>
           <div className="container-site">
             <h2 id={`${group.key}-title`} className="heading text-balance text-ink">
               {group.title ?? `All ${category.title} Services`}
             </h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className={cn('grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4', compactCards ? 'mt-4 gap-2' : 'mt-6 gap-5')}>
               {group.services.map((service, j) => (
                 <li key={service.slug}>
                   {/* The first card's photo can show on the first screen, so it loads straight away. */}
-                  <ServiceListingCard service={service} priority={i === 0 && j === 0} />
+                  <ServiceListingCard service={service} priority={i === 0 && j === 0} compact={compactCards} />
                 </li>
               ))}
             </ul>
@@ -62,6 +63,20 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
       ))}
 
       {CATEGORY_OFFERS[category.slug] && <OfferPagesSection only={CATEGORY_OFFERS[category.slug]} />}
+
+      <section aria-labelledby="full-salon-menu" className="bg-blush py-12">
+        <div className="container-site flex flex-col items-start justify-between gap-5 rounded-card border border-berry/10 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <p className="text-eyebrow font-medium uppercase text-berry">Complete catalogue</p>
+            <h2 id="full-salon-menu" className="mt-2 font-display text-2xl font-medium text-ink">Explore Our Full Salon Menu</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">View the complete Xing Salons menu as a PDF.</p>
+          </div>
+          <a href="/menu/xing-salons-menu-catalog-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-berry px-5 text-sm font-semibold text-cream transition hover:bg-berrydark">
+            <BookOpen aria-hidden className="size-4" />
+            Open Salon Menu PDF
+          </a>
+        </div>
+      </section>
 
       <section aria-labelledby="more-categories" className="bg-cream py-12">
         <div className="container-site">

@@ -18,15 +18,18 @@ import { CategoryBody } from './src/pages/ServiceCategoryPage';
 import { BLOG_DIR, loadBlog } from './src/blog/build';
 import { site } from './src/data/content';
 import { servicePages } from './src/data/pages';
-import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
+import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, officeReadyMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, referralMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
 import { tagSnippets, type TagEnv } from './src/lib/tags';
 import { novemberCampaign } from './src/data/offers';
-import { staticPages } from './src/data/staticOfferPages';
-import { blendOfferPage, offerPageAssets } from './src/lib/offerPageHtml';
 import { categories, categoryOf, redirects, services, servicesHubPath } from './src/data/services';
 import { membershipPath } from './src/data/membershipLinks';
 import { celebrationOffersPath } from './src/data/celebrationOffers';
+import { officeReadyPath } from './src/data/officeReady';
 import { bookingPath } from './src/data/bookingLinks';
+import { offersPath } from './src/data/offers';
+import { staticPages } from './src/data/staticOfferPages';
+import { blendOfferPage, offerPageAssets } from './src/lib/offerPageHtml';
+import { fillRatingTokens } from './src/data/branches';
 
 const SLOT = '<!--seo-->';
 const START = '<!--seo:start-->';
@@ -264,24 +267,30 @@ function routeChunks(bundle: OutputBundle) {
   const blog = files((id) => id.endsWith('/src/pages/blog/BlogRoutes.tsx'));
   const aboutPage = files((id) => id.endsWith('/src/pages/AboutPage.tsx'));
   const faqPage = files((id) => id.endsWith('/src/pages/FaqPage.tsx'));
+  const referralPage = files((id) => id.endsWith('/src/pages/ReferralPage.tsx'));
   const privacyPage = files((id) => id.endsWith('/src/pages/PrivacyPage.tsx'));
   const membershipPage = files((id) => id.endsWith('/src/pages/MembershipPage.tsx'));
   const celebrationOffersPage = files((id) => id.endsWith('/src/pages/CelebrationOffersPage.tsx'));
+  const officeReadyPage = files((id) => id.endsWith('/src/pages/OfficeReadyPage.tsx'));
   const bookingPage = files((id) => id.endsWith('/src/pages/BookingPage.tsx'));
   const notFoundPage = files((id) => id.endsWith('/src/pages/NotFoundPage.tsx'));
   const salonsPage = files((id) => id.endsWith('/src/pages/SalonsPage.tsx'));
   const branchPage = files((id) => id.endsWith('/src/pages/BranchPage.tsx'));
   const hubPage = files((id) => id.endsWith('/src/pages/ServicesHubPage.tsx'));
   const categoryPage = files((id) => id.endsWith('/src/pages/ServiceCategoryPage.tsx'));
+  const individualOfferPage = files((id) => id.endsWith('/src/pages/IndividualOfferPage.tsx'));
   const categoryPaths = categories.filter((category) => category.hasPage).map((category) => category.path);
   return (path: string) => {
     if (path === '/') return landing;
     if (path === '/about') return aboutPage;
     if (path === '/faq') return faqPage;
+    if (path === '/referral') return referralPage;
     if (path === '/privacy') return privacyPage;
     if (path === membershipPath) return membershipPage;
     if (path === celebrationOffersPath) return celebrationOffersPage;
+    if (path === officeReadyPath) return officeReadyPage;
     if (path === bookingPath) return bookingPage;
+    if (path.startsWith('/offers/')) return individualOfferPage;
     if (path === '/404') return notFoundPage;
     if (path === '/salons') return salonsPage;
     if (path.startsWith('/salons/')) return branchPage;
@@ -310,9 +319,13 @@ function contentFiles(path: string) {
   if (path === '/') return ['src/data/content.ts'];
   if (path === '/about') return ['src/data/about.ts'];
   if (path === '/faq') return ['src/data/faqPage.ts'];
+  if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/content.ts'];
   if (path === membershipPath) return ['src/data/giftMembership.ts'];
   if (path === celebrationOffersPath) return ['src/data/celebrationOffers.ts'];
+  if (path === officeReadyPath) return ['src/data/officeReady.ts'];
   if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/BookingModal.tsx'];
+  if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offersPage.ts'];
+  if (path.startsWith('/offers/')) return ['src/data/individualOffers.ts'];
   if (path === '/salons') return ['src/data/branchPages/index.ts', 'src/data/branches.ts'];
   if (path.startsWith('/salons/')) return [`src/data/branchPages${path.slice('/salons'.length)}.ts`, 'src/data/branches.ts'];
   if (path.startsWith('/blog')) return ['content/blog'];
@@ -324,13 +337,22 @@ function contentFiles(path: string) {
   return ['src/data/services.ts'];
 }
 
-/** A salon offer page as supplied (content/offer-pages/), for /hsrhaircoloroffers and the rest. */
+/** An offer page as supplied (content/offer-pages/), for /hair-colour-offers and the rest. */
 const OFFER_PAGES = resolve(__dirname, 'content/offer-pages');
-const suppliedOfferPage = (path: string) => readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8');
+// The pages type no rating: {{rating.top}} and {{reviews.total}} come from the salons' Google data (data/branches.ts).
+const suppliedOfferPage = async (path: string) => fillRatingTokens(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'));
+
+/** The offer pages' own CSS and scripts (public/offer-pages/) with ?v=<content hash>. Hostinger caches them for a
+ * week under a fixed name, so without it a returning visitor keeps an old copy next to the new page. */
+const versionOfferAssets = (html: string) =>
+  html.replace(/\/offer-pages\/([\w-]+\.(?:css|js))(?=["'])/g, (url, file: string) => {
+    const hash = createHash('sha256').update(readFileSync(resolve(__dirname, 'public/offer-pages', file))).digest('hex').slice(0, 10);
+    return `${url}?v=${hash}`;
+  });
 
 function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
   let outDir = 'dist';
-  const extra = () => [aboutMeta, faqPageMeta, privacyMeta, membershipMeta, celebrationOffersMeta, bookingMeta, notFoundMeta, ...blogRoutes(state.blog.posts.map((post) => ({ ...post.meta, faqs: post.body.faqs })), state.blog.categories)];
+  const extra = () => [aboutMeta, faqPageMeta, referralMeta, privacyMeta, membershipMeta, celebrationOffersMeta, officeReadyMeta, bookingMeta, notFoundMeta, ...blogRoutes(state.blog.posts.map((post) => ({ ...post.meta, faqs: post.body.faqs })), state.blog.categories)];
 
   return {
     name: 'xing-seo',
@@ -341,6 +363,12 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
         const path = (req.url ?? '').split(/[?#]/)[0].replace(/\.html$/, '');
+        // Old addresses answer 301 here as on the hosts (_redirects, .htaccess, server/app.ts), not only in the app.
+        const moved = redirects[path.replace(/(.)\/+$/, '$1')];
+        if (moved) {
+          res.writeHead(301, { Location: moved });
+          return res.end();
+        }
         if (!staticPages.includes(path)) return next();
         const preamble = [
           '<script type="module" src="/@vite/client"></script>',
@@ -379,10 +407,10 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
         await writeFile(file, html);
       }
 
-      // The salon offer pages: the supplied files in the site's colours, fonts, logo and header. Their own inline
-      // scripts (tags, galleries, forms) go into the CSP's hashes like the site's.
+      // The offer pages (content/offer-pages/): the supplied files in the site's colours, fonts, logo and header. Their
+      // own inline scripts (tags, galleries, forms) go into the CSP's hashes like the site's.
       for (const path of staticPages) {
-        const html = blendOfferPage(await suppliedOfferPage(path), offerPageAssets);
+        const html = versionOfferAssets(blendOfferPage(await suppliedOfferPage(path), offerPageAssets));
         for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         await writeFile(join(outDir, `${path}.html`), html);
       }
@@ -400,7 +428,7 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       // goes to www on hosts that take domain rules (Netlify); the others set that in their dashboard (README).
       const host = new URL(site.url).host;
       const bare = host.replace(/^www\./, '');
-      // The salon offer pages (public/) too: hosts serve /<slug>.html at /<slug>, and the address with .html moves there.
+      // The offer pages too: hosts serve /<slug>.html at /<slug>, and the address with .html moves there.
       const pages = [...all.filter((route) => route.path !== '/').map((route) => route.path), ...staticPages];
       await writeFile(
         join(outDir, '_redirects'),

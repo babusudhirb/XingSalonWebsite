@@ -2,14 +2,16 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronRight, MapPin, Menu, Phone } from 'lucide-react';
 import { bookingPath } from '../data/bookingLinks';
 import { locations, salonsPath } from '../data/branches';
-import { faqPath, hero, nav, site } from '../data/content';
+import { faqPath, nav, site } from '../data/content';
+import { offersPath } from '../data/offers';
+import { officeReadyPath } from '../data/officeReady';
 import { offersMenu, salonsMenu, type NavMenu } from '../data/navMenus';
 import { servicesHubPath } from '../data/services';
 import { useHistoryClose } from '../hooks/useHistoryClose';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
-import { blogRoute, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isMembership, isSalons, isStaticPage } from '../lib/route';
+import { blogRoute, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isOfficeReady, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
 import { bookingWhatsappHref, PICK_CALL, whatsappLink } from '../lib/whatsapp';
 import { StatusDot } from './branch/StatusChip';
 import { Button } from './ui/Button';
@@ -38,6 +40,9 @@ const ABOUT_ID = 'about';
 /** The "Salons" item: spied as the salons section on the home page, and a page of its own (/salons) as a link. */
 const SALONS_ID = 'branches';
 const FAQ_ID = 'faq';
+const REFERRAL_ID = 'referral';
+/** Top-level item for the Office Ready packages page. */
+const OFFICE_READY_ID = 'office-ready';
 // "Home" is the home page itself (/), never /#home: a hash link would land below the header.
 const navHref = (id: string) =>
   id === 'home'
@@ -46,6 +51,12 @@ const navHref = (id: string) =>
     ? '/about'
     : id === FAQ_ID
       ? faqPath
+      : id === REFERRAL_ID
+        ? '/referral'
+      : id === OFFICE_READY_ID
+        ? officeReadyPath
+      : id === OFFERS_ID
+        ? offersPath
       : id === GUIDES_ID && hasBlog
         ? '/blog'
         : id === SALONS_ID
@@ -69,8 +80,17 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLLIElement>(null);
+  const closeTimer = useRef(0);
   const chevron = <ChevronDown aria-hidden className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} />;
   const tone = isActive ? 'font-medium text-berry' : 'text-ink';
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const hideSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 350);
+  };
 
   useEffect(() => {
     if (!clickOnly || !open) return;
@@ -85,12 +105,14 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
     return () => document.removeEventListener('pointerdown', closeOnOutsideClick);
   }, [clickOnly, open]);
 
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
   return (
     <li
       ref={menu}
       className="relative flex h-full items-center"
-      onMouseEnter={() => !clickOnly && setOpen(true)}
-      onMouseLeave={() => !clickOnly && setOpen(false)}
+      onMouseEnter={() => !clickOnly && show()}
+      onMouseLeave={() => !clickOnly && hideSoon()}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !open) return;
@@ -141,11 +163,11 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
 }
 
 /** Desktop Offers and Gifts: salon services open as a compact second-level menu. */
-function LinksMenu({ id, label, href, isActive, menu, badge }: { id: string; label: string; href?: string; isActive: boolean; menu: NavMenu; badge?: ReactNode }) {
+function LinksMenu({ id, label, href, isActive, menu, badge, clickOnly = true }: { id: string; label: string; href?: string; isActive: boolean; menu: NavMenu; badge?: ReactNode; clickOnly?: boolean }) {
   const [openSalon, setOpenSalon] = useState<string | null>(null);
 
   return (
-    <NavDropdown id={id} label={label} href={href} isActive={isActive} badge={badge} clickOnly>
+    <NavDropdown id={id} label={label} href={href} isActive={isActive} badge={badge} clickOnly={clickOnly}>
       <ul>
         {menu.items.map((item) => {
           const hasServices = Boolean(item.links?.length);
@@ -162,6 +184,7 @@ function LinksMenu({ id, label, href, isActive, menu, badge }: { id: string; lab
                   aria-expanded={salonOpen}
                   aria-controls={`${id}-${item.label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-services`}
                   onClick={() => setOpenSalon((current) => (current === item.label ? null : item.label))}
+                  onMouseEnter={() => !clickOnly && setOpenSalon(item.label)}
                   className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-blush focus:bg-blush"
                 >
                   <span>{item.label}</span>
@@ -207,6 +230,27 @@ function LinksMenu({ id, label, href, isActive, menu, badge }: { id: string; lab
   );
 }
 
+/** A compact, hover-stable topic dropdown for Blogs and FAQ. */
+function TopicMenu({ id, label, href, isActive, items, viewAll }: { id: string; label: string; href: string; isActive: boolean; items: Array<{ label: string; href: string; note?: string }>; viewAll: string }) {
+  return (
+    <NavDropdown id={id} label={label} href={href} isActive={isActive}>
+      <ul>
+        {items.map((item) => (
+          <li key={`${item.href}-${item.label}`}>
+            <a href={item.href} className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-blush hover:text-berry">
+              <span>{item.label}</span>
+              {item.note && <span className="shrink-0 text-xs text-muted">{item.note}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={href} className="mt-1 flex min-h-11 items-center justify-center border-t border-ink/10 text-sm font-medium text-berry underline-offset-4 hover:underline">
+        {viewAll} →
+      </a>
+    </NavDropdown>
+  );
+}
+
 /** Desktop "Salons" item: a small dropdown with one row per salon and whether it is open. */
 function SalonsMenu({ label, isActive }: { label: string; isActive: boolean }) {
   return (
@@ -241,7 +285,8 @@ function SalonsMenu({ label, isActive }: { label: string; isActive: boolean }) {
   );
 }
 
-export function Header() {
+/** `utilityBar={false}` leaves out the desktop bar with every salon's number (the offer pages). */
+export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
   const contact = pageContact();
   const spied = useScrollSpy(NAV_IDS);
   // Service pages have no landing sections to spy on: they sit under Services.
@@ -253,7 +298,11 @@ export function Header() {
         ? ABOUT_ID
         : isFaq
           ? FAQ_ID
-        : isMembership || isCelebrationOffers || isStaticPage
+          : isReferral
+            ? REFERRAL_ID
+          : isOfficeReady
+            ? OFFICE_READY_ID
+        : isOffers || isMembership || isCelebrationOffers || isStaticPage
           ? OFFERS_ID
             : isSalons || currentSalon
               ? SALONS_ID
@@ -274,6 +323,18 @@ export function Header() {
     setMenuPath([]);
     setMenuOpen(true);
   };
+  const blogTopics = [
+    { label: 'Hair Care', href: '/blog/category/hair-care' },
+    { label: 'Hair Treatments', href: '/blog/category/hair-treatments' },
+    { label: 'Hair Colour', href: '/blog/category/hair-colour' },
+    { label: 'Skin Care & Waxing', href: '/blog/category/skin-care' },
+  ];
+  const faqTopics = [
+    { label: 'Smoothing & Treatments', href: `${faqPath}#treatments` },
+    { label: 'Hair Colour', href: `${faqPath}#hair-colour` },
+    { label: 'Gift Cards & Membership', href: `${faqPath}#gifts` },
+    { label: 'Nails & Grooming', href: `${faqPath}#skin-nails` },
+  ];
 
   // Only one bar at the foot of the screen: the quick-actions bar steps aside while the drawer is open.
   useEffect(() => {
@@ -307,11 +368,11 @@ export function Header() {
 
   return (
     <>
-      <UtilityBar hidden={scrolled} />
+      {utilityBar && <UtilityBar hidden={scrolled} />}
       <header
         className={cn(
           'safe-top fixed inset-x-0 top-0 z-40 transition-all duration-300 motion-reduce:transition-none',
-          scrolled ? 'bg-cream/80 shadow-soft backdrop-blur-md' : 'bg-cream lg:top-8',
+          scrolled ? 'bg-cream/80 shadow-soft backdrop-blur-md' : cn('bg-cream', utilityBar && 'lg:top-8'),
           hidden && !menuOpen && 'max-lg:-translate-y-full',
         )}
       >
@@ -324,12 +385,14 @@ export function Header() {
           <Logo priority className={cn('origin-left transition-transform duration-300', scrolled && 'lg:scale-90')} />
 
           <nav aria-label="Primary" className="hidden h-full lg:block">
-            <ul className="flex h-full items-center gap-6 xl:gap-8">
+            <ul className="flex h-full items-center gap-4 xl:gap-6 2xl:gap-8">
               {nav.map((item) => {
                 const isActive = active === item.id;
                 if (item.id === SERVICES_ID) return <ServicesMegaMenu key={item.id} label={item.label} isActive={isActive} underline={UNDERLINE} />;
                 if (item.id === SALONS_ID) return <SalonsMenu key={item.id} label={item.label} isActive={isActive} />;
-                if (item.id === OFFERS_ID) return <LinksMenu key={item.id} id="offers" label={item.label} isActive={isActive} menu={offersMenu()} />;
+                if (item.id === OFFERS_ID) return <LinksMenu key={item.id} id="offers" label={item.label} href={offersPath} isActive={isActive} menu={offersMenu()} />;
+                if (item.id === GUIDES_ID && hasBlog) return <TopicMenu key={item.id} id="blogs" label={item.label} href="/blog" isActive={isActive} items={blogTopics} viewAll="Explore all blogs" />;
+                if (item.id === FAQ_ID) return <TopicMenu key={item.id} id="faq" label={item.label} href={faqPath} isActive={isActive} items={faqTopics} viewAll="Explore all FAQs" />;
                 return (
                   <li key={item.id}>
                     <a
@@ -352,10 +415,10 @@ export function Header() {
               className="hidden min-h-11 items-center gap-2 text-sm font-medium text-ink hover:text-berry md:inline-flex lg:hidden xl:inline-flex"
             >
               <Phone aria-hidden className="size-4 text-berry" />
-              {contact?.phone ?? 'Call a salon'}
+              {contact?.phone ?? 'Call Salon'}
             </a>
             <Button size="sm" href={bookingPath} className="hidden min-h-11 md:inline-flex">
-              {hero.primaryCta}
+              Book Appointment
             </Button>
             <a
               href={contact?.whatsappHref ?? bookingWhatsappHref}

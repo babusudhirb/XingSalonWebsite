@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Dumbbell, Landmark, LocateFixed, MapPin, Navigation, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Clock, Landmark, LocateFixed, MapPin, Navigation, Phone } from 'lucide-react';
 import { fitness } from '../data/fitness';
 import { locations, type Salon } from '../data/branches';
-import { tattooWork } from '../data/media';
-import { SalonNap } from './SalonNap';
+import { fitnessClub, tattooWork } from '../data/media';
 import { studio } from '../data/pages/tattoo';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { onTabKeyDown } from '../lib/a11y';
 import { branchFromHash, setBranch, useBranch } from '../lib/branch';
 import { cn } from '../lib/cn';
-import { serviceHref } from '../lib/route';
 import { whatsappLink } from '../lib/whatsapp';
 import { RatingChip, StatusChip } from './branch/StatusChip';
 import { SectionHeader } from './service/SectionHeader';
@@ -23,8 +21,6 @@ const COPY = {
   text: 'Sarjapur Road · HSR Layout · Brookfield. Pick your nearest salon for offers, directions and booking.',
 };
 
-/** Serving chips shown on a card before "+N more". */
-const MAX_AREAS = 4;
 const SWIPE_THRESHOLD_PX = 50;
 const PHOTO_SIZES = '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw';
 
@@ -47,9 +43,8 @@ const ICON_ACTION =
  * One salon at a glance, leading to its own page. The whole card links there (through the main link, stretched
  * over the card); the WhatsApp, Call and Directions buttons sit above that link and go straight to the salon.
  */
-function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance?: number; eager?: boolean }) {
+function BranchCard({ salon, distance, eager = false, compact = false }: { salon: Salon; distance?: number; eager?: boolean; compact?: boolean }) {
   const book = whatsappLink(`Hi Xing ${salon.name}! I’d like to book an appointment. Preferred day/time: `, salon.whatsappHref);
-  const extraAreas = salon.areasServed.length - MAX_AREAS;
 
   return (
     <article
@@ -68,11 +63,11 @@ function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="md:min-h-[6.5rem]">
           <h3 id={`${salon.id}-card-title`} className="font-display text-2xl font-medium leading-snug text-ink">
-            Xing {salon.name}
+            {salon.fullName}
           </h3>
-          <span className="inline-flex items-center gap-1 rounded-full bg-blush px-2.5 py-1 text-xs font-medium text-berrydark">
+          <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-blush px-2.5 py-1 text-xs font-medium text-berrydark">
             <MapPin aria-hidden className="size-3" />
             {salon.area}
           </span>
@@ -84,24 +79,34 @@ function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance
           <RatingChip salon={salon} />
         </div>
 
-        <SalonNap salon={salon} className="mt-4" />
+        {/* The fixed address slot keeps hours, phone, landmark and service areas on the same row across all cards. */}
+        <div className="mt-4 text-sm leading-relaxed md:min-h-[4.5rem]">
+          <address className="not-italic text-muted">{salon.address}</address>
+        </div>
+        <p className="mt-1 flex items-center gap-2 text-sm leading-relaxed text-muted">
+          <Clock aria-hidden className="size-3.5 shrink-0 text-berry" />
+          Open daily {salon.hours.label}
+        </p>
+        <a href={salon.phoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-berry lg:min-h-8">
+          <Phone aria-hidden className="size-3.5 shrink-0 text-berry" />
+          {salon.phone}
+        </a>
         {/* Phones: the address and the map are enough; the landmark and the areas served show from 640px and stay
             in the HTML (each salon's page has them in full). */}
         {salon.landmark && (
-          <p className="mt-1.5 flex items-start gap-2.5 text-sm leading-relaxed text-muted max-sm:hidden">
+          <p className="mt-1.5 flex min-h-[3rem] items-start gap-2.5 text-sm leading-relaxed text-muted max-sm:hidden">
             <Landmark aria-hidden className="mt-1 size-4 shrink-0 text-berry" />
             {salon.landmark}
           </p>
         )}
 
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden">Serving</p>
-        <ul className="mt-2 flex flex-wrap gap-2 max-sm:hidden">
-          {salon.areasServed.slice(0, MAX_AREAS).map((area) => (
+        <p className={cn('mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden', compact && 'hidden')}>Serving within a 5 km radius</p>
+        <ul className={cn('mt-2 flex flex-wrap gap-2 max-sm:hidden', compact && 'hidden')}>
+          {salon.areasServed.map((area) => (
             <li key={area} className="rounded-full bg-blush px-3 py-1 text-xs text-berrydark">
               {area}
             </li>
           ))}
-          {extraAreas > 0 && <li className="rounded-full border border-berry/20 px-3 py-1 text-xs text-muted">+{extraAreas} more</li>}
         </ul>
 
         <div className="mt-auto pt-6">
@@ -134,11 +139,15 @@ function BranchCard({ salon, distance, eager = false }: { salon: Salon; distance
 interface BranchesSectionProps {
   /** Section anchor: "branches" on the landing page, "locations" on /about and /salons. */
   id?: string;
+  /** Cream by default; the home page uses blush to alternate with Services and Offers. */
+  tone?: 'cream' | 'blush';
   className?: string;
   /** Extra content under the header. */
   children?: ReactNode;
   /** The section's heading level and copy, e.g. for /salons where the page has its own H1. */
   header?: ReactNode;
+  /** Home page: the cards without their area lists, and without the sister businesses. */
+  compact?: boolean;
 }
 
 /**
@@ -147,7 +156,7 @@ interface BranchesSectionProps {
  * is remembered and shared with the branch picker and the sticky bar; links like "/#branches?b=hsr-layout"
  * choose one.
  */
-export function BranchesSection({ id = 'branches', className, children, header }: BranchesSectionProps) {
+export function BranchesSection({ id = 'branches', tone = 'cream', className, children, header, compact = false }: BranchesSectionProps) {
   const remembered = useBranch();
   const selectedIndex = Math.max(0, locations.findIndex((salon) => salon.id === remembered));
   const [distances, setDistances] = useState<Record<string, number>>({});
@@ -197,7 +206,7 @@ export function BranchesSection({ id = 'branches', className, children, header }
   };
 
   return (
-    <section id={id} data-gallery aria-labelledby={`${id}-title`} className={cn('relative bg-cream py-14 lg:py-24', className)}>
+    <section id={id} data-gallery aria-labelledby={`${id}-title`} className={cn('relative py-14 lg:py-24', tone === 'blush' ? 'bg-blush' : 'bg-cream', className)}>
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
           {header ?? (
@@ -266,7 +275,7 @@ export function BranchesSection({ id = 'branches', className, children, header }
                 )}
               >
                 <Reveal delay={isPhone ? 0 : i * 0.08} className="h-full">
-                  <BranchCard salon={salon} distance={distances[salon.id]} eager={i === 0} />
+                  <BranchCard salon={salon} distance={distances[salon.id]} eager={i === 0} compact={compact} />
                 </Reveal>
               </li>
             );
@@ -282,7 +291,7 @@ export function BranchesSection({ id = 'branches', className, children, header }
           ))}
         </div>
 
-        <SisterBusinesses />
+        {!compact && <SisterBusinesses />}
       </div>
     </section>
   );
@@ -290,22 +299,30 @@ export function BranchesSection({ id = 'branches', className, children, header }
 
 /** The tattoo studio (same building as Brookfield) and the gym (AECS Layout): separate businesses with their own sites. */
 export function SisterBusinesses({ intro }: { intro?: string }) {
+  const tattooOutletName = 'Xing Premium Tattoo Studio - Brookefield, Bangalore';
+  const fitnessOutletName = 'Xing Fitness Premium Gym - Brookefield';
+  const tattooGmbSearch = `https://www.google.com/search?q=${encodeURIComponent(tattooOutletName)}`;
+  const fitnessGmbSearch = `https://www.google.com/search?q=${encodeURIComponent(fitnessOutletName)}`;
   return (
     <div className="mt-8">
+      <p className="mb-3 text-eyebrow font-medium uppercase text-berry">Other Outlets</p>
       {intro && <p className="mb-4 font-display text-xl font-medium text-ink sm:text-2xl">{intro}</p>}
       <Reveal>
-        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="flex items-start gap-4">
+        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+          <div className="flex min-w-0 flex-1 items-start gap-4">
             {/* The studio's own work, not an icon. */}
             <Picture image={tattooWork} sizes="64px" className="size-16 shrink-0 rounded-2xl object-cover" />
-            <div>
-              <h3 className="font-display text-xl font-medium text-ink">{studio.name}</h3>
+            <div className="min-w-0">
+              <a href={tattooGmbSearch} target="_blank" rel="noopener noreferrer" className="block font-display text-xl font-medium text-ink transition-colors hover:text-berry">
+                {tattooOutletName}
+              </a>
               <p className="mt-1 text-sm leading-relaxed text-muted">Same building as our Brookfield salon, SV Plaza · {studio.phone}</p>
             </div>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button variant="outline" href={serviceHref('tattoo')}>
-              Tattoo Studio
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Button variant="outline" href="https://www.xingtattoo.in/offer" external rel="noopener" arrow={false}>
+              Tattoo Offers
+              <ArrowUpRight aria-hidden className="size-4" />
             </Button>
             <Button variant="outline" href={studio.website} external rel="noopener" arrow={false}>
               xingtattoo.in
@@ -316,19 +333,19 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
       </Reveal>
 
       <Reveal className="mt-4">
-        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="flex items-start gap-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-blush text-berry">
-              <Dumbbell aria-hidden className="size-6" strokeWidth={1.5} />
-            </span>
-            <div>
-              <h3 className="font-display text-xl font-medium text-ink">{fitness.name}</h3>
+        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+          <div className="flex min-w-0 flex-1 items-start gap-4">
+            <Picture image={fitnessClub} sizes="64px" className="size-16 shrink-0 rounded-2xl object-cover" />
+            <div className="min-w-0">
+              <a href={fitnessGmbSearch} target="_blank" rel="noopener noreferrer" className="block font-display text-xl font-medium text-ink transition-colors hover:text-berry">
+                {fitnessOutletName}
+              </a>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {fitness.where} · {fitness.phone}
               </p>
             </div>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Button variant="outline" href={fitness.offersUrl} external rel="noopener" arrow={false}>
               Gym Offers
               <ArrowUpRight aria-hidden className="size-4" />

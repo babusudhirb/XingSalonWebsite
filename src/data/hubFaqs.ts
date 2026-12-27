@@ -1,7 +1,7 @@
 // Questions for /services and the category pages: the same words on the page and in the schema.
 // Only facts already on these pages. Keep this file free of React/asset imports: vite.config.ts reads it.
 export const hubFaqs = [
-  { q: 'What services does Xing offer in Bangalore?', a: 'Xing offers hair care, skin and body care, nail care and tattoo in Bangalore. Hair, skin and nail services are available at our Sarjapur Road, HSR Layout and Brookfield salons, and the tattoo studio is in Brookfield. Each service has its own page.' },
+  { q: 'What services does Xing offer in Bangalore?', a: 'Xing offers hair care, skin and body care, nail care and men’s grooming in Bangalore at our Sarjapur Road, HSR Layout and Brookfield salons. Start with a free consultation so your professional can recommend the right service.' },
   { q: 'Is the consultation at Xing free?', a: 'Yes. Your Xing stylist starts with a free consultation, talking through your hair or skin and what you want. The price is confirmed before we start, so you know what you will pay before any service begins at the salon.' },
   { q: 'How do I book a service at Xing?', a: 'You can book a Xing service on WhatsApp, by calling your nearest salon, or through the booking form on this site. Walk-ins are welcome at all three salons, though booking ahead helps for longer services such as colour or keratin.' },
   { q: 'Is Xing a unisex salon?', a: 'Yes. Xing is a unisex salon, offering haircuts, colour, treatments and grooming for women and men, as well as kids’ haircuts. Services are available at our Sarjapur Road, HSR Layout and Brookfield salons in Bangalore, so choose whichever is closest.' },
@@ -9,7 +9,7 @@ export const hubFaqs = [
 
 export const categoryFaqs: Record<string, Array<{ q: string; a: string }>> = {
   'hair-care': [
-    { q: 'What hair services does Xing offer in Bangalore?', a: 'Xing offers haircuts and styling, hair colour, smoothing and straightening, and hair treatments in Bangalore. These include global colour, highlights, balayage, keratin, nanoplastia, cysteine and hair spa, at our Sarjapur Road, HSR Layout and Brookfield salons, each starting with a free consultation.' },
+    { q: 'What hair services does Xing offer in Bangalore?', a: 'Xing offers haircuts and styling, hair colour, smoothing and straightening, hair treatments and targeted hair spa rituals in Bangalore. These include global colour, highlights, balayage, keratin, nanoplastia, Olaplex bond repair and scalp-focused spas at our Sarjapur Road, HSR Layout and Brookfield salons, each starting with a free consultation.' },
     { q: 'Which hair treatment is right for me?', a: 'The right Xing hair treatment depends on your hair’s condition and the result you want. Your stylist checks your hair at a free consultation and recommends a treatment. Smoothing services tackle frizz, while a hair spa suits hair that needs care and softness.' },
     { q: 'Will my stylist confirm the price first?', a: 'Yes. At Xing the price of any hair service is confirmed at the consultation, before we start. It depends on your hair and the service you choose, so your stylist looks at your hair first and tells you the price.' },
     { q: 'Do you offer hair services for men and kids?', a: 'Yes. Xing is a unisex salon with men’s haircuts, beard grooming and kids’ haircuts alongside women’s hair services. You can book any of them at our Sarjapur Road, HSR Layout and Brookfield salons in Bangalore, on WhatsApp or by phone.' },

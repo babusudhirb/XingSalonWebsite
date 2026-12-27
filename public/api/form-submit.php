@@ -14,8 +14,12 @@ function respond(int $status, array $body): never {
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') respond(405, ['ok' => false, 'code' => 'method_not_allowed']);
 
+$host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$isUat = $host === 'uat.xingsalons.com';
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin !== '' && !in_array($origin, ['https://xingsalons.com', 'https://www.xingsalons.com'], true)) respond(403, ['ok' => false, 'code' => 'invalid_origin']);
+$allowedOrigins = ['https://xingsalons.com', 'https://www.xingsalons.com'];
+if ($isUat) $allowedOrigins[] = 'https://uat.xingsalons.com';
+if ($origin !== '' && !in_array($origin, $allowedOrigins, true)) respond(403, ['ok' => false, 'code' => 'invalid_origin']);
 
 $raw = file_get_contents('php://input');
 if ($raw === false || strlen($raw) > 32_000) respond(413, ['ok' => false, 'code' => 'payload_too_large']);
@@ -23,7 +27,10 @@ $lead = json_decode($raw, true);
 if (!is_array($lead)) respond(400, ['ok' => false, 'code' => 'invalid_json']);
 if (!empty($lead['company_website'])) respond(200, ['ok' => true, 'leadId' => 'XG-' . date('ymd') . '-OK']); // Honeypot.
 
-$config = dirname(__DIR__, 2) . '/.xing-private/mail.php';
+// uat.xingsalons.com is served from public_html/uat, one level deeper than
+// production. Its configuration lives outside public_html beside production's
+// credentials, and is deliberately separate from live form delivery.
+$config = dirname(__DIR__, $isUat ? 3 : 2) . '/.xing-private/' . ($isUat ? 'uat-mail.php' : 'mail.php');
 if (!is_file($config)) respond(503, ['ok' => false, 'code' => 'mail_not_configured']);
 $mail = require $config;
 if (!is_array($mail) || empty($mail['smtp_password_b64'])) respond(503, ['ok' => false, 'code' => 'mail_not_configured']);
@@ -86,7 +93,7 @@ function sendMail(array $mail, array $to, string $subject, string $html, string 
 }
 
 $type = clean($lead['type'] ?? '', 30);
-if (!in_array($type, ['appointment', 'gift', 'membership', 'corporate'], true)) respond(422, ['ok' => false, 'code' => 'invalid_type']);
+if (!in_array($type, ['appointment', 'gift', 'membership', 'corporate', 'referral'], true)) respond(422, ['ok' => false, 'code' => 'invalid_type']);
 $name = clean($lead['name'] ?? '', 60);
 $phone = preg_replace('/\D+/', '', clean($lead['phone'] ?? '', 20));
 if (strlen($name) < 2 || !preg_match('/^(?:91)?[6-9]\d{9}$/', $phone)) respond(422, ['ok' => false, 'code' => 'invalid_contact']);
@@ -95,6 +102,13 @@ $salonInput = clean($lead['salon'] ?? ($lead['location'] ?? ''), 80);
 $salonKey = str_contains(strtolower($salonInput), 'sarjapur') || $salonInput === 'sarjapur' ? 'sarjapur'
     : (str_contains(strtolower($salonInput), 'hsr') || $salonInput === 'hsr' ? 'hsr' : (str_contains(strtolower($salonInput), 'brookfield') || $salonInput === 'brookfield' ? 'brookfield' : ''));
 if ($salonKey === '') respond(422, ['ok' => false, 'code' => 'invalid_salon']);
+
+$referredName = clean($lead['referredName'] ?? '', 60);
+$referredPhone = preg_replace('/\D+/', '', clean($lead['referredPhone'] ?? '', 20));
+$referredSalonInput = clean($lead['referredSalon'] ?? '', 80);
+$referredSalonKey = str_contains(strtolower($referredSalonInput), 'sarjapur') || $referredSalonInput === 'sarjapur' ? 'sarjapur'
+    : (str_contains(strtolower($referredSalonInput), 'hsr') || $referredSalonInput === 'hsr' ? 'hsr' : (str_contains(strtolower($referredSalonInput), 'brookfield') || $referredSalonInput === 'brookfield' ? 'brookfield' : ''));
+if ($type === 'referral' && (strlen($referredName) < 2 || !preg_match('/^(?:91)?[6-9]\d{9}$/', $referredPhone) || $referredSalonKey === '')) respond(422, ['ok' => false, 'code' => 'invalid_referral']);
 
 $recipients = [
     'sarjapur' => 'xing.sarjapura@gmail.com',
@@ -114,6 +128,9 @@ $fields = [
     'Preferred date' => clean($lead['date'] ?? '', 20),
     'Preferred time' => clean($lead['time'] ?? '', 30),
     'Offer' => clean($lead['offer'] ?? '', 160),
+    'Referred customer' => $referredName,
+    'Referred customer phone' => $referredPhone,
+    'Referred customer salon' => $referredSalonInput,
     'Gift recipient' => valueAt($lead, 'gift.recipientName'),
     'Gift message' => valueAt($lead, 'gift.message'),
     'Membership services' => valueAt($lead, 'membership.services'),
@@ -124,7 +141,14 @@ foreach ($fields as $label => $value) if ($value !== '') $rows .= '<tr><th style
 $html = '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#27151C"><h2>New Xing ' . htmlspecialchars($typeLabel, ENT_QUOTES, 'UTF-8') . ' request</h2><table style="border-collapse:collapse;width:100%;max-width:680px">' . $rows . '</table></body></html>';
 
 try {
-    sendMail($mail, array_values(array_unique([$recipients[$salonKey], $mail['central_recipient'], $mail['copy_recipient']])), "New Xing {$typeLabel} request — {$salonInput}", $html, clean($lead['email'] ?? '', 120));
+    // A referral needs visibility across every outlet, while other lead types stay with their selected salon.
+    $targets = $type === 'referral'
+        ? array_values(array_unique([...array_values($recipients), $mail['central_recipient'], $mail['copy_recipient']]))
+        : ($isUat
+            ? array_values(array_unique([$mail['central_recipient'], $mail['copy_recipient']]))
+            : array_values(array_unique([$recipients[$salonKey], $mail['central_recipient'], $mail['copy_recipient']])));
+    $subject = ($isUat ? '[UAT TEST] ' : '') . "New Xing {$typeLabel} request — " . ($type === 'referral' ? 'All outlets' : $salonInput);
+    sendMail($mail, $targets, $subject, $html, clean($lead['email'] ?? '', 120));
     respond(200, ['ok' => true, 'leadId' => $leadId]);
 } catch (Throwable $error) {
     error_log('Xing form email failed: ' . $error->getMessage());

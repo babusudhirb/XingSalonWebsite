@@ -6,6 +6,7 @@
 //   - logo: the site's logo in place of the "xing." wordmark in the footer;
 //   - header: the site's own header (src/embed/siteHeader.tsx) in place of the page's.
 // Used by the build (vite.config.ts writes dist/<slug>.html) and by the dev server, which serves the same result.
+import { DEFAULT_CALL_HREF, DEFAULT_WHATSAPP_HREF } from '../data/branches';
 
 /** Colours the pages use as their accents, set to the site's own exactly. */
 const EXACT: Record<string, string> = {
@@ -95,6 +96,16 @@ interface Inject {
   body: string;
 }
 
+/**
+ * The one contact bar on the offer pages: Call now (Sarjapur Road) and WhatsApp (HSR Layout), the site's defaults
+ * (data/branches.ts). A pill at the bottom right on desktop; on phones a bar across the foot with exactly these two
+ * buttons, and the page keeps room for it so it covers nothing.
+ */
+const offerContact = () => {
+  const message = encodeURIComponent('Hi Xing! I’d like to book an offer on this page. Preferred salon: ');
+  return `<nav class="xing-offer-contact" aria-label="Contact Xing"><a href="${DEFAULT_CALL_HREF}">Call now</a><a href="${DEFAULT_WHATSAPP_HREF}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><style>.xing-offer-contact{position:fixed;z-index:999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(39,21,28,.12);border-radius:999px;background:#fff9f8;box-shadow:0 12px 30px rgba(39,21,28,.18);font:600 14px Poppins,Arial,sans-serif}.xing-offer-contact a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;background:#a8325e;color:#fff9f8;text-decoration:none}.xing-offer-contact a:last-child{background:#1f8a4c}@media(max-width:640px){body{padding-bottom:76px}.xing-offer-contact{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.xing-offer-contact a{flex:1;min-height:48px;font-size:15px}}</style>`;
+};
+
 const must = (html: string, pattern: RegExp, what: string) => {
   if (!pattern.test(html)) throw new Error(`offer page: no ${what} to replace`);
 };
@@ -119,12 +130,12 @@ export function blendOfferPage(html: string, inject: Inject) {
       .replace(header, '')
       .replace(/<body([^>]*)>/, '<body$1>\n<div data-site-header></div>')
       .replace(wordmark, `$1${FOOTER_LOGO}$2`)
-      // These supplied pages live at clean URLs such as /sarjapaurahaircoloroffers/. Their original `images/...`
-      // references would therefore resolve to /sarjapaurahaircoloroffers/images/... instead of the shared public
+      // These supplied pages live at clean URLs such as /hair-colour-offers. Their original `images/...`
+      // references would therefore resolve to /hair-colour-offers/images/... instead of the shared public
       // image directory. Make every image reference root-relative in the generated page, including gallery scripts.
       .replace(/(["'(])images\//g, '$1/images/')
       .replace('</head>', `${inject.head}\n</head>`)
-      .replace(/<\/body>(?![\s\S]*<\/body>)/, `${inject.body}\n</body>`)
+      .replace(/<\/body>(?![\s\S]*<\/body>)/, `${offerContact()}${inject.body}\n</body>`)
   );
 }
 

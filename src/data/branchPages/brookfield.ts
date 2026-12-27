@@ -23,7 +23,7 @@ export const brookfield: BranchPageContent = {
     ],
   },
   hero: {
-    h1: 'Premium Unisex Salon in Brookfield, Bangalore',
+    h1: 'Premium Hair, Skin & Nail Salon in Brookfield, Bangalore',
     sub: 'Hair, skin, nails and bridal hair care on 60 Feet Road, AECS Layout, near DMart Ready. A short drive from Whitefield, Kundalahalli and Marathahalli.',
     photo: 5,
     photoAlt: 'Styling floor with a green plant wall at Xing, a premium unisex salon in Brookfield, Bangalore',
@@ -38,10 +38,9 @@ export const brookfield: BranchPageContent = {
     items: [
       { slug: 'global-hair-color', label: 'Hair Colour & Balayage', text: 'Global colour, highlights and hand-painted balayage, matched to your skin tone.' },
       { slug: 'keratin-treatment', label: 'Keratin & Nanoplastia', text: 'Smooth, frizz-free hair, with the right treatment chosen for your hair type.' },
-      { slug: 'hair-spa', label: 'Hair Spa', text: 'Nourishing, anti-dandruff, anti-hairfall and Olaplex spas for soft, healthy hair.' },
+      { slug: 'moroccan-hair-spa', label: 'Hair Spa Rituals', text: 'Nourishing, anti-dandruff, anti-hairfall and bond-repair spas for soft, healthy hair.' },
       { slug: 'womens-haircut-styling', label: 'Haircuts & Styling', text: 'Layers, face-framing cuts, blow-dries, ironing and curls.' },
       { slug: 'hydra-facial', label: 'Hydra Facial & Skin Care', text: 'Deep cleansing and hydration for fresh, glowing skin.' },
-      { slug: 'nail-extensions', label: 'Nail Extensions & Nail Art', text: 'Acrylic, poly gel and builder gel extensions, with chrome, cat-eye and French art.' },
       { slug: 'mens-haircut-beard-grooming', label: 'Men’s Grooming', text: 'Fades, textured cuts, beard trims and styling, and men’s hair colour.' },
       { slug: 'womens-haircut-styling', hash: '#bridal', label: 'Bridal Hair', text: 'Wedding-day hair styling, plus the hair spas and treatments that lead up to it.' },
     ],
@@ -81,7 +80,7 @@ export const brookfield: BranchPageContent = {
   faqs: [
     {
       q: 'Where exactly is Xing salon in Brookfield?',
-      a: `We’re at ${salon.address}, near DMart Ready. Xing Premium Tattoo Studio is in the same building.`,
+      a: `We’re at ${salon.address}, on 60 Feet Road in AECS Layout near DMart Ready.`,
     },
     {
       q: 'What are the timings of the Brookfield salon?',
@@ -106,7 +105,7 @@ export const brookfield: BranchPageContent = {
     },
     {
       q: 'Do you offer keratin and nanoplastia near Whitefield?',
-      a: 'Yes. Our Brookfield salon in AECS Layout does keratin, nanoplastia, cysteine, smoothening and straightening. Your stylist checks your hair first and recommends the treatment that suits it.',
+      a: 'Yes. Our Brookfield salon in AECS Layout does keratin, nanoplastia, smoothening and straightening. Your stylist checks your hair first and recommends the treatment that suits it.',
     },
     {
       q: 'Do you have nail extensions and nail art?',
@@ -115,10 +114,6 @@ export const brookfield: BranchPageContent = {
     {
       q: 'Is it a unisex salon? Do you have men’s grooming and kids’ haircuts?',
       a: 'Yes, Xing is a unisex salon. Men can book haircuts, beard trims, shaves, beard styling and hair colour, and we cut kids’ hair for children up to 10.',
-    },
-    {
-      q: 'Do you offer bridal hair?',
-      a: 'Yes. We style bridal hair, from sleek blow-dries and ironed looks to soft curls, and help you prepare with hair spas, treatments and colour in the weeks before. Our bridal service is hair styling only.',
     },
   ],
   cta: 'Ready for your next look at Xing Brookfield?',

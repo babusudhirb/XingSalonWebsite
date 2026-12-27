@@ -1,10 +1,10 @@
 // The Offers, Gifts and Salons menus, for the desktop header and the mobile drawer.
 import { locations, salonsPath } from './branches';
-import { celebrationOffersPath } from './celebrationOffers';
 import type { Img } from './content';
+import { celebrationOffersPath } from './celebrationOffers';
+import { officeReady, officeReadyPath } from './officeReady';
 import { membershipPath } from './membershipLinks';
-import type { BranchId } from './offers';
-import { salonOfferPages, type OfferPageId } from './staticOfferPages';
+import { offerPagePaths, type OfferPageId } from './staticOfferPages';
 
 
 export interface NavMenuItem {
@@ -29,33 +29,25 @@ export interface NavMenu {
   feature?: { image: Img; title: string; button: string; href: string };
 }
 
-/** Under Offers whether or not a campaign is running. */
 const GIFT_ITEMS: NavMenuItem[] = [
-  { label: 'Birthday & Anniversary Offers', href: celebrationOffersPath, divider: true },
+  { label: 'Office Ready Packages', href: officeReadyPath, divider: true },
+  { label: 'Birthday & Anniversary Offers', href: celebrationOffersPath },
   { label: 'Membership Offers', href: `${membershipPath}#membership` },
   { label: 'Gift Cards', href: `${membershipPath}#gift-cards` },
 ];
 
 const OFFER_LINKS: { id: OfferPageId; label: string }[] = [
-  { id: 'hair-colour', label: 'Hair colour' },
-  { id: 'hair-treatment', label: 'Hair treatment' },
-  { id: 'skin-care', label: 'Skin care' },
+  { id: 'hair-colour', label: 'Hair Colour Offers' },
+  { id: 'hair-treatment', label: 'Hair Treatment Offers' },
+  { id: 'skin-care', label: 'Skin Care Offers' },
 ];
 
-/** One item per treatment: people choose what they want first, then their salon. */
+/** One flat link per treatment, straight to its offer page; the salon is chosen there, on WhatsApp, Call or Book. */
 export const offersMenu = (): NavMenu => ({
   title: 'Offers',
-  items: [
-    ...OFFER_LINKS.map((offer) => ({
-      label: offer.label,
-      href: salonOfferPages['hsr-layout'][offer.id],
-      links: locations.map((salon) => {
-        if (salon.id === 'brookfield') return { label: 'Xing Brookfield', href: 'https://xingsalon.com/' };
-        return { label: `Xing ${salon.name}`, href: salonOfferPages[salon.id as BranchId][offer.id] };
-      }),
-    })),
-    ...GIFT_ITEMS,
-  ],
+  // Phones: the Office Ready packages as the big card at the top of the Offers panel.
+  feature: { image: officeReady.hero.images[0], title: 'XING Office Ready: grooming packages for your workday', button: 'Explore packages', href: officeReadyPath },
+  items: [...OFFER_LINKS.map((offer) => ({ label: offer.label, href: offerPagePaths[offer.id] })), ...GIFT_ITEMS],
 });
 
 export const salonsMenu: NavMenu = {

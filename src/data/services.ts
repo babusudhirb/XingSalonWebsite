@@ -39,7 +39,7 @@ export interface ServiceList {
   compact?: boolean;
 }
 
-export type GroupId = 'hair' | 'skin-body' | 'nails' | 'tattoo';
+export type GroupId = 'hair' | 'skin-body' | 'nails';
 
 /** How a service appears in menus, listings and search results. Filled in from `catalogue` below. */
 interface ServiceCatalogue {
@@ -72,33 +72,6 @@ export interface Service extends ServiceCatalogue {
   notes: string[];
   offers: OfferId[];
 }
-
-/** The five hand-and-foot rituals, named for the manicure or the pedicure page ("D-Lux Manicure"). */
-const rituals = (kind: 'Manicure' | 'Pedicure'): ServiceItem[] => {
-  const part = kind === 'Manicure' ? 'hands' : 'feet';
-  return [
-    {
-      name: `D-Lux ${kind}`, icon: 'sparkles', tags: ['Classic care', 'Quick refresh'],
-      text: `Our classic ritual: nail shaping, cuticle care, exfoliation, massage and polish for neat, refreshed ${part}.`,
-    },
-    {
-      name: `Crystal ${kind}`, icon: 'droplets', tags: ['Extra pampering', 'Softness'],
-      text: 'A step up, with extra exfoliation and nourishment for visibly softer, smoother skin.',
-    },
-    {
-      name: `Alga ${kind}`, icon: 'waves', tags: ['Rejuvenating', 'Deep nourishment'],
-      text: 'A rejuvenating ritual with deeper nourishment and a longer, relaxing massage.',
-    },
-    {
-      name: `Tango ${kind}`, icon: 'crown', tags: ['Indulgent', 'Premium'],
-      text: `An indulgent, premium ritual for complete relaxation and beautifully cared-for ${part}.`,
-    },
-    {
-      name: `Detox ${kind}`, icon: 'wind', tags: ['Deep-cleansing', 'Refreshing'],
-      text: `A deep-cleansing, refreshing ritual for tired, dull-looking ${part}.`,
-    },
-  ];
-};
 
 type ServiceEntry = Omit<Service, keyof ServiceCatalogue>;
 
@@ -240,82 +213,42 @@ const list: ServiceEntry[] = [
     offers: ['kidsFree'],
   },
   {
-    slug: 'hair-spa',
-    label: 'Hair Spa',
-    group: 'hair',
-    bookAs: 'Hair Spa',
-    lists: [
-      {
-        title: 'Nourish & Shine',
-        items: [
-          {
-            name: 'Nourishing Hair Spa',
-            icon: 'droplets',
-            tags: ['Dry hair', 'Softness', 'Shine'],
-            text: 'A deep-conditioning ritual that replenishes moisture and leaves dull, dry hair soft and glossy.',
-          },
-          {
-            name: 'Moroccan Hair Spa',
-            icon: 'sparkles',
-            tags: ['Frizz control', 'Glossy finish'],
-            text: 'An indulgent spa that helps tame frizz and adds silky shine and smoothness.',
-          },
-          {
-            name: 'Tribond Hair Spa',
-            icon: 'shield',
-            tags: ['Strength', 'Weak hair'],
-            text: 'A strengthening spa for weak, brittle or over-styled hair that needs extra care.',
-          },
-        ],
-      },
-      {
-        title: 'Scalp Care',
-        items: [
-          {
-            name: 'Anti-Dandruff Hair Spa',
-            icon: 'wind',
-            tags: ['Flaky scalp', 'Fresh feel'],
-            text: 'A clarifying scalp treatment that helps reduce flakes and itchiness and leaves your scalp feeling clean and balanced.',
-          },
-          {
-            name: 'Anti-Hairfall Hair Spa',
-            icon: 'heart',
-            tags: ['Root care', 'Breakage'],
-            text: 'A scalp-focused spa that nourishes the roots and helps reduce breakage-related hair fall.',
-          },
-        ],
-      },
-      {
-        title: 'Bond Repair',
-        items: [
-          {
-            name: 'Olaplex Hair Spa',
-            icon: 'layers',
-            tags: ['Damage repair', 'Colour-treated'],
-            text: 'Olaplex bond-building care that helps repair and strengthen hair damaged by colouring, bleaching or heat.',
-          },
-          {
-            name: 'Olaplex Add-on',
-            icon: 'zap',
-            tags: ['Boost any spa'],
-            text: 'Add Olaplex to any hair spa for extra repair and protection.',
-          },
-        ],
-      },
-      {
-        title: 'Add-ons',
-        items: [
-          {
-            name: 'Head Massage',
-            icon: 'smile',
-            tags: ['Relax', 'Unwind'],
-            text: 'A calming scalp massage that relieves stress and leaves you refreshed.',
-          },
-        ],
-      },
-    ],
-    notes: [],
-    offers: ['spa3plus1', 'tuesday', 'birthday'],
+    slug: 'blow-drying-styling', label: 'Blow Drying & Styling', group: 'hair', bookAs: 'Haircut & Styling',
+    lists: [{
+      title: 'Blow Drying & Styling', allLengths: true,
+      items: [
+        { name: 'Wash & Blast Dry', icon: 'wind', tags: ['Natural', 'Quick'], text: 'A fresh wash and quick dry with natural movement.' },
+        { name: 'Wash & Blow Dry', icon: 'sun', tags: ['Smooth', 'Volume'], text: 'A smooth, bouncy round-brush finish with salon volume.' },
+        { name: 'Moroccan / Defabulous Blow Dry', icon: 'droplets', tags: ['Shine', 'Frizz control'], text: 'A nourishing blow dry for soft, glossy, more manageable hair.' },
+        { name: 'Ironing, Curls & Waves', icon: 'waves', tags: ['Sleek', 'Event-ready'], text: 'Sleek straightening, soft waves or defined curls for any occasion.' },
+      ],
+    }],
+    notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'olaplex-bond-repair', label: 'Olaplex Bond Repair', group: 'hair', bookAs: 'Hair Treatment',
+    lists: [{ title: 'Olaplex Bond Repair', allLengths: true, items: [{ name: 'Olaplex Bond Repair Treatment', icon: 'layers', tags: ['Colour-treated', 'Heat damage'], text: 'Bond-building care for hair stressed by colouring, bleaching or heat styling.' }] }],
+    notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'anti-dandruff-hair-spa', label: 'Anti-Dandruff Hair Spa', group: 'hair', bookAs: 'Hair Spa',
+    lists: [{ title: 'Anti-Dandruff Hair Spa', allLengths: true, items: [{ name: 'Anti-Dandruff Hair Spa', icon: 'wind', tags: ['Flaky scalp', 'Fresh feel'], text: 'A clarifying scalp-focused spa for flakes, itchiness and a refreshed scalp feel.' }] }],
+    notes: [], offers: ['spa3plus1', 'tuesday', 'birthday'],
+  },
+  {
+    slug: 'anti-hairfall-hair-spa', label: 'Anti-Hairfall Hair Spa', group: 'hair', bookAs: 'Hair Spa',
+    lists: [{ title: 'Anti-Hairfall Hair Spa', allLengths: true, items: [{ name: 'Anti-Hairfall Hair Spa', icon: 'heart', tags: ['Root care', 'Breakage'], text: 'A nourishing scalp spa for hair that feels weak or is prone to breakage.' }] }],
+    notes: [], offers: ['spa3plus1', 'tuesday', 'birthday'],
+  },
+  {
+    slug: 'moroccan-hair-spa', label: 'Moroccan Hair Spa', group: 'hair', bookAs: 'Hair Spa',
+    lists: [{ title: 'Moroccan Hair Spa', allLengths: true, items: [{ name: 'Moroccan Hair Spa', icon: 'sparkles', tags: ['Frizz control', 'Glossy finish'], text: 'An indulgent spa to soften dry lengths, tame frizz and add silky shine.' }] }],
+    notes: [], offers: ['spa3plus1', 'tuesday', 'birthday'],
+  },
+  {
+    slug: 'tribond-hair-spa', label: 'Tribond Hair Spa', group: 'hair', bookAs: 'Hair Spa',
+    lists: [{ title: 'Tribond Hair Spa', allLengths: true, items: [{ name: 'Tribond Hair Spa', icon: 'shield', tags: ['Strength', 'Weak hair'], text: 'A strengthening spa for weak, brittle or over-styled hair that needs extra care.' }] }],
+    notes: [], offers: ['spa3plus1', 'tuesday', 'birthday'],
   },
   // ---------- Hair colour: one page per technique (these were one "Hair Colour, Highlights & Balayage" page).
   {
@@ -338,18 +271,6 @@ const list: ServiceEntry[] = [
             icon: 'shield',
             tags: ['Gentler formula', 'Even tone'],
             text: 'Full, even colour with an ammonia-free formula, a popular choice if you prefer a gentler option.',
-          },
-          {
-            name: 'Root Touch-up',
-            icon: 'brush',
-            tags: ['Regrowth', 'Greys', 'Quick refresh'],
-            text: 'Colours new growth at the roots to blend with your existing shade and cover greys.',
-          },
-          {
-            name: 'Ammonia-Free Root Touch-up',
-            icon: 'heart',
-            tags: ['Gentle', 'Regrowth'],
-            text: 'Root regrowth coverage with an ammonia-free formula.',
           },
         ],
       },
@@ -426,7 +347,7 @@ const list: ServiceEntry[] = [
     notes: [],
     offers: ['colourOffer', 'tuesday', 'birthday', 'membership'],
   },
-  // ---------- Smoothing & straightening: one page each (these were one "Keratin, Smoothening & Straightening" page).
+  // ---------- Smoothing & straightening: one combined service page.
   {
     slug: 'keratin-treatment',
     label: 'Keratin Treatment',
@@ -450,18 +371,18 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'hair-smoothening',
-    label: 'Hair Smoothening',
+    label: 'Hair Straightening & Smoothening',
     group: 'hair',
     bookAs: 'Hair Treatment',
     lists: [
       {
-        title: 'Smoothening',
+        title: 'Straightening & Smoothening',
         items: [
           {
-            name: 'Hair Smoothening',
+            name: 'Hair Straightening & Smoothening',
             icon: 'waves',
             tags: ['Soft straight', 'Frizz-free', 'Easy styling'],
-            text: 'Relaxes curls and waves into smoother, straighter hair with a soft, natural fall. Great for wavy or frizzy hair that takes too long to style.',
+            text: 'Choose a soft, natural smoothening finish or a sleeker straightening result after a consultation tailored to your texture and hair history.',
           },
         ],
       },
@@ -469,28 +390,7 @@ const list: ServiceEntry[] = [
     notes: [],
     offers: ['acaiOil', 'tuesday', 'birthday', 'membership'],
   },
-  {
-    slug: 'hair-straightening',
-    label: 'Hair Straightening',
-    group: 'hair',
-    bookAs: 'Hair Treatment',
-    lists: [
-      {
-        title: 'Straightening',
-        items: [
-          {
-            name: 'Hair Straightening',
-            icon: 'zap',
-            tags: ['Sleek', 'Poker-straight', 'Long-lasting'],
-            text: 'Transforms curly or wavy hair into sleek, straight hair. The straightened section stays straight and new growth comes in with your natural texture.',
-          },
-        ],
-      },
-    ],
-    notes: [],
-    offers: ['acaiOil', 'tuesday', 'birthday', 'membership'],
-  },
-  // ---------- Hair treatments: Nanoplastia and Cysteine have a page each.
+  // ---------- Hair treatments.
   {
     slug: 'nanoplastia',
     label: 'Nanoplastia Treatment',
@@ -505,27 +405,6 @@ const list: ServiceEntry[] = [
             icon: 'waves',
             tags: ['Smooth', 'Straighter', 'Silky'],
             text: 'An advanced smoothing and straightening treatment for frizzy, wavy or curly hair. Gives a silky, straighter, natural-looking finish that’s easy to style.',
-          },
-        ],
-      },
-    ],
-    notes: [],
-    offers: ['acaiOil', 'tuesday', 'birthday', 'membership'],
-  },
-  {
-    slug: 'cysteine',
-    label: 'Cysteine Treatment',
-    group: 'hair',
-    bookAs: 'Hair Treatment',
-    lists: [
-      {
-        title: 'Cysteine',
-        items: [
-          {
-            name: 'Cysteine Treatment',
-            icon: 'wind',
-            tags: ['Smoothing', 'Frizz control', 'Natural look'],
-            text: 'A smoothing treatment that reduces frizz and improves manageability while keeping your hair soft and natural-looking. Popular with people who want smoothness without a stiff, straight finish.',
           },
         ],
       },
@@ -556,7 +435,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'facial-cleanup',
-    label: 'Facials & Clean-ups',
+    label: 'Clean-up',
     group: 'skin-body',
     bookAs: 'Skin & Facial',
     // OWNER: confirm with the owner what each tier includes; the descriptions present them as increasing levels of care.
@@ -582,13 +461,13 @@ const list: ServiceEntry[] = [
         title: 'Facials',
         items: [
           {
-            name: 'Express Facial',
+            name: 'Anti-Aging Facial',
             icon: 'clock',
             tags: ['Fast glow', 'Busy days'],
             text: 'A time-saving facial that cleanses, nourishes and brightens. Perfect when you want a glow without a long session.',
           },
           {
-            name: 'Premium Facial',
+            name: 'Skin Brightening / Vit E Facial',
             icon: 'heart',
             tags: ['Nourish', 'Relax', 'Radiance'],
             text: 'A complete facial with deeper nourishment and a relaxing massage for soft, radiant-looking skin.',
@@ -616,7 +495,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'body-polish',
-    label: 'Body Polish',
+    label: 'Full Body Polish',
     group: 'skin-body',
     tag: 'Women only',
     bookAs: 'Body Polish',
@@ -710,7 +589,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'threading-detan',
-    label: 'Threading & De‑tan',
+    label: 'Threading',
     group: 'skin-body',
     bookAs: 'Threading & De-tan',
     lists: [
@@ -759,41 +638,66 @@ const list: ServiceEntry[] = [
     notes: [],
     offers: ['threadingCombos', 'tuesday', 'birthday', 'membership'],
   },
+  {
+    slug: 'de-tan', label: 'De-tan', group: 'skin-body', bookAs: 'Threading & De-tan',
+    lists: [{ title: 'De-tan', items: [{ name: 'Face & Neck De-tan', icon: 'sparkles', tags: ['Even tone', 'Fresh look'], text: 'A targeted refresh for the appearance of tan on the face and neck.' }, { name: 'Arms & Legs De-tan', icon: 'sun', tags: ['Sun-exposed skin'], text: 'Care for the look of tan on arms and legs after regular sun exposure.' }] }],
+    notes: [], offers: ['threadingCombos', 'tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'ultra-premium-facial', label: 'Ultra Premium Facial', group: 'skin-body', bookAs: 'Skin & Facial',
+    lists: [{ title: 'Ultra Premium Facial', items: [{ name: 'Ultra Premium Facial', icon: 'crown', tags: ['Intensive care', 'Radiance'], text: 'An indulgent facial ritual for deep care, relaxation and a refreshed-looking complexion.' }] }],
+    notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'premium-facial', label: 'Skin Brightening / Vit E Facial', group: 'skin-body', bookAs: 'Skin & Facial',
+    lists: [{ title: 'Skin Brightening / Vit E Facial', items: [{ name: 'Skin Brightening / Vit E Facial', icon: 'heart', tags: ['Nourish', 'Radiance'], text: 'A complete facial with deeper nourishment and a relaxing massage.' }] }],
+    notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'express-facial', label: 'Anti-Aging Facial', group: 'skin-body', bookAs: 'Skin & Facial',
+    lists: [{ title: 'Anti-Aging Facial', items: [{ name: 'Anti-Aging Facial', icon: 'clock', tags: ['Targeted care', 'Radiance'], text: 'A targeted facial to nourish, smooth and refresh mature-looking skin.' }] }],
+    notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'arms-legs-body-polish', label: 'Arms & Legs Body Polish', group: 'skin-body', bookAs: 'Body Polish',
+    lists: [{ title: 'Arms & Legs Body Polish', items: [{ name: 'Arms & Legs Body Polish', icon: 'sparkles', tags: ['Smooth skin', 'Even glow'], text: 'Focused exfoliation and polish for soft, smooth arms and legs.' }] }],
+    notes: ['Body polish is available for female clients only.'], offers: ['polishMassage', 'tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'alga-mani-pedi', label: 'Alga Mani & Pedi', group: 'skin-body', bookAs: 'Manicure & Pedicure',
+    lists: [{ title: 'Alga Mani & Pedi', items: [{ name: 'Alga Manicure & Pedicure', icon: 'waves', tags: ['Deep nourishment', 'Hands & feet'], text: 'A rejuvenating hand-and-foot ritual with deeper nourishment and a longer massage.' }] }],
+    notes: [], offers: ['manipediCombos', 'tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'crystal-mani-pedi', label: 'Crystal Mani & Pedi', group: 'skin-body', bookAs: 'Manicure & Pedicure',
+    lists: [{ title: 'Crystal Mani & Pedi', items: [{ name: 'Crystal Manicure & Pedicure', icon: 'droplets', tags: ['Extra softness', 'Hands & feet'], text: 'An elevated manicure and pedicure with extra exfoliation and nourishment.' }] }],
+    notes: [], offers: ['manipediCombos', 'tuesday', 'birthday', 'membership'],
+  },
   // ---------- Nail care (manicure, pedicure and the quick services were one "Manicure & Pedicure" page).
   // OWNER: confirm with the owner what each ritual includes; the descriptions present them as increasing levels of care.
   {
     slug: 'manicure',
-    label: 'Manicure',
-    group: 'nails',
+    label: 'Deluxe Mani & Pedi',
+    group: 'skin-body',
     bookAs: 'Manicure & Pedicure',
-    lists: [{ title: 'Manicure Rituals', items: rituals('Manicure') }],
+    lists: [{ title: 'Deluxe Mani & Pedi', items: [{ name: 'Deluxe Manicure & Pedicure', icon: 'sparkles', tags: ['Classic care', 'Hands & feet'], text: 'A complete manicure and pedicure ritual with shaping, cuticle care, exfoliation, massage and polish.' }] }],
     notes: [],
     offers: ['manipediCombos', 'tuesday', 'birthday', 'membership'],
   },
   {
     slug: 'pedicure',
-    label: 'Pedicure',
-    group: 'nails',
+    label: 'Heel Peel Treatment',
+    group: 'skin-body',
     bookAs: 'Manicure & Pedicure',
     lists: [
-      { title: 'Pedicure Rituals', items: rituals('Pedicure') },
-      {
-        title: 'Foot Treatments',
-        items: [
-          {
-            name: 'Heel Peel Treatment', icon: 'layers', tags: ['Rough heels', 'Smoother feet'],
-            text: 'A targeted treatment that helps soften and smooth rough, dry or cracked-looking heels.',
-          },
-          { name: 'Foot Massage', icon: 'smile', tags: ['Relax', 'Unwind'], text: 'A soothing foot massage that relieves tired feet after a long day.' },
-        ],
-      },
+      { title: 'Heel Peel Treatment', items: [{ name: 'Heel Peel Treatment', icon: 'layers', tags: ['Rough heels', 'Smoother feet'], text: 'A targeted treatment that helps soften and smooth rough, dry or cracked-looking heels.' }] },
     ],
     notes: [],
     offers: ['manipediCombos', 'tuesday', 'birthday', 'membership'],
   },
   {
     slug: 'nail-extensions',
-    label: 'Nail Extensions & Overlays',
+    label: 'Acrylic with Gel Polish',
     group: 'nails',
     bookAs: 'Nails',
     lists: [
@@ -857,7 +761,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'nail-art',
-    label: 'Nail Art',
+    label: 'Chrome Nail Art',
     group: 'nails',
     bookAs: 'Nails',
     lists: [
@@ -908,7 +812,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'nail-cutting-filing',
-    label: 'Nail Cutting & Filing',
+    label: 'Cut & File',
     group: 'nails',
     bookAs: 'Nails',
     lists: [
@@ -923,7 +827,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'nail-polish',
-    label: 'Nail Polish (Regular)',
+    label: 'Normal Polish',
     group: 'nails',
     bookAs: 'Nails',
     lists: [
@@ -938,7 +842,7 @@ const list: ServiceEntry[] = [
   },
   {
     slug: 'quick-nail-care',
-    label: 'Quick Nail Care (Cut, File & Polish)',
+    label: 'Cut, File & Polish',
     group: 'nails',
     // No duration is on record for this combo, so the badge says "Combo" rather than a time.
     badge: 'Combo',
@@ -954,45 +858,44 @@ const list: ServiceEntry[] = [
     offers: ['tuesday', 'birthday', 'membership'],
   },
   {
-    slug: 'tattoo',
-    label: 'Tattoo Studio',
-    group: 'tattoo',
-    bookAs: 'Tattoo',
-    lists: [
-      {
-        title: 'Tattoo Styles',
-        compact: true,
-        items: [
-          {
-            name: 'Black & Grey Tattoos', icon: 'brush', tags: ['Timeless', 'Shading', 'Detail'],
-            text: 'Classic black and grey work, from fine linework to rich shading and portraits.',
-          },
-          { name: 'Colour Tattoos', icon: 'palette', tags: ['Vibrant', 'Bold'], text: 'Bright, saturated colour tattoos that make a statement.' },
-          {
-            name: '3D & Photo-Realistic Tattoos', icon: 'layers', tags: ['Realism', 'Depth'],
-            text: 'Lifelike 3D-style and photo-realistic tattoos with depth and detail.',
-          },
-          {
-            name: 'Custom Designs', icon: 'sparkles', tags: ['Your story', 'One-of-a-kind'],
-            text: 'Original artwork designed around your idea, placement and size.',
-          },
-          // The cards below come from xingtattoo.in (checked 7 Oct 2026), reworded; owner to approve.
-          { name: 'Portrait Tattoos', icon: 'smile', tags: ['Likeness', 'Detail'], text: 'A face that matters to you, rendered with care and fine detail.' },
-          {
-            name: 'Minimalist & Fine-Line', icon: 'wind', tags: ['Subtle', 'Delicate'],
-            text: 'Small, clean, understated pieces with precise lines. A popular first tattoo.',
-          },
-          { name: 'Geometric & Mandala', icon: 'star', tags: ['Symmetry', 'Pattern'], text: 'Balanced shapes and patterns built with crisp, exact linework.' },
-          { name: 'Indian Traditional', icon: 'crown', tags: ['Heritage', 'Meaning'], text: 'Designs rooted in faith, culture and heritage, drawn for you.' },
-          {
-            name: 'Cover-ups & Rework', icon: 'shield', tags: ['Refresh', 'Rework'],
-            text: 'Give an old or faded tattoo new life with a rework or a new design over it.',
-          },
-        ],
-      },
-    ],
-    notes: [],
-    offers: [],
+    slug: 'temporary-nail-extensions', label: 'Temporary Nail Extensions', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Temporary Nail Extensions', items: [{ name: 'Temporary Nail Extensions', icon: 'calendar', tags: ['Event-ready', 'Short term'], text: 'A short-term extension option for a party, wedding or first extension experience.' }] }], notes: [], offers: ['tempExtensions', 'tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'hard-gel-extensions', label: 'Hard Gel Extensions', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Hard Gel Extensions', items: [{ name: 'Hard Gel Extensions', icon: 'shield', tags: ['Strong', 'Durable'], text: 'Structured hard-gel extensions for strength, length and a refined finish.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'extension-removal', label: 'Extension Removal', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Extension Removal', items: [{ name: 'Extension Removal', icon: 'heart', tags: ['Gentle', 'Nail care'], text: 'Professional removal of extensions or overlays to help protect natural nails.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'uv-builder-overlay', label: 'UV Builder Overlay', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'UV Builder Overlay', items: [{ name: 'UV Builder Overlay', icon: 'sparkles', tags: ['Strength', 'Natural nails'], text: 'A protective builder-gel layer over natural nails for strength and shine.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'hard-gel-overlay', label: 'Hard Gel Overlay', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Hard Gel Overlay', items: [{ name: 'Hard Gel Overlay', icon: 'shield', tags: ['Strong', 'Natural nails'], text: 'A structured hard-gel overlay for durable support without extra length.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'nail-refilling', label: 'Nail Refilling', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Nail Refilling', items: [{ name: 'Nail Refilling', icon: 'layers', tags: ['Fresh set', 'Regrowth'], text: 'A refill to refresh grown-out extensions or overlays and keep the set looking neat.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'poly-gel-overlay', label: 'Poly Gel Overlay', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Poly Gel Overlay', items: [{ name: 'Poly Gel Overlay', icon: 'wind', tags: ['Lightweight', 'Strength'], text: 'A lightweight reinforcement layer for natural nails that need extra support.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'cat-eye-nail-art', label: 'Cat Eye Nail Art', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Cat Eye Nail Art', items: [{ name: 'Cat Eye Nail Art', icon: 'star', tags: ['Magnetic shimmer', 'Depth'], text: 'A magnetic shimmer effect that moves with the light for a glowing finish.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'marble-nail-art', label: 'Marble Nail Art', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'Marble Nail Art', items: [{ name: 'Marble Nail Art', icon: 'waves', tags: ['Luxe', 'Stone effect'], text: 'Elegant marble swirls for a sophisticated, stone-inspired nail design.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'french-nail-art', label: 'French Nail Art', group: 'nails', bookAs: 'Nails',
+    lists: [{ title: 'French Nail Art', items: [{ name: 'French Nail Art', icon: 'crown', tags: ['Timeless', 'Elegant'], text: 'Clean French tips in classic white or colours selected for your look.' }] }], notes: [], offers: ['tuesday', 'birthday', 'membership'],
   },
 ];
 
@@ -1054,6 +957,12 @@ const catalogue: Record<string, ServiceCatalogue> = {
     keywords: ['fashion hair colour Bangalore', 'crazy hair colour Bangalore'],
     isNew: true,
   },
+  'blow-drying-styling': {
+    menuLabel: 'Blow Drying & Styling', blurb: 'Smooth blow dries, sleek ironing, soft curls and event-ready styling.',
+    metaTitle: 'Blow Dry & Hair Styling in Bangalore – Xing Salon',
+    metaDesc: `Professional blow dries, curls, ironing and event hair styling at ${LOCALITIES}. Walk-ins welcome.`,
+    keywords: ['blow dry Bangalore', 'hair styling Bangalore'], isNew: true,
+  },
   // Smoothing & straightening
   'keratin-treatment': {
     menuLabel: 'Keratin Treatment',
@@ -1063,25 +972,49 @@ const catalogue: Record<string, ServiceCatalogue> = {
     keywords: ['keratin treatment HSR Layout', 'keratin treatment Bangalore'],
   },
   'hair-smoothening': {
-    menuLabel: 'Hair Smoothening',
-    blurb: 'Softer, sleeker hair with natural movement.',
-    metaTitle: 'Hair Smoothening in Bangalore – Xing Salon',
-    metaDesc: 'Sleek, soft, manageable hair with professional smoothening at Xing salons in Sarjapur Road, HSR Layout & Brookfield. Free consultation.',
-    keywords: ['hair smoothening Bangalore'],
+    menuLabel: 'Straightening / Smoothening',
+    blurb: 'Smoothening and straightening options tailored to your hair.',
+    metaTitle: 'Straightening / Smoothening in Bangalore – Xing Salon',
+    metaDesc: 'Hair straightening and smoothening for sleek, frizz-free hair at Xing salons in Sarjapur Road, HSR Layout & Brookfield. Free consultation.',
+    keywords: ['hair smoothening Bangalore', 'hair straightening Bangalore'],
     isNew: true,
   },
+  // Legacy metadata only: this retired URL redirects to the combined treatment page.
   'hair-straightening': {
     menuLabel: 'Hair Straightening',
-    blurb: 'Pin-straight, long-lasting results with care.',
-    metaTitle: 'Hair Straightening in Bangalore – Xing Salon',
-    metaDesc: `Long-lasting permanent hair straightening with expert care at ${LOCALITIES}. Price confirmed before we start.`,
-    keywords: ['hair straightening Bangalore'],
-    isNew: true,
+    blurb: 'Redirects to our combined straightening and smoothening page.',
+    metaTitle: 'Hair Straightening & Smoothening in Bangalore – Xing Salon',
+    metaDesc: `Hair straightening and smoothening options at ${LOCALITIES}. Consultation and price confirmation first.`,
   },
-  // Hair treatments
-  'hair-spa': {
-    menuLabel: 'Hair Spa',
-    blurb: 'Nourishing, anti-dandruff, anti-hairfall and Olaplex repair spas.',
+  'olaplex-bond-repair': {
+    menuLabel: 'Olaplex Bond Repair', blurb: 'Bond repair for colour-treated, bleached or heat-stressed hair.',
+    metaTitle: 'Olaplex Bond Repair in Bangalore – Xing Salon',
+    metaDesc: `Olaplex bond repair for colour-treated and damaged hair at ${LOCALITIES}. Free hair consultation.`,
+    keywords: ['Olaplex bond repair Bangalore', 'Olaplex treatment Bangalore'], isNew: true,
+  },
+  'anti-dandruff-hair-spa': {
+    menuLabel: 'Anti-Dandruff Hair Spa', blurb: 'A clarifying scalp spa for flakes, itchiness and a fresher feel.',
+    metaTitle: 'Anti-Dandruff Hair Spa in Bangalore – Xing Salon',
+    metaDesc: `Anti-dandruff hair spa for a fresh, cared-for scalp at ${LOCALITIES}. Consultation before every visit.`,
+    keywords: ['anti dandruff hair spa Bangalore'], isNew: true,
+  },
+  'anti-hairfall-hair-spa': {
+    menuLabel: 'Anti-Hairfall Hair Spa', blurb: 'A root-care spa for weak hair and breakage-related hair fall.',
+    metaTitle: 'Anti-Hairfall Hair Spa in Bangalore – Xing Salon',
+    metaDesc: `Anti-hairfall hair spa for weak, breakage-prone hair at ${LOCALITIES}. Free scalp consultation.`,
+    keywords: ['anti hairfall hair spa Bangalore'], isNew: true,
+  },
+  'moroccan-hair-spa': {
+    menuLabel: 'Moroccan Hair Spa', blurb: 'A nourishing spa for softer, smoother, glossier hair.',
+    metaTitle: 'Moroccan Hair Spa in Bangalore – Xing Salon',
+    metaDesc: `Moroccan hair spa for dry, frizzy hair at ${LOCALITIES}. Consultation and price confirmation first.`,
+    keywords: ['Moroccan hair spa Bangalore'], isNew: true,
+  },
+  'tribond-hair-spa': {
+    menuLabel: 'Tribond Hair Spa', blurb: 'A strengthening spa for weak, brittle or over-styled hair.',
+    metaTitle: 'Tribond Hair Spa in Bangalore – Xing Salon',
+    metaDesc: `Tribond hair spa for weak, brittle and stressed hair at ${LOCALITIES}. Free consultation at Xing.`,
+    keywords: ['Tribond hair spa Bangalore'], isNew: true,
   },
   nanoplastia: {
     menuLabel: 'Nanoplastia',
@@ -1090,51 +1023,49 @@ const catalogue: Record<string, ServiceCatalogue> = {
     metaDesc: `Nanoplastia smoothing for frizzy, wavy or curly hair at ${LOCALITIES}. Hair analysis and free consultation.`,
     keywords: ['nanoplastia Bangalore'],
   },
-  cysteine: {
-    menuLabel: 'Cysteine',
-    blurb: 'Frizz control that keeps hair soft and natural-looking.',
-    metaTitle: 'Cysteine Treatment in Bangalore – Xing Salon',
-    metaDesc: `Cysteine smoothing that tames frizz and keeps hair natural at ${LOCALITIES}. Hair analysis and free consultation.`,
-    keywords: ['cysteine treatment Bangalore'],
-  },
-  // Skin & body: names and order unchanged.
+  // Skin & body
   'hydra-facial': { menuLabel: 'Hydra Facial', blurb: 'A 7-step deep-cleansing, hydrating facial for instant glow.' },
-  'facial-cleanup': { menuLabel: 'Facials & Clean-ups', blurb: 'Clean-ups and facials for fresh, clear, radiant skin.' },
-  'body-polish': { menuLabel: 'Body Polish', blurb: 'Full-body scrub and polish for soft, glowing skin.' },
+  'facial-cleanup': { menuLabel: 'Clean-up', blurb: 'A thorough cleanse for fresh, clear, refreshed-looking skin.' },
+  'body-polish': { menuLabel: 'Full Body Polish', blurb: 'Head-to-toe exfoliation and polish for soft, glowing skin.' },
   waxing: { menuLabel: 'Waxing', blurb: 'Flavoured, roll-on and stripless wax for face, body and bikini.' },
-  'threading-detan': { menuLabel: 'Threading & De-tan', blurb: 'Brow shaping, face threading and de-tan for even skin.' },
+  'threading-detan': { menuLabel: 'Threading', blurb: 'Precise brow shaping and facial threading for clean definition.' },
+  'de-tan': { menuLabel: 'De-tan', blurb: 'Targeted care for a fresher, more even-looking complexion.', metaTitle: 'De-tan in Bangalore – Xing Salon', metaDesc: `Face, neck, arms and legs de-tan at ${LOCALITIES}. Consultation included before we start.` },
+  'ultra-premium-facial': { menuLabel: 'Ultra Premium Facial', blurb: 'Our most indulgent facial for intensive care and radiant skin.', metaTitle: 'Ultra Premium Facial in Bangalore – Xing Salon', metaDesc: `An indulgent facial for deep care and a refreshed glow at ${LOCALITIES}.` },
+  'premium-facial': { menuLabel: 'Skin Brightening / Vit E Facial', blurb: 'Nourishing Vitamin E care for soft, radiant-looking skin.', metaTitle: 'Skin Brightening Vitamin E Facial in Bangalore – Xing Salon', metaDesc: `A nourishing Vitamin E facial for brighter-looking skin at ${LOCALITIES}.` },
+  'express-facial': { menuLabel: 'Anti-Aging Facial', blurb: 'Targeted facial care for refreshed, radiant-looking skin.', metaTitle: 'Anti-Aging Facial in Bangalore – Xing Salon', metaDesc: `A targeted anti-aging facial for refreshed-looking skin at ${LOCALITIES}.` },
+  'arms-legs-body-polish': { menuLabel: 'Arms & Legs Body Polish', blurb: 'Focused exfoliation and polish for smooth, glowing arms and legs.', metaTitle: 'Arms & Legs Body Polish in Bangalore – Xing Salon', metaDesc: `Targeted body polish for soft, smooth arms and legs at ${LOCALITIES}.` },
+  'alga-mani-pedi': { menuLabel: 'Alga Mani & Pedi', blurb: 'Deep nourishment and a longer massage for hands and feet.', metaTitle: 'Alga Mani & Pedi in Bangalore – Xing Salon', metaDesc: `A rejuvenating Alga manicure and pedicure at ${LOCALITIES}.` },
+  'crystal-mani-pedi': { menuLabel: 'Crystal Mani & Pedi', blurb: 'Extra exfoliation and nourishment for soft hands and feet.', metaTitle: 'Crystal Mani & Pedi in Bangalore – Xing Salon', metaDesc: `A Crystal manicure and pedicure at ${LOCALITIES}.` },
   // Nail care
   manicure: {
-    menuLabel: 'Manicure',
-    blurb: 'Clean, shaped, nourished hands with a flawless finish.',
-    metaTitle: 'Manicure in Bangalore – Xing Salon',
-    metaDesc: `Classic, spa and gel manicures with hygienic, sterilised tools at ${LOCALITIES}. Walk-ins welcome.`,
-    keywords: ['manicure Bangalore', 'manicure pedicure Brookfield'],
+    menuLabel: 'Deluxe Mani & Pedi',
+    blurb: 'A complete classic care ritual for neat, refreshed hands and feet.',
+    metaTitle: 'Deluxe Mani & Pedi in Bangalore – Xing Salon',
+    metaDesc: `A complete deluxe manicure and pedicure at ${LOCALITIES}.`,
   },
   pedicure: {
-    menuLabel: 'Pedicure',
-    blurb: 'Relaxing foot care that softens, cleans and refreshes.',
-    metaTitle: 'Pedicure in Bangalore – Xing Salon',
-    metaDesc: `Spa and classic pedicures in our relaxing pedicure lounge at ${LOCALITIES}. Hygienic and safe.`,
-    keywords: ['pedicure Bangalore', 'manicure pedicure Brookfield'],
+    menuLabel: 'Heel Peel Treatment',
+    blurb: 'Targeted care to soften and smooth rough, dry-looking heels.',
+    metaTitle: 'Heel Peel Treatment in Bangalore – Xing Salon',
+    metaDesc: `A heel peel treatment for smoother-feeling feet at ${LOCALITIES}.`,
     isNew: true,
   },
   'nail-extensions': {
-    menuLabel: 'Nail Extensions',
+    menuLabel: 'Acrylic with Gel Polish',
     blurb: 'Gel and acrylic extensions in the length and shape you love.',
     metaTitle: 'Nail Extensions in Bangalore – Xing Salon',
     metaDesc: `Gel, acrylic and polygel nail extensions by trained nail artists at ${LOCALITIES}. Book now.`,
     keywords: ['nail extensions Bangalore'],
   },
   'nail-art': {
-    menuLabel: 'Nail Art',
+    menuLabel: 'Chrome Nail Art',
     blurb: 'Custom designs, chrome, French tips and 3D art.',
     metaTitle: 'Nail Art in Bangalore – Xing Salon',
     metaDesc: 'Custom nail art, French tips, chrome and bridal nail designs at Xing salons in Sarjapur Road, HSR Layout & Brookfield.',
     keywords: ['nail art HSR Layout', 'nail art Bangalore'],
   },
   'nail-cutting-filing': {
-    menuLabel: 'Nail Cutting & Filing',
+    menuLabel: 'Cut & File',
     blurb: 'Neat trimming and shaping in minutes.',
     metaTitle: 'Nail Cutting & Filing in Bangalore – Xing Salon',
     metaDesc: `Quick, hygienic nail cutting and shaping at ${LOCALITIES}. Walk-ins welcome.`,
@@ -1142,7 +1073,7 @@ const catalogue: Record<string, ServiceCatalogue> = {
     isNew: true,
   },
   'nail-polish': {
-    menuLabel: 'Nail Polish (Regular)',
+    menuLabel: 'Normal Polish',
     blurb: 'A fresh coat of colour, neatly applied.',
     metaTitle: 'Nail Polish Application in Bangalore – Xing Salon',
     metaDesc: 'Neat regular nail polish application in your favourite shade at Xing salons in Sarjapur Road, HSR Layout & Brookfield.',
@@ -1150,15 +1081,23 @@ const catalogue: Record<string, ServiceCatalogue> = {
     isNew: true,
   },
   'quick-nail-care': {
-    menuLabel: 'Quick Nail Care Combo',
+    menuLabel: 'Cut, File & Polish',
     blurb: 'Cut, file and polish in one quick session.',
     metaTitle: 'Quick Nail Care in Bangalore | Cut & Polish – Xing Salon',
     metaDesc: `Cut, file and polish in one quick session — perfect between appointments. ${LOCALITIES}. Walk-ins welcome.`,
     keywords: ['quick nail care Bangalore'],
     isNew: true,
   },
-  // Tattoo: unchanged.
-  tattoo: { menuLabel: 'Tattoo Studio', blurb: 'Custom, fine-line and realistic tattoos at our Brookfield studio.' },
+  'temporary-nail-extensions': { menuLabel: 'Temporary Nail Extensions', blurb: 'Short-term extensions for events, celebrations or trying a new look.', metaTitle: 'Temporary Nail Extensions in Bangalore – Xing Salon', metaDesc: `Temporary nail extensions for events at ${LOCALITIES}.` },
+  'hard-gel-extensions': { menuLabel: 'Hard Gel Extensions', blurb: 'Structured hard-gel extensions for durable length and strength.', metaTitle: 'Hard Gel Extensions in Bangalore – Xing Salon', metaDesc: `Hard-gel nail extensions at ${LOCALITIES}.` },
+  'extension-removal': { menuLabel: 'Extension Removal', blurb: 'Professional, gentle removal to help protect natural nails.', metaTitle: 'Nail Extension Removal in Bangalore – Xing Salon', metaDesc: `Professional nail extension removal at ${LOCALITIES}.` },
+  'uv-builder-overlay': { menuLabel: 'UV Builder Overlay', blurb: 'A protective builder-gel layer for strength and shine.', metaTitle: 'UV Builder Overlay in Bangalore – Xing Salon', metaDesc: `UV builder-gel overlays at ${LOCALITIES}.` },
+  'hard-gel-overlay': { menuLabel: 'Hard Gel Overlay', blurb: 'Durable hard-gel support over your natural nails.', metaTitle: 'Hard Gel Overlay in Bangalore – Xing Salon', metaDesc: `Hard-gel nail overlays at ${LOCALITIES}.` },
+  'nail-refilling': { menuLabel: 'Nail Refilling', blurb: 'Refresh grown-out extensions or overlays for a neat-looking set.', metaTitle: 'Nail Refilling in Bangalore – Xing Salon', metaDesc: `Nail refilling for extensions and overlays at ${LOCALITIES}.` },
+  'poly-gel-overlay': { menuLabel: 'Poly Gel Overlay', blurb: 'Lightweight reinforcement for natural nails that need support.', metaTitle: 'Poly Gel Overlay in Bangalore – Xing Salon', metaDesc: `Poly-gel overlays at ${LOCALITIES}.` },
+  'cat-eye-nail-art': { menuLabel: 'Cat Eye Nail Art', blurb: 'Magnetic shimmer and depth that moves with the light.', metaTitle: 'Cat Eye Nail Art in Bangalore – Xing Salon', metaDesc: `Cat-eye magnetic nail art at ${LOCALITIES}.` },
+  'marble-nail-art': { menuLabel: 'Marble Nail Art', blurb: 'Elegant stone-inspired swirls for a luxe nail design.', metaTitle: 'Marble Nail Art in Bangalore – Xing Salon', metaDesc: `Marble nail art at ${LOCALITIES}.` },
+  'french-nail-art': { menuLabel: 'French Nail Art', blurb: 'Timeless French tips in classic or custom colours.', metaTitle: 'French Nail Art in Bangalore – Xing Salon', metaDesc: `French-tip nail art at ${LOCALITIES}.` },
 };
 
 /** "Balayage Hair Colour in Bangalore" from "Balayage Hair Colour in Bangalore – Xing Salon". */
@@ -1176,7 +1115,7 @@ export const services: Record<string, Service> = Object.fromEntries(
 
 export interface ServiceGroup {
   key: string;
-  /** Null for a category shown as one plain list (Skin & Body, Nail Care, Tattoo). */
+  /** Null for a category shown as one plain list. */
   title: string | null;
   /** Shorter name on the category page's chip bar; defaults to `title`. */
   chip?: string;
@@ -1196,7 +1135,7 @@ export interface ServiceCategory {
   metaDesc: string;
   icon: IconKey;
   groups: ServiceGroup[];
-  /** False when the category is a single service with its own page (Tattoo): `path` is that page. */
+  /** Whether this category has its own listing page. */
   hasPage: boolean;
 }
 
@@ -1216,54 +1155,48 @@ export const categories: ServiceCategory[] = [
     icon: 'scissors',
     hasPage: true,
     groups: [
-      // Kids Haircut was already in the menu; it stays here with the other haircuts.
-      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', services: pick('mens-haircut-beard-grooming', 'womens-haircut-styling', 'kids-haircut') },
-      { key: 'hair-color', title: 'Hair Colour', services: pick('global-hair-color', 'highlights', 'balayage', 'fashion-color') },
-      { key: 'smoothing', title: 'Smoothing & Straightening', services: pick('keratin-treatment', 'hair-smoothening', 'hair-straightening') },
-      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', services: pick('hair-spa', 'nanoplastia', 'cysteine') },
+      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
+      { key: 'hair-color', title: 'Hair Colour', services: pick('balayage', 'highlights', 'global-hair-color', 'fashion-color') },
+      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', services: pick('keratin-treatment', 'hair-smoothening', 'nanoplastia', 'olaplex-bond-repair') },
+      { key: 'hair-spa', title: 'Hair Spa', services: pick('moroccan-hair-spa', 'tribond-hair-spa', 'anti-dandruff-hair-spa', 'anti-hairfall-hair-spa') },
     ],
   },
   {
     key: 'skin-body',
-    title: 'Skin & Body',
+    title: 'Skin Care',
     slug: 'skin-body',
     path: '/services/skin-body',
-    intro: 'Hydra facials, clean-ups, body polish, waxing, threading and de-tan by expert therapists at Xing Sarjapur Road, HSR Layout and Brookfield.',
-    metaDesc: 'Hydra facials, clean-ups, body polish, waxing, threading and de-tan at Xing Sarjapur Road, HSR Layout & Brookfield. Free skin consultation.',
+    intro: 'Essential skin care, facials, body polish and manicure-pedicure rituals by expert therapists at Xing Sarjapur Road, HSR Layout and Brookfield.',
+    metaDesc: 'Skin care, facials, body polish, waxing, threading and mani-pedi rituals at Xing Sarjapur Road, HSR Layout & Brookfield. Free consultation.',
     icon: 'sparkles',
     hasPage: true,
-    groups: [{ key: 'skin-body', title: null, services: pick('hydra-facial', 'facial-cleanup', 'body-polish', 'waxing', 'threading-detan') }],
+    groups: [
+      { key: 'monthly-essentials', title: 'Monthly Essentials', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
+      { key: 'facials', title: 'Facials', services: pick('ultra-premium-facial', 'hydra-facial', 'premium-facial', 'express-facial') },
+      { key: 'body-polish', title: 'Body Polish', services: pick('body-polish', 'arms-legs-body-polish') },
+      { key: 'manicure-pedicure', title: 'Manicure & Pedicure', services: pick('pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi') },
+    ],
   },
   {
     key: 'nails',
     title: 'Nail Care',
     slug: 'nail-care',
     path: '/services/nail-care',
-    intro: 'Manicures, pedicures, extensions and nail art with hygienic, sterilised tools at all three Xing salons in Bangalore.',
-    metaDesc: 'Manicures, pedicures, nail extensions, nail art and quick nail care with hygienic, sterilised tools at Xing Sarjapur Road, HSR Layout & Brookfield.',
+    intro: 'File and polish, extensions, overlays and nail art by Xing nail artists at Sarjapur Road, HSR Layout and Brookfield.',
+    metaDesc: 'Nail file and polish, extensions, overlays and nail art at Xing Sarjapur Road, HSR Layout & Brookfield.',
     icon: 'nail-almond',
     hasPage: true,
     groups: [
-      {
-        key: 'nails',
-        title: null,
-        services: pick('manicure', 'pedicure', 'nail-extensions', 'nail-art', 'nail-cutting-filing', 'nail-polish', 'quick-nail-care'),
-      },
+      { key: 'file-polish', title: 'File & Polish', services: pick('nail-cutting-filing', 'nail-polish', 'quick-nail-care') },
+      { key: 'extensions', title: 'Extensions', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
+      { key: 'overlays', title: 'Overlays', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
+      { key: 'nail-art', title: 'Nail Art', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },
     ],
   },
-  {
-    key: 'tattoo',
-    title: 'Tattoo',
-    slug: 'tattoo',
-    // The studio is one service with its own page, which doubles as the category page.
-    path: '/services/tattoo',
-    intro: 'Custom, fine-line, realistic and cover-up tattoos by experienced artists at Xing Premium Tattoo Studio in Brookfield.',
-    metaDesc: 'Custom, fine-line, realistic and cover-up tattoos at Xing Premium Tattoo Studio, Brookfield, Bangalore.',
-    icon: 'flame',
-    hasPage: false,
-    groups: [{ key: 'tattoo', title: null, services: pick('tattoo') }],
-  },
 ];
+
+/** Categories exposed through the salon Services navigation. */
+export const visibleCategories = categories;
 
 export const categoryBySlug = (slug: string) => categories.find((category) => category.slug === slug && category.hasPage);
 export const categoryOf = (service: Pick<Service, 'group'>) => categories.find((category) => category.key === service.group)!;
@@ -1272,6 +1205,9 @@ export const servicesIn = (category: ServiceCategory) => category.groups.flatMap
 
 /** Retired URLs and the page that replaced them. The server answers each with a 301; the site also redirects. */
 export const redirects: Record<string, string> = {
+  // Tattoo offers now live on the tattoo studio's own site.
+  '/services/tattoo': 'https://www.xingtattoo.in/offer',
+  '/services/uv-builder-extensions': '/services/nail-care',
   // Blow dry, ironing and curls live on the women's haircut page, so only one page targets those searches.
   '/services/hair-styling': '/services/womens-haircut-styling',
   // Category addresses people may guess.
@@ -1281,18 +1217,23 @@ export const redirects: Record<string, string> = {
   '/services/mens-haircut-grooming': '/services/mens-haircut-beard-grooming',
   '/services/hair-color': '/services/global-hair-color',
   '/services/keratin-hair-treatment': '/services/keratin-treatment',
-  // Old and retired offer addresses, each one step to a salon offer page (src/data/staticOfferPages.ts) or to the
-  // home page's offers. reports/launch/old-urls.md lists them.
-  '/offers': '/#offers',
-  '/offers/hair-colour': '/hsrhaircoloroffers',
-  '/offers/hair-treatment': '/hsrhairtreatmentoffers',
-  '/offers/skin-care': '/hsrskincareoffers',
-  '/offers/november': '/hsrhaircoloroffers',
-  '/sarjapurahaircoloroffers': '/sarjapaurahaircoloroffers',
-  '/hair-color-offer': '/hsrhaircoloroffers',
-  '/hsrhirtreatmentoffers': '/hsrhairtreatmentoffers',
-  '/sarjapurahirtreatmentoffers': '/sarjapurahairtreatmentoffers',
-  '/hair-treatment-offer': '/hsrhairtreatmentoffers',
+  // Old and retired offer addresses, each one step to its offer page (src/data/staticOfferPages.ts). reports/launch/old-urls.md lists them. The six per-salon pages (Nov 2026) became one page per
+  // offer for all three salons.
+  '/offers/hair-colour': '/hair-colour-offers',
+  '/offers/hair-treatment': '/hair-treatment-offers',
+  '/offers/skin-care': '/skin-care-offers',
+  '/offers/november': '/hair-colour-offers',
+  '/sarjapaurahaircoloroffers': '/hair-colour-offers',
+  '/sarjapurahaircoloroffers': '/hair-colour-offers',
+  '/hsrhaircoloroffers': '/hair-colour-offers',
+  '/hair-color-offer': '/hair-colour-offers',
+  '/sarjapurahairtreatmentoffers': '/hair-treatment-offers',
+  '/hsrhairtreatmentoffers': '/hair-treatment-offers',
+  '/hsrhirtreatmentoffers': '/hair-treatment-offers',
+  '/sarjapurahirtreatmentoffers': '/hair-treatment-offers',
+  '/hair-treatment-offer': '/hair-treatment-offers',
+  '/sarjapuraskincareoffers': '/skin-care-offers',
+  '/hsrskincareoffers': '/skin-care-offers',
   // The old aftercare guides: the blog's own aftercare posts cover them.
   '/haircolorcare': '/blog/make-hair-colour-last',
   '/hairtreatmentacare': '/blog/keratin-aftercare-tips',
@@ -1300,6 +1241,10 @@ export const redirects: Record<string, string> = {
   '/services/hair-botox-nanoplastia': '/services/nanoplastia',
   '/services/hair-botox': '/services/nanoplastia',
   '/services/nanoplastia-cysteine': '/services/nanoplastia',
+  '/services/cysteine': '/services/hair-smoothening',
+  '/services/hair-straightening': '/services/hair-smoothening',
+  '/services/hair-spa': '/services/hair-care',
+  '/services/root-touch-up': '/services/global-hair-color',
   '/blog/hair-botox-vs-keratin': '/blog/what-is-nanoplastia',
   // Its main search term was "manicure"; the manicure page links straight to pedicure.
   '/services/manicure-pedicure': '/services/manicure',

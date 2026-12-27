@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { m } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
-import { categories, type ServiceCategory } from '../../data/services';
+import { servicesHubPath, type ServiceCategory, visibleCategories } from '../../data/services';
 import { cn } from '../../lib/cn';
 import { currentPage, serviceHref } from '../../lib/route';
 import { bookingWhatsappHref } from '../../lib/whatsapp';
@@ -11,37 +11,36 @@ import { WhatsAppIcon } from '../ui/Decor';
 const NAV_LINK = 'relative whitespace-nowrap py-2 text-sm transition-colors hover:text-berry';
 const PANEL_ID = 'services-menu';
 /** Pointer leaving the item: wait this long before closing, so a diagonal move to the panel doesn't close it. */
-const CLOSE_DELAY_MS = 150;
+// Gives visitors enough time to move from the header to the panel without losing it.
+const CLOSE_DELAY_MS = 350;
+
+const categoryLinkLabel = (title: string) => `View ${title.replace(' Care', '')} Services`;
 
 /** The category the visitor is browsing, so the menu opens on it; Hair Care otherwise. */
 const startTab = Math.max(
   0,
-  categories.findIndex((category) => category.groups.some((group) => group.services.some((service) => service.slug === currentPage?.slug))),
+  visibleCategories.findIndex((category) => category.groups.some((group) => group.services.some((service) => service.slug === currentPage?.slug))),
 );
 
 function ServiceLinks({ category, onNavigate }: { category: ServiceCategory; onNavigate: () => void }) {
   const grouped = category.groups.some((group) => group.title);
   return (
-    <div className={cn('grid gap-x-8 gap-y-6', grouped ? 'grid-cols-4' : 'grid-cols-1')}>
+    <div className={cn('grid gap-x-5 gap-y-4', grouped ? 'grid-cols-4' : 'grid-cols-1')}>
       {category.groups.map((group) => (
-        <div key={group.key} className="min-w-0">
+        <div key={group.key} className={cn('min-w-0', grouped && 'rounded-xl border border-ink/10 bg-white/60 p-3')}>
           {group.title && <p className="text-eyebrow font-medium uppercase text-berry">{group.title}</p>}
-          <ul className={cn('mt-3 space-y-1', !grouped && 'mt-0 grid grid-cols-3 gap-x-8 space-y-0')}>
+          <ul className={cn(grouped ? 'mt-2 space-y-0.5' : 'grid grid-cols-3 gap-x-6 gap-y-1')}>
             {group.services.map((service) => (
               <li key={service.slug}>
                 <a
                   href={serviceHref(service.slug)}
                   onClick={onNavigate}
                   aria-current={currentPage?.slug === service.slug ? 'page' : undefined}
-                  className="group/item -mx-2 block rounded-lg px-2 py-1.5 transition-colors hover:bg-blush focus-visible:bg-blush"
+                  className="block rounded-md px-1.5 py-1 transition-colors hover:bg-blush focus-visible:bg-blush"
                 >
-                  <span className={cn('flex items-center gap-2 text-sm', currentPage?.slug === service.slug ? 'font-semibold text-berry' : 'font-medium text-ink')}>
+                  <span className={cn('flex items-center gap-1.5 whitespace-nowrap text-[13px] leading-5', currentPage?.slug === service.slug ? 'font-semibold text-berry' : 'font-medium text-ink')}>
                     {service.menuLabel}
                     {service.badge && <span className="rounded-full bg-gold px-2 py-0.5 text-xs font-semibold text-ink">{service.badge}</span>}
-                  </span>
-                  {/* Space kept for it, so showing it on hover moves nothing. */}
-                  <span className="block truncate text-xs text-muted opacity-0 transition-opacity duration-150 group-hover/item:opacity-100 group-focus-visible/item:opacity-100 motion-reduce:transition-none">
-                    {service.blurb}
                   </span>
                 </a>
               </li>
@@ -60,7 +59,7 @@ export function ServicesMegaMenu({ label, isActive, underline }: { label: string
   const root = useRef<HTMLLIElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef(0);
-  const category = categories[tab];
+  const category = visibleCategories[tab];
 
   const show = () => {
     window.clearTimeout(closeTimer.current);
@@ -105,10 +104,10 @@ export function ServicesMegaMenu({ label, isActive, underline }: { label: string
   };
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const next = e.key === 'ArrowDown' ? index + 1 : e.key === 'ArrowUp' ? index - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? categories.length - 1 : null;
+    const next = e.key === 'ArrowDown' ? index + 1 : e.key === 'ArrowUp' ? index - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? visibleCategories.length - 1 : null;
     if (next === null) return;
     e.preventDefault();
-    const wrapped = (next + categories.length) % categories.length;
+    const wrapped = (next + visibleCategories.length) % visibleCategories.length;
     setTab(wrapped);
     focusTab(wrapped);
   };
@@ -136,14 +135,15 @@ export function ServicesMegaMenu({ label, isActive, underline }: { label: string
           <div aria-hidden onClick={close} onMouseEnter={hideSoon} className="absolute inset-x-0 top-full h-screen bg-ink/30" />
           <m.div
             id={PANEL_ID}
+            onMouseEnter={show}
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className="absolute inset-x-0 top-full border-t border-ink/10 bg-cream shadow-lift"
           >
-            <div className="container-site grid max-h-[80vh] grid-cols-[13rem_1fr] gap-10 overflow-y-auto py-7">
+            <div className="container-site grid max-h-[80vh] grid-cols-[13rem_1fr] gap-8 overflow-y-auto py-6">
               <div role="tablist" aria-orientation="vertical" aria-label="Service categories" className="flex flex-col gap-1 border-r border-ink/10 pr-6">
-                {categories.map((entry, i) => {
+                {visibleCategories.map((entry, i) => {
                   const Icon = ICONS[entry.icon];
                   const selected = i === tab;
                   return (
@@ -174,16 +174,28 @@ export function ServicesMegaMenu({ label, isActive, underline }: { label: string
               </div>
             </div>
             <div className="border-t border-ink/10">
-              <div className="container-site flex items-center justify-between gap-6 py-3.5">
-                <a href={category.path} onClick={close} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-berry underline-offset-4 hover:underline">
-                  View all {category.title}
-                  <ArrowRight aria-hidden className="size-4" />
-                </a>
+              <div className="container-site flex items-center justify-between gap-3 py-3.5">
+                <div className="flex min-w-0 flex-nowrap items-center gap-1.5">
+                  <a href="/menu/xing-salons-menu-catalog-2026.pdf" target="_blank" rel="noopener noreferrer" onClick={close} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-berry px-4 text-xs font-semibold text-cream transition-colors hover:bg-berrydark">
+                    Explore Our Full Salon Menu
+                    <ArrowRight aria-hidden className="size-4" />
+                  </a>
+                  <a href={servicesHubPath} onClick={close} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-berry/30 px-3 text-xs font-semibold text-berry transition-colors hover:border-berry hover:bg-blush">
+                    View All Services
+                    <ArrowRight aria-hidden className="size-4" />
+                  </a>
+                  {visibleCategories.map((entry) => (
+                    <a key={entry.key} href={entry.path} onClick={close} className="inline-flex min-h-10 shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-[11px] font-medium text-ink transition-colors hover:bg-blush hover:text-berry">
+                      {categoryLinkLabel(entry.title)}
+                      <ArrowRight aria-hidden className="size-3.5" />
+                    </a>
+                  ))}
+                </div>
                 <a
                   href={bookingWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink hover:text-berry"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-ink hover:text-berry"
                 >
                   <WhatsAppIcon className="size-4 text-whatsapp" />
                   Free consultation · Book on WhatsApp

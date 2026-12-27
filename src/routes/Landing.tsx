@@ -1,41 +1,27 @@
 import { BranchesSection } from '../components/BranchesSection';
-import { FaqAbout } from '../components/FaqAbout';
-import { MapSection } from '../components/MapSection';
-import { FromOurBlog } from '../components/blog/FromOurBlog';
 import { CtaBand } from '../components/Footer';
-import { Guides } from '../components/Guides';
 import { Hero } from '../components/Hero';
-import { MembershipBanner } from '../components/MembershipBanner';
-import { OfferPagesSection } from '../components/offers/OfferPageCards';
-import { Reels } from '../components/Reels';
+import { HomeOfficeReady } from '../components/HomeOfficeReady';
+import { HomepageOffers } from '../components/HomepageOffers';
 import { Reviews } from '../components/Reviews';
-import { SalonGallery } from '../components/SalonGallery';
-import { ServiceGallery } from '../components/ServiceGallery';
 import { Services } from '../components/Services';
-import { SignatureColor } from '../components/SignatureColor';
-import { Transformations } from '../components/Transformations';
-import { WhyChoose } from '../components/WhyChoose';
+import { HomeResults } from '../components/Transformations';
 
-/** The landing page's sections. Loaded only on the home page, so other pages don't download them. */
+/**
+ * The landing page's sections. Loaded only on the home page, so other pages don't download them. Kept short on
+ * purpose: WhyChoose, Reels, SignatureColor, FromOurBlog and MembershipBanner are off the home page (their files
+ * stay; the blog and membership are linked from the menu and footer).
+ */
 export default function Landing() {
   return (
     <>
       <Hero />
+      <HomepageOffers />
+      <HomeOfficeReady />
       <Services />
-      <SignatureColor />
-      <Guides />
-      <OfferPagesSection />
-      <BranchesSection id="branches" />
-      <MapSection />
-      <Transformations />
-      <Reels />
-      <ServiceGallery />
-      <WhyChoose />
-      <SalonGallery />
-      <Reviews />
-      <FaqAbout />
-      <FromOurBlog />
-      <MembershipBanner />
+      <HomeResults />
+      <Reviews limit={3} />
+      <BranchesSection id="branches" tone="cream" compact />
       <CtaBand />
     </>
   );

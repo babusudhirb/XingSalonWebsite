@@ -1,4 +1,4 @@
-/* The salon offer pages (/hsrhaircoloroffers and the rest) in the site's fonts. Loaded after each page's own styles,
+/* The salon offer pages (/hair-colour-offers and the rest) in the site's fonts. Loaded after each page's own styles,
    so the same selectors win. Only the look changes: the pages' layout, sizes, text and pictures are their own.
    Their colours are moved onto the site's palette by the build (src/lib/offerPageHtml.ts).
    Fonts and palette: src/index.css and tailwind.config.ts. */
@@ -93,7 +93,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
   }
 
@@ -106,7 +106,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .hero-visual-top,
   body.hair-colour-offers .hero-visual-foot,
   body.hair-colour-offers .reference-note {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   body.hair-colour-offers .hero-actions .btn,
@@ -114,7 +114,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .offer-actions .btn,
   body.hair-colour-offers .color-help .btn {
     min-height: 48px;
-    font-size: 12px;
+    font-size: 15px;
   }
 
   body.hair-colour-offers .hero-picker {
@@ -129,7 +129,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
     flex: 0 0 auto;
     min-height: 44px;
     padding-inline: 14px;
-    font-size: 11px;
+    font-size: 12px;
     scroll-snap-align: start;
   }
 
@@ -150,7 +150,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .offer-price small,
   body.hair-colour-offers .offers-note,
   body.hair-colour-offers .kicker {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   body.hair-colour-offers .offer-info > p,
@@ -158,6 +158,123 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .enquire-copy > p,
   body.hair-colour-offers .steps p,
   body.hair-colour-offers .faq-list details p {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
+
+/* #location on the all-salon offer pages: each salon with its own directions and number. */
+.salon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.salon-list li { background: #fff; border: 1px solid #efd6e5; border-radius: 20px; padding: 18px 20px; }
+.salon-list h3 { font-size: 20px; }
+.salon-list address { margin: 8px 0 12px; line-height: 1.6; }
+
+/* The offer cards' action row (offer-actions.js): a large "Call now" across the card, then WhatsApp and a smaller
+   small "Book" text link under them. */
+.offer-actions.offer-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+.offer-act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid transparent; font: inherit; font-weight: 700; font-size: 14px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease; }
+.offer-act svg { flex: none; width: 20px; height: 20px; }
+.offer-act:hover { transform: translateY(-2px); }
+.offer-act:focus-visible { outline: 2px solid #a8325e; outline-offset: 3px; }
+.offer-act-call { grid-column: 1 / -1; min-height: 58px; font-size: 18px; letter-spacing: 0.01em; background: #a8325e; color: #fff; box-shadow: 0 12px 24px -14px rgb(168 50 94 / 0.8); }
+.offer-act-call svg { width: 22px; height: 22px; }
+.offer-act-call:hover { background: #87244a; color: #fff; }
+a.offer-act-whatsapp { background: #1faf54; border-color: #1faf54; color: #fff; }
+a.offer-act-whatsapp:hover { background: #1faf54; color: #fff; filter: brightness(1.05); }
+.offer-act.offer-act-book { grid-column: 1 / -1; min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: #a8325e; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.offer-act.offer-act-book:hover { transform: none; color: #87244a; }
+@media (max-width: 360px) { .offer-act { font-size: 13px; padding-inline: 10px; } }
+
+/* Every WhatsApp button on the offer pages in WhatsApp green (hero, offer cards, mobile dock). */
+a.btn[href*="wa.me"], a[class*="-whatsapp"][href*="wa.me"] { background: #1FAF54; border-color: #1FAF54; color: #fff; }
+a.btn[href*="wa.me"]:hover, a[class*="-whatsapp"][href*="wa.me"]:hover { background: #1FAF54; color: #fff; filter: brightness(1.05); }
+
+/* Fewer choices, less text (all three offer pages). The first screen is the headline, one benefit line, the lowest
+   price, the Google rating and Call now + WhatsApp. Cards are image, name, price, one line and the actions. */
+.announcement,
+.limited-offer-badge,
+.location-label,
+.hero-reassurance,
+.hero-trust,
+.hero-visual-top,
+.hero-picker,
+.hero-visual-foot,
+.offer-tabs,
+.offer-category,
+.color-help,
+.enquire-points,
+.results-foot button,
+.dialog-later { display: none !important; }
+.hero-price { margin-top: 6px !important; font-size: 18px; color: var(--ink, #27151c); }
+.hero-price strong { font-size: 26px; color: #a8325e; }
+.hero-actions .btn svg { width: 20px; height: 20px; }
+.form-status { margin: 4px 0 0; font-size: 14px; color: var(--ink, #27151c); }
+.form-status:empty { display: none; }
+.form-status a { color: #a8325e; text-decoration: underline; }
+@media (max-width: 640px) {
+  .hero-visual { display: none !important; }
+  .hero-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-actions .btn { min-height: 52px; justify-content: center; font-size: 15px; }
+}
+
+/* The H1 is the page's search term; the old slogan sits under it. */
+.hero h1 { font-size: clamp(36px, 9.5vw, 64px) !important; line-height: 1.05; }
+.hero-slogan { margin: 10px 0 0 !important; font-family: var(--display); font-size: clamp(22px, 5.6vw, 30px); line-height: 1.2; color: var(--ink, #27151c); }
+.hero-slogan .accent { font-style: italic; color: #a8325e; }
+/* One form: the copy above it already says what it is. */
+.form-panel > h3, .form-panel > p:first-of-type:not(.form-status) { display: none; }
+
+/* Nothing under 12px on any offer page. */
+.kicker, .offer-price small, .offers-note, .results-foot p, .review figcaption, .review figcaption strong, .field-hint,
+.footer-meta, .footer-meta a, .footer-meta p, .brand-detail, .brand-detail span, .hero-rating p { font-size: 12px !important; }
+
+/* Every link and control at least 44px tall. */
+.text-link, .call-note a, .footer-meta a, .location-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.icon-btn { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 640px) {
+  /* Body copy at 16px. */
+  .offer-info > p, .section-intro, .enquire-copy > p, .steps p, .faq-list details p, .hero-copy > p:not(.hero-price):not(.hero-slogan) { font-size: 16px !important; line-height: 1.55 !important; }
+  /* Compact offer cards: a small poster beside the name, price and one line; the actions across the card. */
+  .offers-grid { gap: 14px !important; }
+  .offer-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 12px; }
+  .offer-card .offer-image { grid-row: 1 / span 2; margin: 0 !important; border-radius: 12px !important; }
+  .offer-card .offer-info { display: contents; }
+  .offer-card .offer-title-row { grid-column: 2; flex-direction: column; align-items: flex-start; gap: 2px !important; }
+  .offer-card .offer-title-row h3 { font-size: 21px !important; max-width: none; }
+  .offer-card .offer-price { font-size: 22px !important; }
+  .offer-card .offer-price small { text-align: left; }
+  .offer-card .offer-info > p { grid-column: 2; margin: 6px 0 0 !important; }
+  .offer-card .offer-actions { grid-column: 1 / -1; margin-top: 12px !important; }
+  .offer-act-call { min-height: 52px; font-size: 16px; }
+}
+@media (max-width: 640px) {
+  /* Shorter page: Call now and WhatsApp share one row, tighter steps and salon cards. */
+  .offer-actions.offer-cta .offer-act-call { grid-column: auto; min-height: 48px; font-size: 15px; }
+  .steps { gap: 8px !important; margin-top: 18px !important; }
+  .steps li { padding: 14px 16px !important; gap: 12px !important; }
+  .location { padding-block: 36px !important; }
+  .location-grid { gap: 18px !important; }
+  .salon-list li { padding: 14px 16px; }
+  .salon-list address { margin: 4px 0 6px; line-height: 1.5; }
+  .location-actions { gap: 8px 16px; }
+}
+/* Reviewer names readable on the dark review cards. */
+.review figcaption { color: #d8cad8 !important; }
+.review figcaption strong { color: #fff !important; }
+.how-intro .text-link { display: none; }
+@media (max-width: 640px) {
+  .section { padding-block: 40px !important; }
+  .gallery-controls { display: none !important; }
+}
+/* From 375px: Call now, WhatsApp and Book on one row. */
+@media (min-width: 375px) and (max-width: 640px) {
+  .offer-actions.offer-cta { grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .offer-actions.offer-cta .offer-act { padding-inline: 10px; }
+  .offer-act.offer-act-book { grid-column: auto; padding-inline: 4px; }
+}
+/* Phones: the sticky bar already has Call now. */
+@media (max-width: 640px) { .enquire-copy .call-note { display: none; } }
+/* Call now and WhatsApp side by side on every card; "Book" under them. */
+.offer-actions.offer-cta .offer-act-call { grid-column: auto; }
+/* Desktop: room under the footer for the floating Call / WhatsApp pill. */
+@media (min-width: 641px) { body { padding-bottom: 88px; } }

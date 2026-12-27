@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowLeft, BadgePercent, Check, CircleCheckBig, X } from 'lucide-react';
+import { ArrowLeft, BadgePercent, Check, ChevronDown, CircleCheckBig, Tag, X } from 'lucide-react';
 import { useBooking } from '../context/booking';
 import { booking, locations, primaryLocation, site } from '../data/content';
 import { getBranch } from '../lib/branch';
@@ -10,18 +10,21 @@ import { Button } from './ui/Button';
 import { WhatsAppIcon } from './ui/Decor';
 import { Modal } from './ui/Modal';
 
-const EMPTY = { service: '', location: '', date: '', time: '', name: '', phone: '' };
+const EMPTY = { services: [] as string[], location: '', date: '', time: '', name: '', phone: '' };
 type Form = typeof EMPTY;
 type Errors = Partial<Record<keyof Form, string>>;
 
 const SUCCESS_STEP = booking.steps.length;
+/** "Not sure" in the salon choice: HSR Layout gets the request, marked so the team knows the visitor hasn't chosen. */
+const NOT_SURE = 'Not sure';
+const salonNamed = (name: string) => locations.find((loc) => loc.name === name) ?? (name === NOT_SURE ? primaryLocation : undefined);
 const PHONE_PATTERN = /^(\+?91)?[6-9]\d{9}$/;
 const MIN_NAME_LENGTH = 2;
 const today = () => new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
 
 function validate(step: number, form: Form): Errors {
   const errors: Errors = {};
-  if (step === 0 && !form.service) errors.service = 'Please choose a service.';
+  if (step === 0 && form.services.length === 0) errors.services = 'Choose at least one service to continue.';
   if (step === 1) {
     if (!form.location) errors.location = 'Please choose a salon.';
     if (!form.date) errors.date = 'Please pick a date.';
@@ -37,12 +40,156 @@ function validate(step: number, form: Form): Errors {
 
 interface ChoiceGroupProps {
   legend: string;
-  name: keyof Form;
+  name: string;
   options: readonly string[];
   value: string;
   error?: string;
   columns: string;
   onChange: (value: string) => void;
+}
+
+type BookingTab = 'offers' | 'hair-care' | 'skin-care' | 'nail-care';
+const bookingMenus: Array<{ id: Exclude<BookingTab, 'offers'>; label: string; sections: Array<{ title: string; items: string[] }> }> = [
+  {
+    id: 'hair-care', label: 'Hair Care', sections: [
+      { title: 'Haircuts & Styling', items: ['Women’s Haircut & Styling', 'Men’s Haircut & Beard', 'Kids Haircut', 'Blow Dry & Styling'] },
+      { title: 'Hair Colour', items: ['Balayage', 'Highlights', 'Global Hair Colour', 'Fashion Colour'] },
+      { title: 'Hair Treatments', items: ['Keratin', 'Straightening & Smoothening', 'Nanoplastia', 'Olaplex Bond Repair'] },
+      { title: 'Hair Spa', items: ['Moroccan Hair Spa', 'Tri Bond Hair Spa', 'Anti-Dandruff Hair Spa', 'Anti-Hair Fall Hair Spa'] },
+    ],
+  },
+  {
+    id: 'skin-care', label: 'Skin Care', sections: [
+      { title: 'Facials', items: ['Hydra Facial', 'Anti-Aging Facial', 'Skin Brightening / Vit E Facial'] },
+      { title: 'Body Polish', items: ['Full Body', 'Full Legs', 'Full Arms'] },
+      { title: 'Waxing', items: ['Full Body', 'Full Legs', 'Full Arms', 'Upper Lip', 'Lower Lip', 'Bikini'] },
+      { title: 'Threading', items: ['Eyebrows', 'Upper Lip'] },
+      { title: 'Manicure & Pedicure', items: ['Alga', 'Heel Peel', 'Crystal', 'Deluxe'] },
+    ],
+  },
+  {
+    id: 'nail-care', label: 'Nail Care', sections: [
+      { title: 'File & Polish', items: ['File & Polish'] },
+      { title: 'Extensions', items: ['Acrylic', 'Temporary', 'Poly Gel', 'Removal'] },
+      { title: 'Overlays', items: ['Overlay'] },
+      { title: 'Nail Art', items: ['Nail Art'] },
+    ],
+  },
+];
+const bookingOffers = [
+  { id: 'offer-hair-colour', title: 'Hair Colour Offers', items: [
+    ['Balayage Offer', 'Soft, blended brightness'], ['Highlights Offer', 'Brighter, dimensional strands'], ['Global Hair Colour Offer', 'An all-over shade refresh'], ['Crazy Fashion Colour Offer', 'Bold, creative colour'],
+  ] },
+  { id: 'offer-hair-treatments', title: 'Hair Treatment Offers', items: [
+    ['Keratin Treatment Offer', 'Smoother, more manageable hair'], ['Straightening & Smoothening Offer', 'A sleek, controlled finish'], ['Nanoplastia Offer', 'A natural-looking smoother result'], ['Olaplex Bond Repair Offer', 'Care for stressed or coloured hair'],
+  ] },
+  { id: 'offer-skin-care', title: 'Skin Care Offers', items: [
+    ['Hydra Facial Offer', 'Deep cleansing and hydration'], ['Body Polish Offer', 'A full-body refresh'], ['Hair Spa 2 + 1 Offer', 'Nourishing regular hair care'], ['Anti-Aging Facial Offer', 'Targeted, refreshing skin care'],
+  ] },
+  { id: 'offer-celebrations', title: 'Celebrations & Value', items: [
+    ['Birthday Offer', 'A salon treat for your birthday week'], ['Anniversary Offer', 'Plan a shared celebration'], ['Xing Membership', 'More value for regular care'], ['Xing Gift Card', 'A thoughtful salon gift'],
+  ] },
+];
+const bookingTabs: Array<{ id: BookingTab; label: string }> = [
+  { id: 'offers', label: 'Offers' },
+  ...bookingMenus.map((menu) => ({ id: menu.id as Exclude<BookingTab, 'offers'>, label: menu.label })),
+];
+
+function BookingSummary({ services: selectedServices, offer, compact = false }: { services: string[]; offer: string; compact?: boolean }) {
+  return (
+    <aside className={cn('rounded-card border border-ink/10 bg-blush/60 p-4', compact ? '' : 'lg:sticky lg:top-6')} aria-live="polite">
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-berry">Your appointment</p>
+      {offer && <p className="mt-3 flex gap-2 text-sm font-medium text-ink"><Tag aria-hidden className="mt-0.5 size-4 shrink-0 text-berry" />{offer}</p>}
+      {selectedServices.length ? (
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {selectedServices.map((item) => <li key={item} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-ink shadow-sm">{item}</li>)}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm leading-relaxed text-muted">Choose one or more services. We will confirm availability, timing and price with you.</p>
+      )}
+      {!compact && <p className="mt-4 border-t border-ink/10 pt-3 text-xs leading-relaxed text-muted">Your selections are a request, not a payment. Your Xing professional confirms the plan before the appointment.</p>}
+    </aside>
+  );
+}
+
+function ServiceBuilder({ selectedServices, selectedOffer, onToggleService, onOfferChange, error }: {
+  selectedServices: string[];
+  selectedOffer: string;
+  onToggleService: (item: string) => void;
+  onOfferChange: (offer: string | null) => void;
+  error?: string;
+}) {
+  const [tab, setTab] = useState<BookingTab>('offers');
+  const [openSection, setOpenSection] = useState('offer-hair-colour');
+  const isSelected = (item: string) => selectedServices.includes(item);
+  const chooseTab = (next: BookingTab) => {
+    setTab(next);
+    if (next === 'offers') setOpenSection('offer-hair-colour');
+    else setOpenSection(`${next}-${bookingMenus.find((menu) => menu.id === next)?.sections[0]?.title ?? ''}`);
+  };
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div>
+        <div>
+          <p className="text-sm font-semibold text-ink">Build your appointment</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted">Start with an offer if it suits you, then choose one or more hair, skin or nail services.</p>
+        </div>
+        <div className="mt-5 flex gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Booking choices">
+          {bookingTabs.map((item) => (
+            <button key={item.id} type="button" role="tab" aria-selected={tab === item.id} onClick={() => chooseTab(item.id)} className={cn('min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition', tab === item.id ? 'border-berry bg-berry text-cream' : 'border-ink/15 bg-white text-ink hover:border-berry')}>
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 lg:hidden"><BookingSummary services={selectedServices} offer={selectedOffer} compact /></div>
+
+        {tab === 'offers' ? (
+          <div className="mt-5 space-y-2">
+            <div className="flex items-center justify-between gap-4">
+              <p className="text-sm font-medium text-ink">Choose an offer</p>
+              {selectedOffer && <button type="button" onClick={() => onOfferChange(null)} className="min-h-11 shrink-0 text-xs font-medium text-berry underline underline-offset-4">Remove offer</button>}
+            </div>
+            {bookingOffers.map((group) => {
+              const open = openSection === group.id;
+              return <section key={group.id} className="overflow-hidden rounded-xl border border-ink/10 bg-white">
+                <button type="button" onClick={() => setOpenSection(open ? '' : group.id)} aria-expanded={open} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-sm font-semibold text-ink">
+                  {group.title}<ChevronDown aria-hidden className={cn('size-4 shrink-0 transition-transform', open && 'rotate-180')} />
+                </button>
+                {open && <div className="grid gap-2 border-t border-ink/10 p-3">
+                  {group.items.map(([name, detail]) => <button key={name} type="button" onClick={() => onOfferChange(name)} aria-pressed={selectedOffer === name} className={cn('flex min-h-11 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-left transition', selectedOffer === name ? 'border-berry bg-berry text-cream' : 'border-ink/10 bg-cream/40 text-ink hover:border-berry')}>
+                    <span className="text-sm font-medium">{name}</span><span className={cn('text-xs text-right', selectedOffer === name ? 'text-cream/85' : 'text-muted')}>{detail}</span>
+                  </button>)}
+                </div>}
+              </section>;
+            })}
+          </div>
+        ) : (
+          <div className="mt-5 space-y-2">
+            {bookingMenus.find((menu) => menu.id === tab)?.sections.map((section) => {
+              const id = `${tab}-${section.title}`;
+              const open = openSection === id;
+              return <section key={section.title} className="overflow-hidden rounded-xl border border-ink/10 bg-white">
+                <button type="button" onClick={() => setOpenSection(open ? '' : id)} aria-expanded={open} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-sm font-semibold text-ink">
+                  {section.title}<ChevronDown aria-hidden className={cn('size-4 shrink-0 transition-transform', open && 'rotate-180')} />
+                </button>
+                {open && <div className="flex flex-wrap gap-2 border-t border-ink/10 p-3">
+                  {section.items.map((item) => {
+                    const selection = `${section.title} — ${item}`;
+                    return <button key={item} type="button" aria-pressed={isSelected(selection)} onClick={() => onToggleService(selection)} className={cn('inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition', isSelected(selection) ? 'border-berry bg-berry text-cream' : 'border-ink/15 bg-white text-ink hover:border-berry')}>
+                      {isSelected(selection) && <Check aria-hidden className="size-3.5 shrink-0" />}{item}
+                    </button>
+                  })}
+                </div>}
+              </section>;
+            })}
+          </div>
+        )}
+        <FieldError id="services-error" message={error} />
+      </div>
+      <div className="hidden lg:block"><BookingSummary services={selectedServices} offer={selectedOffer} /></div>
+    </div>
+  );
 }
 
 /** Radio group rendered as selectable chips. */
@@ -95,6 +242,7 @@ interface BookingFlowProps {
 export function BookingFlow({ service = '', location = '', detail = '', offer = '', active = true, onDone }: BookingFlowProps) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>(EMPTY);
+  const [selectedOffer, setSelectedOffer] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
@@ -105,21 +253,33 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
   useEffect(() => {
     if (!active) return;
     const asked = new URLSearchParams(window.location.search).get('salon') ?? getBranch() ?? '';
-    setForm({ ...EMPTY, service, location: location || (locations.find((loc) => loc.id === asked)?.name ?? '') });
+    const initialService = detail ? `${service}${service ? ' — ' : ''}${detail}` : service;
+    setForm({ ...EMPTY, services: initialService ? [initialService] : [], location: location || (locations.find((loc) => loc.id === asked)?.name ?? '') });
+    setSelectedOffer(offer);
     setErrors({});
     setNotice('');
     setStep(0);
-  }, [active, service, location]);
+  }, [active, service, location, detail, offer]);
 
   // Announce each step change to keyboard and screen-reader users.
   useEffect(() => {
     if (active && step > 0) headingRef.current?.focus();
   }, [active, step]);
 
-  const update = (field: keyof Form) => (value: string) => {
+  const update = (field: Exclude<keyof Form, 'services'>) => (value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
+
+  const toggleService = (item: string) => {
+    setForm((previous) => ({
+      ...previous,
+      services: previous.services.includes(item) ? previous.services.filter((selected) => selected !== item) : [...previous.services, item],
+    }));
+    setErrors((previous) => ({ ...previous, services: undefined }));
+  };
+
+  const changeOffer = (chosen: string | null) => setSelectedOffer(chosen ?? '');
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -131,13 +291,15 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
       return;
     }
 
+    // The lead always names a salon: "Not sure" goes to HSR Layout, marked as not chosen.
+    const leadSalon = form.location === NOT_SURE ? `${primaryLocation.name} (not sure)` : form.location;
     setSending(true);
     setNotice('');
     try {
       const response = await fetch('/api/form-submit.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'appointment', ...form, detail, offer }),
+        body: JSON.stringify({ type: 'appointment', ...form, location: leadSalon, salon: leadSalon, service: form.services.join(' · '), detail, offer: selectedOffer }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) throw new Error(body.code ?? 'mail_failed');
@@ -149,14 +311,14 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
     }
   };
 
-  // Keep the exact menu item only while the client stays on the service it belongs to.
-  const serviceLabel = detail && form.service === service ? `${form.service} (${detail})` : form.service;
-  const offerLine = offer ? ` Offer: ${offer}.` : '';
-  const whatsappText = `Hi ${site.name}, I'd like to book ${serviceLabel || 'an appointment'} at ${form.location} on ${form.date} at ${form.time}.${offerLine} Name: ${form.name.trim()}, Phone: ${form.phone.trim()}`;
+  const serviceLabel = form.services.join(' · ');
+  const notSure = form.location === NOT_SURE;
+  const offerLine = selectedOffer ? ` Offer: ${selectedOffer}.` : '';
+  const whatsappText = `Hi ${site.name}, I'd like to book ${serviceLabel || 'an appointment'}${notSure ? '' : ` at ${form.location}`} on ${form.date} at ${form.time}.${offerLine} Name: ${form.name.trim()}, Phone: ${form.phone.trim()}`;
   // The confirmation message goes to the salon the client picked.
-  const salon = locations.find((loc) => loc.name === form.location) ?? primaryLocation;
+  const salon = salonNamed(form.location) ?? primaryLocation;
   const summary = [
-    ...(offer ? [['Offer', offer]] : []),
+    ...(selectedOffer ? [['Offer', selectedOffer]] : []),
     ['Service', serviceLabel],
     ['Salon', form.location],
     ['When', `${form.date} · ${form.time}`],
@@ -183,11 +345,11 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
           )}
         </div>
 
-        {offer && step < SUCCESS_STEP && (
+        {selectedOffer && step < SUCCESS_STEP && (
           <p className="mt-4 flex items-center gap-2 rounded-card bg-blush px-4 py-3 text-sm text-ink">
             <BadgePercent aria-hidden className="size-4 shrink-0 text-berry" />
             <span>
-              Offer: <strong className="font-semibold">{offer}</strong>
+              Offer: <strong className="font-semibold">{selectedOffer}</strong>
             </span>
           </p>
         )}
@@ -259,30 +421,22 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                 </h3>
 
                 {step === 0 && (
-                  <ChoiceGroup
-                    legend="Which service would you like?"
-                    name="service"
-                    options={booking.services}
-                    value={form.service}
-                    error={errors.service}
-                    columns="grid-cols-2 sm:grid-cols-3"
-                    onChange={update('service')}
-                  />
+                  <ServiceBuilder selectedServices={form.services} selectedOffer={selectedOffer} onToggleService={toggleService} onOfferChange={changeOffer} error={errors.services} />
                 )}
 
                 {step === 1 && (
                   <div className="space-y-5">
                     <ChoiceGroup
-                      legend="Choose your salon"
+                      legend="Preferred salon"
                       name="location"
-                      options={locations.map((loc) => loc.name)}
+                      options={[...locations.map((loc) => loc.name), NOT_SURE]}
                       value={form.location}
                       error={errors.location}
-                      columns="sm:grid-cols-3"
+                      columns="sm:grid-cols-4"
                       onChange={(value: string) => {
                         update('location')(value);
                         // Hours differ by salon, so a chosen time may not exist at the new one.
-                        if (!booking.slotsFor(locations.find((loc) => loc.name === value)).includes(form.time)) update('time')('');
+                        if (!booking.slotsFor(salonNamed(value)).includes(form.time)) update('time')('');
                       }}
                     />
                     <div>
@@ -305,7 +459,7 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                     <ChoiceGroup
                       legend="Preferred time"
                       name="time"
-                      options={booking.slotsFor(locations.find((loc) => loc.name === form.location))}
+                      options={booking.slotsFor(salonNamed(form.location))}
                       value={form.time}
                       error={errors.time}
                       columns="grid-cols-3 sm:grid-cols-5"

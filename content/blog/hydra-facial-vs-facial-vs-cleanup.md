@@ -9,9 +9,9 @@ category: "Skin Care"
 tags: ["facial", "clean-up", "hydra facial"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-20
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/hydra-facial-vs-facial-vs-cleanup.webp", width: 1200, height: 630, srcSet: "/images/blog/hydra-facial-vs-facial-vs-cleanup-card.webp 640w, /og/blog/hydra-facial-vs-facial-vs-cleanup.webp 1200w" }
-featuredImageAlt: "A facial clean-up at Xing Salon Bangalore"
+featuredImageAlt: "Reception and salon floor at Xing HSR Layout"
 relatedServices: ["facial-cleanup", "hydra-facial"]
 relatedPosts: ["hydra-facial-benefits", "skin-care-pollution-bangalore", "pre-event-skin-prep-timeline"]
 draft: false
@@ -148,6 +148,8 @@ Most people get the best results from a mix rather than one treatment repeated. 
 | Week 5 | Facial or hydra facial again |
 
 In between, keep a simple home routine: a gentle cleanser, moisturiser and daily sunscreen. That combination keeps skin clean, hydrated and glowing month after month.
+
+Not sure that you need one at all? We look at [salon facials and daily skincare](/blog/salon-facial-vs-daily-skincare) side by side.
 
 ## Adjusting for the Season
 

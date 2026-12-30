@@ -10,8 +10,8 @@ tags: ["de-tan", "sun protection", "skin care"]
 author: "Xing Salon Team"
 publishDate: 2026-12-05
 updatedDate: 2026-12-05
-featuredImage: { src: "/images/svc-skin.webp", width: 640, height: 480 }
-featuredImageAlt: "Lounge at Xing Premium Unisex Salon, HSR Layout, where clients book a de-tan treatment"
+featuredImage: { src: "/og/blog/what-is-detan-treatment.webp", width: 1200, height: 630, srcSet: "/images/blog/what-is-detan-treatment-card.webp 640w, /og/blog/what-is-detan-treatment.webp 1200w" }
+featuredImageAlt: "Reception desk and lounge at Xing Brookfield"
 relatedServices: ["threading-detan", "facial-cleanup"]
 relatedPosts: ["skin-care-pollution-bangalore", "eyebrow-threading-guide", "body-polishing-benefits"]
 draft: false

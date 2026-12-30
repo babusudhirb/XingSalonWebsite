@@ -9,9 +9,9 @@ category: "Hair Colour"
 tags: ["root touch-up", "grey coverage", "hair colour"]
 author: "Xing Salon Team"
 publishDate: 2026-10-29
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/root-touch-up-frequency.webp", width: 1200, height: 630, srcSet: "/images/blog/root-touch-up-frequency-card.webp 640w, /og/blog/root-touch-up-frequency.webp 1200w" }
-featuredImageAlt: "Even global hair colour from root to tip at Xing Salon Bangalore"
+featuredImageAlt: "Even copper-red global hair colour from root to tip at Xing Salon Bangalore"
 relatedServices: ["global-hair-color", "mens-haircut-beard-grooming"]
 relatedPosts: ["make-hair-colour-last", "grey-hair-coverage-options", "ammonia-free-hair-colour"]
 draft: false
@@ -138,6 +138,8 @@ At Xing, every [hair colour service](/services/global-hair-color) starts with a 
 5. **Condition, style and aftercare tips.**
 
 If your lengths look faded, your stylist may suggest refreshing them as well, or adding a hair spa or Olaplex to keep coloured hair healthy.
+
+Fitting it into a workday? See [planning a hair colour appointment near work](/blog/hair-colour-appointments-near-work-bangalore).
 
 ## Salon Touch-Up vs Home Colour
 

@@ -10,8 +10,8 @@ tags: ["skin care", "pollution", "sunscreen", "facials"]
 author: "Xing Salon Team"
 publishDate: 2026-11-05
 updatedDate: 2026-11-05
-featuredImage: { src: "/images/svc-skin.webp", width: 640, height: 480 }
-featuredImageAlt: "Lounge at Xing Premium Unisex Salon, HSR Layout, where therapists share skin care tips Bangalore clients can use daily"
+featuredImage: { src: "/og/blog/skin-care-pollution-bangalore.webp", width: 1200, height: 630, srcSet: "/images/blog/skin-care-pollution-bangalore-card.webp 640w, /og/blog/skin-care-pollution-bangalore.webp 1200w" }
+featuredImageAlt: "Glass-fronted waiting area overlooking the road at Xing Sarjapur Road"
 relatedServices: ["facial-cleanup", "hydra-facial"]
 relatedPosts: ["hydra-facial-vs-facial-vs-cleanup", "hydra-facial-benefits", "what-is-detan-treatment"]
 draft: false

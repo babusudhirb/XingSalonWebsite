@@ -9,9 +9,9 @@ category: "Skin Care"
 tags: ["threading", "eyebrows", "brow shaping"]
 author: "Xing Salon Team"
 publishDate: 2026-11-26
-updatedDate: 2026-11-26
-featuredImage: { src: "/images/loc-hsr-5.webp", width: 800, height: 600 }
-featuredImageAlt: "Inside Xing Premium Unisex Salon, HSR Layout, where clients book eyebrow threading"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/eyebrow-threading-guide.webp", width: 1200, height: 630, srcSet: "/images/blog/eyebrow-threading-guide-card.webp 640w, /og/blog/eyebrow-threading-guide.webp 1200w" }
+featuredImageAlt: "Reception counter and styling chairs at Xing Sarjapur Road"
 relatedServices: ["threading-detan", "waxing"]
 relatedPosts: ["types-of-waxing", "what-is-detan-treatment", "waxing-aftercare-ingrown-hairs"]
 draft: false
@@ -59,7 +59,7 @@ Both remove hair from the root, but they suit different jobs.
 
 For brows, threading is usually the first choice because of its precision. For larger areas like the full face, stripless waxing is a popular alternative. Read our guide to the [types of waxing](/blog/types-of-waxing) to compare.
 
-## Choosing a Brow Shape for Your Face
+## Which Brow Shape Suits Your Face?
 
 The best brow shape follows your natural brow and balances your face. Your therapist will look at your natural brow, but these general guidelines help.
 
@@ -113,7 +113,7 @@ If you like very sharp, defined brows, you'll probably book more often. If you p
 
 If you've over-plucked or want fuller brows, tell your therapist. They can tidy only the stray hairs outside your desired shape, while letting the rest grow.
 
-## What to Expect at Your Appointment
+## What Happens at Your Appointment?
 
 1. **Discuss your brow shape** and the look you want
 2. **Cleanse** the area

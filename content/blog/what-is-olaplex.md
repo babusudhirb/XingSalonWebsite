@@ -9,10 +9,10 @@ category: "Hair Care"
 tags: ["Olaplex", "bond repair", "hair colour", "damaged hair"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-20
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/what-is-olaplex.webp", width: 1200, height: 630, srcSet: "/images/blog/what-is-olaplex-card.webp 640w, /og/blog/what-is-olaplex.webp 1200w" }
-featuredImageAlt: "Lightened balayage hair kept soft with bond care at Xing Salon Bangalore"
-relatedServices: ["hair-spa", "global-hair-color"]
+featuredImageAlt: "Long wavy hair with caramel balayage, coloured at Xing Salon Bangalore"
+relatedServices: ["olaplex-bond-repair", "global-hair-color"]
 relatedPosts: ["types-of-hair-spa", "make-hair-colour-last", "balayage-vs-highlights"]
 draft: false
 takeaways:
@@ -87,7 +87,7 @@ Olaplex is especially worth considering if you're planning:
 
 ## Olaplex Hair Spa vs Olaplex Add-on
 
-At Xing Premium Unisex Salon, you can get Olaplex in two ways as part of a [hair spa](/services/hair-spa).
+At Xing Premium Unisex Salon, you can get Olaplex in two ways as part of a [hair spa](/services/olaplex-bond-repair).
 
 ### Olaplex Hair Spa
 
@@ -136,6 +136,8 @@ It's worth having realistic expectations.
 - Make up for harsh daily habits, like very hot tools without heat protection
 
 The best results come from Olaplex combined with good aftercare.
+
+Not sure if your hair needs repair or moisture? See [hair repair vs conditioning](/blog/hair-repair-vs-conditioning).
 
 ## Signs Your Hair Could Use Bond Repair
 

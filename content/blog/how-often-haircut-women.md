@@ -10,8 +10,8 @@ tags: ["haircut", "trims", "split ends", "growing hair"]
 author: "Xing Salon Team"
 publishDate: 2026-12-31
 updatedDate: 2026-12-31
-featuredImage: { src: "/images/loc-hsr-1.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, HSR Layout, where stylists explain how often should you get a haircut"
+featuredImage: { src: "/og/blog/how-often-haircut-women.webp", width: 1200, height: 630, srcSet: "/images/blog/how-often-haircut-women-card.webp 640w, /og/blog/how-often-haircut-women.webp 1200w" }
+featuredImageAlt: "Freshly cut mid-length layers seen from the back at Xing Salon Bangalore"
 relatedServices: ["womens-haircut-styling"]
 relatedPosts: ["split-ends-causes-treatment", "layered-haircut-guide", "haircut-for-face-shape-women"]
 draft: false
@@ -106,6 +106,8 @@ If you notice several of these, book a trim. Our guide to [split ends treatment]
 - **Rough handling:** brushing wet hair roughly, rubbing with towels
 
 If any of these apply, aim for the shorter end of the 6–10 week range.
+
+Thinking of a new shape? The [layered haircut guide](/blog/layered-haircut-guide) explains what to ask for.
 
 ## Growing Your Hair? Keep Trimming
 

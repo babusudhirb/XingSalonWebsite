@@ -9,9 +9,9 @@ category: "Nails"
 tags: ["nail extensions", "acrylic", "gel nails", "poly gel"]
 author: "Xing Salon Team"
 publishDate: 2026-11-28
-updatedDate: 2026-11-28
-featuredImage: { src: "/images/loc-hsr-3.webp", width: 800, height: 600 }
-featuredImageAlt: "The Nail Bar at Xing Premium Unisex Salon, HSR Layout, where clients compare acrylic vs gel nails"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/acrylic-vs-gel-vs-polygel.webp", width: 1200, height: 630, srcSet: "/images/blog/acrylic-vs-gel-vs-polygel-card.webp 640w, /og/blog/acrylic-vs-gel-vs-polygel.webp 1200w" }
+featuredImageAlt: "Long nails with soft pink and white French tips, done at Xing Salon Bangalore"
 relatedServices: ["nail-extensions", "nail-art"]
 relatedPosts: ["nail-extension-aftercare", "nail-art-ideas-occasions", "manicure-pedicure-benefits"]
 draft: false
@@ -36,7 +36,7 @@ If you've decided to try nail extensions, the next question is usually which typ
 
 This guide compares the main nail systems in plain language, explains the difference between extensions and overlays, and helps you choose the one that fits your lifestyle.
 
-## The Four Main Nail Systems
+## What Are the Four Main Nail Systems?
 
 At Xing Premium Unisex Salon, we offer four systems for [nail extensions and overlays](/services/nail-extensions):
 
@@ -119,7 +119,7 @@ Every system can be used in two ways.
 **Choose extensions** if you want instant length and shape.
 **Choose overlays** if you like your nail length but want stronger, more polished nails.
 
-## How to Choose for Your Lifestyle
+## Which One Suits Your Lifestyle?
 
 Think about how you use your hands day to day:
 
@@ -135,7 +135,7 @@ Your nail technician will help you choose based on your lifestyle.
 
 Nail shape matters as much as the system. Popular shapes include square, squoval, round, oval, almond, coffin and stiletto. Not sure? Your nail technician will suggest a shape that suits your hands and lifestyle.
 
-## What Happens at Your Appointment
+## What Happens at Your Appointment?
 
 1. **Consultation:** system, shape and length
 2. **Natural nail prep**
@@ -177,6 +177,8 @@ Whichever system you choose, extensions need a little upkeep:
 - **Refills:** as your natural nails grow, a gap appears near the cuticle. A refill fills the gap and keeps your set looking fresh. Book one every 2–3 weeks.
 - **Repairs:** if a nail lifts or breaks, book a repair. Don't glue it at home, as that can trap moisture and cause problems.
 - **Removal:** always book a professional removal. Picking or peeling extensions off can damage your natural nails. At Xing, we offer careful removal for acrylic, hard poly gel, gel polish and temporary extensions, including extensions done elsewhere.
+
+Wondering when to come back? See [when nail extension refills are due](/blog/nail-extension-refills), and what goes into [nail extension prices](/blog/nail-extension-price-bangalore).
 
 ## Overlays for Natural Nails
 

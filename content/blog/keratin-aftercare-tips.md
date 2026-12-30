@@ -9,10 +9,10 @@ category: "Hair Treatments"
 tags: ["keratin", "aftercare", "frizz", "hair spa"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/keratin-aftercare-tips.webp", width: 1200, height: 630, srcSet: "/images/blog/keratin-aftercare-tips-card.webp 640w, /og/blog/keratin-aftercare-tips.webp 1200w" }
 featuredImageAlt: "Smooth hair after a keratin treatment at Xing Salon Bangalore"
-relatedServices: ["keratin-treatment", "hair-spa"]
+relatedServices: ["keratin-treatment", "moroccan-hair-spa"]
 relatedPosts: ["keratin-vs-smoothening-vs-straightening", "what-is-nanoplastia", "frizzy-hair-treatment-guide"]
 draft: false
 takeaways:
@@ -128,11 +128,13 @@ Strong sun can dry out hair. Wear a hat or scarf on long days outdoors.
 
 Sweat is fine once the first days have passed. Tie your hair loosely with a soft band and rinse with lukewarm water afterwards.
 
+Regular in the pool? Our [hair care routine for swimmers](/blog/hair-care-for-swimmers-bangalore) goes further.
+
 ## Keep Hair Nourished with Regular Hair Spas
 
 Keratin smooths the hair, but your lengths still need moisture and care. A hair spa every few weeks keeps keratin-treated hair soft, nourished and shiny, and helps the treatment last longer.
 
-At Xing, every [hair spa](/services/hair-spa) starts with a quick hair and scalp check, so your stylist can match the spa to your hair. A Nourishing or Moroccan spa often suits keratin-treated hair well.
+At Xing, every [hair spa](/services/moroccan-hair-spa) starts with a quick hair and scalp check, so your stylist can match the spa to your hair. A Nourishing or Moroccan spa often suits keratin-treated hair well.
 
 ## When Should You Book Your Next Treatment?
 
@@ -143,6 +145,8 @@ Because keratin gradually softens over time, many people simply repeat the treat
 - Your hair has lost some of its shine and smoothness
 
 Your stylist can check your hair and advise whether to repeat keratin or try another option. If you want a different finish, our guide to [what nanoplastia is](/blog/what-is-nanoplastia) explains another popular choice.
+
+Results fade at different speeds, as we explain in [how long hair smoothing lasts](/blog/how-long-hair-smoothing-lasts).
 
 ## Keratin Aftercare Mistakes to Avoid
 

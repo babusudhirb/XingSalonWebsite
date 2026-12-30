@@ -10,8 +10,8 @@ tags: ["men's haircut", "fades", "face shape", "grooming"]
 author: "Xing Salon Team"
 publishDate: 2027-01-07
 updatedDate: 2027-01-07
-featuredImage: { src: "/images/svc-men.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where barbers choose a men's haircut for face shape"
+featuredImage: { src: "/og/blog/mens-haircut-face-shape.webp", width: 1200, height: 630, srcSet: "/images/blog/mens-haircut-face-shape-card.webp 640w, /og/blog/mens-haircut-face-shape.webp 1200w" }
+featuredImageAlt: "Men’s side-parted haircut with tapered sides at Xing Salon Bangalore"
 relatedServices: ["mens-haircut-beard-grooming"]
 relatedPosts: ["beard-trim-vs-shave-vs-styling", "beard-care-routine", "mens-grooming-guide"]
 draft: true

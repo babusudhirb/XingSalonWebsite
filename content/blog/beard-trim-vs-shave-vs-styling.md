@@ -10,8 +10,8 @@ tags: ["beard", "shave", "beard styling", "grooming"]
 author: "Xing Salon Team"
 publishDate: 2027-01-09
 updatedDate: 2027-01-09
-featuredImage: { src: "/images/loc-sarjapur-2.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling floor at Xing Premium Unisex Salon, Sarjapur Road, where men book a beard trim"
+featuredImage: { src: "/og/blog/beard-trim-vs-shave-vs-styling.webp", width: 1200, height: 630, srcSet: "/images/blog/beard-trim-vs-shave-vs-styling-card.webp 640w, /og/blog/beard-trim-vs-shave-vs-styling.webp 1200w" }
+featuredImageAlt: "Trimmed beard and high-volume haircut at Xing HSR Layout"
 relatedServices: ["mens-haircut-beard-grooming"]
 relatedPosts: ["beard-care-routine", "mens-haircut-face-shape", "mens-hair-colour-grey"]
 draft: true
@@ -200,6 +200,8 @@ Your beard and haircut should work as one look. A sharp fade often pairs well wi
 - How short should I keep my neckline?
 - How often should I book a trim?
 - Would beard colour help my patchy areas?
+
+New to the salon? [What to say at a first men’s consultation](/blog/mens-first-salon-consultation) covers hair and beard together.
 
 ## Beard Trim Etiquette at Home
 

@@ -10,9 +10,9 @@ tags: ["cysteine", "frizz", "smoothing", "keratin"]
 author: "Xing Salon Team"
 publishDate: 2026-12-29
 updatedDate: 2026-12-29
-featuredImage: { src: "/images/loc-sarjapur-2.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling floor at Xing Premium Unisex Salon, Sarjapur Road, where clients book a cysteine treatment"
-relatedServices: ["cysteine", "nanoplastia", "keratin-treatment"]
+featuredImage: { src: "/og/blog/cysteine-hair-treatment.webp", width: 1200, height: 630, srcSet: "/images/blog/cysteine-hair-treatment-card.webp 640w, /og/blog/cysteine-hair-treatment.webp 1200w" }
+featuredImageAlt: "Styling floor with teal chairs and sculpted mirrors at Xing Sarjapur Road"
+relatedServices: ["hair-smoothening", "nanoplastia", "keratin-treatment"]
 relatedPosts: ["frizzy-hair-treatment-guide", "what-is-nanoplastia", "keratin-vs-smoothening-vs-straightening"]
 draft: false
 takeaways:
@@ -87,7 +87,7 @@ At Xing, cysteine sits alongside two other advanced treatments:
 
 ## What Happens at Your Cysteine Appointment
 
-At Xing Premium Unisex Salon, every [cysteine](/services/cysteine) or [nanoplastia](/services/nanoplastia) treatment follows the same careful process:
+At Xing Premium Unisex Salon, every [cysteine](/services/hair-smoothening) or [nanoplastia](/services/nanoplastia) treatment follows the same careful process:
 
 1. **Consultation and hair assessment:** texture, damage level, chemical history and the finish you want
 2. **Cleanse**

@@ -9,10 +9,10 @@ category: "Hair Care"
 tags: ["split ends", "haircut", "hair spa", "dry hair"]
 author: "Xing Salon Team"
 publishDate: 2026-12-15
-updatedDate: 2026-12-15
-featuredImage: { src: "/images/loc-hsr-2.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling chairs at Xing Premium Unisex Salon, HSR Layout, where stylists offer split ends treatment with a trim"
-relatedServices: ["womens-haircut-styling", "hair-spa"]
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/split-ends-causes-treatment.webp", width: 1200, height: 630, srcSet: "/images/blog/split-ends-causes-treatment-card.webp 640w, /og/blog/split-ends-causes-treatment.webp 1200w" }
+featuredImageAlt: "Neat layered ends after a haircut at Xing Salon Bangalore"
+relatedServices: ["womens-haircut-styling", "moroccan-hair-spa"]
 relatedPosts: ["heat-styling-hair-damage", "how-often-haircut-women", "hair-spa-benefits"]
 draft: false
 takeaways:
@@ -139,7 +139,7 @@ Our guide on [how often you should get a haircut](/blog/how-often-haircut-women)
 
 ## How Hair Spas Help
 
-A hair spa can't fix split ends that are already there, but it keeps your hair moisturised, stronger and less likely to split again. At Xing Premium Unisex Salon, our [hair spa treatments](/services/hair-spa) include:
+A hair spa can't fix split ends that are already there, but it keeps your hair moisturised, stronger and less likely to split again. At Xing Premium Unisex Salon, our [hair spa treatments](/services/moroccan-hair-spa) include:
 
 - **Nourishing Hair Spa:** for dry, dull lengths
 - **Moroccan Hair Spa:** for frizz and shine

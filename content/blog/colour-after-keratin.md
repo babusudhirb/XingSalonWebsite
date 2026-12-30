@@ -9,9 +9,9 @@ category: "Hair Treatments"
 tags: ["keratin", "smoothening", "hair colour", "Olaplex"]
 author: "Xing Salon Team"
 publishDate: 2026-11-07
-updatedDate: 2026-11-07
-featuredImage: { src: "/images/loc-sarjapur-3.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where stylists plan hair colour after keratin"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/colour-after-keratin.webp", width: 1200, height: 630, srcSet: "/images/blog/colour-after-keratin-card.webp 640w, /og/blog/colour-after-keratin.webp 1200w" }
+featuredImageAlt: "Straight, smooth hair with lighter coloured lengths at Xing Salon Bangalore"
 relatedServices: ["global-hair-color", "keratin-treatment"]
 relatedPosts: ["keratin-vs-smoothening-vs-straightening", "keratin-aftercare-tips", "what-is-olaplex"]
 draft: false
@@ -36,7 +36,7 @@ Smooth, frizz-free hair and a fresh new shade often go hand in hand. But if you'
 
 This guide explains why the order matters, the general principles stylists follow, how to protect hair that's both coloured and smoothed, and what to tell your stylist at your consultation.
 
-## Why the Order of Services Matters
+## Why Does the Order of Services Matter?
 
 Both colour and smoothing treatments work on your hair's structure. Done carelessly or too close together, they can:
 
@@ -94,6 +94,8 @@ If your hair is coloured and you want keratin, smoothening or another treatment:
 
 Our comparison of [keratin vs smoothening vs straightening](/blog/keratin-vs-smoothening-vs-straightening) explains which smoothing treatment suits which hair.
 
+For the checks that come first, see our guide to [smoothing treatments on coloured hair](/blog/smoothing-treatment-on-coloured-hair).
+
 ## Planning Both Services: An Example
 
 Here's how a stylist might plan both, as a general illustration. Your own plan will depend on your hair:
@@ -122,7 +124,7 @@ Smooth hair needs less heat to style. Use a heat protectant every time and keep 
 
 ### Book regular hair spas
 
-A [hair spa](/services/hair-spa) every few weeks keeps coloured, smoothed hair soft and nourished. An Olaplex Hair Spa or Olaplex add-on helps if your hair has been lightened.
+A [hair spa](/services/moroccan-hair-spa) every few weeks keeps coloured, smoothed hair soft and nourished. An Olaplex Hair Spa or Olaplex add-on helps if your hair has been lightened.
 
 ### Protect from sun and chlorine
 
@@ -145,7 +147,7 @@ Sometimes the kindest thing is to pause before the next chemical service. Watch 
 
 If you notice these, ask your stylist about a repair-focused hair spa, such as an Olaplex Hair Spa, before booking more colour or smoothing. Healthy hair holds colour better and responds better to smoothing treatments.
 
-## What to Tell Your Stylist
+## What Should You Tell Your Stylist?
 
 Be as specific as you can at your consultation:
 

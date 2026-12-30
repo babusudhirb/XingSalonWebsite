@@ -11,7 +11,7 @@ author: "Xing Salon Team"
 publishDate: 2027-01-21
 updatedDate: 2027-01-21
 featuredImage: { src: "/images/loc-hsr-6.webp", width: 800, height: 600 }
-featuredImageAlt: "Kids' corner with round mirrors at Xing Premium Unisex Salon, HSR Layout, set up for a kids haircut"
+featuredImageAlt: "Reception and salon floor at Xing HSR Layout, with a small red and blue chair on the left"
 relatedServices: ["kids-haircut"]
 relatedPosts: ["childs-first-haircut-tips", "mens-grooming-guide", "how-often-haircut-women"]
 draft: true
@@ -129,6 +129,8 @@ Kids haircuts at Xing Premium Unisex Salon are for boys and girls up to 10 years
 ## Make It a Family Visit
 
 Book your own appointment alongside your child's. You get a **free kids haircut on qualifying bills**; ask your salon for the details when you book. Many parents book their own haircut, a beard trim or a hair spa at the same time. Our [men's grooming guide](/blog/mens-grooming-guide) covers what dads can book.
+
+Near HSR? Our [first-visit checklist for the HSR Layout salon](/blog/unisex-salon-hsr-layout-24th-main-checklist) covers booking for the whole family.
 
 ## Kids Hair Care at Home
 

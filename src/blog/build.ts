@@ -4,6 +4,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { Marked, type Token, type Tokens } from 'marked';
+import { locations } from '../data/branches';
+import { individualOffers, offerPrice } from '../data/individualOffers';
 import type { BlogCategory, BlogPostBody, BlogPostMeta } from './types';
 
 export const BLOG_DIR = join(process.cwd(), 'content', 'blog');
@@ -22,6 +24,26 @@ const slugify = (text: string) =>
     .replace(/[’']/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+
+/**
+ * Facts a post may quote without typing them, so an article can never disagree with the offer pages or the salon data:
+ * {{price:<offer id>}}: {{price:balayage}} → "₹5,499", {{price:highlights}} → "₹399 per streak", {{hours:hsr-layout}} → "10 AM – 9:30 PM",
+ * {{address:…}} and {{phone:…}}. An unknown token stops the build.
+ */
+const TOKENS: Record<string, string> = Object.fromEntries([
+  // The unit only for per-streak prices: the articles already say "at any length" in their own words.
+  ...individualOffers.flatMap(({ id, amount }) => (amount ? [[`price:${id}`, offerPrice(amount.unit === 'any length' ? { price: amount.price } : amount)]] : [])),
+  ...locations.flatMap((salon) => [
+    [`hours:${salon.id}`, salon.hours.label],
+    [`address:${salon.id}`, salon.address],
+    [`phone:${salon.id}`, salon.phone],
+  ]),
+]);
+const fillTokens = (text: string, slug: string) =>
+  text.replace(/\{\{([^}]+)\}\}/g, (_, key: string) => {
+    if (!TOKENS[key]) throw new Error(`blog/${slug}: unknown token {{${key}}}`);
+    return TOKENS[key];
+  });
 
 /** Today's date in Bengaluru, as YYYY-MM-DD. */
 const todayInIndia = () =>
@@ -162,13 +184,12 @@ function check(fm: Frontmatter, markdown: string, file: string, services: Set<st
   for (const [where, text] of [
     ['title', fm.title],
     ['metaDescription', fm.metaDescription],
-    ['featuredImageAlt', fm.featuredImageAlt],
   ] as const)
     if (!has(text)) warnings.push(`primary keyword missing from ${where}`);
   if (!has(firstWords)) warnings.push('primary keyword missing from the first 100 words');
   if (!h2s.some(has)) warnings.push('primary keyword missing from every H2');
-  if (words < 1200 || words > 1800) warnings.push(`body is ${words} words (1,200–1,800)`);
-  if (!fm.faqs || fm.faqs.length < 3 || fm.faqs.length > 5) warnings.push('needs 3–5 FAQs');
+  if (words < 600 || words > 1850) warnings.push(`body is ${words} words (600–1,850)`);
+  if (!fm.faqs || fm.faqs.length < 3 || fm.faqs.length > 6) warnings.push('needs 3–6 FAQs');
   for (const slug of fm.relatedServices ?? []) if (!services.has(slug)) warnings.push(`unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/services\/([a-z0-9-]+)/g)) if (!services.has(slug)) warnings.push(`link to unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)) if (!allSlugs.has(slug)) warnings.push(`link to post "${slug}", which has no file yet (shown as plain text)`);
@@ -230,7 +251,12 @@ export function loadBlog({ preview, serviceSlugs }: { preview: boolean; serviceS
       };
       return {
         meta,
-        body: renderBody(markdown, fm.takeaways ?? [], fm.faqs ?? [], (slug) => live.has(slug)),
+        body: renderBody(
+          fillTokens(markdown, fm.slug),
+          (fm.takeaways ?? []).map((item) => fillTokens(item, fm.slug)),
+          (fm.faqs ?? []).map(({ q, a }) => ({ q, a: fillTokens(a, fm.slug) })),
+          (slug) => live.has(slug),
+        ),
         warnings: check(fm, markdown, file, services, allSlugs),
       };
     })

@@ -9,9 +9,9 @@ category: "Nails"
 tags: ["heels", "pedicure", "foot care", "heel peel"]
 author: "Xing Salon Team"
 publishDate: 2026-12-22
-updatedDate: 2026-12-22
-featuredImage: { src: "/images/svc-skin.webp", width: 640, height: 480 }
-featuredImageAlt: "Pedicure lounge at Xing Premium Unisex Salon, HSR Layout, where clients get cracked heels care"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/rough-heels-pedicure-care.webp", width: 1200, height: 630, srcSet: "/images/blog/rough-heels-pedicure-care-card.webp 640w, /og/blog/rough-heels-pedicure-care.webp 1200w" }
+featuredImageAlt: "Neatly polished toenails after a visit to Xing Salon Bangalore"
 relatedServices: ["pedicure"]
 relatedPosts: ["manicure-pedicure-benefits", "nail-extension-aftercare", "what-is-detan-treatment"]
 draft: false
@@ -49,7 +49,7 @@ The skin on your heels is naturally thicker than elsewhere, because it carries y
 
 For most people, it's a combination of dryness and pressure.
 
-## When to See a Doctor First
+## When Should You See a Doctor First?
 
 Before trying any treatment, see a doctor if:
 
@@ -90,7 +90,7 @@ Don't cut, shave or scrape hard skin aggressively at home. It can cause cuts, so
 
 Very hot water dries skin out. Use lukewarm water for soaking and bathing.
 
-## How a Pedicure Helps
+## How Does a Pedicure Help?
 
 A professional pedicure helps keep heels smoother and more comfortable. At Xing Premium Unisex Salon, every [manicure and pedicure](/services/pedicure) ritual includes:
 
@@ -134,6 +134,8 @@ Our **Foot Massage** is a soothing add-on that relieves tired feet after a long 
 | A few times a week | Soak and gently file softened heels |
 | Every 3–4 weeks | A pedicure |
 | When heels are very rough | Ask about the Heel Peel Treatment |
+
+If your hands are dry as well, add a [manicure](/services/manicure) to the same visit.
 
 ## Common Mistakes
 

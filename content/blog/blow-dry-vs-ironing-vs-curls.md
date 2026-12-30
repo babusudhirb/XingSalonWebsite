@@ -9,9 +9,9 @@ category: "Hair Care"
 tags: ["hair styling", "blow dry", "curls", "wedding hair"]
 author: "Xing Salon Team"
 publishDate: 2026-11-10
-updatedDate: 2026-11-10
-featuredImage: { src: "/images/svc-hair.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling chairs at Xing Premium Unisex Salon, HSR Layout, where clients choose blow dry vs ironing for their occasion"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/blow-dry-vs-ironing-vs-curls.webp", width: 1200, height: 630, srcSet: "/images/blog/blow-dry-vs-ironing-vs-curls-card.webp 640w, /og/blog/blow-dry-vs-ironing-vs-curls.webp 1200w" }
+featuredImageAlt: "Soft, bouncy waves after a styling service at Xing Salon Bangalore"
 relatedServices: ["womens-haircut-styling"]
 relatedPosts: ["heat-styling-hair-damage", "layered-haircut-guide", "haircut-for-face-shape-women"]
 draft: false
@@ -98,7 +98,7 @@ All are available for short, shoulder-length, below-shoulder and waist-length ha
 | **Best occasions** | Office, dinners, day events | Formal and evening events, photoshoots | Weddings, receptions, parties |
 | **Feel** | Polished but natural | Sleek and modern | Dressed-up and romantic |
 
-## How to Choose for Your Occasion
+## Which Style Suits Your Occasion?
 
 ### Think about your outfit
 
@@ -117,6 +117,8 @@ Bangalore's monsoon humidity can loosen curls and make straight styles frizz. On
 ### Think about the length of your event
 
 For long events, ask your stylist how to help your style hold. Some looks can be pinned or adjusted as the day goes on.
+
+Dressing for work and not a party? Our [office-ready grooming plan](/blog/office-ready-grooming-appointment) shows what to book and when.
 
 ## Styling by Hair Length
 
@@ -160,7 +162,7 @@ There's no fixed answer, and we won't promise one. How long a style holds depend
 
 Your stylist can suggest ways to help your style last through your event.
 
-## How to Prepare Your Hair
+## How Should You Prepare Your Hair?
 
 A little preparation helps any style look and hold better:
 
@@ -195,6 +197,8 @@ Planning for a big event? Build in time for a haircut, any colour change and you
 ## Pairing Styling With a Haircut
 
 If your ends look tired, a quick trim before styling makes any finish look sharper. Many clients book a haircut and styling together before a big event.
+
+See [women’s haircut and styling](/services/womens-haircut-styling) for what a combined visit includes. For styling on its own, see [blow-drying and styling](/services/blow-drying-styling), and if you plan to add colour first, [global hair colour](/services/global-hair-color).
 
 ## Book Your Styling in Bangalore
 

@@ -10,8 +10,8 @@ tags: ["body polish", "glowing skin", "pre-wedding", "self-care"]
 author: "Xing Salon Team"
 publishDate: 2026-11-24
 updatedDate: 2026-11-24
-featuredImage: { src: "/images/loc-hsr-1.webp", width: 800, height: 600 }
-featuredImageAlt: "Inside Xing Premium Unisex Salon, HSR Layout, where women book a polish for its body polishing benefits"
+featuredImage: { src: "/og/blog/body-polishing-benefits.webp", width: 1200, height: 630, srcSet: "/images/blog/body-polishing-benefits-card.webp 640w, /og/blog/body-polishing-benefits.webp 1200w" }
+featuredImageAlt: "Lounge and garden-facing windows at Xing Brookfield"
 relatedServices: ["body-polish", "waxing"]
 relatedPosts: ["waxing-aftercare-ingrown-hairs", "pre-event-skin-prep-timeline", "manicure-pedicure-benefits"]
 draft: false
@@ -148,7 +148,7 @@ It helps to know what body polishing is, and what it isn't.
 
 ## Body Polish Offers
 
-Every **Full Body Polish** at Xing includes a **complimentary head massage**. You can also use our salon-wide offers, including Tuesday flat 25% off (minimum billing applies), birthday week offers and memberships.
+Every **Full Body Polish** at Xing includes a **complimentary head massage**. You can also use our salon-wide offers, including Tuesday flat 25% off (minimum billing applies), the birthday offer and memberships.
 
 ## How Often Should You Get a Body Polish?
 

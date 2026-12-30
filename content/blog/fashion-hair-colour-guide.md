@@ -9,10 +9,10 @@ category: "Hair Colour"
 tags: ["crazy fashion colour", "pastel hair", "pre-lightening", "Olaplex"]
 author: "Xing Salon Team"
 publishDate: 2026-12-08
-updatedDate: 2026-12-08
-featuredImage: { src: "/images/loc-hsr-6.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling corner at Xing Premium Unisex Salon, HSR Layout, where clients plan fashion hair colour"
-relatedServices: ["fashion-color", "hair-spa"]
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/fashion-hair-colour-guide.webp", width: 1200, height: 630, srcSet: "/images/blog/fashion-hair-colour-guide-card.webp 640w, /og/blog/fashion-hair-colour-guide.webp 1200w" }
+featuredImageAlt: "Purple fashion colour streaks through dark hair at Xing Salon Bangalore"
+relatedServices: ["fashion-color", "olaplex-bond-repair"]
 relatedPosts: ["make-hair-colour-last", "what-is-olaplex", "hair-colour-indian-skin-tone"]
 draft: false
 takeaways:
@@ -62,6 +62,8 @@ Pre-lightening lifts your natural colour to a lighter shade, so the crazy fashio
 
 Your stylist will confirm during your consultation whether pre-lightening is needed for your shade, based on your natural base and colour history.
 
+If you would rather not lighten, see [what hair colour can do without bleach](/blog/hair-colour-without-bleach).
+
 ## Low-Commitment Ways to Go Bold
 
 Not ready for a full head of colour? Try these first:
@@ -90,7 +92,7 @@ This is the reality of bold colour: vivid and pastel shades fade faster than nat
 
 Plan for more frequent refreshes than with natural colour. Your stylist can advise how to maintain your shade.
 
-## Choosing a Shade That Suits You
+## Which Shade Suits You?
 
 Skin undertone still matters with bold colour:
 
@@ -108,13 +110,13 @@ Olaplex is bond-building care that helps protect, repair and strengthen hair dur
 
 ### Book regular hair spas
 
-Lightened hair can feel dry and fragile. A regular [hair spa](/services/hair-spa), such as a Nourishing or Olaplex Hair Spa, keeps it soft and healthy.
+Lightened hair can feel dry and fragile. A regular [hair spa](/services/olaplex-bond-repair), such as a Nourishing or Olaplex Hair Spa, keeps it soft and healthy.
 
 ### Be honest about your colour history
 
 Tell your stylist about any previous colour, henna, home dye or treatments. They affect how your hair lightens and which shades are achievable.
 
-## What Happens at Your Crazy Fashion Colour Appointment
+## What Happens at Your Crazy Fashion Colour Appointment?
 
 1. **Consultation:** your natural base, colour history, inspiration photos and the look you want
 2. **Shade and technique plan,** including pre-lightening if needed

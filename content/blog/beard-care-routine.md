@@ -10,8 +10,8 @@ tags: ["beard", "beard oil", "grooming", "skin care"]
 author: "Xing Salon Team"
 publishDate: 2027-01-12
 updatedDate: 2027-01-12
-featuredImage: { src: "/images/loc-sarjapur-3.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where barbers share a beard care routine"
+featuredImage: { src: "/og/blog/beard-care-routine.webp", width: 1200, height: 630, srcSet: "/images/blog/beard-care-routine-card.webp 640w, /og/blog/beard-care-routine.webp 1200w" }
+featuredImageAlt: "Full, shaped beard with a faded haircut at Xing Salon Bangalore"
 relatedServices: ["mens-haircut-beard-grooming"]
 relatedPosts: ["beard-trim-vs-shave-vs-styling", "mens-grooming-guide", "dandruff-causes-treatment-bangalore"]
 draft: true

@@ -9,9 +9,9 @@ category: "Skin Care"
 tags: ["events", "hydra facial", "body polish", "wedding"]
 author: "Xing Salon Team"
 publishDate: 2026-10-27
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/pre-event-skin-prep-timeline.webp", width: 1200, height: 630, srcSet: "/images/blog/pre-event-skin-prep-timeline-card.webp 640w, /og/blog/pre-event-skin-prep-timeline.webp 1200w" }
-featuredImageAlt: "Facial skin prep before an event at Xing Salon Bangalore"
+featuredImageAlt: "Salon floor with a green plant wall at Xing Brookfield"
 relatedServices: ["hydra-facial", "facial-cleanup", "body-polish"]
 relatedPosts: ["hydra-facial-benefits", "hydra-facial-vs-facial-vs-cleanup", "skin-care-pollution-bangalore"]
 draft: false
@@ -159,6 +159,8 @@ Sensitive skin needs a little more care before an event, but it can still glow.
 - **Tell your therapist.** Mention any reactions you've had before, so they can adjust the treatment.
 
 If you have a skin condition, speak to a dermatologist before starting a new routine.
+
+Our guide to [choosing a gentle facial](/blog/gentle-facial-sensitive-skin) lists what to tell your therapist.
 
 ## Skin Care for Grooms and Guests
 

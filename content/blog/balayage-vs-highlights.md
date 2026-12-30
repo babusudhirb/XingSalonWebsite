@@ -9,10 +9,10 @@ category: "Hair Colour"
 tags: ["balayage", "highlights", "hair colour"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-20
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/balayage-vs-highlights.webp", width: 1200, height: 630, srcSet: "/images/blog/balayage-vs-highlights-card.webp 640w, /og/blog/balayage-vs-highlights.webp 1200w" }
 featuredImageAlt: "Soft caramel balayage on long wavy hair, done at Xing Salon Bangalore"
-relatedServices: ["balayage", "highlights", "hair-spa"]
+relatedServices: ["balayage", "highlights", "olaplex-bond-repair"]
 relatedPosts: ["make-hair-colour-last", "what-is-olaplex", "hair-colour-indian-skin-tone"]
 draft: false
 takeaways:
@@ -94,6 +94,8 @@ Most Indian hair has a dark natural base, and both techniques work beautifully o
 - **Pre-lightening** may be needed for lighter or brighter shades, especially if your hair is very dark or previously coloured. Your stylist will confirm this at your consultation.
 - **Skin tone matters.** Warm undertones often glow with caramel and honey; cool undertones can suit ash and mocha shades. Our guide on [choosing hair colour for Indian skin tones](/blog/hair-colour-indian-skin-tone) explains more.
 
+Starting with black or dark brown hair? Read [what to expect from balayage on dark hair](/blog/balayage-on-dark-hair).
+
 ## Questions to Ask at Your Colour Consultation
 
 A good consultation makes all the difference. Bring these questions:
@@ -104,6 +106,8 @@ A good consultation makes all the difference. Bring these questions:
 - **How often will I need to come back?** Balayage usually means fewer visits; highlights need a more regular refresh.
 - **Should I add Olaplex?** For any service that involves lightening, it's worth asking.
 - **What should I use at home?** A colour-safe routine protects your investment.
+
+To see how such a talk might go, read our [colour consultation planning example](/blog/client-case-study-colour-consultation-bangalore).
 
 ## Choosing a Shade That Flatters You
 
@@ -143,7 +147,7 @@ Bring two or three inspiration photos. They're the fastest way to show your styl
 Both balayage and highlights involve lightening, which can weaken hair. Two things help:
 
 - **Olaplex:** a bond-building treatment that helps protect and strengthen hair during and after colouring. At Xing, you can add an Olaplex top-up to any colour service. Read more in [what is Olaplex](/blog/what-is-olaplex).
-- **Regular hair spas:** a [hair spa](/services/hair-spa) every few weeks keeps lightened hair soft and nourished.
+- **Regular hair spas:** a [hair spa](/services/olaplex-bond-repair) every few weeks keeps lightened hair soft and nourished.
 
 ## Aftercare for Balayage and Highlights
 

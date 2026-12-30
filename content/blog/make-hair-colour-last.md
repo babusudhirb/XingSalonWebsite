@@ -9,10 +9,10 @@ category: "Hair Colour"
 tags: ["hair colour", "colour fading", "Olaplex", "aftercare"]
 author: "Xing Salon Team"
 publishDate: 2026-10-24
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/make-hair-colour-last.webp", width: 1200, height: 630, srcSet: "/images/blog/make-hair-colour-last-card.webp 640w, /og/blog/make-hair-colour-last.webp 1200w" }
-featuredImageAlt: "Fresh hair highlights at Xing Salon Bangalore, before colour-care tips"
-relatedServices: ["global-hair-color", "hair-spa"]
+featuredImageAlt: "Fresh hair highlights on dark waves at Xing Salon Bangalore"
+relatedServices: ["global-hair-color", "moroccan-hair-spa"]
 relatedPosts: ["balayage-vs-highlights", "what-is-olaplex", "root-touch-up-frequency"]
 draft: false
 takeaways:
@@ -108,7 +108,7 @@ Bangalore's sun is stronger than it feels, and colour fades faster with regular 
 
 ### Hair spas
 
-Colouring can leave hair dry and porous. A regular [hair spa](/services/hair-spa) restores moisture and smoothness, which helps colour look richer and shinier. For coloured hair, a Nourishing or Olaplex Hair Spa often works well.
+Colouring can leave hair dry and porous. A regular [hair spa](/services/moroccan-hair-spa) restores moisture and smoothness, which helps colour look richer and shinier. For coloured hair, a Nourishing or Olaplex Hair Spa often works well.
 
 ### Olaplex
 
@@ -161,6 +161,8 @@ Signs it's time to visit:
 - Your balayage or highlights have lost their brightness
 
 Book a little before these become obvious, and your colour will always look fresh.
+
+For balayage in particular, see our [balayage maintenance guide](/blog/balayage-maintenance).
 
 ## A Simple Hair Colour Care Routine
 

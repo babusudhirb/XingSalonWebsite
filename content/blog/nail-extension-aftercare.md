@@ -9,9 +9,9 @@ category: "Nails"
 tags: ["nail extensions", "aftercare", "refills", "removal"]
 author: "Xing Salon Team"
 publishDate: 2026-12-17
-updatedDate: 2026-12-17
-featuredImage: { src: "/images/loc-hsr-3.webp", width: 800, height: 600 }
-featuredImageAlt: "The Nail Bar at Xing Premium Unisex Salon, HSR Layout, where technicians explain nail extension aftercare"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/nail-extension-aftercare.webp", width: 1200, height: 630, srcSet: "/images/blog/nail-extension-aftercare-card.webp 640w, /og/blog/nail-extension-aftercare.webp 1200w" }
+featuredImageAlt: "Long lilac nails, done at Xing Salon Bangalore"
 relatedServices: ["nail-extensions", "manicure"]
 relatedPosts: ["acrylic-vs-gel-vs-polygel", "nail-art-ideas-occasions", "manicure-pedicure-benefits"]
 draft: false
@@ -38,7 +38,7 @@ Nail extensions give you instant length, shape and a polished look. How long the
 
 This guide covers everyday habits, cuticle care, refills, what to do when something goes wrong, and why professional removal matters.
 
-## Why Nail Extension Aftercare Matters
+## Why Does Nail Extension Aftercare Matter?
 
 Extensions are strong, but they're attached to your natural nails. How you treat them affects:
 
@@ -93,7 +93,9 @@ As your natural nails grow, a gap appears between the extension and your cuticle
 
 **How often:** book a refill every **2–3 weeks** as your nails grow. Refilling is available for extensions and overlays at Xing.
 
-## When Something Goes Wrong
+See [what happens at a refill appointment](/blog/nail-extension-refills) and when removal is the better choice.
+
+## What Should You Do When Something Goes Wrong?
 
 ### A nail lifts
 
@@ -212,7 +214,7 @@ Temporary extensions are an easy option for an event or a first try. When you're
 
 Book a refill or repair as soon as you notice any of these. Fixing small problems early keeps your set looking good and protects your natural nails underneath.
 
-## Choosing the Right Length for Your Lifestyle
+## Which Length Suits Your Lifestyle?
 
 The easiest aftercare starts with choosing a sensible length. If you type a lot, cook, play sport or work with your hands, shorter extensions are less likely to snag, lift or break. You can always go longer for a special occasion. Your technician will help you choose a length and shape that suits your daily routine.
 

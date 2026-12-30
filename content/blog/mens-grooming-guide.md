@@ -10,9 +10,9 @@ tags: ["men's grooming", "de-tan", "hair spa", "beard"]
 author: "Xing Salon Team"
 publishDate: 2027-01-16
 updatedDate: 2027-01-16
-featuredImage: { src: "/images/loc-sarjapur-1.webp", width: 800, height: 600 }
-featuredImageAlt: "Reception at Xing Premium Unisex Salon, Sarjapur Road, a men's grooming salon in Bangalore"
-relatedServices: ["mens-haircut-beard-grooming", "threading-detan", "hair-spa"]
+featuredImage: { src: "/og/blog/mens-grooming-guide.webp", width: 1200, height: 630, srcSet: "/images/blog/mens-grooming-guide-card.webp 640w, /og/blog/mens-grooming-guide.webp 1200w" }
+featuredImageAlt: "Men’s haircut with a sharp fade and shaped beard at Xing Salon Bangalore"
+relatedServices: ["mens-haircut-beard-grooming", "threading-detan", "anti-dandruff-hair-spa"]
 relatedPosts: ["beard-care-routine", "mens-haircut-face-shape", "what-is-detan-treatment"]
 draft: true
 takeaways:
@@ -80,7 +80,7 @@ Commuting, outdoor sports and weekend trips leave many men with tan on the face 
 
 ### Hair spa for men
 
-Men's hair faces sun, pollution and hard water too. A [hair spa](/services/hair-spa) deep-conditions hair and cares for the scalp:
+Men's hair faces sun, pollution and hard water too. A [hair spa](/services/anti-dandruff-hair-spa) deep-conditions hair and cares for the scalp:
 
 - **Nourishing:** for dry, dull hair
 - **Anti-Dandruff:** for a flaky, itchy scalp
@@ -149,7 +149,7 @@ If you notice flaking, read our [dandruff guide](/blog/dandruff-causes-treatment
 ## Offers on Men's Grooming
 
 - **Tuesdays:** flat 25% off (minimum billing applies)
-- **Birthday week:** 30% off
+- **Birthday:** a birthday offer; see the [current offers](/offers) for the terms
 - **Memberships:** up to 30% extra value
 - **Family visits:** a free kids haircut on qualifying bills
 

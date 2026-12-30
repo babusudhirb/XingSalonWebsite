@@ -9,10 +9,10 @@ category: "Hair Care"
 tags: ["heat styling", "heat protectant", "damaged hair", "hair spa"]
 author: "Xing Salon Team"
 publishDate: 2026-12-03
-updatedDate: 2026-12-03
-featuredImage: { src: "/images/svc-hair.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling chairs at Xing Premium Unisex Salon, HSR Layout, where stylists help clients avoid heat damage hair"
-relatedServices: ["hair-spa", "womens-haircut-styling"]
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/heat-styling-hair-damage.webp", width: 1200, height: 630, srcSet: "/images/blog/heat-styling-hair-damage-card.webp 640w, /og/blog/heat-styling-hair-damage.webp 1200w" }
+featuredImageAlt: "Styled waves on long dark hair in the salon chair at Xing Salon Bangalore"
+relatedServices: ["tribond-hair-spa", "womens-haircut-styling"]
 relatedPosts: ["blow-dry-vs-ironing-vs-curls", "split-ends-causes-treatment", "what-is-olaplex"]
 draft: false
 takeaways:
@@ -36,7 +36,7 @@ Straighteners, curling tongs and blow dryers make styling quick and easy. Used e
 
 This guide explains what heat does to hair, how to use heat protectant properly, safer temperature habits, the signs of damage and the treatments that help.
 
-## How Heat Damages Hair
+## How Does Heat Damage Hair?
 
 Healthy hair has a smooth outer layer that holds moisture in and reflects light. High heat does two things:
 
@@ -45,7 +45,7 @@ Healthy hair has a smooth outer layer that holds moisture in and reflects light.
 
 Over time, hair becomes dry, porous and fragile. It loses shine, frizzes easily and breaks. Colouring, bleaching and hard water make it more vulnerable.
 
-## Signs of Heat Damage Hair
+## What Are the Signs of Heat Damage Hair?
 
 Watch for these signs:
 
@@ -115,7 +115,7 @@ Split ends can't be glued back together. The only way to remove them is to cut t
 
 ### Hair spas
 
-A professional [hair spa](/services/hair-spa) deep-conditions dry, damaged hair:
+A professional [hair spa](/services/tribond-hair-spa) deep-conditions dry, damaged hair:
 
 - **Nourishing Hair Spa:** for dry, dull hair
 - **Moroccan Hair Spa:** for frizz and shine
@@ -154,7 +154,7 @@ Coloured and lightened hair is more fragile, and high heat fades colour faster. 
 
 **"Damaged hair can be fully repaired."** Split ends need a trim. Treatments help damaged hair feel and behave better, and good habits stop further damage.
 
-## Choosing the Right Tools
+## Which Tools Should You Choose?
 
 The tools you use make a difference too:
 

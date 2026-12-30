@@ -9,9 +9,9 @@ category: "Nails"
 tags: ["nail art", "gel polish", "wedding nails", "chrome"]
 author: "Xing Salon Team"
 publishDate: 2026-11-14
-updatedDate: 2026-11-14
-featuredImage: { src: "/images/svc-nails.webp", width: 640, height: 480 }
-featuredImageAlt: "The Nail Bar at Xing Premium Unisex Salon, HSR Layout, where clients explore nail art ideas"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/nail-art-ideas-occasions.webp", width: 1200, height: 630, srcSet: "/images/blog/nail-art-ideas-occasions-card.webp 640w, /og/blog/nail-art-ideas-occasions.webp 1200w" }
+featuredImageAlt: "Black and white patterned nail art at Xing Salon Bangalore"
 relatedServices: ["nail-art", "nail-extensions", "manicure"]
 relatedPosts: ["acrylic-vs-gel-vs-polygel", "manicure-pedicure-benefits", "nail-extension-aftercare"]
 draft: false
@@ -138,7 +138,7 @@ The colour matters as much as the design. A few simple guidelines:
 
 If you're unsure, your nail artist can suggest a palette that suits your skin and outfit.
 
-## Picking a Nail Shape
+## Which Nail Shape Should You Pick?
 
 Your nail shape changes how a design looks. Common shapes include:
 
@@ -163,6 +163,8 @@ Your choice of polish affects how long your nail art looks fresh.
 
 **Choose regular polish** if you like changing your colour often.
 
+We compare the two in detail in [gel vs regular manicure](/blog/gel-manicure-vs-regular-manicure).
+
 ## Natural Nails, Extensions or Overlays?
 
 Nail art works on natural nails, extensions and overlays.
@@ -173,7 +175,7 @@ Nail art works on natural nails, extensions and overlays.
 
 Explore our [nail extensions and overlays](/services/nail-extensions) if you want more length first.
 
-## How to Bring Your Inspiration
+## How Should You Share Your Inspiration?
 
 The best way to get the design you want is to show it.
 
@@ -195,7 +197,7 @@ A few small steps help your design go on smoothly and last longer:
 - **Think about your week ahead.** If you'll be cooking, cleaning or travelling a lot, a sturdier design on gel polish may suit you better.
 - **Share your inspiration in advance** on WhatsApp, so your artist can plan the design before you arrive.
 
-## Making Your Nail Art Last
+## How Do You Make Nail Art Last?
 
 - Apply cuticle oil daily
 - Wear gloves for cleaning and washing dishes

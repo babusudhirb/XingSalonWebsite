@@ -9,9 +9,9 @@ category: "Hair Colour"
 tags: ["ammonia-free", "hair colour", "grey coverage", "patch test"]
 author: "Xing Salon Team"
 publishDate: 2026-12-12
-updatedDate: 2026-12-12
-featuredImage: { src: "/images/loc-hsr-2.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling chairs at Xing Premium Unisex Salon, HSR Layout, where clients ask about ammonia free hair colour"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/ammonia-free-hair-colour.webp", width: 1200, height: 630, srcSet: "/images/blog/ammonia-free-hair-colour-card.webp 640w, /og/blog/ammonia-free-hair-colour.webp 1200w" }
+featuredImageAlt: "Rich dark brown global hair colour in loose curls at Xing Salon Bangalore"
 relatedServices: ["global-hair-color", "mens-haircut-beard-grooming"]
 relatedPosts: ["grey-hair-coverage-options", "root-touch-up-frequency", "make-hair-colour-last"]
 draft: false
@@ -71,6 +71,8 @@ Being clear about the limits helps you make the right choice:
 
 That's why every colour service starts with a consultation.
 
+For budgets, see what affects the [global hair colour price in Bangalore](/blog/global-hair-colour-price-bangalore).
+
 ## Who Prefers Ammonia-Free Colour?
 
 Ammonia-free colour is a popular choice for:
@@ -107,6 +109,8 @@ Your stylist will recommend the right formula for your hair, your greys and the 
 ## Patch Tests: Don't Skip Them
 
 If it's your first time colouring, you've had a reaction before, or you have sensitive skin, ask us about a patch test before your appointment. It's a simple step that helps you colour with confidence, whichever formula you choose.
+
+Our guide to [hair colour patch tests](/blog/hair-colour-patch-test) explains how a test is done and what to do if you react.
 
 ## Protecting Your Hair, Whatever the Formula
 

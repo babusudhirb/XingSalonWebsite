@@ -9,10 +9,10 @@ category: "Bangalore Specific Blogs"
 tags: ["hard water", "dry hair", "hair spa", "Olaplex"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/hard-water-hair-damage-bangalore.webp", width: 1200, height: 630, srcSet: "/images/blog/hard-water-hair-damage-bangalore-card.webp 640w, /og/blog/hard-water-hair-damage-bangalore.webp 1200w" }
-featuredImageAlt: "Healthy, frizz-free hair after treatment at Xing Salon Bangalore"
-relatedServices: ["hair-spa", "global-hair-color"]
+featuredImageAlt: "Long smooth hair with copper ends after a smoothing service at Xing Salon Bangalore"
+relatedServices: ["moroccan-hair-spa", "global-hair-color"]
 relatedPosts: ["types-of-hair-spa", "what-is-olaplex", "hair-spa-benefits"]
 draft: false
 takeaways:
@@ -95,7 +95,7 @@ Hard water makes ends more fragile, so a leave-in conditioner or a few drops of 
 
 ## When a Salon Hair Spa Helps with Hard Water Hair Damage
 
-Home care keeps things under control, but when hair already feels badly dry, rough or dull, a professional hair spa can reset it. At Xing Premium Unisex Salon, every [hair spa treatment](/services/hair-spa) starts with a quick hair and scalp check, so your stylist can match the spa to what your hair actually needs.
+Home care keeps things under control, but when hair already feels badly dry, rough or dull, a professional hair spa can reset it. At Xing Premium Unisex Salon, every [hair spa treatment](/services/moroccan-hair-spa) starts with a quick hair and scalp check, so your stylist can match the spa to what your hair actually needs.
 
 Here's how our spas line up with common hard water problems:
 
@@ -128,6 +128,8 @@ Minerals don't only affect the lengths. Some people find hard water leaves their
 - Use a mild, sulphate-free shampoo if your scalp feels dry
 
 An Anti-Dandruff Hair Spa can help your scalp feel cleaner and fresher. If the issue persists, consult a dermatologist, because ongoing flaking, itching or hair fall can have causes that water alone doesn't explain.
+
+Live off Sarjapur Road? Here is how to [plan a salon appointment in Kasavanahalli](/blog/salon-appointment-kasavanahalli-sarjapur-road).
 
 ## A Simple Weekly Routine for Hard Water
 

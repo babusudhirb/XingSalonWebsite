@@ -9,10 +9,10 @@ category: "Hair Care"
 tags: ["hair spa", "Olaplex", "dandruff", "frizz"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-31
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/types-of-hair-spa.webp", width: 1200, height: 630, srcSet: "/images/blog/types-of-hair-spa-card.webp 640w, /og/blog/types-of-hair-spa.webp 1200w" }
-featuredImageAlt: "Hair spa care at Xing Salon Bangalore"
-relatedServices: ["hair-spa", "keratin-treatment"]
+featuredImageAlt: "Reclining wash chairs used for hair spas at Xing Brookfield"
+relatedServices: ["moroccan-hair-spa", "keratin-treatment"]
 relatedPosts: ["hair-spa-benefits", "what-is-olaplex", "dandruff-causes-treatment-bangalore"]
 draft: false
 takeaways:
@@ -118,7 +118,7 @@ In these cases, your stylist will usually:
 2. Add Olaplex if your hair is chemically treated
 3. Plan your next spa to target the second concern, if needed
 
-This is exactly why every [hair spa at Xing](/services/hair-spa) starts with a hair and scalp consultation. You don't need to have the answer worked out before you arrive.
+This is exactly why every [hair spa at Xing](/services/moroccan-hair-spa) starts with a hair and scalp consultation. You don't need to have the answer worked out before you arrive.
 
 ## Which Type of Hair Spa for Which Hair?
 
@@ -144,6 +144,8 @@ Whichever spa you choose, the results last longer when your home routine support
 ## How Often Should You Book?
 
 Whichever type you choose, consistency matters more than any single session. For best results, we recommend at least three sittings, two to three weeks apart, followed by monthly maintenance. Our guide to [hair spa benefits](/blog/hair-spa-benefits) explains why a short course works better than a one-off visit, and we offer **Buy 3, Get 1 Free** on all hair spas.
+
+Deciding between a spa and smoothing? Compare a [hair spa and Keratin](/blog/hair-spa-vs-keratin).
 
 ## Signs Your Spa Is Working
 

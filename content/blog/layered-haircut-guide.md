@@ -1,7 +1,7 @@
 ---
 title: "Layered Haircut Guide: Who It Suits and How to Ask for One"
 slug: layered-haircut-guide
-metaTitle: "Layered Haircut Guide: Who It Suits & How to Ask – Xing Salon"
+metaTitle: "Layered Haircut Guide: Who It Suits, How to Ask"
 metaDescription: "A practical layered haircut guide: types of layers, which hair types suit them, how to describe what you want to your stylist and how to style layers."
 primaryKeyword: "layered haircut"
 secondaryKeywords: ["face-framing layers", "haircut for thick hair"]
@@ -9,9 +9,9 @@ category: "Hair Care"
 tags: ["layers", "haircut", "face-framing", "styling"]
 author: "Xing Salon Team"
 publishDate: 2026-12-24
-updatedDate: 2026-12-24
-featuredImage: { src: "/images/svc-hair.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling chairs at Xing Premium Unisex Salon, HSR Layout, where stylists create a layered haircut"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/layered-haircut-guide.webp", width: 1200, height: 630, srcSet: "/images/blog/layered-haircut-guide-card.webp 640w, /og/blog/layered-haircut-guide.webp 1200w" }
+featuredImageAlt: "Long layered haircut with soft movement at Xing Salon Bangalore"
 relatedServices: ["womens-haircut-styling"]
 relatedPosts: ["haircut-for-face-shape-women", "how-often-haircut-women", "blow-dry-vs-ironing-vs-curls"]
 draft: false
@@ -178,6 +178,8 @@ If the answer to most of these is yes, layers are worth trying. Start with long 
 ## Layers and Hair Colour
 
 Layers and colour work beautifully together. Highlights or balayage show off the movement in layered hair, and layers help colour look more dimensional. If you're planning both, tell your stylist, so the colour placement works with your layers.
+
+[Balayage](/services/balayage) shows off movement in layers, and our [low-maintenance colour guide](/blog/low-maintenance-hair-colour) lists other soft options.
 
 ## Layers for Different Lengths
 

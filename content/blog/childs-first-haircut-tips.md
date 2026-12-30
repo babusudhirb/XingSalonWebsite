@@ -11,7 +11,7 @@ author: "Xing Salon Team"
 publishDate: 2027-01-19
 updatedDate: 2027-01-19
 featuredImage: { src: "/images/loc-hsr-6.webp", width: 800, height: 600 }
-featuredImageAlt: "Kids' styling corner with round mirrors at Xing Premium Unisex Salon, HSR Layout, ready for a baby's first haircut"
+featuredImageAlt: "Reception and salon floor at Xing HSR Layout, with a small red and blue chair on the left"
 relatedServices: ["kids-haircut"]
 relatedPosts: ["kids-haircut-guide", "mens-grooming-guide", "how-often-haircut-women"]
 draft: true
@@ -135,6 +135,8 @@ After the first cut, a trim every 6–8 weeks keeps the shape neat. Our guide to
 ## Make It a Family Visit
 
 Book your own appointment alongside your child's and make it a family visit. You get a free kids haircut on qualifying bills; ask your salon for the details when you book.
+
+Our [HSR Layout first-visit checklist](/blog/unisex-salon-hsr-layout-24th-main-checklist) has a sample message for booking the family together.
 
 ## Common First Haircut Mistakes
 

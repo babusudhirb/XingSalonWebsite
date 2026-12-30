@@ -9,9 +9,9 @@ category: "Hair Colour"
 tags: ["hair colour", "skin tone", "balayage", "highlights"]
 author: "Xing Salon Team"
 publishDate: 2026-11-03
-updatedDate: 2026-11-03
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/hair-colour-indian-skin-tone.webp", width: 1200, height: 630, srcSet: "/images/blog/hair-colour-indian-skin-tone-card.webp 640w, /og/blog/hair-colour-indian-skin-tone.webp 1200w" }
-featuredImageAlt: "Warm global hair colour on Indian skin at Xing Salon Bangalore"
+featuredImageAlt: "Warm reddish-brown global hair colour in long waves at Xing Salon Bangalore"
 relatedServices: ["global-hair-color", "balayage"]
 relatedPosts: ["balayage-vs-highlights", "make-hair-colour-last", "fashion-hair-colour-guide"]
 draft: false
@@ -146,6 +146,8 @@ Your skin tone isn't the only factor. Consider:
 - **How far from your natural shade you're going.** The bigger the difference, the more frequent the touch-ups.
 - **Greys.** If you're covering greys, a shade close to your natural base grows out more softly.
 - **Your lifestyle.** If you can't visit often, a blended, low-maintenance technique like balayage may suit you better than bold global colour.
+
+Short on time? These [low-maintenance hair colour ideas](/blog/low-maintenance-hair-colour) grow out softly.
 
 ## What Happens at Your Colour Consultation?
 

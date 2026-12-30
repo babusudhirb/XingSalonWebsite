@@ -1,7 +1,7 @@
 ---
 title: "Types of Waxing: Flavored vs Cartridge vs Stripless Wax, Which Is Best for You?"
 slug: types-of-waxing
-metaTitle: "Types of Waxing: Flavored vs Roll-On vs Stripless – Xing Salon"
+metaTitle: "Types of Waxing: Flavored, Roll-On and Stripless"
 metaDescription: "Compare the types of waxing: flavored, roll-on cartridge and stripless wax. Learn how each works, the best areas for each and which suits sensitive skin."
 primaryKeyword: "types of waxing"
 secondaryKeywords: ["stripless wax", "roll-on wax"]
@@ -9,9 +9,9 @@ category: "Body & Waxing"
 tags: ["waxing", "stripless wax", "sensitive skin"]
 author: "Xing Salon Team"
 publishDate: 2026-11-19
-updatedDate: 2026-11-19
-featuredImage: { src: "/images/loc-sarjapur-1.webp", width: 800, height: 600 }
-featuredImageAlt: "Reception at Xing Premium Unisex Salon, Sarjapur Road, where therapists explain the types of waxing"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/types-of-waxing.webp", width: 1200, height: 630, srcSet: "/images/blog/types-of-waxing-card.webp 640w, /og/blog/types-of-waxing.webp 1200w" }
+featuredImageAlt: "Reception desk and illuminated sign at Xing Sarjapur Road"
 relatedServices: ["waxing"]
 relatedPosts: ["waxing-aftercare-ingrown-hairs", "eyebrow-threading-guide", "body-polishing-benefits"]
 draft: false
@@ -163,6 +163,8 @@ It varies from person to person. Because waxing removes hair from the root, smoo
 ## Waxing or Threading for the Face?
 
 For brows and small facial areas, threading is another option. It gives very precise shaping, line by line. Stripless waxing works well for larger facial areas and very fine hair. Read our [eyebrow threading guide](/blog/eyebrow-threading-guide) to compare.
+
+Compare it with [threading](/services/threading-detan) if your skin reacts to wax.
 
 ## A Quick Pre-Waxing Checklist
 

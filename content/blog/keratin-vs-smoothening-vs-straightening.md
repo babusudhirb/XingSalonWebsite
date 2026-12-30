@@ -9,10 +9,10 @@ category: "Hair Treatments"
 tags: ["keratin", "smoothening", "straightening", "frizz"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-20
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/keratin-vs-smoothening-vs-straightening.webp", width: 1200, height: 630, srcSet: "/images/blog/keratin-vs-smoothening-vs-straightening-card.webp 640w, /og/blog/keratin-vs-smoothening-vs-straightening.webp 1200w" }
 featuredImageAlt: "Sleek, straight hair after smoothening at Xing Salon Bangalore"
-relatedServices: ["keratin-treatment", "hair-smoothening", "hair-straightening", "nanoplastia", "cysteine", "hair-spa"]
+relatedServices: ["keratin-treatment", "hair-smoothening", "nanoplastia", "moroccan-hair-spa"]
 relatedPosts: ["keratin-aftercare-tips", "what-is-nanoplastia", "frizzy-hair-treatment-guide"]
 draft: false
 takeaways:
@@ -119,6 +119,8 @@ Every keratin, smoothening and straightening treatment at Xing also comes with a
 
 Tell your stylist about any recent colouring, highlights, previous treatments, scalp sensitivity or pregnancy before you start. This helps them choose the right treatment and plan it safely. If you're planning colour as well, our guide on [colouring hair after keratin or smoothening](/blog/colour-after-keratin) explains how to plan the order.
 
+For a closer look, read [what to expect at a first Keratin appointment](/blog/first-keratin-appointment) and [what affects the cost](/blog/keratin-treatment-cost-bangalore).
+
 ## Aftercare: Making Results Last
 
 Whichever treatment you choose, aftercare makes a big difference to how long your hair stays smooth:
@@ -129,7 +131,7 @@ Whichever treatment you choose, aftercare makes a big difference to how long you
 - Use a heat protectant every time you style
 - Book a hair spa every few weeks to keep treated hair nourished
 
-Our [keratin aftercare guide](/blog/keratin-aftercare-tips) walks through the first days in more detail. Pairing your treatment with a regular [hair spa](/services/hair-spa) also keeps lengths soft and glossy between visits.
+Our [keratin aftercare guide](/blog/keratin-aftercare-tips) walks through the first days in more detail. Pairing your treatment with a regular [hair spa](/services/moroccan-hair-spa) also keeps lengths soft and glossy between visits.
 
 ## What About Cysteine and Nanoplastia?
 
@@ -138,7 +140,7 @@ You may also come across other smoothing treatments while researching. They're w
 - **Cysteine** reduces frizz and improves manageability while keeping hair soft and natural-looking, without a stiff, straight finish.
 - **Nanoplastia** is a smoothing and straightening treatment for frizzy, wavy or curly hair, giving a silky, straighter, natural-looking finish.
 
-If these sound closer to what you want, explore our [cysteine](/services/cysteine) and [nanoplastia](/services/nanoplastia) treatments, or read [what nanoplastia is](/blog/what-is-nanoplastia).
+If these sound closer to what you want, explore our [cysteine](/services/hair-smoothening) and [nanoplastia](/services/nanoplastia) treatments, or read [what nanoplastia is](/blog/what-is-nanoplastia).
 
 ## Common Mistakes to Avoid
 

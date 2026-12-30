@@ -10,8 +10,8 @@ tags: ["men's colour", "grey coverage", "beard colour", "ammonia-free"]
 author: "Xing Salon Team"
 publishDate: 2027-01-14
 updatedDate: 2027-01-14
-featuredImage: { src: "/images/svc-men.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where men book men's hair colour"
+featuredImage: { src: "/og/blog/mens-hair-colour-grey.webp", width: 1200, height: 630, srcSet: "/images/blog/mens-hair-colour-grey-card.webp 640w, /og/blog/mens-hair-colour-grey.webp 1200w" }
+featuredImageAlt: "Styling stations with lit mirrors at Xing Sarjapur Road"
 relatedServices: ["mens-haircut-beard-grooming", "global-hair-color"]
 relatedPosts: ["grey-hair-coverage-options", "ammonia-free-hair-colour", "beard-trim-vs-shave-vs-styling"]
 draft: true

@@ -1,7 +1,7 @@
 ---
 title: "Grey Hair Coverage: Global Colour vs Root Touch-Up"
 slug: grey-hair-coverage-options
-metaTitle: "Grey Hair Coverage: Global Colour vs Root Touch-Up – Xing Salon"
+metaTitle: "Grey Hair Coverage: Global Colour or Root Touch-Up?"
 metaDescription: "Compare grey hair coverage options: global colour, root touch-ups, ammonia-free colour and highlights for blending, for men and women, plus upkeep tips."
 primaryKeyword: "grey hair coverage"
 secondaryKeywords: ["root touch up", "global colour"]
@@ -9,9 +9,9 @@ category: "Hair Colour"
 tags: ["grey coverage", "global colour", "root touch-up", "men's colour"]
 author: "Xing Salon Team"
 publishDate: 2026-12-10
-updatedDate: 2026-12-10
-featuredImage: { src: "/images/svc-men.webp", width: 640, height: 480 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where clients choose their grey hair coverage"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/grey-hair-coverage-options.webp", width: 1200, height: 630, srcSet: "/images/blog/grey-hair-coverage-options-card.webp 640w, /og/blog/grey-hair-coverage-options.webp 1200w" }
+featuredImageAlt: "Warm brown global hair colour on layered hair at Xing Salon Bangalore"
 relatedServices: ["global-hair-color", "mens-haircut-beard-grooming"]
 relatedPosts: ["root-touch-up-frequency", "ammonia-free-hair-colour", "make-hair-colour-last"]
 draft: false
@@ -80,6 +80,8 @@ At Xing Premium Unisex Salon, the main ways to cover greys are:
 
 Most people use both: a global colour to start, then regular root touch-ups, with an occasional global colour when the lengths look faded.
 
+Comparing costs as well? See what affects [global hair colour prices](/blog/global-hair-colour-price-bangalore).
+
 ## Ammonia-Free Options
 
 Both global colour and root touch-up are available in ammonia-free versions at Xing. They give full, even colour with an ammonia-free formula, and are a popular choice if you colour often and prefer a gentler option. Read our guide to [ammonia-free hair colour](/blog/ammonia-free-hair-colour) to understand the pros and limits.
@@ -99,7 +101,7 @@ Not everyone wants full coverage. If you have some greys and want a softer, lowe
 
 Your stylist can tell you whether blending suits the number and placement of your greys.
 
-## Choosing the Right Shade for Grey Coverage
+## Which Shade Is Right for Grey Coverage?
 
 The shade makes a big difference to how coverage looks and grows out:
 
@@ -125,7 +127,7 @@ Greys often appear in the beard first. **Beard colour** evens out greys or patch
 
 Explore our [men's grooming services](/services/mens-haircut-beard-grooming), including global colour, ammonia-free colour, highlights and beard colour.
 
-## What Happens at Your Appointment
+## What Happens at Your Appointment?
 
 Every [hair colour service at Xing](/services/global-hair-color) starts with a consultation:
 
@@ -173,7 +175,7 @@ A simple rhythm that works for many people:
 
 Your own rhythm depends on how fast your hair grows and how visible your greys are. Your stylist will help you find it.
 
-## Signs Your Grey Coverage Needs Attention
+## When Does Your Grey Coverage Need Attention?
 
 - A line of grey at your parting or hairline
 - Greys showing at the temples, often the first place they appear

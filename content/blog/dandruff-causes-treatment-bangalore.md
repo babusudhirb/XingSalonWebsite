@@ -1,7 +1,7 @@
 ---
 title: "Dandruff Treatment in Bangalore: Causes, Salon Care and Home Tips"
 slug: dandruff-causes-treatment-bangalore
-metaTitle: "Dandruff Treatment: Causes, Salon Care & Home Tips – Xing Salon"
+metaTitle: "Dandruff Treatment: Causes, Salon Care, Home Tips"
 metaDescription: "Looking for dandruff treatment? Learn common causes of a flaky scalp, a simple home routine, how an anti-dandruff hair spa helps and when to see a doctor."
 primaryKeyword: "dandruff treatment"
 secondaryKeywords: ["flaky scalp", "anti dandruff hair spa"]
@@ -9,10 +9,10 @@ category: "Hair Care"
 tags: ["dandruff", "scalp care", "hair spa"]
 author: "Xing Salon Team"
 publishDate: 2026-11-17
-updatedDate: 2026-11-17
-featuredImage: { src: "/images/loc-hsr-5.webp", width: 800, height: 600 }
-featuredImageAlt: "Professional hair and scalp products at Xing Premium Unisex Salon, HSR Layout, used in dandruff treatment spas"
-relatedServices: ["hair-spa"]
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/dandruff-causes-treatment-bangalore.webp", width: 1200, height: 630, srcSet: "/images/blog/dandruff-causes-treatment-bangalore-card.webp 640w, /og/blog/dandruff-causes-treatment-bangalore.webp 1200w" }
+featuredImageAlt: "Hair wash area and professional hair-care products at Xing HSR Layout"
+relatedServices: ["anti-dandruff-hair-spa"]
 relatedPosts: ["types-of-hair-spa", "hair-spa-benefits", "hard-water-hair-damage-bangalore"]
 draft: false
 takeaways:
@@ -48,7 +48,7 @@ They can look similar, but they're not quite the same.
 
 Knowing which you have helps you choose the right care. If you're not sure, a dermatologist can tell you.
 
-## Common Causes of a Flaky Scalp
+## What Causes a Flaky Scalp?
 
 Several everyday factors can contribute:
 
@@ -100,7 +100,7 @@ Many people find a gentle anti-dandruff shampoo helps. Follow the instructions o
 
 Home care keeps things under control, but a professional treatment can help your scalp feel properly clean and refreshed. At Xing Premium Unisex Salon, our **Anti-Dandruff Hair Spa** is a clarifying scalp treatment. It helps reduce flakes and itchiness and leaves your scalp feeling clean and balanced.
 
-Like every [hair spa at Xing](/services/hair-spa), it starts with a hair and scalp consultation, so your stylist can check your scalp before starting. A session includes:
+Like every [hair spa at Xing](/services/anti-dandruff-hair-spa), it starts with a hair and scalp consultation, so your stylist can check your scalp before starting. A session includes:
 
 1. **Hair and scalp consultation**
 2. **Cleanse**
@@ -152,7 +152,9 @@ Your stylist will check your scalp before any spa. It helps to come ready with a
 
 This helps your stylist recommend the right spa, and spot signs that you should see a dermatologist.
 
-## When to See a Dermatologist
+Before your visit, run through this short [hair spa appointment checklist](/blog/hair-spa-appointment-checklist).
+
+## When Should You See a Dermatologist?
 
 Salon treatments and home care help many people, but they're not a substitute for medical advice. See a dermatologist if:
 
@@ -175,6 +177,8 @@ Men get dandruff too, and short hair can make flakes more visible on dark clothe
 - **Leaving heavy oil on the scalp overnight, every night**
 - **Scratching**
 - **Switching products every few days** without giving any routine time to work
+
+If your lengths are dry but your scalp is oily, ask how a [Moroccan hair spa](/services/moroccan-hair-spa) could be limited to the ends.
 
 ## Get Scalp Care in Bangalore
 

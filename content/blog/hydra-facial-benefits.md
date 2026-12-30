@@ -9,9 +9,9 @@ category: "Skin Care"
 tags: ["hydra facial", "facials", "glowing skin"]
 author: "Xing Salon Team"
 publishDate: 2026-10-20
-updatedDate: 2026-10-20
+updatedDate: 2026-12-28
 featuredImage: { src: "/og/blog/hydra-facial-benefits.webp", width: 1200, height: 630, srcSet: "/images/blog/hydra-facial-benefits-card.webp 640w, /og/blog/hydra-facial-benefits.webp 1200w" }
-featuredImageAlt: "A Hydra Facial in progress at Xing Salon Bangalore"
+featuredImageAlt: "Treatment room with two beds at Xing Brookfield"
 relatedServices: ["hydra-facial", "facial-cleanup"]
 relatedPosts: ["hydra-facial-vs-facial-vs-cleanup", "pre-event-skin-prep-timeline", "skin-care-pollution-bangalore"]
 draft: false
@@ -164,6 +164,8 @@ Bangalore's sun is stronger than it feels, especially on cloudy days, and daily 
 **Does it hurt?** Most people find it relaxing. You may feel a mild sensation during extraction, and your therapist will keep you comfortable throughout.
 
 **Can I go back to work after?** Yes. With little to no downtime, you can usually carry on with your day.
+
+Never had a facial before? Read [what happens at a first facial appointment](/blog/first-facial-appointment).
 
 ## Book Your Hydra Facial in Bangalore
 

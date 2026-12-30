@@ -10,8 +10,8 @@ tags: ["haircut", "face shape", "layers", "bangs"]
 author: "Xing Salon Team"
 publishDate: 2027-01-02
 updatedDate: 2027-01-02
-featuredImage: { src: "/images/loc-sarjapur-3.webp", width: 800, height: 600 }
-featuredImageAlt: "Styling stations at Xing Premium Unisex Salon, Sarjapur Road, where stylists recommend a haircut for face shape"
+featuredImage: { src: "/og/blog/haircut-for-face-shape-women.webp", width: 1200, height: 630, srcSet: "/images/blog/haircut-for-face-shape-women-card.webp 640w, /og/blog/haircut-for-face-shape-women.webp 1200w" }
+featuredImageAlt: "Layered shoulder-length haircut with face-framing at Xing Salon Bangalore"
 relatedServices: ["womens-haircut-styling"]
 relatedPosts: ["layered-haircut-guide", "how-often-haircut-women", "eyebrow-threading-guide"]
 draft: false

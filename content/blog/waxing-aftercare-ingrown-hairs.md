@@ -9,9 +9,9 @@ category: "Body & Waxing"
 tags: ["waxing", "ingrown hairs", "aftercare", "sensitive skin"]
 author: "Xing Salon Team"
 publishDate: 2026-11-21
-updatedDate: 2026-11-21
-featuredImage: { src: "/images/loc-hsr-4.webp", width: 800, height: 600 }
-featuredImageAlt: "Lounge at Xing Premium Unisex Salon, HSR Layout, where therapists explain waxing aftercare"
+updatedDate: 2026-12-28
+featuredImage: { src: "/og/blog/waxing-aftercare-ingrown-hairs.webp", width: 1200, height: 630, srcSet: "/images/blog/waxing-aftercare-ingrown-hairs-card.webp 640w, /og/blog/waxing-aftercare-ingrown-hairs.webp 1200w" }
+featuredImageAlt: "Lounge armchairs at Xing HSR Layout"
 relatedServices: ["waxing"]
 relatedPosts: ["types-of-waxing", "body-polishing-benefits", "eyebrow-threading-guide"]
 draft: false
@@ -38,7 +38,7 @@ A good wax leaves skin smooth and clean, but what you do before and after your a
 
 This guide walks through how to prepare your skin, what to do (and avoid) in the first 24 hours, how to prevent ingrown hairs, and when to check with a professional.
 
-## Why Skin Reacts After Waxing
+## Why Does Skin React After Waxing?
 
 Waxing removes hair from the root. That's why smoothness typically lasts longer than shaving, but it also means the skin and hair follicles have just been through something. Common, short-lived reactions include:
 
@@ -178,7 +178,9 @@ At Xing Premium Unisex Salon, your therapist will recommend the best wax for eac
 
 Planning a body polish too? Avoid waxing right before or right after your polish to keep your skin comfortable. Ask us about the best timing when you book. Our guide to [body polishing](/blog/body-polishing-benefits) explains how to plan both.
 
-## When to See a Doctor
+See what a [body polish](/services/body-polish) includes before you plan the two.
+
+## When Should You See a Doctor?
 
 Mild redness and small bumps are common and usually settle on their own. See a doctor if:
 

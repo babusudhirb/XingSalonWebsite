@@ -106,13 +106,12 @@ describe('claiming', () => {
 });
 
 describe('nav', () => {
-  it('opens Offers as the three offer pages, then Office Ready, birthday, membership and gift cards', () => {
+  it('opens Offers as hair, skin and special offers, then all of them', () => {
     const menu = offersMenu();
-    expect(menu.items.map((item) => item.label)).toEqual(['Hair Colour Offers', 'Hair Treatment Offers', 'Skin Care Offers', 'Office Ready Packages', 'Birthday & Anniversary Offers', 'Membership Offers', 'Gift Cards']);
-    expect(menu.items.slice(0, 3).map((item) => item.href)).toEqual(['/hair-colour-offers', '/hair-treatment-offers', '/skin-care-offers']);
-    expect(menu.items.some((item) => item.links)).toBe(false);
-    expect(menu.viewAll).toBeUndefined();
-    // The label is a button: no link of its own.
-    expect(readFileSync('src/components/Header.tsx', 'utf8')).toMatch(/<LinksMenu key=\{item.id\} id="offers" label=\{item.label\} isActive/);
+    expect(menu.items.map((item) => item.label)).toEqual(['Hair Offers', 'Skin Offers', 'Special Offers']);
+    expect(menu.items.map((item) => item.href)).toEqual(['/offers#hair-offers', '/offers#skin-offers', '/offers#special-offers']);
+    expect(menu.viewAll).toEqual({ label: 'View all offers', href: '/offers' });
+    // The label links to the offers page; the chevron opens the menu.
+    expect(readFileSync('src/components/Header.tsx', 'utf8')).toMatch(/<LinksMenu [^>]*id="offers"[^>]* href=\{offersPath\}/);
   });
 });

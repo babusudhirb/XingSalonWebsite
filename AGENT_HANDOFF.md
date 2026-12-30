@@ -51,6 +51,59 @@ Salons: Sarjapur Road, HSR Layout and Brookfield. Use the single `SALON_ORDER` e
 
 ## Change log (newest first)
 
+### 2026-12-30: Mobile menu drawer redesigned (not committed)
+
+- **Drawer**: `components/nav/MobileMenu.tsx`. One `MenuRow` and one `PanelHeader` for every screen; the first screen, Services, a category, Offers and Salons. Popular chips and the short descriptions are in `src/data/navMenus.ts`.
+- **Panels** are a stack: the ones underneath stay mounted (hidden and `inert`), so Back finds the same scroll position. They slide with CSS, not framer-motion, whose features load late. Taps are ignored while a panel moves, so a double tap can't skip a level.
+- **Scroll lock**: `<html>` has its own `overflow-x`, so `overflow: hidden` on `<body>` alone does not stop the page. `Modal` also locks `<html>`, for the drawer only.
+- Tests: tap, phone Back, Escape, quick taps and links at 320-430px. The drawer also runs on the campaign pages, inside a shadow root.
+
+### 2026-12-30: Automatic rows, before/after crossfade, new Why Xing copy (not committed)
+
+- **Rows**: `src/hooks/useAutoCarousel.ts` is the one timer for every automatic row; `components/ui/SnapRow.tsx` draws the row, its loop copies (inert, `data-clone`) and the desktop arrows. Give a row `autoPlayMs` to make it move. No dots, pause buttons or phone arrows anywhere.
+- **Slides advance by frame, not by clock**, so a slow frame never makes a row leap. If the browser leaves a swipe between two cards, the hook finishes the move.
+- **Before/after**: `BeforeAfterRow` in `components/BeforeAfter.tsx`. Only the active card crossfades, then the row moves on. Reduced motion shows both photos side by side.
+- **Why Xing**: replaces the 2026-12-30 note below: one layout, no `variant` or `intro`; copy in `src/data/whyXing.ts`. The titles use a separate `Poppins 700` font file (`.heavy` in `index.css`) so other bold text is unchanged.
+- `SnapRow` and `WhyXing` are also rendered in Node by `vite.config.ts`: no `window` while rendering.
+
+### 2026-12-30: Salon pages rebuilt, mobile rules, header, speed (not committed)
+
+- **Salon pages**: `BranchPage.tsx` is one template with a fixed section order; words and the six offers per salon are in `src/data/branchPages/`. The FAQ holds the old Quick answers (`#quick-answers` still lands there); `QuickAnswers.tsx` is unused.
+- **Spacing and sizes**: header heights in `tailwind.config.ts` (`header`, `header-sm`, `subnav`), gutters and section padding are `--gutter` and `--section` in `index.css`. `whyXingHtml.ts` and `site-theme.css` hold copies for the campaign pages.
+- **Swipe rows** need `relative`, or screen-reader labels in off-screen cards widen the page. Stacked cards that phones show one at a time are hidden by CSS width, not by JS, because the page shows before the app starts.
+- **Speed**: the app starts after first paint (`src/lib/startAfterPaint.ts`); a button tapped earlier is replayed on `xing:ready` (`main.tsx`). The stylesheet is inlined, except on pages over the 40 KB gzip budget, which link it (`scripts/prerender.mjs`).
+- Verified: 184 routes at 320-1440, build, tests (same 3 old failures). The campaign pages keep their supplied `noindex`.
+
+### 2026-12-30: Why Xing, call/WhatsApp routing, one offers file
+
+- **Why Xing**: words in `src/data/whyXing.ts`, section in `src/components/WhyXing.tsx` (`variant` full or compact). Once per page: full on home, /about, /salons/*; compact on services, categories, offers, office-ready and membership. The three campaign pages get it as plain HTML (`src/lib/whyXingHtml.ts`). Service pages' own lists are now "Benefits of ...".
+- **Contacts**: numbers only in `src/data/branches.ts`. Use `getContact(salon?)`, or `pageContact()` (`src/lib/contact.ts`) for a page's general buttons. `Button` names the salon in its aria-label by itself; a plain link uses `contactLabel()`. Never type a number (tests/sitewide.test.ts checks).
+- **Offers**: `src/data/individualOffers.ts` is the one source for cards, offer pages, campaign pages, booking form, schema, llms.txt and blog price tokens (`{{price:<offer id>}}`). `offerPages.ts` is gone. The campaign pages (`content/offer-pages/`) use tokens filled by `src/lib/campaignPage.ts`; an unknown token stops the build.
+- Hair Spa is on /hair-treatment-offers. The birthday card said 30% and now says 20%, like its poster and page (owner to confirm).
+- Waiting on the owner: Hydra Facial 6 or 7 steps; membership benefit and validity; what Hair Spa 2 + 1 means; Express or Anti-Aging Facial.
+
+- **2026-12-30, client reviews are an endless slider (not committed):** `Reviews.tsx` shows all 5 on home, /offers and Office Ready (`limit` prop gone). The list is rendered 3 times and rests on the middle copy; the row is moved by hand through `--at`, so don't also move it from React. `reviews.items` has two new fields, `service` and `highlight` (an exact piece of the quote).
+  Verified: tsc, tests (same old failures), two loops at 360–1920 on all three pages, swipe, drag, arrows, dots, pause, reduced motion.
+- **2026-12-29, home slider has 5 photos, each with its own quote (not committed):** the "Let it flow." slide was removed at the owner's request (its image files are still there, unused); photos come from `scripts/hero-images.mjs` (originals in `media-originals/home-hero/`); quotes, alts and positions are in `heroSlides` in `content.ts`. Slide 1's quote is the h1. The headline size cap in the entry below is gone: the wide photos keep faces clear.
+  `PageMeta.preload` takes `media` and a second image (`also`), written by `vite.config.ts`, so phones and desktops each preload their own slide 1. Verified: tsc, all slides at 360–1920, loop, swipe, dots, pause, reduced motion.
+- **2026-12-29, home hero is a full-screen photo slider (not committed):** `Hero.tsx`, `.home-hero*` in `index.css`, `hero.slides` in `content.ts` (its comment says how to add a slide and the photo sizes). One slide now, so no timer, dots or pause button; two or more start the slider.
+  From about 1600px the headline is capped below its 7vw size so it stays off her face. Verified: tsc, browser at 360–2560, slider tested with two temporary slides (removed). This replaces the 2026-12-28 hero layout below.
+- **2026-12-29, /offers opens on the offers (not committed):** intro section removed; 18 cards (16 offers + Office Ready + Refer a Friend), 3 per row from lg; filters All/Hair/Skin/Special follow `#hair-offers`, `#skin-offers`, `#special-offers` (`OffersPage.tsx`).
+  Offers menu is those 3 links + "View all offers" (`navMenus.ts`); the Office Ready `feature` card is gone from `MobileMenu.tsx`. Verified: tsc, campaign and order tests, browser at 360–1440.
+- **2026-12-28, site-wide copy trim (not committed):** service pages say suitability, time and salons once, in `ServiceEssentials` ("Plan Your Visit"); the generic consultation, outcomes and client-goals blocks (`ServiceDecisionSupport.tsx`) and fallback benefits/process copy are gone. Offer cards show name, price and "Best for…" instead of the description.
+  Service, branch, About, membership, FAQ, booking and referral copy shortened; titles, meta, H1s, URLs, prices, terms and blog unchanged. New-page FAQ answers are now 15–50 words and intros 60–110 (`tests/catalogue.test.ts`).
+- **2026-12-28, home hero redesign (not committed):** `Hero.tsx`, `.home-hero` in `index.css`, `hero` in `content.ts`; portrait files `public/images/home-hero-portrait-*`, original in `media-originals/home-hero/`. `hero.image` stays only for the About page.
+  The home preload in `seo.ts` is now AVIF, and `hero_cta_click` (book / services) is a new analytics event.
+- **2026-12-28, Services menu trimmed (not committed):** short names (`menuName`, `menuTitle`) and new icons (hair, face, polish, spa, hand) in both menus only; `menuLabel`, `title` and `chip` are unchanged for the pages.
+  Verified: tsc, catalogue and order tests, browser at 390/1024/1280 and `/hair-colour-offers`.
+- **2026-12-28, simpler nav and Services menu (not committed):** nav is Home, Services, Offers, Salons, Blogs, FAQ, About Us; Office Ready and Refer a Friend sit under Offers. Menu data (`needs`, `popularServices`, `menuOrder`, `menuNote`, `groupNames`) is in `services.ts`.
+  Verified: tsc, the 3 test files (only the old `campaign.test.ts:116` failure), browser at 390/1024/1280 and `/hair-colour-offers`.
+- **2026-12-28, blog expansion (not committed):**
+  - 50 new posts in `content/blog/` (100 in total). List, photos and open questions: `docs/seo/blog-manifest.md`.
+  - `src/blog/build.ts`: tokens such as `{{price:keratin}}` and `{{hours:hsr-layout}}` are filled from site data; an unknown token stops the build. Word range is now 600–1,850.
+  - `scripts/blog-images.mjs`: photo map covers all posts except tattoo and the two kids' posts. Salon photos only, no AI images.
+  - 42 older posts edited: links to retired service pages, long meta titles, question headings, links to new posts. The "case study" is now clearly labelled a planning example (same URL).
+  - Checks: same 4 test failures as before the work. The site-wide `#bridal` and `#guides` anchor errors in `seo:audit` are not from the blog work.
 - **2026-12-26, Office Ready page redo (not committed):**
   - **Photos:** the user supplied 6 editorial photos.
     - Originals moved from Downloads to `media-originals/office-ready/*.jpeg`. That folder is gitignored, as the README says originals stay out of git.

@@ -217,21 +217,49 @@ jobs:
       - name: Verify the deployed homepage and legacy offer pages
         if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}
         run: |
-          for attempt in {1..12}; do
-            homepage="$(curl --fail --silent --show-error https://xingsalons.com/ || true)"
-            if [[ "$homepage" != *'/src/main.tsx'* && "$homepage" == *'/assets/index-'* ]]; then
-              break
-            fi
-            sleep 10
+          page="$RUNNER_TEMP/live-page.html"
+
+          # check_page URL TEXT...: the page must load, contain every TEXT and not be Vite source. Tries 6 times.
+          # Redirects are followed because Hostinger sends /page to /page/ with a 301.
+          check_page() {
+            local url="$1" attempt problem result text
+            shift
+            echo "Checking $url"
+            for attempt in {1..6}; do
+              problem=''
+              if ! result="$(curl --fail --location --silent --show-error --connect-timeout 10 --max-time 20 \
+                --output "$page" --write-out 'HTTP %{http_code} from %{url_effective}' "$url")"; then
+                problem="request failed ($result)"
+              elif grep -qF '/src/main.tsx' "$page"; then
+                problem='page references the uncompiled /src/main.tsx'
+              else
+                for text in "$@"; do
+                  grep -qF -- "$text" "$page" || { problem="page does not contain '$text' ($result)"; break; }
+                done
+              fi
+              if [[ -z "$problem" ]]; then
+                echo "  PASS: $result, contains: $*"
+                return 0
+              fi
+              echo "  Attempt $attempt of 6: $problem"
+              [[ "$attempt" == 6 ]] || sleep 10
+            done
+            echo "::error::$url failed verification: $problem"
+            return 1
+          }
+
+          failed=0
+          # The exact bundles built in this run, so an older cached homepage does not pass.
+          mapfile -t assets < <(grep -o '/assets/index-[^"]*' dist/index.html | sort -u)
+          [[ "${#assets[@]}" -gt 0 ]] || { echo '::error::dist/index.html has no /assets/index- bundle.'; exit 1; }
+          check_page https://xingsalons.com/ "${assets[@]}" || failed=1
+
+          for path in hair-colour-offers hair-treatment-offers skin-care-offers; do
+            grep -qF 'data-site-header' "dist/$path/index.html" ||
+              { echo "::error::The built page dist/$path/index.html has no data-site-header marker."; exit 1; }
+            check_page "https://xingsalons.com/$path" 'data-site-header' || failed=1
           done
-          [[ "$homepage" != *'/src/main.tsx'* ]]
-          [[ "$homepage" == *'/assets/index-'* ]]
-          for path in \
-            /hair-colour-offers \
-            /hair-treatment-offers \
-            /skin-care-offers; do
-            curl --fail --silent --show-error "https://xingsalons.com$path" | grep -q 'data-site-header'
-          done
+          exit "$failed"
 
       - name: Remove the backup now that the live site is verified
         if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}

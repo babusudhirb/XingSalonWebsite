@@ -3,7 +3,7 @@ import { bySalonOrder, locations, SALON_ORDER } from '../src/data/branches';
 import { salons, SALON_KEYS } from '../src/data/giftMembership';
 import { allFaqs, faqGroups, faqPage } from '../src/data/faqPage';
 import { offersMenu, salonsMenu } from '../src/data/navMenus';
-import { ALL_BRANCHES, promoHref } from '../src/data/offers';
+import { ALL_BRANCHES } from '../src/data/offers';
 import { faqPageMeta } from '../src/data/seo';
 
 const ist = (time: string) => new Date(`${time}:00+05:30`);
@@ -23,17 +23,8 @@ describe('salon order', () => {
 });
 
 describe('nav menus', () => {
-  it('lists the three offer pages in order, without the gift items twice', () => {
-    const items = offersMenu().items.map((item) => item.href);
-    expect(items.slice(0, 3)).toEqual(['/hair-colour-offers', '/hair-treatment-offers', '/skin-care-offers']);
-    expect(items).not.toContain(promoHref('membership'));
-    expect(items).not.toContain(promoHref('gift-card'));
-  });
-
-  it('lists memberships and gift cards under Offers', () => {
-    const hrefs = offersMenu().items.map((item) => item.href);
-    expect(hrefs).toContain('/membership-gift-cards#membership');
-    expect(hrefs).toContain('/membership-gift-cards#gift-cards');
+  it('links Offers to the three filters of the offers page', () => {
+    expect(offersMenu().items.map((item) => item.href)).toEqual(['/offers#hair-offers', '/offers#skin-offers', '/offers#special-offers']);
   });
 });
 

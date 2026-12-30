@@ -67,17 +67,17 @@ describe('service catalogue', () => {
     }
   });
 
-  it('gives each new page 4 FAQs of 40–55 words and an intro of 120–160 words', () => {
+  it('gives each new page 4 concise FAQs (15–50 words) and an intro of 60–110 words', () => {
     const fresh = ['global-hair-color', 'highlights', 'balayage', 'fashion-color', 'keratin-treatment', 'hair-smoothening', 'nanoplastia', 'nail-cutting-filing', 'nail-polish', 'quick-nail-care'];
     const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
     for (const slug of fresh) {
       const page = servicePages[slug];
       expect(page.faqs, slug).toHaveLength(4);
-      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeGreaterThanOrEqual(40);
-      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeLessThanOrEqual(55);
+      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeGreaterThanOrEqual(15);
+      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeLessThanOrEqual(50);
       const intro = words(page.intro.paragraphs.join(' '));
-      expect(intro, slug).toBeGreaterThanOrEqual(120);
-      expect(intro, slug).toBeLessThanOrEqual(160);
+      expect(intro, slug).toBeGreaterThanOrEqual(60);
+      expect(intro, slug).toBeLessThanOrEqual(110);
       expect(page.audience?.items, slug).toHaveLength(3);
       expect(page.process?.steps.length, slug).toBeGreaterThanOrEqual(3);
       expect(page.process?.steps.length, slug).toBeLessThanOrEqual(4);

@@ -382,7 +382,7 @@ Form fields carry `data-clarity-mask`, and no event carries personal data.
 
 ## Writing a blog post
 
-Add a Markdown file to `content/blog/` with the front matter of an existing post: title, slug, category, `publishDate`, `updatedDate`, `relatedServices`, key takeaways and FAQs. Use at least 3 question headings, start each section with the direct answer, link 2 services and 2 posts, and name Bangalore and a salon area. Never invent statistics or sources. Set `draft: true` until reviewed.
+Add a Markdown file to `content/blog/` with the front matter of an existing post: title, slug, category, `publishDate`, `updatedDate`, `relatedServices`, key takeaways and FAQs. Use at least 3 question headings, start each section with the direct answer, link 2 services and 2 posts, and name Bangalore and a salon area. Never invent statistics or sources. Set `draft: true` until reviewed. Never type a price, address, phone number or opening time: use the tokens `{{price:balayage}}`, `{{address:hsr-layout}}`, `{{phone:hsr-layout}}` and `{{hours:hsr-layout}}`, which `src/blog/build.ts` fills in from `offerPages.ts` and `branches.ts`. Alt text says what is in the photo, never the keyword for its own sake.
 
 ## Deploy
 

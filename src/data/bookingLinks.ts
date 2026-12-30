@@ -1,3 +1,6 @@
+import type { IndividualOffer } from './individualOffers';
+import { services } from './services';
+
 /** A shareable booking destination for Google Business Profile, ads and every site CTA. */
 export const bookingPath = '/book-appointment';
 
@@ -11,3 +14,6 @@ export const bookingHref = (service = '', location = '', detail = '', offer = ''
   const suffix = query.toString();
   return suffix ? `${bookingPath}?${suffix}` : bookingPath;
 };
+
+/** The booking form with an offer, and its service by name, already chosen; on a salon's page, that salon too. */
+export const offerBookingHref = (offer: IndividualOffer, salon = '') => bookingHref(offer.service && services[offer.service]?.label, salon, '', offer.title);

@@ -6,10 +6,10 @@ import { officeReady, officeReadyPath } from './officeReady';
 import { bookingPath } from './bookingLinks';
 import { offersPage } from './offersPage';
 import { offersPath } from './offers';
-import { individualOfferPath, individualOffers } from './individualOffers';
+import { individualOfferById, individualOfferPath, individualOffers, offerHeadline, type IndividualOffer, type OfferAmount } from './individualOffers';
 import { branchPages, salonsPage, type BranchPageContent } from './branchPages';
 import { allFaqs, faqGroups, faqPage } from './faqPage';
-import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, referralPath, seo, SERVICE_HERO_SIZES, signatureColor, site } from './content';
+import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, referralPath, seo, SERVICE_HERO_SIZES, signatureColor, site, type Img } from './content';
 import { faqs as gmFaqs, gmPage, howToVideo, membershipPath, occasions, tiers } from './giftMembership';
 import { notFound } from './notFound';
 import {
@@ -29,6 +29,14 @@ import { servicePages, type ServicePageContent } from './pages';
 import { categories, categoryOf, services, servicesHubPath, servicesIn, type ServiceCategory } from './services';
 import type { BlogCategory, BlogPostMeta } from '../blog/types';
 
+interface PreloadImage {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  type?: string;
+  media?: string;
+}
+
 export interface PageMeta {
   path: string;
   title: string;
@@ -37,7 +45,10 @@ export interface PageMeta {
   image: { src: string; width: number; height: number; alt?: string };
   /** Image to preload for the first paint; left out when the first screen is text only. `type` (e.g. AVIF) makes
    * browsers that can't show that format skip the preload instead of fetching a file they won't use. */
-  preload?: { src: string; srcSet?: string; sizes?: string; type?: string };
+  preload?: PreloadImage & {
+    /** The same place's photo on other screens; each then has its own `media`. */
+    also?: PreloadImage;
+  };
   jsonLd: object[];
   /** Open Graph type; posts are articles. */
   type?: 'website' | 'article';
@@ -72,6 +83,9 @@ const LOGO = { '@type': 'ImageObject', url: `${site.url}${site.logo.square}`, wi
 const SOCIALS = footer.socials.map((social) => social.href);
 const abs = (path: string) => `${site.url}${path}`;
 
+const avif = (src: string) => src.replace('.webp', '.avif');
+/** The preload for a photo shown with <Picture>: the same files the browser will pick from there. */
+const preloadOf = (image: Img, sizes: string): PreloadImage => ({ src: image.src, srcSet: image.avifSrcSet ?? image.srcSet, sizes, ...(image.avifSrcSet && { type: 'image/avif' }) });
 const crumbs = (items: Array<[string, string]>) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -122,7 +136,15 @@ const home: PageMeta = {
   title: seo.title,
   description: seo.description,
   image: OG_IMAGE,
-  preload: { src: hero.image.src, srcSet: hero.image.srcSet, sizes: HERO_SIZES },
+  // Slide 1 of the hero, as Hero.tsx picks it: the upright photo below 1024px, the wide one from there.
+  preload: {
+    src: avif(hero.slides[0].image.src),
+    srcSet: hero.slides[0].image.avifSrcSet,
+    sizes: HERO_SIZES,
+    type: 'image/avif',
+    media: '(max-width: 1023.98px)',
+    also: hero.slides[0].desktop && { src: avif(hero.slides[0].desktop.src), srcSet: hero.slides[0].desktop.avifSrcSet, sizes: '100vw', type: 'image/avif', media: '(min-width: 1024px)' },
+  },
   jsonLd: [
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.fullName, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#organization` } },
     // The organisation and its three salons. Each salon keeps the @id of its own page, so every page
@@ -184,23 +206,33 @@ const offersMeta: PageMeta = {
   ],
 };
 
+/** The same words in the meta description and the schema: the amount, any condition, then the benefit. */
+const offerSummary = (offer: IndividualOffer) => `${offerHeadline(offer)}. ${offer.description}`;
+const priceSpecification = (amount: OfferAmount) => ({
+  '@type': amount.unit === 'per streak' ? 'UnitPriceSpecification' : 'PriceSpecification',
+  priceCurrency: 'INR',
+  ...(amount.from ? { minPrice: amount.price } : { price: amount.price }),
+  ...(amount.unit === 'per streak' && { unitText: 'streak' }),
+});
+
 /** Each evergreen offer has its own crawlable, shareable URL; campaign landing pages remain separate below. */
 const individualOfferMetas: PageMeta[] = individualOffers.map((offer) => {
   const path = individualOfferPath(offer.id);
   return {
     path,
     title: `${offer.title} in Bangalore | Xing Premium Salon`,
-    description: offer.description,
+    description: offerSummary(offer),
     image: offer.image,
-    preload: { src: offer.image.src, srcSet: offer.image.srcSet, sizes: '(min-width:1024px) 40vw, 90vw' },
+    preload: preloadOf(offer.image, '(min-width:1024px) 30rem, 90vw'),
     jsonLd: [
       crumbs([['Home', '/'], ['Offers', offersPath], [offer.title, path]]),
       {
         '@context': 'https://schema.org',
         '@type': 'Offer',
         name: offer.title,
-        description: offer.description,
+        description: offerSummary(offer),
         url: abs(path),
+        ...(offer.amount && { priceSpecification: priceSpecification(offer.amount) }),
         seller: { '@id': `${site.url}/#organization` },
         itemOffered: { '@type': 'Service', name: offer.title },
         eligibleRegion: { '@type': 'City', name: 'Bengaluru' },
@@ -303,7 +335,7 @@ function serviceMeta(page: ServicePageContent): PageMeta {
     title: service.metaTitle ?? page.seo.title ?? `${page.seo.titleLead} | ${BRAND}`,
     description: service.metaDesc ?? page.seo.description,
     image: OG_BY_GROUP[service.group] ?? OG_IMAGE,
-    preload: { src: page.hero.image.src, srcSet: page.hero.image.srcSet, sizes: SERVICE_HERO_SIZES },
+    preload: preloadOf(page.hero.image, SERVICE_HERO_SIZES),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -380,7 +412,7 @@ function branchMeta(loc: Salon, page: BranchPageContent): PageMeta {
     title: page.seo.title,
     description: page.seo.description,
     image: salonShare(loc),
-    preload: { src: hero.src, srcSet: hero.srcSet, sizes: SERVICE_HERO_SIZES },
+    preload: preloadOf(hero, SERVICE_HERO_SIZES),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -562,7 +594,7 @@ export const aboutMeta: PageMeta = {
   title: about.seo.title,
   description: about.seo.description,
   image: OG_IMAGE,
-  preload: { src: about.hero.image.src, srcSet: about.hero.image.srcSet, sizes: SERVICE_HERO_SIZES },
+  preload: preloadOf(about.hero.image, SERVICE_HERO_SIZES),
   jsonLd: [
     crumbs([
       ['Home', '/'],
@@ -699,7 +731,7 @@ export const officeReadyMeta: PageMeta = {
 export const celebrationOffersMeta: PageMeta = {
   path: celebrationOffersPath,
   title: 'Birthday & Anniversary Offers in Bangalore | Xing Salon',
-  description: 'Celebrate your birthday or anniversary at Xing Premium Salon with flat 20% off within seven days of your special date. Monday–Thursday terms apply.',
+  description: 'Celebrate your birthday or anniversary at Xing Premium Salon with flat 20% off, Monday to Thursday, within seven days of the date. Please book in advance.',
   image: { src: '/images/birthday-offer.png', width: 1280, height: 684, alt: 'Xing birthday offer: flat 20% off' },
   preload: { src: '/images/birthday-offer.png', sizes: '(min-width: 1024px) 50vw, 100vw', type: 'image/png' },
   jsonLd: [
@@ -712,24 +744,17 @@ export const celebrationOffersMeta: PageMeta = {
       '@type': 'OfferCatalog',
       name: 'Xing Birthday & Anniversary Offers',
       url: abs(celebrationOffersPath),
-      itemListElement: [
-        {
+      itemListElement: ['birthday', 'anniversary'].map((id) => {
+        const offer = individualOfferById(id)!;
+        return {
           '@type': 'Offer',
-          name: 'Birthday offer — Flat 20% off',
-          description: 'Flat 20% off, valid within seven days of your birthday. Monday through Thursday only; show ID at the salon; advance booking preferred.',
-          url: `${abs(celebrationOffersPath)}#birthday`,
+          name: `${offer.title}: ${offer.value}`,
+          description: `${offerSummary(offer)} ${offer.terms.join(' ')}`,
+          url: `${abs(celebrationOffersPath)}#${id}`,
           seller: { '@id': `${site.url}/#organization` },
-          itemOffered: { '@type': 'Service', name: 'Birthday salon celebration' },
-        },
-        {
-          '@type': 'Offer',
-          name: 'Anniversary offer — Flat 20% off',
-          description: 'Flat 20% off, valid within seven days of your anniversary. Monday through Thursday only; mention at booking; advance booking required.',
-          url: `${abs(celebrationOffersPath)}#anniversary`,
-          seller: { '@id': `${site.url}/#organization` },
-          itemOffered: { '@type': 'Service', name: 'Anniversary salon celebration' },
-        },
-      ],
+          itemOffered: { '@type': 'Service', name: `${id === 'birthday' ? 'Birthday' : 'Anniversary'} salon celebration` },
+        };
+      }),
     },
   ],
 };

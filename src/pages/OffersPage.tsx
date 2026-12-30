@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { ChevronDown, Phone, Star } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ChevronDown, Gift, Phone } from 'lucide-react';
 import { bookingPath } from '../data/bookingLinks';
-import { ratingHeadline } from '../data/branches';
+import { referralPath } from '../data/content';
+import { officeReady, officeReadyPath } from '../data/officeReady';
 import { offersPage } from '../data/offersPage';
-import { individualOfferPath, individualOffers, type IndividualOffer, type IndividualOfferCategory } from '../data/individualOffers';
+import { individualOfferPath, individualOffers, offerMessage, type IndividualOffer, type IndividualOfferCategory } from '../data/individualOffers';
 import { BranchesSection } from '../components/BranchesSection';
 import { QuickEnquiry } from '../components/offers/QuickEnquiry';
 import { Reviews } from '../components/Reviews';
+import { WhyXing } from '../components/WhyXing';
 import { FAQAccordion } from '../components/service/FAQAccordion';
 import { Section } from '../components/service/SectionHeader';
 import { Button } from '../components/ui/Button';
@@ -15,67 +17,162 @@ import { Eyebrow, Picture } from '../components/ui/Primitives';
 import { cn } from '../lib/cn';
 import { PICK_CALL, whatsappLink } from '../lib/whatsapp';
 
-const offerWhatsapp = (offer: IndividualOffer) => whatsappLink(`Hi Xing! I’d like to book the ${offer.title} offer.`);
-/** One short line per card: who the offer suits, from the offer's own data. */
-const oneLine = (offer: IndividualOffer) => `Best for ${offer.bestFor.slice(0, 2).join(' and ').toLowerCase()}.`;
+const offerWhatsapp = (offer: IndividualOffer) => whatsappLink(offerMessage(offer));
 const FAQ_KEEP = ['How long are these offers valid?', 'Which salons have these offers?', 'Can I combine two offers?', 'Do I pay anything online?'];
-/** The six shown first (the same as the home page); "Show all offers" opens the rest. */
+/** The six a phone shows first (the same as the home page); "Show all offers" opens the rest. */
 const BEST_IDS = ['global-hair-colour', 'highlights', 'balayage', 'keratin', 'hydra-facial', 'hair-spa'];
 const ordered = [...BEST_IDS.map((id) => individualOffers.find((offer) => offer.id === id)!), ...individualOffers.filter((offer) => !BEST_IDS.includes(offer.id))];
-const CATEGORIES = [...new Set(individualOffers.map((offer) => offer.category))];
 
-/** A compact offer: small poster, name, price or saving, one line, then Call now and WhatsApp. */
-function OfferRow({ offer, eager }: { offer: IndividualOffer; eager?: boolean }) {
+type Filter = 'hair-offers' | 'skin-offers' | 'special-offers';
+/** The filters, by their #hash in the address (the Offers menu links to them). */
+const FILTERS: { id: Filter | null; label: string }[] = [
+  { id: null, label: 'All' },
+  { id: 'hair-offers', label: 'Hair' },
+  { id: 'skin-offers', label: 'Skin' },
+  { id: 'special-offers', label: 'Special' },
+];
+const FILTER_OF: Record<IndividualOfferCategory, Filter> = {
+  'Hair Colour': 'hair-offers',
+  'Hair Treatments': 'hair-offers',
+  'Skin & Care': 'skin-offers',
+  'Celebrations & Value': 'special-offers',
+};
+const filterFromHash = () => FILTERS.find(({ id }) => id && window.location.hash === `#${id}`)?.id ?? null;
+
+const CARD_COUNT = ordered.length + 2;
+const POSTER = 'size-32 shrink-0 rounded-xl md:aspect-square md:h-auto md:w-full md:rounded-none';
+const POSTER_SIZES = '(min-width: 1280px) 376px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 128px';
+const BUTTON = 'w-full !px-2';
+
+/** "40% off · ₹399 per streak": the price, and the saving beside it as a pill. */
+function Price({ value }: { value: string }) {
+  const parts = value.split(' · ');
+  const price = parts.find((part) => part.includes('₹') && !part.startsWith('Save')) ?? parts[0];
   return (
-    <article className="flex h-full flex-col rounded-card border border-ink/10 bg-white p-3 shadow-soft">
-      <div className="flex gap-3">
-        <Picture image={offer.image} eager={eager} sizes="96px" className="size-24 shrink-0 rounded-xl object-cover" />
-        <div className="min-w-0">
-          <h3 className="font-display text-xl font-medium leading-tight text-ink sm:text-2xl">
-            <a href={individualOfferPath(offer.id)} className="-my-2.5 block py-2.5 hover:text-berry">{offer.title}</a>
-          </h3>
-          <p className="mt-1 text-base font-semibold text-berry">{offer.value}</p>
-          <p className="mt-1 text-sm text-muted">{oneLine(offer)}</p>
+    <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="text-xl font-semibold leading-snug text-berry">{price}</span>
+      {parts.filter((part) => part !== price).map((part) => (
+        <span key={part} className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-semibold text-success">{part}</span>
+      ))}
+    </p>
+  );
+}
+
+/** One offer: a square poster (left on phones, on top from md), name and price, then its buttons at the foot. */
+function OfferCard({ poster, title, href, value, condition, children }: { poster: ReactNode; title: string; href: string; value?: string; condition?: string; children: ReactNode }) {
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-card border border-ink/10 bg-white shadow-soft">
+      <div className="flex gap-3 p-3 pb-0 md:block md:p-0">
+        {poster}
+        <div className="min-w-0 md:px-4 md:pt-4">
+          <h2 className="font-display text-xl font-medium leading-tight text-ink sm:text-2xl">
+            <a href={href} className="-my-2.5 block py-2.5 hover:text-berry">{title}</a>
+          </h2>
+          {value && <Price value={value} />}
+          {condition && <p className="mt-1 text-sm text-ink">{condition}</p>}
         </div>
       </div>
-      <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
-        <Button href={PICK_CALL} arrow={false} className="w-full whitespace-nowrap">
-          <Phone aria-hidden className="size-4" />
-          Call now
-        </Button>
-        <Button variant="outline" href={offerWhatsapp(offer)} external arrow={false} className="w-full whitespace-nowrap">
-          <WhatsAppIcon className="size-4 text-whatsapp" />
-          WhatsApp
-        </Button>
-      </div>
+      <div className="mt-auto flex gap-2 p-3 md:p-4">{children}</div>
     </article>
   );
 }
 
-/** Every offer is in the HTML (search engines and links); a phone sees the best six, a category or all. */
+/** Every offer is in the HTML (search engines and links); a phone sees the best six, a filter or all. */
 function OfferList() {
-  const [category, setCategory] = useState<IndividualOfferCategory | null>(null);
+  const [filter, setFilter] = useState<Filter | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const shown = (offer: IndividualOffer, i: number) => (category ? offer.category === category : showAll || i < BEST_IDS.length);
-  const chip = (active: boolean) =>
-    cn('min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors', active ? 'border-berry bg-berry text-cream' : 'border-ink/15 bg-white text-ink hover:border-berry');
+  const list = useRef<HTMLUListElement>(null);
+
+  // After mount only: the prerendered page always shows every offer.
+  useEffect(() => {
+    setFilter(filterFromHash());
+    const onHashChange = () => {
+      const next = filterFromHash();
+      setFilter(next);
+      // Other anchors (#faq, #keratin) keep their own place on the page.
+      if (!next) return;
+      // Moving focus here also closes the header's Offers menu.
+      list.current?.focus({ preventScroll: true });
+      document.getElementById('current-offers')?.scrollIntoView({ behavior: 'instant' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const choose = (id: Filter | null) => {
+    setFilter(id);
+    history.replaceState(history.state, '', window.location.pathname + window.location.search + (id ? `#${id}` : ''));
+  };
+  const item = (group: Filter, i: number) => ({
+    hidden: Boolean(filter) && filter !== group,
+    className: cn('scroll-mt-28', !filter && !showAll && i >= BEST_IDS.length && 'max-md:hidden'),
+  });
+
   return (
     <>
-      <div role="group" aria-label="Filter offers by category" className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
-        <button type="button" aria-pressed={!category} onClick={() => setCategory(null)} className={chip(!category)}>All offers</button>
-        {CATEGORIES.map((name) => (
-          <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)} className={chip(category === name)}>{name}</button>
-        ))}
+      <div className="lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <h1 className="font-display text-hero font-medium text-ink">Salon Offers in Bangalore</h1>
+        <div role="group" aria-label="Filter offers" className="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:shrink-0">
+          {FILTERS.map(({ id, label }) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={filter === id}
+              onClick={() => choose(id)}
+              className={cn('min-h-11 rounded-full border px-4 text-sm font-medium transition-colors', filter === id ? 'border-berry bg-berry text-cream' : 'border-ink/15 bg-white text-ink hover:border-berry')}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
-      <ul id="offer-list" className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <ul ref={list} id="offer-list" tabIndex={-1} className="mt-5 grid gap-3 outline-none md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {ordered.map((offer, i) => (
-          <li key={offer.id} id={offer.id} hidden={!shown(offer, i)} className="scroll-mt-28">
-            <OfferRow offer={offer} eager={i < 3} />
+          <li key={offer.id} id={offer.id} {...item(FILTER_OF[offer.category], i)}>
+            <OfferCard
+              poster={<Picture image={offer.image} eager={i === 0} priority={i === 0} sizes={POSTER_SIZES} className={cn(POSTER, 'object-contain')} />}
+              title={offer.title}
+              href={individualOfferPath(offer.id)}
+              value={offer.value}
+              condition={offer.condition}
+            >
+              <Button href={PICK_CALL} arrow={false} className={BUTTON}>
+                <Phone aria-hidden className="size-4" />
+                Call now
+              </Button>
+              <Button variant="outline" href={offerWhatsapp(offer)} external arrow={false} className={BUTTON}>
+                <WhatsAppIcon className="size-4 text-whatsapp" />
+                WhatsApp
+              </Button>
+            </OfferCard>
           </li>
         ))}
+        <li {...item('special-offers', ordered.length)}>
+          <OfferCard
+            poster={<Picture image={officeReady.hero.images[0]} sizes={POSTER_SIZES} className={cn(POSTER, 'object-cover object-top')} />}
+            title="Office Ready Packages"
+            href={officeReadyPath}
+          >
+            <Button href={officeReadyPath} arrow={false} className={BUTTON}>View packages</Button>
+          </OfferCard>
+        </li>
+        <li {...item('special-offers', ordered.length + 1)}>
+          <OfferCard
+            poster={
+              <div className={cn(POSTER, 'grid place-items-center bg-blush text-berry')}>
+                <Gift aria-hidden className="size-12 md:size-24" strokeWidth={1.25} />
+              </div>
+            }
+            title="Refer a Friend"
+            href={referralPath}
+            value="10% off for you both"
+          >
+            <Button href={referralPath} arrow={false} className={BUTTON}>Refer now</Button>
+          </OfferCard>
+        </li>
       </ul>
-      {!category && (
-        <div className="mt-5 text-center">
+      {!filter && (
+        <div className="mt-5 text-center md:hidden">
           <button
             type="button"
             aria-expanded={showAll}
@@ -83,7 +180,7 @@ function OfferList() {
             onClick={() => setShowAll(!showAll)}
             className="inline-flex min-h-12 items-center gap-2 rounded-full border border-berry px-6 text-sm font-medium text-berry transition-colors hover:bg-berry hover:text-cream"
           >
-            {showAll ? 'Show fewer offers' : `Show all offers (${individualOffers.length})`}
+            {showAll ? 'Show fewer offers' : `Show all offers (${CARD_COUNT})`}
             <ChevronDown aria-hidden className={cn('size-4 transition-transform', showAll && 'rotate-180')} />
           </button>
         </div>
@@ -96,43 +193,21 @@ function OfferList() {
 export default function OffersPage() {
   return (
     <>
-      <section className="bg-blush pb-10 pt-header-sm lg:pb-16 lg:pt-header">
-        <div className="container-site max-w-3xl">
-          <h1 className="text-balance font-display text-hero font-medium leading-[1.05] text-ink">Offers worth making time for in Bangalore.</h1>
-          <p className="mt-4 text-lg text-ink">Offers from <strong className="text-2xl text-berry">₹399</strong></p>
-          <p className="mt-2 text-base text-muted">Salon offers at Sarjapur Road, HSR Layout and Brookfield. Price confirmed before we start; pay at the salon.</p>
-          <p className="mt-3 flex items-center gap-2 text-sm text-ink">
-            <Star aria-hidden className="size-4 shrink-0 fill-gold text-gold" />
-            {ratingHeadline}
-          </p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:max-w-md">
-            <Button href={PICK_CALL} arrow={false} className="w-full">
-              <Phone aria-hidden className="size-5" />
-              Call now
-            </Button>
-            <Button variant="outline" href={whatsappLink('Hi Xing! I’d like to book an offer.')} external arrow={false} className="w-full">
-              <WhatsAppIcon className="size-5 text-whatsapp" />
-              WhatsApp
-            </Button>
-          </div>
+      <section id="current-offers" className="scroll-mt-20 bg-cream pb-10 pt-[calc(theme(spacing.header-sm)+1.5rem)] lg:pb-20 lg:pt-[calc(theme(spacing.header)+2rem)]">
+        <div className="container-site">
+          <OfferList />
+          <p className="mt-6 text-sm text-muted">{offersPage.smallPrint}</p>
           <a href={bookingPath} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-berry underline underline-offset-4">
             Or book online
           </a>
         </div>
       </section>
 
-      <section id="current-offers" className="scroll-mt-20 bg-cream py-10 lg:py-20">
-        <div className="container-site">
-          <Eyebrow>Current offers</Eyebrow>
-          <h2 className="heading mt-3 text-ink">Salon Offers in Bangalore</h2>
-          <OfferList />
-          <p className="mt-6 text-sm text-muted">{offersPage.smallPrint}</p>
-        </div>
-      </section>
+      <WhyXing />
 
-      <Reviews limit={3} />
+      <Reviews />
 
-      <section id="enquire" className="bg-blush py-12 lg:py-20">
+      <section id="enquire" className="bg-blush py-section">
         <div className="container-site grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
             <Eyebrow>Prefer a callback?</Eyebrow>

@@ -2,13 +2,16 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowLeft, BadgePercent, Check, ChevronDown, CircleCheckBig, Tag, X } from 'lucide-react';
 import { useBooking } from '../context/booking';
+import { getContact } from '../data/branches';
 import { booking, locations, primaryLocation, site } from '../data/content';
+import { individualOffers, offerHeadline, type IndividualOfferCategory } from '../data/individualOffers';
 import { getBranch } from '../lib/branch';
 import { cn } from '../lib/cn';
 import { whatsappLink } from '../lib/whatsapp';
 import { Button } from './ui/Button';
 import { WhatsAppIcon } from './ui/Decor';
 import { Modal } from './ui/Modal';
+import { SalonContactLinks } from './ui/SalonContactLinks';
 
 const EMPTY = { services: [] as string[], location: '', date: '', time: '', name: '', phone: '' };
 type Form = typeof EMPTY;
@@ -53,7 +56,7 @@ const bookingMenus: Array<{ id: Exclude<BookingTab, 'offers'>; label: string; se
   {
     id: 'hair-care', label: 'Hair Care', sections: [
       { title: 'Haircuts & Styling', items: ['Women’s Haircut & Styling', 'Men’s Haircut & Beard', 'Kids Haircut', 'Blow Dry & Styling'] },
-      { title: 'Hair Colour', items: ['Balayage', 'Highlights', 'Global Hair Colour', 'Fashion Colour'] },
+      { title: 'Hair Colour', items: ['Balayage', 'Highlights', 'Global Hair Colour', 'Crazy Fashion Colour'] },
       { title: 'Hair Treatments', items: ['Keratin', 'Straightening & Smoothening', 'Nanoplastia', 'Olaplex Bond Repair'] },
       { title: 'Hair Spa', items: ['Moroccan Hair Spa', 'Tri Bond Hair Spa', 'Anti-Dandruff Hair Spa', 'Anti-Hair Fall Hair Spa'] },
     ],
@@ -76,20 +79,17 @@ const bookingMenus: Array<{ id: Exclude<BookingTab, 'offers'>; label: string; se
     ],
   },
 ];
-const bookingOffers = [
-  { id: 'offer-hair-colour', title: 'Hair Colour Offers', items: [
-    ['Balayage Offer', 'Soft, blended brightness'], ['Highlights Offer', 'Brighter, dimensional strands'], ['Global Hair Colour Offer', 'An all-over shade refresh'], ['Crazy Fashion Colour Offer', 'Bold, creative colour'],
-  ] },
-  { id: 'offer-hair-treatments', title: 'Hair Treatment Offers', items: [
-    ['Keratin Treatment Offer', 'Smoother, more manageable hair'], ['Straightening & Smoothening Offer', 'A sleek, controlled finish'], ['Nanoplastia Offer', 'A natural-looking smoother result'], ['Olaplex Bond Repair Offer', 'Care for stressed or coloured hair'],
-  ] },
-  { id: 'offer-skin-care', title: 'Skin Care Offers', items: [
-    ['Hydra Facial Offer', 'Deep cleansing and hydration'], ['Body Polish Offer', 'A full-body refresh'], ['Hair Spa 2 + 1 Offer', 'Nourishing regular hair care'], ['Anti-Aging Facial Offer', 'Targeted, refreshing skin care'],
-  ] },
-  { id: 'offer-celebrations', title: 'Celebrations & Value', items: [
-    ['Birthday Offer', 'A salon treat for your birthday week'], ['Anniversary Offer', 'Plan a shared celebration'], ['Xing Membership', 'More value for regular care'], ['Xing Gift Card', 'A thoughtful salon gift'],
-  ] },
+/** The offers, by the same groups as the offers page, each with its amount. */
+const OFFER_GROUPS: Array<{ id: string; title: string; category: IndividualOfferCategory }> = [
+  { id: 'offer-hair-colour', title: 'Hair Colour Offers', category: 'Hair Colour' },
+  { id: 'offer-hair-treatments', title: 'Hair Treatment Offers', category: 'Hair Treatments' },
+  { id: 'offer-skin-care', title: 'Skin Care Offers', category: 'Skin & Care' },
+  { id: 'offer-celebrations', title: 'Celebrations & Value', category: 'Celebrations & Value' },
 ];
+const bookingOffers = OFFER_GROUPS.map(({ category, ...group }) => ({
+  ...group,
+  items: individualOffers.filter((offer) => offer.category === category).map((offer) => [offer.title, offerHeadline(offer)]),
+}));
 const bookingTabs: Array<{ id: BookingTab; label: string }> = [
   { id: 'offers', label: 'Offers' },
   ...bookingMenus.map((menu) => ({ id: menu.id as Exclude<BookingTab, 'offers'>, label: menu.label })),
@@ -129,7 +129,7 @@ function ServiceBuilder({ selectedServices, selectedOffer, onToggleService, onOf
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div>
         <div>
           <p className="text-sm font-semibold text-ink">Build your appointment</p>
@@ -252,9 +252,10 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
   // (a salon page passes its own), else ?salon= in the address, else the visitor's last choice.
   useEffect(() => {
     if (!active) return;
-    const asked = new URLSearchParams(window.location.search).get('salon') ?? getBranch() ?? '';
+    // Links name the salon by id or by name.
+    const asked = location || (new URLSearchParams(window.location.search).get('salon') ?? getBranch());
     const initialService = detail ? `${service}${service ? ' — ' : ''}${detail}` : service;
-    setForm({ ...EMPTY, services: initialService ? [initialService] : [], location: location || (locations.find((loc) => loc.id === asked)?.name ?? '') });
+    setForm({ ...EMPTY, services: initialService ? [initialService] : [], location: getContact(asked).salon?.name ?? '' });
     setSelectedOffer(offer);
     setErrors({});
     setNotice('');
@@ -305,7 +306,7 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
       if (!response.ok || !body.ok) throw new Error(body.code ?? 'mail_failed');
       setStep(SUCCESS_STEP);
     } catch {
-      setNotice('We could not send your booking request just now. Please try again shortly or contact your selected salon on WhatsApp.');
+      setNotice('We could not send your booking request just now. Please try again shortly, or contact your salon:');
     } finally {
       setSending(false);
     }
@@ -402,7 +403,8 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                     href={whatsappLink(whatsappText, salon.whatsappHref)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-success px-6 py-3 text-sm font-medium text-cream transition active:scale-95"
+                    aria-label={`Confirm on WhatsApp with Xing ${salon.name}`}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-success px-6 py-3 text-sm font-medium text-cream transition active:scale-95"
                   >
                     <WhatsAppIcon className="size-4" />
                     Confirm on WhatsApp
@@ -525,7 +527,12 @@ export function BookingFlow({ service = '', location = '', detail = '', offer = 
                   )}
                   <Button type="submit" className={sending ? 'pointer-events-none opacity-70' : undefined}>{step === booking.steps.length - 1 ? (sending ? 'Sending…' : 'Request Booking') : 'Continue'}</Button>
                 </div>
-                {notice && <p role="alert" className="mt-3 text-sm font-medium text-berry">{notice}</p>}
+                {notice && (
+                  <div className="mt-3">
+                    <p role="alert" className="text-sm font-medium text-berry">{notice}</p>
+                    <SalonContactLinks salon={salon} text={whatsappText} className="mt-2" />
+                  </div>
+                )}
               </form>
             )}
           </m.div>

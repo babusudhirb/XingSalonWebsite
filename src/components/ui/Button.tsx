@@ -1,6 +1,13 @@
-import type { ReactNode } from 'react';
+import { Children, isValidElement, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { contactLabel } from '../../data/branches';
 import { cn } from '../../lib/cn';
+
+/** The words inside a button, icons left out. */
+const wordsIn = (node: ReactNode): string =>
+  Children.toArray(node)
+    .map((child) => (typeof child === 'string' || typeof child === 'number' ? child : isValidElement<{ children?: ReactNode; 'aria-hidden'?: boolean }>(child) && !child.props['aria-hidden'] ? wordsIn(child.props.children) : ''))
+    .join('');
 
 const variants = {
   primary: 'bg-berry text-cream hover:bg-berrydark',
@@ -10,8 +17,8 @@ const variants = {
 } as const;
 
 const sizes = {
-  sm: 'min-h-11 px-4 py-2 text-xs lg:min-h-0',
-  md: 'min-h-11 px-6 py-3 text-xs sm:text-sm',
+  sm: 'min-h-12 px-4 py-2 text-[0.9375rem] md:text-sm lg:min-h-11',
+  md: 'min-h-12 px-4 py-3 text-[0.9375rem] min-[390px]:px-5 md:px-6 md:text-sm',
 } as const;
 
 interface ButtonProps {
@@ -47,9 +54,9 @@ export function Button({
   className,
 }: ButtonProps) {
   const classes = cn(
-    'group/btn inline-flex items-center justify-center gap-2 font-medium',
+    'group/btn inline-flex max-w-full items-center justify-center gap-2 font-medium [&_svg]:shrink-0',
     wrap ? 'text-center' : 'whitespace-nowrap',
-    'transition duration-200 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100',
+    'transition duration-200 active:scale-[.98] motion-reduce:transition-none motion-reduce:active:scale-100',
     'rounded-full',
     variants[variant],
     sizes[size],
@@ -68,7 +75,8 @@ export function Button({
   );
 
   return href ? (
-    <a href={href} onClick={onClick} className={classes} {...(external && { target: '_blank', rel })}>
+    // A Call, WhatsApp or Directions button says which salon it reaches.
+    <a href={href} onClick={onClick} className={classes} aria-label={contactLabel(href, wordsIn(children))} {...(external && { target: '_blank', rel })}>
       {content}
     </a>
   ) : (

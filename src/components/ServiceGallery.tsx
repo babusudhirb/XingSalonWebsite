@@ -57,7 +57,7 @@ export function ServiceGallery() {
           <h2 className="heading mt-3 text-ink">{serviceGallery.title}</h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">{serviceGallery.text}</p>
 
-          <div role="tablist" aria-label="Gallery categories" className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0">
+          <div role="tablist" aria-label="Gallery categories" className="no-scrollbar -mx-gutter mt-6 flex gap-2 overflow-x-auto px-gutter py-1 md:mx-0 md:flex-wrap md:px-0">
             {categories.map((entry, i) => {
               const selected = i === active;
               return (

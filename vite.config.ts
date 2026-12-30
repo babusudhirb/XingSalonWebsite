@@ -29,7 +29,9 @@ import { bookingPath } from './src/data/bookingLinks';
 import { offersPath } from './src/data/offers';
 import { staticPages } from './src/data/staticOfferPages';
 import { blendOfferPage, offerPageAssets } from './src/lib/offerPageHtml';
-import { fillRatingTokens } from './src/data/branches';
+import { startAfterPaint } from './src/lib/startAfterPaint';
+import { fillCampaignPage } from './src/lib/campaignPage';
+import { whyXingHtml } from './src/lib/whyXingHtml';
 
 const SLOT = '<!--seo-->';
 const START = '<!--seo:start-->';
@@ -93,13 +95,15 @@ function renderHead(meta: PageMeta, preloads: string[] = [], options: HeadOption
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    ...(meta.preload
-      ? [
-          `<link rel="preload" as="image" href="${meta.preload.src}"${
-            meta.preload.srcSet ? ` imagesrcset="${meta.preload.srcSet}" imagesizes="${meta.preload.sizes}"` : ''
-          }${meta.preload.type ? ` type="${meta.preload.type}"` : ''} fetchpriority="high" />`,
-        ]
-      : []),
+    ...[meta.preload, meta.preload?.also].flatMap((image) =>
+      image
+        ? [
+            `<link rel="preload" as="image" href="${image.src}"${image.srcSet ? ` imagesrcset="${image.srcSet}" imagesizes="${image.sizes}"` : ''}${
+              image.type ? ` type="${image.type}"` : ''
+            }${image.media ? ` media="${image.media}"` : ''} fetchpriority="high" />`,
+          ]
+        : [],
+    ),
     // The code for this page type, fetched alongside the main bundle instead of after it.
     ...preloads.map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
     // "<" is escaped so no string in the data can close the script tag early.
@@ -134,28 +138,22 @@ function withPageExtras(html: string, path: string, env: TagEnv) {
 }
 
 /**
- * Paint first, then start the app. On a slow connection everything the page asks for shares the bandwidth, so the
- * stylesheet goes first in the head and the app's code (the entry and its preloads) waits in a <template> until
- * the inline script after it runs, which is only once the stylesheet has loaded. The HTML is prerendered, so
- * nothing on screen waits for it.
+ * Paint first, then start the app: the stylesheet is written into the page, so the prerendered HTML paints as soon as it
+ * arrives, and the app's code waits (lib/startAfterPaint.ts).
  */
-function startAfterPaint(html: string) {
+function paintFirst(html: string, css: string) {
   const code: string[] = [];
   const out = html
     .replace(/\s*<link rel="modulepreload"[^>]*>/g, (tag) => (code.push(tag.trim()), ''))
     .replace(/\s*<script type="module"[^>]*><\/script>/g, (tag) => (code.push(tag.trim()), ''));
-  const css = out.match(/<link rel="stylesheet"[^>]*>/)?.[0];
-  if (!css || !code.length) return html;
+  const link = out.match(/<link rel="stylesheet"[^>]*>/)?.[0];
+  if (!link || !code.length) return html;
   return out
-    .replace(css, '')
-    .replace('</style>', `</style>
-    ${css}`)
-    .replace(
-      '</body>',
-      `<template id="app-code">${code.join('')}</template>
-    <script>for(const tag of document.getElementById('app-code').content.children){const copy=document.createElement(tag.tagName);for(const {name,value} of tag.attributes)copy.setAttribute(name,value);document.head.append(copy)}</script>
-  </body>`,
-    );
+    .replace(link, '')
+    .replace('</style>', () => `</style>
+    <style>${css}</style>`)
+    .replace('</body>', () => `${startAfterPaint(code.join(''))}
+  </body>`);
 }
 
 function withShell(html: string, path: string) {
@@ -339,8 +337,8 @@ function contentFiles(path: string) {
 
 /** An offer page as supplied (content/offer-pages/), for /hair-colour-offers and the rest. */
 const OFFER_PAGES = resolve(__dirname, 'content/offer-pages');
-// The pages type no rating: {{rating.top}} and {{reviews.total}} come from the salons' Google data (data/branches.ts).
-const suppliedOfferPage = async (path: string) => fillRatingTokens(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'));
+// The pages type no rating, price, offer name or phone number: tokens fill them from the site's data (lib/campaignPage.ts).
+const suppliedOfferPage = async (path: string) => fillCampaignPage(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'), path, await whyXingHtml());
 
 /** The offer pages' own CSS and scripts (public/offer-pages/) with ?v=<content hash>. Hostinger caches them for a
  * week under a fixed name, so without it a returning visitor keeps an old copy next to the new page. */
@@ -394,9 +392,10 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       const all = [...routes, ...extra()];
 
       const inlineScripts = new Set<string>();
+      const css = Object.values(bundle).flatMap((file) => (file.type === 'asset' && file.fileName.endsWith('.css') && home.includes(file.fileName) ? [String(file.source)] : [])).join('');
       for (const route of all) {
-        const html = startAfterPaint(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}));
-        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
+        const html = paintFirst(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}), css);
+        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         if (route.path === '/') {
           await writeFile(join(outDir, 'index.html'), html);
           continue;
@@ -410,8 +409,9 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       // The offer pages (content/offer-pages/): the supplied files in the site's colours, fonts, logo and header. Their
       // own inline scripts (tags, galleries, forms) go into the CSP's hashes like the site's.
       for (const path of staticPages) {
-        const html = versionOfferAssets(blendOfferPage(await suppliedOfferPage(path), offerPageAssets));
-        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
+        const theme = await readFile(resolve(__dirname, 'public/offer-pages/site-theme.css'), 'utf8');
+        const html = versionOfferAssets(blendOfferPage(await suppliedOfferPage(path), offerPageAssets)).replace(/<link rel="stylesheet" href="\/offer-pages\/site-theme\.css[^>]*>/, () => `<style>${theme.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`);
+        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         await writeFile(join(outDir, `${path}.html`), html);
       }
 

@@ -35,13 +35,12 @@ export const mensHaircutBeardGrooming: ServicePageContent = {
   intro: {
     title: 'Your Men’s Grooming Salon in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Whether you need a quick clean-up before work or a complete new look, Xing Premium Unisex Salon makes men’s grooming in Bangalore simple. Our stylists start with a short consultation about your face shape, hair texture and daily styling time, then cut and shape to suit you — not a one-size-fits-all template.',
-      'Choose a classic haircut, a creative cut, a sharp beard trim, a hot-towel-style clean shave, or go further with men’s hair colour and highlights. Your stylist confirms the service with you before you sit in the chair.',
+      'From a quick clean-up before work to a complete new look, your stylist starts with your face shape, hair texture and daily styling time, then cuts and shapes to suit you.',
+      'Choose a classic or creative haircut, a sharp beard trim, a hot-towel-style clean shave, or men’s hair colour and highlights.',
     ],
   },
   menu: {
     title: 'Men’s Haircut & Grooming Services',
-    text: 'Tap any service to book it at the salon nearest to you.',
   },
   compare: {
     title: 'Beard Trim vs Shave vs Styling',
@@ -56,12 +55,12 @@ export const mensHaircutBeardGrooming: ServicePageContent = {
     id: 'menFaceLift',
     linkTo: ['hair-spa', 'threading-detan'],
     title: 'Get a Face Lift — Men’s Combo',
-    text: 'Haircut, beard trim or shave, hair wash, Schwarzkopf hair spa and face de-tan, all in one visit at special combo pricing.',
+    text: 'Five services in one visit, at special combo pricing.',
   },
   process: {
     title: 'What to Expect at Your Appointment',
     steps: [
-      { title: 'Consult', text: 'We talk through the style you want, your face shape and your routine.' },
+      { title: 'Consult', text: 'Your style, face shape and routine.' },
       { title: 'Prep', text: 'A hair wash first, if you have chosen one.' },
       { title: 'Cut & Groom', text: 'A precision cut, followed by beard detailing.' },
       { title: 'Finish', text: 'Styling, plus simple tips for styling it at home.' },
@@ -102,7 +101,7 @@ export const mensHaircutBeardGrooming: ServicePageContent = {
     },
     {
       q: 'Are there any discounts on men’s grooming?',
-      a: 'Every Tuesday you get a flat 25% off (minimum billing applies). You also get 30% off during your birthday week, and memberships add up to 30% extra value.',
+      a: 'Every Tuesday you get a flat 25% off (minimum billing applies). You also get a flat 20% off for your birthday (Monday to Thursday, within seven days of the date), and memberships add up to 30% extra value.',
     },
     {
       q: 'How often should I get a haircut?',
@@ -110,7 +109,7 @@ export const mensHaircutBeardGrooming: ServicePageContent = {
     },
     {
       q: 'Which Xing salon should I visit?',
-      a: 'Men’s grooming is available at all three Xing salons: Sarjapur Road, HSR Layout and Brookfield. Message us on WhatsApp to book your preferred location.',
+      a: 'Any of our three: Sarjapur Road, HSR Layout or Brookfield. Message us on WhatsApp to book your preferred location.',
     },
   ],
   related: {

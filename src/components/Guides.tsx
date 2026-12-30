@@ -27,7 +27,7 @@ const SMALL_TEXT = 'text-sm md:text-xs';
 // Lift and zoom on hover from desktop width up only, so a tap on a phone doesn't leave a card raised.
 const LIFT = 'transition duration-300 motion-reduce:transition-none lg:hover:-translate-y-1 motion-reduce:lg:hover:translate-y-0';
 const ZOOM =
-  'transition-transform duration-700 motion-reduce:transition-none lg:group-hover:scale-105 motion-reduce:lg:group-hover:scale-100';
+  'transition-transform duration-300 motion-reduce:transition-none lg:group-hover:scale-105 motion-reduce:lg:group-hover:scale-100';
 
 function ReadTime({ guide, className }: { guide: Guide; className?: string }) {
   return (
@@ -165,7 +165,7 @@ export function Guides() {
           </Reveal>
 
           {/* Swipeable row on phones, two columns on tablets, one column beside the featured guide on desktop. */}
-          <ul ref={guideRow} className="no-scrollbar relative -mx-4 flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-1 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:p-0 lg:grid-cols-1">
+          <ul ref={guideRow} className="no-scrollbar relative -mx-gutter flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-gutter py-1 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:p-0 lg:grid-cols-1">
             {others.map((guide, i) => (
               <li key={guide.title} className="w-3/4 shrink-0 snap-center md:w-auto">
                 <Reveal delay={i * 0.06} className="h-full">

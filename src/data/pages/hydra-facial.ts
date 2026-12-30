@@ -31,7 +31,7 @@ export const hydraFacial: ServicePageContent = {
     eyebrow: 'Skin Care',
     title: 'What Is a Hydra Facial?',
     paragraphs: [
-      'For skin that looks dull, congested or dehydrated, our 7-Step Hydra Facial combines deep cleansing, gentle exfoliation, pore care and hydration in one relaxing session. It is a strong choice before an event or as a regular skin reset; your therapist starts with a skin check and tailors the session to your needs.',
+      'Our 7-Step Hydra Facial combines deep cleansing, gentle exfoliation, pore care and hydration in one relaxing session. Your therapist starts with a skin check and tailors it to your needs.',
     ],
   },
   menu: {
@@ -41,20 +41,20 @@ export const hydraFacial: ServicePageContent = {
   process: {
     title: 'Your Hydra Facial Visit',
     steps: [
-      { title: 'Skin check & cleanse', text: 'We begin by understanding your skin and removing surface build-up.' },
-      { title: 'Exfoliation & pore care', text: 'The treatment is tailored to help skin feel clearer and smoother.' },
-      { title: 'Hydration & nourishment', text: 'Hydrating care supports a fresh, comfortable-looking glow.' },
-      { title: 'Finish & aftercare', text: 'You leave with simple guidance for maintaining the result.' },
+      { title: 'Skin check & cleanse', text: 'We check your skin and remove surface build-up.' },
+      { title: 'Exfoliation & pore care', text: 'Helps skin feel clearer and smoother.' },
+      { title: 'Hydration & nourishment', text: 'Supports a fresh, comfortable-looking glow.' },
+      { title: 'Finish & aftercare', text: 'Simple guidance for maintaining the result.' },
     ],
   },
   benefits: {
     title: 'Why a Hydra Facial Makes Sense in Bangalore',
-    text: 'City air, sun exposure, indoor cooling and busy routines can leave skin looking dull or dehydrated. This is a practical reset when your skin needs more than a basic clean-up.',
+    text: 'Sunscreen, traffic dust, changing weather and air-conditioning can leave skin dull, congested or dehydrated, even when it feels oily.',
     items: [],
     paragraphs: [
-      { title: 'A reset for daily city exposure', text: 'Bangalore days can mean sunscreen, traffic, dust, changing weather and time indoors with air-conditioning. A Hydra Facial focuses on cleansing and hydration together, so skin feels refreshed without making your routine more complicated.' },
-      { title: 'Helpful before a plan, not only for one', text: 'It is a considered choice before a celebration, a work event or a weekend out, and it can also work as a regular skin-care reset. Your therapist checks your skin first and adapts the session to the concerns you bring in.' },
-      { title: 'Results that fit everyday life', text: 'The aim is clearer-looking, more hydrated and smoother-feeling skin with simple aftercare. It is designed to support a fresh appearance, not to replace a dermatologist’s advice for an active skin condition.' },
+      { title: 'A reset for daily city exposure', text: 'Cleansing and hydration work together, so skin feels refreshed and comfortable, not stripped.' },
+      { title: 'Helpful before a plan, not only for one', text: 'It suits a celebration, a work event or a weekend out, and also works as a regular skin-care reset.' },
+      { title: 'Results that fit everyday life', text: 'The aim is clearer-looking, more hydrated and smoother-feeling skin. It does not replace a dermatologist’s advice for an active skin condition.' },
     ],
   },
   audience: {

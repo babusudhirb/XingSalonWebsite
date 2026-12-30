@@ -29,9 +29,10 @@ import { reels, reelsFor } from '../data/media';
 import { combos, isCampaignOpen } from '../data/offers';
 import { ServiceEssentials } from '../components/service/ServiceEssentials';
 import { HydraFacialGoodToKnow, HydraFacialOutcomes } from '../components/service/HydraFacialDetails';
-import { ServiceGoodToKnow, ServiceOutcomes } from '../components/service/ServiceDecisionSupport';
 import { NovemberServiceLink } from '../components/offers/NovemberBits';
+import { WhyXing } from '../components/WhyXing';
 import { servicePages } from '../data/pages';
+import { whyXingForService } from '../data/whyXing';
 import type { SectionKey, ServicePageContent } from '../data/pages/types';
 import { categoryOf, servicesHubPath, services } from '../data/services';
 import { cn } from '../lib/cn';
@@ -91,17 +92,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
   const where = contact ? `at ${contact.name}.` : 'at Xing. Location: ___';
   const askHref = wa(`Hi, I have a question about ${service.label} at Xing.`);
 
-  const { benefits, lengthGuide, compare, miniCompare, crossNote, combo, highlight, audience, goals, occasions, gallery, picks } = page;
-  const resolvedBenefits = benefits ?? {
-    title: `Why Choose Xing for ${service.label}`,
-    text: `A considered ${service.label.toLowerCase()} begins with a consultation and ends with clear care guidance.`,
-    items: [],
-    paragraphs: [
-      { title: 'A plan around your starting point', text: 'Your stylist or therapist first understands your hair, skin or nail condition, preferences and the result you have in mind.' },
-      { title: 'Clarity before we begin', text: 'We discuss the recommended approach, expected appointment time and any care considerations before the service starts.' },
-      { title: 'Care beyond the appointment', text: 'You leave with practical aftercare and a clear sense of when to revisit if you want to maintain the result.' },
-    ],
-  };
+  const { benefits, lengthGuide, compare, miniCompare, crossNote, combo, highlight, goals, occasions, gallery, picks } = page;
   const HighlightIcon = highlight && ICONS[highlight.icon];
   const clips = reelsFor(page.slug);
 
@@ -110,7 +101,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     intro: (tone) => (
       <Section key="intro" tone={tone}>
         <SectionHeader eyebrow={page.intro.eyebrow ?? category.title} title={page.intro.title} align="center" />
-        <Reveal className="mx-auto mt-6 max-w-3xl space-y-4 text-center">
+        <Reveal className="mt-5 max-w-3xl space-y-4 sm:mx-auto sm:mt-6 sm:text-center">
           {page.intro.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </Reveal>
       </Section>
@@ -251,12 +242,14 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           </SectionHeader>
         </Section>
       )),
-    benefits: (tone) => (
+    benefits:
+      benefits &&
+      ((tone) => (
         <Section key="benefits" tone={tone}>
-          <SectionHeader eyebrow="Benefits" title={resolvedBenefits.title} text={resolvedBenefits.text} />
-          {resolvedBenefits.paragraphs ? (
+          <SectionHeader eyebrow="Benefits" title={benefits.title} text={benefits.text} />
+          {benefits.paragraphs ? (
             <div className="mt-10 max-w-3xl divide-y divide-ink/10 border-y border-ink/10">
-              {resolvedBenefits.paragraphs.map((benefit) => (
+              {benefits.paragraphs.map((benefit) => (
                 <article key={benefit.title} className="py-6 first:pt-0 last:pb-0">
                   <h3 className="font-display text-2xl font-medium text-ink">{benefit.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{benefit.text}</p>
@@ -264,10 +257,10 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
               ))}
             </div>
           ) : (
-            <BenefitGrid items={resolvedBenefits.items} />
+            <BenefitGrid items={benefits.items} />
           )}
         </Section>
-      ),
+      )),
     combo:
       combo &&
       ((tone) => (
@@ -308,15 +301,6 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           </Reveal>
         </Section>
       )),
-    audience:
-      audience &&
-      ((tone) => (
-        <Section key="audience" tone={tone}>
-          <SectionHeader eyebrow="Who Is It For?" title={audience.title} />
-          <TipsChecklist tips={audience.items} />
-          <p className="mt-6 text-sm leading-relaxed text-muted">{audience.note}</p>
-        </Section>
-      )),
     goals:
       goals &&
       ((tone) => (
@@ -352,13 +336,13 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           <ul
             className={cn(
               'mt-10 flex gap-3',
-              occasions.scroll ? 'no-scrollbar -mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0' : 'flex-wrap',
+              occasions.scroll ? 'no-scrollbar -mx-gutter overflow-x-auto px-gutter pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0' : 'flex-wrap',
             )}
           >
             {occasions.items.map((item, i) => {
               const Icon = ICONS[item.icon];
               return (
-                <li key={item.label} className="shrink-0">
+                <li key={item.label} className={occasions.scroll ? 'shrink-0' : 'max-w-full'}>
                   <Reveal delay={i * 0.04} className="svc-card flex min-h-12 items-center gap-3 rounded-full py-2 pl-2 pr-5">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-berry">
                       {/* Nail shapes only differ at the tip, so they are drawn larger to stay distinguishable. */}
@@ -377,27 +361,16 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
           {occasions.note && <p className="mt-6 text-sm leading-relaxed text-muted">{occasions.note}</p>}
         </Section>
       )),
-    process: (tone) => {
-      const visit = page.process ?? {
-        title: `Your ${service.label} Visit`,
-        text: 'A simple, consultation-led appointment shaped around your goals.',
-        steps: [
-          { title: 'Consultation', text: 'Tell us about your starting point, preferences and the result you want.' },
-          { title: 'Your tailored service', text: 'Your stylist or therapist follows the plan agreed during consultation.' },
-          { title: 'Finish & aftercare', text: 'We share practical guidance to help you care for the result after your visit.' },
-        ],
-      };
-      return (
+    process:
+      page.process &&
+      ((tone) => (
         <Section key="process" tone={tone}>
-          <SectionHeader eyebrow="Your Visit" title={visit.title} text={visit.text} />
-          <ProcessStepper steps={visit.steps} />
-          {visit.duration && <p className="mt-8 text-sm text-ink">{visit.duration}</p>}
+          <SectionHeader eyebrow="Your Visit" title={page.process!.title} text={page.process!.text} />
+          <ProcessStepper steps={page.process!.steps} />
+          {page.process!.duration && <p className="mt-8 text-sm text-ink">{page.process!.duration}</p>}
           {isCompact && (
             <div className="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h3 className="font-display text-2xl font-medium text-ink">Ready to book?</h3>
-                <p className="mt-1 text-sm text-muted">Choose your preferred Xing salon when you message us.</p>
-              </div>
+              <h3 className="font-display text-2xl font-medium text-ink">Ready to book?</h3>
               <Button href={bookHref} external arrow={false}>
                 <WhatsAppIcon className="size-4" />
                 Book Hydra Facial
@@ -405,8 +378,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
             </div>
           )}
         </Section>
-      );
-    },
+      )),
     aftercare: (tone) => (
       <Section key="aftercare" tone={tone}>
         <SectionHeader eyebrow={page.aftercare.eyebrow ?? 'Aftercare'} title={page.aftercare.title} text={page.aftercare.text} />
@@ -416,6 +388,8 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     ),
     // The complete offer range stays visible on every service page; the visitor chooses a salon when booking.
     offers: (tone) => <OfferPagesSection key="offers" tone={tone} hideSalonTabs title="Current Offers" />,
+    // The six promises every page shares, under this service's own heading. Its own benefits stay near the top.
+    why: (tone) => <WhyXing key="why" heading={whyXingForService(service.label)} tone={tone === 'tint' ? 'blush' : 'cream'} />,
     locations: (tone) => (
       <Section key="locations" id="locations" tone={tone}>
         <SectionHeader eyebrow={contact ? 'Our Studio' : 'Our Salons'} title={page.locationsTitle ?? locationsSection.eyebrow} />
@@ -432,9 +406,9 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
       ((tone) => (
         <Section key="guides" tone={tone}>
           <SectionHeader eyebrow="Helpful Guides" title={`Read Before Your ${service.label} Visit`} />
-          <ul data-swipe className="mt-10 no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+          <ul data-swipe className="mt-10 no-scrollbar relative -mx-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-gutter px-gutter pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
             {(isCompact ? guides.slice(0, 1) : guides).map((post) => (
-              <li key={post.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
+              <li key={post.slug} className="w-[88%] shrink-0 snap-start sm:w-auto">
                 <BlogCard post={post} compact />
               </li>
             ))}
@@ -497,6 +471,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
     'process',
     'aftercare',
     'offers',
+    'why',
     'locations',
     'faq',
     ...(guides.length > 0 ? ['guides' as SectionKey] : []),
@@ -514,17 +489,13 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
       <NovemberServiceLink slug={page.slug} />
       <HeroSplit page={{ hero }} label={service.label} trail={trail} whatsappHref={bookHref} phone={phone || undefined} />
       {blocks.benefits && blocks.benefits('white')}
-      <ServiceEssentials page={page} category={category} compact={isCompact} />
+      <ServiceEssentials page={page} category={category} />
       {/* Backgrounds alternate down the page, whichever sections it has. */}
       {sections.map(({ key, render }, i) => (
         <div key={key}>
           {render(i % 2 === 0 ? 'white' : 'tint')}
-          {key === 'intro' && (page.slug === 'hydra-facial'
-            ? <HydraFacialGoodToKnow />
-            : <ServiceGoodToKnow page={page} serviceLabel={service.label} categoryTitle={category.title} />)}
-          {key === 'process' && (page.slug === 'hydra-facial'
-            ? <HydraFacialOutcomes />
-            : <ServiceOutcomes page={page} serviceLabel={service.label} categoryTitle={category.title} />)}
+          {key === 'intro' && page.slug === 'hydra-facial' && <HydraFacialGoodToKnow />}
+          {key === 'process' && page.slug === 'hydra-facial' && <HydraFacialOutcomes />}
         </div>
       ))}
       {!isCompact && <CTABand title={page.cta} whatsappHref={bookHref} phone={phone || undefined} secondary={page.ctaSecondary} />}

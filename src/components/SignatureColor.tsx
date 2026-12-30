@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BadgePercent, Clock, Heart, RefreshCw } from 'lucide-react';
+import { contactLabel } from '../data/branches';
 import { useBooking } from '../context/booking';
 import { hairColor, reviews, signatureColor } from '../data/content';
 import { offers } from '../data/offers';
@@ -90,7 +91,7 @@ function StickyBookBar({ visible }: { visible: boolean }) {
           href={WHATSAPP_HREF}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={signatureColor.whatsappLabel}
+          aria-label={contactLabel(WHATSAPP_HREF, signatureColor.whatsappLabel)}
           className="grid size-12 shrink-0 place-items-center rounded-full border border-berry text-berry active:bg-blush"
         >
           <WhatsAppIcon className="size-5" />

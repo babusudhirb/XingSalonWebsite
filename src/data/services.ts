@@ -333,7 +333,7 @@ const list: ServiceEntry[] = [
     bookAs: 'Crazy Fashion Colour',
     lists: [
       {
-        title: 'Crazy Fashion Colours',
+        title: 'Crazy Fashion Colour',
         items: [
           {
             name: 'Crazy Fashion Colour (Per Foil)',
@@ -1119,6 +1119,10 @@ export interface ServiceGroup {
   title: string | null;
   /** Shorter name on the category page's chip bar; defaults to `title`. */
   chip?: string;
+  /** Short name in the Services menus. */
+  menuTitle: string;
+  /** Beside the short name in the Services menus. */
+  icon: IconKey;
   services: Service[];
 }
 
@@ -1137,6 +1141,8 @@ export interface ServiceCategory {
   groups: ServiceGroup[];
   /** Whether this category has its own listing page. */
   hasPage: boolean;
+  /** Quick links by concern ("Dandruff"), at the top of the category in the Services menus. */
+  needs: { label: string; href: string }[];
 }
 
 /** /services, the list of all categories. */
@@ -1152,13 +1158,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/hair-care',
     intro: 'Cuts, colour, smoothing and treatments by expert stylists at Xing Sarjapur Road, HSR Layout and Brookfield — with a free consultation and price confirmed before we start.',
     metaDesc: 'Haircuts, hair colour, keratin, smoothening and hair treatments at Xing Sarjapur Road, HSR Layout & Brookfield. Free consultation, price confirmed first.',
-    icon: 'scissors',
+    icon: 'hair',
     hasPage: true,
+    needs: [
+      { label: 'Frizzy hair', href: '/services/keratin-treatment' },
+      { label: 'Hair fall', href: '/services/anti-hairfall-hair-spa' },
+      { label: 'Dandruff', href: '/services/anti-dandruff-hair-spa' },
+      { label: 'Damaged hair', href: '/services/olaplex-bond-repair' },
+    ],
     groups: [
-      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
-      { key: 'hair-color', title: 'Hair Colour', services: pick('balayage', 'highlights', 'global-hair-color', 'fashion-color') },
-      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', services: pick('keratin-treatment', 'hair-smoothening', 'nanoplastia', 'olaplex-bond-repair') },
-      { key: 'hair-spa', title: 'Hair Spa', services: pick('moroccan-hair-spa', 'tribond-hair-spa', 'anti-dandruff-hair-spa', 'anti-hairfall-hair-spa') },
+      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', menuTitle: 'Haircuts', icon: 'scissors', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
+      { key: 'hair-color', title: 'Hair Colour', menuTitle: 'Colour', icon: 'palette', services: pick('balayage', 'highlights', 'global-hair-color', 'fashion-color') },
+      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', menuTitle: 'Treatments', icon: 'droplets', services: pick('keratin-treatment', 'hair-smoothening', 'nanoplastia', 'olaplex-bond-repair') },
+      { key: 'hair-spa', title: 'Hair Spa', menuTitle: 'Hair Spa', icon: 'spa', services: pick('moroccan-hair-spa', 'tribond-hair-spa', 'anti-dandruff-hair-spa', 'anti-hairfall-hair-spa') },
     ],
   },
   {
@@ -1168,13 +1180,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/skin-body',
     intro: 'Essential skin care, facials, body polish and manicure-pedicure rituals by expert therapists at Xing Sarjapur Road, HSR Layout and Brookfield.',
     metaDesc: 'Skin care, facials, body polish, waxing, threading and mani-pedi rituals at Xing Sarjapur Road, HSR Layout & Brookfield. Free consultation.',
-    icon: 'sparkles',
+    icon: 'face',
     hasPage: true,
+    needs: [
+      { label: 'Remove tan', href: '/services/de-tan' },
+      { label: 'Instant glow', href: '/services/hydra-facial' },
+      { label: 'Unwanted hair', href: '/services/waxing' },
+      { label: 'Rough heels', href: '/services/pedicure' },
+    ],
     groups: [
-      { key: 'monthly-essentials', title: 'Monthly Essentials', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
-      { key: 'facials', title: 'Facials', services: pick('ultra-premium-facial', 'hydra-facial', 'premium-facial', 'express-facial') },
-      { key: 'body-polish', title: 'Body Polish', services: pick('body-polish', 'arms-legs-body-polish') },
-      { key: 'manicure-pedicure', title: 'Manicure & Pedicure', services: pick('pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi') },
+      { key: 'monthly-essentials', title: 'Monthly Essentials', menuTitle: 'Essentials', icon: 'calendar', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
+      { key: 'facials', title: 'Facials', menuTitle: 'Facials', icon: 'face', services: pick('ultra-premium-facial', 'hydra-facial', 'premium-facial', 'express-facial') },
+      { key: 'body-polish', title: 'Body Polish', menuTitle: 'Body Polish', icon: 'sparkles', services: pick('body-polish', 'arms-legs-body-polish') },
+      { key: 'manicure-pedicure', title: 'Manicure & Pedicure', menuTitle: 'Mani & Pedi', icon: 'hand', services: pick('pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi') },
     ],
   },
   {
@@ -1184,13 +1202,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/nail-care',
     intro: 'File and polish, extensions, overlays and nail art by Xing nail artists at Sarjapur Road, HSR Layout and Brookfield.',
     metaDesc: 'Nail file and polish, extensions, overlays and nail art at Xing Sarjapur Road, HSR Layout & Brookfield.',
-    icon: 'nail-almond',
+    icon: 'polish',
     hasPage: true,
+    needs: [
+      { label: 'Longer nails', href: '/services/nail-extensions' },
+      { label: 'Stronger nails', href: '/services/uv-builder-overlay' },
+      { label: 'Grown-out nails', href: '/services/nail-refilling' },
+      { label: 'Manicure & pedicure', href: '/services/skin-body#manicure-pedicure' },
+    ],
     groups: [
-      { key: 'file-polish', title: 'File & Polish', services: pick('nail-cutting-filing', 'nail-polish', 'quick-nail-care') },
-      { key: 'extensions', title: 'Extensions', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
-      { key: 'overlays', title: 'Overlays', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
-      { key: 'nail-art', title: 'Nail Art', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },
+      { key: 'file-polish', title: 'File & Polish', menuTitle: 'File & Polish', icon: 'nail-squoval', services: pick('nail-cutting-filing', 'nail-polish', 'quick-nail-care') },
+      { key: 'extensions', title: 'Extensions', menuTitle: 'Extensions', icon: 'nail-coffin', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
+      { key: 'overlays', title: 'Overlays', menuTitle: 'Overlays', icon: 'layers', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
+      { key: 'nail-art', title: 'Nail Art', menuTitle: 'Nail Art', icon: 'brush', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },
     ],
   },
 ];
@@ -1202,6 +1226,59 @@ export const categoryBySlug = (slug: string) => categories.find((category) => ca
 export const categoryOf = (service: Pick<Service, 'group'>) => categories.find((category) => category.key === service.group)!;
 /** Every service in a category, in menu order. */
 export const servicesIn = (category: ServiceCategory) => category.groups.flatMap((group) => group.services);
+
+/** Marked "Popular" in the two Services menus only (`badge` also shows on service cards). */
+export const popularServices = new Set([
+  'womens-haircut-styling',
+  'mens-haircut-beard-grooming',
+  'global-hair-color',
+  'keratin-treatment',
+  'moroccan-hair-spa',
+  'hydra-facial',
+  'manicure',
+]);
+/** For the Services menus: popular services first, otherwise the same order. */
+export const menuOrder = (list: Service[]) => [
+  ...list.filter((service) => popularServices.has(service.slug)),
+  ...list.filter((service) => !popularServices.has(service.slug)),
+];
+const menuNames: Record<string, string> = {
+  'womens-haircut-styling': 'Women’s Haircut',
+  'blow-drying-styling': 'Blow Dry',
+  'fashion-color': 'Fashion Colour',
+  'keratin-treatment': 'Keratin',
+  'hair-smoothening': 'Straightening',
+  'olaplex-bond-repair': 'Olaplex',
+  'moroccan-hair-spa': 'Moroccan',
+  'tribond-hair-spa': 'Tribond',
+  'anti-dandruff-hair-spa': 'Anti-Dandruff',
+  'anti-hairfall-hair-spa': 'Anti-Hairfall',
+  'ultra-premium-facial': 'Ultra Premium',
+  'hydra-facial': 'Hydra',
+  'premium-facial': 'Skin Brightening',
+  'express-facial': 'Anti-Aging',
+  'body-polish': 'Full Body',
+  'arms-legs-body-polish': 'Arms & Legs',
+  'pedicure': 'Heel Peel',
+  'manicure': 'Deluxe',
+  'alga-mani-pedi': 'Alga',
+  'crystal-mani-pedi': 'Crystal',
+  'nail-polish': 'Polish',
+  'nail-extensions': 'Acrylic',
+  'temporary-nail-extensions': 'Temporary',
+  'hard-gel-extensions': 'Hard Gel',
+  'extension-removal': 'Removal',
+  'uv-builder-overlay': 'UV Builder',
+  'hard-gel-overlay': 'Hard Gel',
+  'nail-refilling': 'Refilling',
+  'poly-gel-overlay': 'Poly Gel',
+  'nail-art': 'Chrome',
+  'cat-eye-nail-art': 'Cat Eye',
+  'marble-nail-art': 'Marble',
+  'french-nail-art': 'French',
+};
+/** Short name in the Services menus, read under its group's heading ("Hair Spa" > "Moroccan"). */
+export const menuName = (service: Service) => menuNames[service.slug] ?? service.menuLabel;
 
 /** Retired URLs and the page that replaced them. The server answers each with a 301; the site also redirects. */
 export const redirects: Record<string, string> = {

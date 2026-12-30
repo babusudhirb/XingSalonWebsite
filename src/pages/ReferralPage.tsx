@@ -93,13 +93,13 @@ export default function ReferralPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-berry">Xing referral rewards</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.06] text-ink sm:text-5xl">Refer a friend. Both of you get 10% off.</h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
-            Share your Xing experience with someone new. Once the referral is confirmed, you and your friend each receive 10% off at the selected salon.
+            Once the salon confirms your referral, you and your friend each get 10% off at the selected salon.
           </p>
           <div className="mt-9 grid gap-4 sm:grid-cols-3">
             {[
               { icon: HeartHandshake, title: 'Share', text: 'Tell us who you are referring.' },
-              { icon: UserPlus, title: 'Choose salons', text: 'We route the details to the right teams.' },
-              { icon: Gift, title: 'Enjoy 10% off', text: 'Both guests receive the referral benefit.' },
+              { icon: UserPlus, title: 'Choose salons', text: 'Yours and your friend’s.' },
+              { icon: Gift, title: 'Enjoy 10% off', text: 'One discount each.' },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-2xl border border-berry/10 bg-white/70 p-5 shadow-soft">
                 <Icon aria-hidden className="size-5 text-berry" />
@@ -108,7 +108,7 @@ export default function ReferralPage() {
               </div>
             ))}
           </div>
-          <p className="mt-7 text-sm leading-6 text-muted">The referral offer is subject to confirmation by the salon team and cannot be combined with another offer unless the team confirms otherwise.</p>
+          <p className="mt-7 text-sm leading-6 text-muted">Subject to salon confirmation. Cannot be combined with another offer unless the team confirms otherwise.</p>
         </div>
 
         <div className="rounded-3xl border border-berry/15 bg-white p-5 shadow-soft sm:p-7">
@@ -123,7 +123,7 @@ export default function ReferralPage() {
             <form onSubmit={submit} noValidate>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-berry">Referral form</p>
               <h2 className="mt-2 font-display text-3xl text-ink">Share the details</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">All fields below are required. We will email the completed referral to all three outlets.</p>
+              <p className="mt-2 text-sm leading-6 text-muted">All fields are required. We email the referral to all three salons.</p>
 
               <fieldset className="mt-6 grid gap-4">
                 <legend className="text-sm font-semibold text-ink">Your details</legend>

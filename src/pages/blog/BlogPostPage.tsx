@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Clock, Link2 } from 'lucide-react';
 import { posts } from 'virtual:blog-index';
+import { contactLabel } from '../../data/branches';
 import type { BlogPostBody, BlogPostMeta } from '../../blog/types';
 import { BlogCard, formatDate } from '../../components/blog/BlogCard';
 import { RelatedServiceCards } from '../../components/service/Sections';
@@ -59,7 +60,8 @@ function CtaCard({ post, tone }: { post: BlogPostMeta; tone: 'light' | 'dark' })
         </Button>
         {target.label && (
           <Button href={target.href} variant={dark ? 'outlineLight' : 'outline'} className="w-full sm:w-auto">
-            Explore {target.label}
+            Explore <span className="max-sm:hidden">{target.label}</span>
+            <span className="sm:hidden">this service</span>
           </Button>
         )}
       </div>
@@ -131,7 +133,7 @@ export function BlogPostPage({ post, body }: Props) {
           </a>
           {post.draft && <span className="ml-2 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">Draft: not published</span>}
           <h1 className="mt-4 text-balance font-display text-hero font-medium text-ink">{post.title}</h1>
-          <a href={bookingWhatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-whatsapp px-5 text-sm font-semibold text-white">
+          <a href={bookingWhatsappHref} aria-label={contactLabel(bookingWhatsappHref, 'Book on WhatsApp')} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-5 text-[0.9375rem] font-semibold text-white">
             <WhatsAppIcon className="size-4" />
             Book on WhatsApp
           </a>
@@ -241,7 +243,7 @@ export function BlogPostPage({ post, body }: Props) {
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-posts" className="bg-blush py-14 lg:py-20">
+        <section aria-labelledby="related-posts" className="bg-blush py-section">
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 id="related-posts" className="heading text-ink">
@@ -252,9 +254,9 @@ export function BlogPostPage({ post, body }: Props) {
                 <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1.5" />
               </a>
             </div>
-            <ul data-swipe className="mt-8 no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+            <ul data-swipe className="mt-8 no-scrollbar relative -mx-gutter flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-gutter px-gutter pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
               {related.map((other) => (
-                <li key={other.slug} className="w-[80%] shrink-0 snap-start sm:w-auto">
+                <li key={other.slug} className="w-[88%] shrink-0 snap-start sm:w-auto">
                   <BlogCard post={other} />
                 </li>
               ))}

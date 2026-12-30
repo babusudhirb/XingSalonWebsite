@@ -496,7 +496,7 @@ export const gmPage = {
   hero: {
     eyebrow: 'Gift Cards & Membership',
     h1: 'Salon Gift Cards & Memberships in Bangalore',
-    sub: 'Gift a beautiful moment or save on every visit — hair, skin, nails and bridal care at our Sarjapur Road, HSR Layout and Brookfield salons.',
+    sub: 'Gift a beautiful moment or save on every visit: hair, skin, nails and bridal care at all three Xing salons.',
     /** Two sentences that answer "What gift cards and memberships does Xing offer?" (read aloud by assistants). */
     summary:
       'Xing offers occasion gift cards for birthdays, anniversaries, weddings, Mother’s Day and Diwali, plus a value gift card for any service. Memberships add 10% to 25% bonus value to every visit at our Sarjapur Road, HSR Layout and Brookfield salons in Bangalore.',
@@ -524,8 +524,6 @@ export const gmPage = {
     sub: 'Prepay your salon visits and we add bonus value on top. Use it on any service at any Xing salon.',
     strip: { from: 'Pay for 100%', to: `Enjoy up to ${100 + maxBonus}%` },
     microcopy: 'Value confirmed with you on WhatsApp before payment.',
-    note: 'Tier value is confirmed by our team on WhatsApp or at the salon — no surprises.',
-    loss: 'Without membership, every visit is full price.',
     reciprocity: 'Free consultation with every membership',
   },
   gifts: {
@@ -535,7 +533,7 @@ export const gmPage = {
     kinds: 'Experience Card = a curated pamper ritual. Value Card = they choose any service.',
     season: 'This Season',
     cta: 'Gift This',
-    corporateCta: 'Request Corporate Cards',
+    corporateCta: 'Corporate Cards',
     teaser: { recipient: 'Ananya', message: 'Happy birthday! Go treat yourself — you deserve it.', sender: 'Rahul' },
   },
   compare: {
@@ -582,43 +580,43 @@ export const testimonials: Array<{ quote: string; name: string }> = [];
 export const faqs = [
   {
     q: 'Where can I buy a salon gift card in Bangalore?',
-    a: 'At Xing, online on this page or at our Sarjapur Road, HSR Layout and Brookfield salons. Choose an occasion card or a value card, add a personal message, and we deliver it instantly on WhatsApp or email, or as a printed card.',
+    a: 'At Xing, online on this page or at our Sarjapur Road, HSR Layout and Brookfield salons. Choose an occasion or value card and add a message; we deliver it on WhatsApp or email, or as a printed card.',
   },
   {
     q: 'How does Xing salon membership work?',
-    a: 'You prepay once and we add 10% to 25% bonus value depending on your tier. Use the balance for eligible hair, skin and nail services at any Xing salon until it expires. Our team confirms your tier value and eligible services on WhatsApp or at the salon before you pay, so there are no surprises.',
+    a: 'You prepay once and we add 10% to 25% bonus value, depending on your tier. Use the balance for eligible hair, skin and nail services at any Xing salon until it expires. We confirm the details before you pay.',
   },
   {
     q: 'Which Xing membership is best?',
-    a: 'Most clients choose Xing Gold: 18% bonus value, 12-month validity, priority weekend slots and sharing with one family member. Choose Privé for maximum value and family sharing, or Glow if you are trying membership for the first time and visit a little less often.',
+    a: 'Most clients choose Xing Gold: 18% bonus value, 12-month validity, priority weekend slots and sharing with one family member. Choose Privé for maximum value, or Glow if it is your first membership or you visit less often.',
   },
   {
     q: 'Can I use my gift card at any Xing salon?',
-    a: 'Yes, gift cards and memberships work at all three Xing salons in Bangalore. Use them at Sarjapur Road, HSR Layout or Brookfield for eligible hair, skin and nail services, and switch between salons whenever it suits you. We confirm the details with you before every service starts.',
+    a: 'Yes. Gift cards and memberships work at Sarjapur Road, HSR Layout and Brookfield for eligible hair, skin and nail services, and you can switch between salons.',
   },
   {
     q: 'How long is a Xing gift card valid?',
-    a: 'A Xing gift card is valid for 12 months from the date it is issued. The person you gift it to can book any time in that year at Sarjapur Road, HSR Layout or Brookfield, and our team confirms every detail with them before the service starts.',
+    a: 'A Xing gift card is valid for 12 months from the date it is issued. The recipient can book any time in that year at any Xing salon.',
   },
   {
     q: 'Can I send a gift card on WhatsApp?',
-    a: 'Yes. We send a personalised e-card with your message on WhatsApp or email, on the date you choose. You can also collect a printed card at any Xing salon. Just share the recipient’s name and the delivery date in the form, and our team confirms everything with you on WhatsApp.',
+    a: 'Yes. We send a personalised e-card on WhatsApp or email, on the date you choose. Just share the recipient’s name and delivery date in the form. You can also collect a printed card at any Xing salon.',
   },
   {
     q: 'Do you offer corporate Diwali gift cards?',
-    a: 'Yes. For 10 or more cards we add your company logo to the e-card and provide a single invoice. Your team can use their cards at any of our three Bangalore salons, and we deliver every e-card on WhatsApp or email on the date you choose.',
+    a: 'Yes. For 10 or more cards we add your company logo to the e-card and provide a single invoice. E-cards go out on WhatsApp or email on the date you choose, and work at all three Bangalore salons.',
   },
   {
     q: 'Can I share my membership with family?',
-    a: 'Gold covers one family member and Privé covers two, registered at purchase. Glow is for the member only. Family members use the same balance at any Xing salon in Bangalore, so a parent, partner or sibling can book their own hair, skin and nail services.',
+    a: 'Gold covers one family member and Privé covers two, registered at purchase. Glow is for the member only. Family members use the same balance at any Xing salon in Bangalore.',
   },
   {
     q: 'What’s the best gift for my mother in Bangalore?',
-    a: 'Our “For Amma” gift card: hair spa, pedicure and a relaxing head massage at a Xing salon near her. She can visit Sarjapur Road, HSR Layout or Brookfield, and we deliver the card with your personal message on WhatsApp, by email or as a printed card.',
+    a: 'Our “For Amma” gift card: hair spa, pedicure and a relaxing head massage at the Xing salon nearest her, delivered with your personal message.',
   },
   {
     q: 'Is a gift card or membership better?',
-    a: 'A gift card is for gifting someone else; membership is for yourself and saves the most if you visit once a month or more. Membership adds 10% to 25% bonus value to every visit, while a gift card comes with an occasion perk and a personal message.',
+    a: 'A gift card is for someone else and comes with an occasion perk. Membership is for yourself, adds 10% to 25% bonus value to every visit, and saves the most if you visit once a month or more.',
   },
 ];
 

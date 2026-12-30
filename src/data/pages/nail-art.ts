@@ -102,7 +102,7 @@ export const nailArt: ServicePageContent = {
     actions: [{ label: 'Explore nail extensions', slug: 'nail-extensions', hash: '' }],
   },
   benefits: {
-    title: 'Why Choose Xing for Nail Art',
+    title: 'Benefits of Nail Art',
     items: [
       { icon: 'sparkles', title: 'Wide range of 14+ styles' },
       { icon: 'camera', title: 'Recreate your inspiration photos' },

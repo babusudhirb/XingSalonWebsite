@@ -1,5 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import { AnimatePresence, m, useDragControls } from 'framer-motion';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { AnimatePresence, m, useDragControls, useReducedMotion } from 'framer-motion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { cn } from '../../lib/cn';
 
@@ -49,7 +49,7 @@ const layouts = {
   drawer: {
     wrapper: 'justify-end',
     panel: 'h-dvh w-full overflow-hidden bg-cream shadow-lift',
-    motion: { initial: { x: '100%' }, animate: { x: 0 }, exit: { x: '100%' } },
+    motion: { initial: { x: '100%', opacity: 0 }, animate: { x: 0, opacity: 1 }, exit: { x: '100%', opacity: 0 } },
   },
 } as const;
 
@@ -60,15 +60,19 @@ interface ModalProps {
   labelledBy?: string;
   label?: string;
   layout?: keyof typeof layouts;
+  /** What gets focus on closing. Default: whatever had it (iPhones don't focus a tapped button). */
+  returnFocus?: RefObject<HTMLElement>;
   children: ReactNode;
 }
 
 /** Accessible dialog: focus trap, Esc / backdrop to close, scroll lock, focus restore. */
-export function Modal({ open, onClose, labelledBy, label, layout = 'center', children }: ModalProps) {
+export function Modal({ open, onClose, labelledBy, label, layout = 'center', returnFocus, children }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const config = layouts[layout];
   const isWide = useMediaQuery('(min-width: 768px)');
   const dragControls = useDragControls();
+  const reduced = useReducedMotion();
+  const isDrawer = layout === 'drawer';
   // The panel slides in from the right on larger screens, and can be swiped down on phones.
   const swipeable = (layout === 'panel' || layout === 'form') && !isWide;
   const motionProps =
@@ -82,12 +86,14 @@ export function Modal({ open, onClose, labelledBy, label, layout = 'center', chi
     const previouslyFocused = focusRoot.activeElement as HTMLElement | null;
     openCount += 1;
     document.body.style.overflow = 'hidden';
+    // <html> has its own overflow-x (index.css), so on phones the lock on <body> alone lets the page scroll behind.
+    if (isDrawer) document.documentElement.style.overflow = 'hidden';
     panel?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key !== 'Tab' || !panel) return;
-      const focusable = panel.querySelectorAll<HTMLElement>(FOCUSABLE);
+      const focusable = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => !el.closest('[inert]'));
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -105,18 +111,19 @@ export function Modal({ open, onClose, labelledBy, label, layout = 'center', chi
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       openCount -= 1;
+      if (isDrawer) document.documentElement.style.overflow = '';
       if (openCount > 0) return;
       document.body.style.overflow = '';
-      previouslyFocused?.focus();
+      (returnFocus?.current ?? previouslyFocused)?.focus({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open, onClose, returnFocus, isDrawer]);
 
   return (
     <AnimatePresence>
       {open && (
         <div className={cn('fixed inset-0 z-50 flex', config.wrapper)}>
           <m.div
-            className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+            className={cn('absolute inset-0 bg-ink/60', !isDrawer && 'backdrop-blur-sm')}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -131,7 +138,7 @@ export function Modal({ open, onClose, labelledBy, label, layout = 'center', chi
             tabIndex={-1}
             className={cn('relative outline-none', config.panel)}
             {...motionProps}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
+            transition={{ duration: isDrawer ? (reduced ? 0 : 0.25) : 0.3, ease: 'easeOut' }}
             {...(swipeable && {
               drag: 'y' as const,
               dragControls,

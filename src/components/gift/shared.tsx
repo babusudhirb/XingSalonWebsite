@@ -6,7 +6,7 @@ import { cn } from '../../lib/cn';
 import type { LeadType } from '../../shared/leadSchema';
 
 const PILL =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition duration-200 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 md:text-sm';
+  'inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-base sm:px-6 font-semibold transition duration-200 active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 md:text-sm';
 /** The one main action on a screen. */
 export const PRIMARY = cn(PILL, 'bg-berry text-cream hover:bg-berrydark');
 export const SECONDARY = cn(PILL, 'border border-berry text-berry hover:bg-berry hover:text-cream');
@@ -71,12 +71,12 @@ export function Proof({ tone = 'light', className }: { tone?: 'light' | 'dark'; 
 /** A section heading block: optional eyebrow, the H2 and an optional line under it. */
 export function Heading({ id, eyebrow, title, sub, align = 'center', className }: { id?: string; eyebrow?: string; title: string; sub?: string; align?: 'center' | 'left'; className?: string }) {
   return (
-    <div className={cn(align === 'center' && 'mx-auto max-w-3xl text-center', className)}>
+    <div className={cn(align === 'center' && 'max-w-3xl sm:mx-auto sm:text-center', className)}>
       {eyebrow && <p className="text-eyebrow font-medium uppercase text-berry">{eyebrow}</p>}
-      <h2 id={id} className={cn('heading text-balance text-ink', eyebrow && 'mt-3')}>
+      <h2 id={id} className={cn('heading text-balance text-ink', eyebrow && 'mt-2 sm:mt-3')}>
         {title}
       </h2>
-      {sub && <p className={cn('mt-4 text-base leading-relaxed text-muted', align === 'center' && 'mx-auto max-w-2xl')}>{sub}</p>}
+      {sub && <p className={cn('mt-2.5 text-base sm:mt-4 leading-relaxed text-muted', align === 'center' && 'max-w-2xl sm:mx-auto')}>{sub}</p>}
     </div>
   );
 }

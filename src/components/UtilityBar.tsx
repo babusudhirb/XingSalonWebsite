@@ -40,7 +40,7 @@ export function UtilityBar({ hidden = false }: { hidden?: boolean }) {
             <a href={loc.path} className="hover:underline">
               {loc.name}
             </a>
-            <a href={loc.phoneHref} className="hidden font-medium hover:underline [@media(pointer:coarse)]:inline">
+            <a href={loc.phoneHref} aria-label={`Call ${loc.phone}, Xing ${loc.name}`} className="hidden min-h-11 items-center font-medium hover:underline [@media(pointer:coarse)]:inline-flex">
               {loc.phone}
             </a>
             <span className="select-all font-medium [@media(pointer:coarse)]:hidden">{loc.phone}</span>

@@ -81,7 +81,7 @@ export const offersPage = {
   faqs: [
     {
       q: 'How long are these offers valid?',
-      a: 'They are limited-time offers. An end date has not been announced, so your salon confirms it when you claim. Tuesday Happy Hours runs every Tuesday.',
+      a: 'They are limited-time offers with no end date announced, so your salon confirms it when you claim. Tuesday Happy Hours runs every Tuesday.',
     },
     {
       q: 'Which salons have these offers?',

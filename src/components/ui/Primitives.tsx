@@ -57,7 +57,7 @@ export function Reveal({ children, delay = 0, from = 'bottom', className }: Reve
       className={className}
       initial={false}
       animate={controls}
-      onViewportEnter={() => controls.start({ opacity: 1, x: 0, y: 0, transition: { duration: 0.6, delay, ease: 'easeOut' } })}
+      onViewportEnter={() => controls.start({ opacity: 1, x: 0, y: 0, transition: { duration: 0.3, delay, ease: 'easeOut' } })}
       // Vertical margin only: a card peeking in from the side of a swipeable row should already be visible.
       viewport={{ once: true, margin: '-60px 0px' }}
     >

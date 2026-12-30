@@ -7,6 +7,8 @@ import {
   Crown,
   Droplets,
   Flame,
+  Flower2,
+  Hand,
   Heart,
   Layers,
   MapPin,
@@ -27,8 +29,8 @@ import {
 import { createElement, type ComponentType } from 'react';
 import type { IconKey } from '../../data/pages/types';
 
-/** A nail outline in Lucide's style; `d` is the nail's shape on a 24px grid. */
-const nail = (d: string): ComponentType<LucideProps> =>
+/** A line drawing in Lucide's style (nail shapes, hair, face, polish); each path is on a 24px grid. */
+const nail = (...paths: string[]): ComponentType<LucideProps> =>
   function NailIcon({ strokeWidth = 2, className, ...rest }: LucideProps) {
     return createElement(
       'svg',
@@ -45,7 +47,7 @@ const nail = (d: string): ComponentType<LucideProps> =>
         strokeLinejoin: 'round',
         className,
       },
-      createElement('path', { d }),
+      ...paths.map((d) => createElement('path', { key: d, d })),
     );
   };
 
@@ -81,4 +83,9 @@ export const ICONS: Record<IconKey, ComponentType<LucideProps>> = {
   'nail-almond': nail('M7 22V11q0-5 5-9 5 4 5 9v11'),
   'nail-coffin': nail('M7 22V10l2.5-7h5l2.5 7v12'),
   'nail-stiletto': nail('M7 22v-9q1-6 5-12 4 6 5 12v9'),
+  spa: Flower2,
+  hand: Hand,
+  hair: nail('M12 3C7.5 3 5 6.2 5 10.5c0 4-.5 7-2 9.5 2 .8 4 .8 6 0v-3.6', 'M12 3c4.5 0 7 3.2 7 7.5 0 4 .5 7 2 9.5-2 .8-4 .8-6 0v-3.6', 'M8.5 11c2.5-.3 4.5-1.5 5.5-3.5.3 1.5.8 2.5 1.5 3.2V12a3.5 4.5 0 0 1-7 0z'),
+  face: nail('M5 10a6.5 7.5 0 0 1 11-5.2', 'M5 10v2.5a6.5 8 0 0 0 13 0V11', 'M9 11.5h.01', 'M14 11.5h.01', 'M9.5 15.5c1.2 1.2 2.8 1.2 4 0', 'M20 2.5c.2 1.8.7 2.3 2.5 2.5-1.8.2-2.3.7-2.5 2.5-.2-1.8-.7-2.3-2.5-2.5 1.8-.2 2.3-.7 2.5-2.5z'),
+  polish: nail('M10 2h4l.7 8H9.3z', 'M8.5 10h7', 'M9 10v1.5C6.8 12.3 6 13.8 6 15.5V20a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4.5c0-1.7-.8-3.2-3-4V10', 'M6 16.5h12'),
 };

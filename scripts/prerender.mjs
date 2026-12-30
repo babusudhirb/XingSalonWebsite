@@ -4,6 +4,7 @@
 import { createServer } from 'node:http';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { chromium } from 'playwright';
 
 const DIST = resolve('dist');
@@ -11,6 +12,14 @@ const SITE = 'https://www.xingsalons.com';
 // The page's root: empty, or holding the dev skeleton (index.html), which the snapshot replaces.
 const ROOT = /<div id="root">(?:<!--skeleton-->[\s\S]*?<!--\/skeleton-->)?\s*<\/div>/;
 const WORKERS = 4;
+// The stylesheet is written into each page so it paints at once (vite.config.ts). A page this pushes past its size
+// budget (tests/polish.test.ts) links the file instead.
+const BUDGET_KB = 40;
+const STYLESHEET = readdirSync(join(DIST, 'assets')).find((name) => /^index-.*\.css$/.test(name));
+const INLINE_CSS = STYLESHEET && `<style>${readFileSync(join(DIST, 'assets', STYLESHEET), 'utf8')}</style>`;
+const withinBudget = (html) => (INLINE_CSS && gzipSync(html).length / 1024 > BUDGET_KB
+  ? html.replace(INLINE_CSS, () => `<link rel="stylesheet" href="/assets/${STYLESHEET}">`)
+  : html);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 
 const pageFiles = (path) => (path === '/' ? [join(DIST, 'index.html')] : [join(DIST, `${path}.html`), join(DIST, path, 'index.html')].filter(existsSync));
@@ -75,7 +84,8 @@ async function worker() {
         const source = readFileSync(file, 'utf8');
         if (!ROOT.test(source)) throw new Error(`no empty root in ${file}`);
         // The time it was taken, so hydration renders the same countdowns and day as the HTML (src/lib/hydration.ts).
-        writeFileSync(file, source.replace(ROOT, () => `<div id="root" data-snapshot="${snapshot}">${html}</div>`));
+        const page = source.replace(ROOT, () => `<div id="root" data-snapshot="${snapshot}">${html}</div>`);
+        writeFileSync(file, path === '/' ? page : withinBudget(page));
       }
     } catch (error) {
       failures.push(`${path}: ${error.message.split('\n')[0]}`);

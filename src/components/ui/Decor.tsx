@@ -68,20 +68,21 @@ interface LogoProps {
  * The salon's logo, linking home (to the top of the page when already there). The image's width and height
  * are set, so nothing moves when it loads, and the link is at least 44px tall to tap.
  */
-export function Logo({ tone = 'light', priority = false, size = 'h-9 lg:h-11', className }: LogoProps) {
+export function Logo({ tone = 'light', priority = false, size = 'h-13 md:h-[3.625rem] lg:h-16', className }: LogoProps) {
   const dark = tone === 'dark';
   return (
     <a href="/" aria-label={`${site.fullName} — Home`} className={cn('inline-flex min-h-11 shrink-0 items-center', className)}>
       <img
         src={dark ? site.logo.lightSrc : site.logo.src}
         srcSet={dark ? site.logo.lightSrcSet : site.logo.srcSet}
+        sizes="(min-width: 1024px) 130px, (min-width: 768px) 118px, 106px"
         alt={site.fullName}
         width={site.logo.width}
         height={site.logo.height}
         loading={priority ? 'eager' : 'lazy'}
         {...(priority && { fetchpriority: 'high' })}
         decoding="async"
-        className={cn(size, 'w-auto')}
+        className={cn(size, 'w-auto max-w-none')}
       />
     </a>
   );

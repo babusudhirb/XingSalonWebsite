@@ -1,6 +1,7 @@
 // Opening sections of /services and /services/<category>. Text only, so the first screen paints at once. The build
 // also renders these as plain HTML before any script loads (SHELLS in vite.config.ts), so keep them free of state.
 import { ChevronRight } from 'lucide-react';
+import { contactLabel } from '../../data/branches';
 import { servicesHubPath, type ServiceCategory } from '../../data/services';
 import { bookingWhatsappHref } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
@@ -41,6 +42,7 @@ function CatalogueHeroBase({ eyebrow, title, text, trail, current }: HeroProps) 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href={bookingWhatsappHref}
+            aria-label={contactLabel(bookingWhatsappHref, 'Book on WhatsApp')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-berry px-6 text-base font-semibold text-cream transition hover:bg-berrydark sm:w-auto md:text-sm"

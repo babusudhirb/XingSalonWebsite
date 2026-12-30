@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { getContact } from '../../data/branches';
 import { servicePages } from '../../data/pages';
 import type { Service } from '../../data/services';
 import { whatsappLink } from '../../lib/whatsapp';
@@ -64,8 +65,8 @@ export function ServiceListingCard({ service, priority = false, compact = false 
             href={whatsappLink(`Hi XING! I'd like to book ${service.label}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Book ${service.label} on WhatsApp`}
-            className={`grid shrink-0 place-items-center rounded-full bg-whatsapp text-white transition hover:brightness-110 ${compact ? 'size-10' : 'size-11'}`}
+            aria-label={`Book ${service.label} on WhatsApp, ${getContact().whatsappName}`}
+            className={`grid shrink-0 place-items-center rounded-full bg-whatsapp text-white transition hover:brightness-110 ${'size-11'}`}
           >
             <WhatsAppIcon className="size-5" />
           </a>

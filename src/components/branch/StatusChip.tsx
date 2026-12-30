@@ -1,10 +1,10 @@
-import { Star } from 'lucide-react';
+import { Clock, Star } from 'lucide-react';
 import { ratingLabel, type Salon } from '../../data/branches';
 import { useSalonStatus } from '../../hooks/useSalonStatus';
 import { cn } from '../../lib/cn';
 import { isSnapshotRender } from '../../lib/prerender';
 
-const CHIP = 'inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold';
+const CHIP = 'inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold sm:px-3 md:text-xs';
 
 /**
  * "Open now · Closes 9:30 PM" in green, or "Closed · Opens 10:00 AM" in muted red, in salon time (Asia/Kolkata).
@@ -26,15 +26,19 @@ export function StatusChip({ salon, className }: { salon: Salon; className?: str
   );
 }
 
-/** The open/closed dot alone, with its meaning for screen readers (the header's salon menu). */
-export function StatusDot({ salon }: { salon: Salon }) {
+/** The header's and drawer's salon rows: a small "Open" or "Closed" pill, with the time in its spoken name. */
+export function StatusPill({ salon }: { salon: Salon }) {
   const { state } = useSalonStatus(salon);
-  if (isSnapshotRender()) return <span className="text-xs text-muted">Open daily</span>;
+  if (isSnapshotRender()) return null;
   const open = state === 'open' || state === 'closing';
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-      <span aria-hidden className={cn('size-2 rounded-full', open ? 'bg-success' : 'bg-berry/60')} />
-      {open ? 'Open now' : 'Closed'}
+    <span
+      role="img"
+      aria-label={open ? `Open now, closes ${salon.hours.closesLabel}` : `Closed now, opens ${salon.hours.opensLabel}`}
+      className={cn('inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[0.75rem] font-medium leading-none', open ? 'bg-mint text-success' : 'bg-ink/5 text-muted')}
+    >
+      <Clock aria-hidden className="size-3 shrink-0" />
+      {open ? 'Open' : 'Closed'}
     </span>
   );
 }

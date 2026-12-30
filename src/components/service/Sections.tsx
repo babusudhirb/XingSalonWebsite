@@ -13,11 +13,11 @@ import { ICONS } from './icons';
 /** Icon tiles: icon in a tinted circle, title and one line. */
 export function BenefitGrid({ items }: { items: Array<{ icon: IconKey; title: string; text?: string }> }) {
   return (
-    <ul data-swipe className={cn('mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:pb-2', items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
+    <ul data-swipe className={cn('mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 max-sm:no-scrollbar max-sm:relative max-sm:-mx-gutter max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-gutter max-sm:px-gutter max-sm:pb-2', items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
       {items.map((item, i) => {
         const Icon = ICONS[item.icon];
         return (
-          <li key={item.title} className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start">
+          <li key={item.title} className="max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start">
             {/* Phones: icon and title only, beside each other, so four tiles take half the height. The line under the
                 title shows from 640px and stays in the HTML. */}
             <Reveal delay={i * 0.05} className="svc-card flex h-full items-center gap-4 p-5 sm:block sm:p-6">
@@ -90,20 +90,20 @@ const STEP_COLUMNS: Record<number, string> = {
 };
 
 /** Numbered timeline: a horizontal line on desktop, a vertical one on phones. */
-export function ProcessStepper({ steps }: { steps: ReadonlyArray<{ title: string; text?: string }> }) {
+export function ProcessStepper({ steps, compact = false }: { steps: ReadonlyArray<{ title: string; text?: string }>; /** Phones: two columns instead of one long list. For short steps. */ compact?: boolean }) {
   return (
-    <ol className={cn('relative mt-10 grid gap-8 lg:gap-6', STEP_COLUMNS[steps.length])}>
+    <ol className={cn('relative mt-5 grid gap-4 lg:mt-10 lg:gap-6', compact && 'max-lg:grid-cols-2 max-lg:gap-x-3', STEP_COLUMNS[steps.length])}>
       {/* Connecting line */}
-      <span aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-berry/25 lg:bottom-auto lg:left-6 lg:right-6 lg:top-6 lg:h-px lg:w-auto" />
+      <span aria-hidden className={cn('absolute bottom-5 left-5 top-5 w-px bg-berry/25 lg:bottom-auto lg:left-6 lg:right-6 lg:top-6 lg:h-px lg:w-auto', compact && 'max-lg:hidden')} />
       {steps.map((step, i) => (
         <li key={step.title}>
-          <Reveal delay={i * 0.06} className="relative flex items-center gap-5 lg:block">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-berry font-display text-xl font-medium lining-nums text-cream">
+          <Reveal delay={i * 0.06} className={cn('relative flex lg:block', compact ? 'items-start gap-2.5' : 'items-center gap-4')}>
+            <span className={cn('grid shrink-0 place-items-center rounded-full bg-berry font-display text-xl lg:size-12 font-medium lining-nums text-cream', compact ? 'size-8' : 'size-10')}>
               {i + 1}
             </span>
             <div className="lg:mt-5 lg:pr-4">
               <h3 className="text-base font-semibold text-ink">{step.title}</h3>
-              {step.text && <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.text}</p>}
+              {step.text && <p className="mt-0.5 text-sm leading-snug lg:mt-1.5 lg:leading-relaxed text-muted">{step.text}</p>}
             </div>
           </Reveal>
         </li>
@@ -240,7 +240,7 @@ export function RelatedServiceCards({ items }: { items: Array<{ href: string; la
               <Picture
                 image={item.image}
                 decorative
-                className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30" />
               <span className="absolute inset-x-5 bottom-5 text-cream">
@@ -278,14 +278,14 @@ export function CTABand({
   book?: { label: string; onClick: () => void };
 }) {
   return (
-    <section aria-labelledby="cta-title" className="on-dark relative overflow-hidden bg-gradient-to-br from-berry via-berrydark to-ink py-16 lg:py-24">
+    <section aria-labelledby="cta-title" className="on-dark relative overflow-hidden bg-gradient-to-br from-berry via-berrydark to-ink py-section">
       <Floral className="-left-10 -top-10 h-56 rotate-180 text-cream/20" />
       <Floral flip className="-right-10 -top-10 h-56 rotate-180 text-cream/20" />
       <Reveal className="container-site relative flex flex-col items-center gap-8 text-center">
         <h2 id="cta-title" className="max-w-3xl text-balance font-display text-hero font-medium text-cream">
           {title}
         </h2>
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center sm:gap-4">
+        <div className="cta-row w-full justify-center">
           <Button variant="light" href={whatsappHref} external arrow={false}>
             <WhatsAppIcon className="size-4" />
             Book on WhatsApp
@@ -307,7 +307,8 @@ export function CTABand({
             </Button>
           )}
           {directionsHref && (
-            <Button variant="outlineLight" href={directionsHref} external arrow={false}>
+            // Phones have Directions in the quick-actions bar.
+            <Button variant="outlineLight" href={directionsHref} external arrow={false} className="max-md:hidden">
               <Navigation aria-hidden className="size-4" />
               Directions
             </Button>

@@ -71,15 +71,19 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
 /* Small capitals labels, as the site's eyebrows. */
 .kicker { font-weight: 500; letter-spacing: 0.22em; }
 
-/* The site's logo in the footer, at the site footer's size (h-12). */
-.footer .brand .site-logo { display: block; height: 48px; width: auto; max-width: none; }
+/* The site's logo in the footer, at the site footer's size. */
+.footer .brand .site-logo { display: block; height: 52px; width: auto; max-width: none; }
 
-/* The site's header (/embed/site-header.js): its place is kept while it loads, so nothing moves (60px on phones;
-   the 32px salon bar and the 76px header from 1024px). */
-[data-site-header] { display: block; min-height: 3.75rem; font-weight: 400; line-height: 1.5; }
+/* The site's header (/embed/site-header.js): its place is kept while it loads, so nothing moves (68px on phones;
+   the 32px salon bar and the 88px header from 1024px). */
+[data-site-header] { display: block; min-height: 4.25rem; font-weight: 400; line-height: 1.5; }
 @media (min-width: 1024px) {
-  [data-site-header] { min-height: calc(2rem + 4.75rem); }
+  [data-site-header] { min-height: calc(2rem + 5.5rem); }
 }
+.header-logo { display: flex; align-items: center; height: 4.25rem; padding-inline: 1rem; background: #fff9f8; }
+.header-logo img { height: 52px; width: auto; max-width: none; }
+@media (min-width: 390px) { .header-logo { padding-inline: 1.25rem; } }
+@media (min-width: 1024px) { .header-logo { box-sizing: border-box; height: 7.5rem; padding: 2rem max(2rem, calc((100% - 77.5rem) / 2 + 2rem)) 0; } .header-logo img { height: 64px; } }
 
 /*
   Hair-colour offer pages are supplied legacy documents. Their original phone rules
@@ -93,7 +97,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.35;
   }
 
@@ -106,7 +110,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .hero-visual-top,
   body.hair-colour-offers .hero-visual-foot,
   body.hair-colour-offers .reference-note {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   body.hair-colour-offers .hero-actions .btn,
@@ -129,20 +133,20 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
     flex: 0 0 auto;
     min-height: 44px;
     padding-inline: 14px;
-    font-size: 12px;
+    font-size: 13px;
     scroll-snap-align: start;
   }
 
   body.hair-colour-offers .hero-enquire {
     min-height: 44px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   body.hair-colour-offers .offer-tabs a {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   body.hair-colour-offers .offer-category,
@@ -150,7 +154,7 @@ h1 .accent, h2 .accent, .section-title .accent { font-style: italic; }
   body.hair-colour-offers .offer-price small,
   body.hair-colour-offers .offers-note,
   body.hair-colour-offers .kicker {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   body.hair-colour-offers .offer-info > p,
@@ -223,9 +227,9 @@ a.btn[href*="wa.me"]:hover, a[class*="-whatsapp"][href*="wa.me"]:hover { backgro
 /* One form: the copy above it already says what it is. */
 .form-panel > h3, .form-panel > p:first-of-type:not(.form-status) { display: none; }
 
-/* Nothing under 12px on any offer page. */
-.kicker, .offer-price small, .offers-note, .results-foot p, .review figcaption, .review figcaption strong, .field-hint,
-.footer-meta, .footer-meta a, .footer-meta p, .brand-detail, .brand-detail span, .hero-rating p { font-size: 12px !important; }
+/* Nothing under 13px on any offer page. */
+.kicker, .offer-price small, .offers-note, .results-foot p, .results-foot a, .review figcaption, .review figcaption strong, .field-hint,
+.hero-rating span, .footer-meta, .footer-meta a, .footer-meta p, .brand-detail, .brand-detail span, .hero-rating p { font-size: 13px !important; }
 
 /* Every link and control at least 44px tall. */
 .text-link, .call-note a, .footer-meta a, .location-actions a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -236,6 +240,7 @@ a.btn[href*="wa.me"]:hover, a[class*="-whatsapp"][href*="wa.me"]:hover { backgro
   .offer-info > p, .section-intro, .enquire-copy > p, .steps p, .faq-list details p, .hero-copy > p:not(.hero-price):not(.hero-slogan) { font-size: 16px !important; line-height: 1.55 !important; }
   /* Compact offer cards: a small poster beside the name, price and one line; the actions across the card. */
   .offers-grid { gap: 14px !important; }
+  .offer-card .offer-info > p.offer-meta { grid-column: 1 / -1; }
   .offer-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 12px; }
   .offer-card .offer-image { grid-row: 1 / span 2; margin: 0 !important; border-radius: 12px !important; }
   .offer-card .offer-info { display: contents; }
@@ -278,3 +283,11 @@ a.btn[href*="wa.me"]:hover, a[class*="-whatsapp"][href*="wa.me"]:hover { backgro
 .offer-actions.offer-cta .offer-act-call { grid-column: auto; }
 /* Desktop: room under the footer for the floating Call / WhatsApp pill. */
 @media (min-width: 641px) { body { padding-bottom: 88px; } }
+
+/* Who an offer suits, how long it takes, and the way to its full terms. */
+.offer-info > p.offer-meta { margin-top: 8px !important; font-size: 14px !important; color: #6b5b5e; }
+.offer-meta a { display: block; width: fit-content; padding-block: 11px; font-weight: 600; color: #a8325e; text-decoration: underline; text-underline-offset: 4px; }
+/* An odd number of offers: the last card sits in the middle of its row. */
+@media (min-width: 641px) {
+  .offers-grid > .offer-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+}

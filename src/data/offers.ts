@@ -7,6 +7,7 @@
 // Keep this file free of React/asset imports: vite.config.ts also reads it to build SEO tags.
 import { snapshotTime } from '../lib/hydration';
 import { SALON_ORDER } from './branches';
+import { individualOfferById, individualOfferPath } from './individualOffers';
 import { CTA } from './style';
 
 /** Shows the NOW / WAS rows from `prices`. Keep false: the site does not publish prices. */
@@ -101,12 +102,15 @@ export const savingPercent = (price: { now: number; was: number }) => `${Math.fl
 export const formatPrice = (amount: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
 
+/** Today's price of an offer, from the one offers file. */
+const priceOf = (id: string) => individualOfferById(id)!.amount!.price;
+
 // From the salon's hair colour poster. The largest saving here is 37%, not the 50% the poster headline claims.
 const COLOUR_PRICES: OfferPrice[] = [
-  { label: 'Global Colour', now: 3999, was: 5999 },
-  { label: 'Highlights', now: 399, was: 499 },
-  { label: 'Crazy Colour', now: 499, was: 799 },
-  { label: 'Balayage', now: 5499, was: 7999 },
+  { label: 'Global Colour', now: priceOf('global-hair-colour'), was: 5999 },
+  { label: 'Highlights', now: priceOf('highlights'), was: 499 },
+  { label: 'Crazy Fashion Colour', now: priceOf('crazy-fashion-colour'), was: 799 },
+  { label: 'Balayage', now: priceOf('balayage'), was: 7999 },
 ];
 /** The largest saving on the colour menu, e.g. "37%". */
 const BEST_COLOUR_SAVING = `${Math.max(...COLOUR_PRICES.map((price) => parseInt(savingPercent(price), 10)))}%`;
@@ -137,7 +141,7 @@ export const salonOffers: SalonOffer[] = [
       { q: 'What does the Hydra Facial offer include?', a: 'The complete 6-step Hydra Facial: cleanse and detox, exfoliation, a hydration infusion and a glow finish.' },
       { q: 'Is the Hydra Facial suitable for my skin?', a: 'Your therapist checks your skin first and confirms the treatment suits it before starting.' },
     ],
-    prices: [{ label: 'Hydra Facial', now: 3499, was: 5499 }],
+    prices: [{ label: 'Hydra Facial', now: priceOf('hydra-facial'), was: 5499 }],
   },
   {
     id: 'keratin',
@@ -146,7 +150,7 @@ export const salonOffers: SalonOffer[] = [
     badge: 'Flat price · Any length',
     hook: 'Glass-smooth hair, one flat price.',
     sub: 'One flat price for short, medium or long hair, with smooth, frizz-free results.',
-    includes: ['Any hair length', 'Frizz control', 'Smooth, shiny finish', 'Long-lasting'],
+    includes: ['Any hair length', 'Frizz control', 'Smooth, shiny finish', 'Aftercare guidance'],
     idealFor: ['Frizzy hair', 'Long hair (same price)', 'Humid Bangalore days'],
     image: photo('keratin-hair-treatment-bangalore', 'Smooth, frizz-free hair after keratin – flat price for any length at Xing Salon, Bangalore'),
     gallery: [
@@ -163,7 +167,7 @@ export const salonOffers: SalonOffer[] = [
       { q: 'Is the keratin price the same for long hair?', a: 'Yes. The Hair Keratin offer is one flat price for any hair length: short, medium or long.' },
       { q: 'How long does keratin last?', a: 'With the right aftercare, keratin keeps hair smoother and frizz-free for months. Your stylist gives you an aftercare plan.' },
     ],
-    prices: [{ label: 'Hair Keratin, any length', now: 4999, was: 7999 }],
+    prices: [{ label: 'Hair Keratin, any length', now: priceOf('keratin'), was: 7999 }],
   },
   {
     id: 'hair-colour',
@@ -172,7 +176,7 @@ export const salonOffers: SalonOffer[] = [
     // The poster says more, but its own prices save at most this much.
     badge: `Save up to ${BEST_COLOUR_SAVING}`,
     hook: `Colour you’ll love, up to ${BEST_COLOUR_SAVING} off.`,
-    sub: 'Global colour, highlights, crazy colour and balayage.',
+    sub: 'Global colour, highlights, crazy fashion colour and balayage.',
     includes: ['Free colour consultation', 'Patch test on request', 'Olaplex add-on', 'Shade matched to your skin tone'],
     idealFor: ['A new look', 'Covering greys', 'Balayage and highlights'],
     image: photo('balayage-hair-colour-bangalore', 'Balayage hair colour – hair colour offer at Xing Salon, Bangalore'),
@@ -188,7 +192,7 @@ export const salonOffers: SalonOffer[] = [
     steps: STEPS,
     terms: [LIMITED],
     faq: [
-      { q: 'Which colours are on offer?', a: 'Global colour, highlights, crazy colour and balayage. Each has its own saving, shown on the offer.' },
+      { q: 'Which colours are on offer?', a: 'Global colour, highlights, crazy fashion colour and balayage. Each has its own saving, shown on the offer.' },
       { q: 'Do you protect my hair while colouring?', a: 'Every colour starts with a free consultation, a patch test is available on request, and you can add Olaplex bond protection.' },
     ],
     prices: COLOUR_PRICES,
@@ -314,11 +318,11 @@ interface CampaignOffer {
 const PRICE_NOTE = 'Price confirmed at consultation before we start · Pay at the salon, nothing online';
 const STREAKS_RECOMMENDED = { min: 8, max: 10 };
 
-const GLOBAL_LINE: CampaignLine = { label: 'Global Hair Colour', was: 5999, now: 3999, note: 'any length' };
+const GLOBAL_LINE: CampaignLine = { label: 'Global Hair Colour', was: 5999, now: priceOf('global-hair-colour'), note: 'any length' };
 // The highlights poster says ₹599 and the colour menu poster ₹499. The lower one never overstates the saving.
-const HIGHLIGHTS_LINE: CampaignLine = { label: 'Hair Highlights', was: 499, now: 399, unit: 'per streak' };
-const CRAZY_LINE: CampaignLine = { label: 'Crazy Colour', was: 799, now: 499, unit: 'per streak' };
-const BALAYAGE_LINE: CampaignLine = { label: 'Balayage', was: 7999, now: 5499, from: true };
+const HIGHLIGHTS_LINE: CampaignLine = { label: 'Hair Highlights', was: 499, now: priceOf('highlights'), unit: 'per streak' };
+const CRAZY_LINE: CampaignLine = { label: 'Crazy Fashion Colour', was: 799, now: priceOf('crazy-fashion-colour'), unit: 'per streak' };
+const BALAYAGE_LINE: CampaignLine = { label: 'Balayage', was: 7999, now: priceOf('balayage'), from: true };
 
 const novemberTerms = (...extra: string[]) => [
   'Valid until 30 November 2026 at all 3 salons.',
@@ -342,7 +346,7 @@ const MENU_PHOTO: OfferImage = { src: '/images/balayage-hair-colour-bangalore.we
 /** The salon's posters, whole. offer-images.mjs corrects the two that overstated their saving. */
 export const heroPoster = offerImage('offer-nov-global-colour', 'Global hair colour offer poster – any length ₹3,999, save ₹2,000, valid till 30 November, Xing Salon Bangalore', [480, 800, 1200], 1200);
 const HIGHLIGHTS_POSTER = offerImage('offer-nov-highlights-poster', 'Hair highlights offer poster – ₹399 per streak, was ₹499, 8–10 streaks recommended, valid till 30 November, Xing Salon Bangalore', [480, 800, 1200], 1226);
-const MENU_POSTER = offerImage('offer-nov-menu-poster', 'Hair colour menu poster – global colour ₹3,999, highlights ₹399 and crazy colour ₹499 per streak, balayage from ₹5,499, valid till 30 November, Xing Salon Bangalore', [480, 800, 1200], 1200);
+const MENU_POSTER = offerImage('offer-nov-menu-poster', 'Hair colour menu poster – global colour ₹3,999, highlights ₹399 and crazy fashion colour ₹499 per streak, balayage from ₹5,499, valid till 30 November, Xing Salon Bangalore', [480, 800, 1200], 1200);
 
 export const novemberCampaign = {
   id: 'november-2026',
@@ -419,24 +423,24 @@ export const novemberCampaign = {
       id: 'nov-colour-menu',
       title: 'Hair Colour Menu',
       hook: 'Four colour services, each with its own saving.',
-      sub: 'Global colour, highlights, crazy colour and balayage at November prices.',
+      sub: 'Global colour, highlights, crazy fashion colour and balayage at November prices.',
       lines: [GLOBAL_LINE, HIGHLIGHTS_LINE, CRAZY_LINE, BALAYAGE_LINE],
       includes: ['Free colour consultation', 'Patch test available on request', 'Shade matched to your skin tone', 'Olaplex available as an add-on'],
       idealFor: ['Bold statement colour', 'Soft, lived-in balayage', 'Comparing your options'],
-      duration: 'Balayage 3 – 4 hours · Crazy colour 3 – 5 hours',
-      upkeep: 'Balayage gloss every 6–8 weeks · Crazy colour refresh every 4–6 weeks',
+      duration: 'Balayage 3 – 4 hours · Crazy fashion colour 3 – 5 hours',
+      upkeep: 'Balayage gloss every 6–8 weeks · Crazy fashion colour refresh every 4–6 weeks',
       serviceLink: '/services/balayage',
       bookingService: 'Hair Colour',
       poster: MENU_PHOTO,
       thumb: MENU_PHOTO,
       zoomSrc: MENU_PHOTO.src,
       fullPoster: MENU_POSTER,
-      bullets: ['Balayage 3–4 hours', 'Crazy colour 3–5 hours', 'Olaplex optional add-on'],
-      answer: 'Balayage at Xing starts from ₹5,499 this November and crazy colour is ₹499 per streak. Your colourist confirms the final price before starting.',
+      bullets: ['Balayage 3–4 hours', 'Crazy fashion colour 3–5 hours', 'Olaplex optional add-on'],
+      answer: 'Balayage at Xing starts from ₹5,499 this November and crazy fashion colour is ₹499 per streak. Your colourist confirms the final price before starting.',
       details: [
         { title: 'Who does balayage suit?', text: 'Anyone who wants soft, sun-kissed colour that grows out gently.' },
-        { title: 'Who does crazy colour suit?', text: 'Anyone who wants a bold statement, from a few bright streaks to more.' },
-        { title: 'How long does it last?', text: 'Balayage needs a gloss or toner every 6–8 weeks; crazy colour a refresh every 4–6 weeks.' },
+        { title: 'Who does crazy fashion colour suit?', text: 'Anyone who wants a bold statement, from a few bright streaks to more.' },
+        { title: 'How long does it last?', text: 'Balayage needs a gloss or toner every 6–8 weeks; crazy fashion colour a refresh every 4–6 weeks.' },
         { title: 'Aftercare', text: 'Use a colour-safe shampoo, wash with cooler water and keep up your gloss or refresh.' },
       ],
       tag: 'Best value',
@@ -566,7 +570,7 @@ export const serviceOfferText = (slug: string) => {
 
 /** Added to a salon's "which offers" FAQ answer until the campaign ends. */
 const campaignFaqNote = () =>
-  `This November, global hair colour is ${formatPrice(GLOBAL_LINE.now)} at any length, highlights ${formatPrice(HIGHLIGHTS_LINE.now)} per streak, crazy colour ${formatPrice(CRAZY_LINE.now)} per streak and balayage from ${formatPrice(BALAYAGE_LINE.now)}, valid till 30 November.`;
+  `This November, global hair colour is ${formatPrice(GLOBAL_LINE.now)} at any length, highlights ${formatPrice(HIGHLIGHTS_LINE.now)} per streak, crazy fashion colour ${formatPrice(CRAZY_LINE.now)} per streak and balayage from ${formatPrice(BALAYAGE_LINE.now)}, valid till 30 November.`;
 /** A salon's FAQ with the campaign sentence added where marked. Both the page and the schema read this. */
 export const withCampaignFaq = <T extends { a: string; campaign?: boolean }>(faqs: T[], now = campaignNow()) =>
   faqs.map((item) => (item.campaign && isCampaignOpen(now) ? { ...item, a: `${item.a} ${campaignFaqNote()}` } : item));
@@ -609,7 +613,7 @@ export const offers = {
     title: 'Hair Colours',
     figure: BEST_COLOUR_SAVING,
     deal: `Up to ${BEST_COLOUR_SAVING} Off`,
-    terms: `Up to ${BEST_COLOUR_SAVING} off on global colour, highlights, crazy colour and balayage. Limited time offer.`,
+    terms: `Up to ${BEST_COLOUR_SAVING} off on global colour, highlights, crazy fashion colour and balayage. Limited time offer.`,
     page: 'global-hair-color',
     details: promoHref('hair-colour'),
   },
@@ -686,10 +690,12 @@ export const offers = {
     details: OFFERS_SECTION,
   },
   birthday: {
-    title: 'Birthday Week',
-    figure: '30%',
-    deal: '30% Off',
-    terms: '30% off all services across your birthday week.',
+    // OWNER: this card said 30%; the birthday poster and offer page say 20%, so it now matches them.
+    title: 'Birthday Offer',
+    figure: '20%',
+    deal: individualOfferById('birthday')!.value,
+    terms: `${individualOfferById('birthday')!.condition}. Please book in advance.`,
+    details: individualOfferPath('birthday'),
   },
 } satisfies Record<string, Offer>;
 

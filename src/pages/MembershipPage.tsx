@@ -6,6 +6,7 @@ import { OccasionGrid } from '../components/gift/OccasionGrid';
 import { QuickChooser, type Choice } from '../components/gift/QuickChooser';
 import { FaqSection, FinalCta, HowItWorks, Terms, Testimonials, VideoSlot } from '../components/gift/Sections';
 import { LeadFormProvider, type LeadRequest } from '../components/gift/shared';
+import { WhyXing } from '../components/WhyXing';
 import { MobileStickyBar } from '../components/service/MobileStickyBar';
 import { gmPage } from '../data/giftMembership';
 import { useHasShell } from '../hooks/useHasShell';
@@ -55,6 +56,7 @@ export default function MembershipPage() {
       <Comparison recommended={recommended} />
       <HowItWorks />
       <VideoSlot />
+      <WhyXing tone="cream" />
       <Testimonials />
       <FaqSection />
       <FinalCta />

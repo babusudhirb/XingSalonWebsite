@@ -2,6 +2,7 @@
 // build writes all of it as HTML (SHELLS in vite.config.ts) and it works before, or without, any script. Script
 // only adds the chip bar's moving highlight and edge fades.
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
+import { WhyXing } from '../components/WhyXing';
 import { StaticFaq } from '../components/services/StaticFaq';
 import type { IndividualOfferCategory } from '../data/individualOffers';
 import { categoryFaqs } from '../data/hubFaqs';
@@ -45,7 +46,7 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
 
       {category.groups.map((group, i) => (
         // scroll-mt: room for the chip bar, on top of the header's own room, when a chip jumps here.
-        <section key={group.key} id={group.key} aria-labelledby={`${group.key}-title`} className={cn('scroll-mt-16', compactCards ? 'py-8 lg:py-10' : 'py-12 lg:py-16', i % 2 === 0 ? 'bg-cream' : 'bg-blush')}>
+        <section key={group.key} id={group.key} aria-labelledby={`${group.key}-title`} className={cn('scroll-mt-16', compactCards ? 'py-8 lg:py-10' : 'py-section', i % 2 === 0 ? 'bg-cream' : 'bg-blush')}>
           <div className="container-site">
             <h2 id={`${group.key}-title`} className="heading text-balance text-ink">
               {group.title ?? `All ${category.title} Services`}
@@ -64,12 +65,13 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
 
       {CATEGORY_OFFERS[category.slug] && <OfferPagesSection only={CATEGORY_OFFERS[category.slug]} />}
 
+      <WhyXing tone="cream" />
+
       <section aria-labelledby="full-salon-menu" className="bg-blush py-12">
         <div className="container-site flex flex-col items-start justify-between gap-5 rounded-card border border-berry/10 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:p-8">
           <div>
             <p className="text-eyebrow font-medium uppercase text-berry">Complete catalogue</p>
             <h2 id="full-salon-menu" className="mt-2 font-display text-2xl font-medium text-ink">Explore Our Full Salon Menu</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">View the complete Xing Salons menu as a PDF.</p>
           </div>
           <a href="/menu/xing-salons-menu-catalog-2026.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-berry px-5 text-sm font-semibold text-cream transition hover:bg-berrydark">
             <BookOpen aria-hidden className="size-4" />

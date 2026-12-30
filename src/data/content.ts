@@ -35,9 +35,9 @@ export const site = {
   // backgrounds; each has a 2x file for sharp phone screens. `square` is for search-engine schema.
   logo: {
     src: '/brand/logo.webp',
-    srcSet: '/brand/logo.webp 1x, /brand/logo@2x.webp 2x',
+    srcSet: '/brand/logo.webp 240w, /brand/logo@2x.webp 480w',
     lightSrc: '/brand/logo-light.webp',
-    lightSrcSet: '/brand/logo-light.webp 1x, /brand/logo-light@2x.webp 2x',
+    lightSrcSet: '/brand/logo-light.webp 240w, /brand/logo-light@2x.webp 480w',
     width: 240,
     height: 118,
     square: '/brand/logo-square-512.png',
@@ -54,8 +54,8 @@ export const site = {
   copyright: '© 2026 Xing Premium Unisex Salon. All Rights Reserved.',
 };
 
-/** How wide the hero photo is shown: full width on phones, three-fifths on desktop. Shared with the preload hint. */
-export const HERO_SIZES = '(min-width: 1024px) 60vw, 100vw';
+/** How wide the home hero's upright photo is drawn: it covers the screen, so tall screens draw it wider than they are. Shared with the preload hint. */
+export const HERO_SIZES = '(max-width: 1023px) max(100vw, 67svh), 100vw';
 
 /** How wide a service page's hero photo is shown: full width on phones, half on desktop. */
 export const SERVICE_HERO_SIZES = '(min-width: 1024px) 50vw, 100vw';
@@ -74,36 +74,62 @@ export const nav = [
   { label: 'Home', id: 'home' },
   { label: 'Services', id: 'services' },
   { label: 'Offers', id: 'offers' },
-  { label: 'Office Ready', id: 'office-ready' },
   { label: 'Salons', id: 'branches' },
   { label: 'Blogs', id: 'guides' },
   { label: 'FAQ', id: 'faq' },
-  { label: 'Referral', id: 'referral' },
   { label: 'About Us', id: 'about' },
 ] as const;
 
+export interface HeroSlide {
+  /** The slide's quote: the first line upright, the second in italics. */
+  lines: [string, string];
+  /** The upright photo. */
+  image: Img;
+  /** An optional wide photo, used from 1024px. */
+  desktop?: Img;
+  /** The part of the photo to keep in view (object-position): below 1024px, and from 1024px. */
+  position: string;
+  desktopPosition: string;
+}
+
+const heroPhoto = (name: string, widths: number[], width: number, height: number, alt: string): Img => ({
+  ...img(`home-hero-${name}-${widths.at(-1)}`, alt, width, height),
+  srcSet: widths.map((w) => `/images/home-hero-${name}-${w}.webp ${w}w`).join(', '),
+  avifSrcSet: widths.map((w) => `/images/home-hero-${name}-${w}.avif ${w}w`).join(', '),
+});
+
+/** A slide's upright and wide photos, as scripts/hero-images.mjs saves them. */
+const heroSlide = (name: string, lines: HeroSlide['lines'], position: string, height: number, alt: string): HeroSlide => ({
+  lines,
+  image: heroPhoto(name, [480, 736], 736, height, alt),
+  desktop: heroPhoto(`${name}-wide`, [1280, 1920, 2400], 2400, 1266, alt),
+  position,
+  desktopPosition: '100% 30%',
+});
+
+
+/**
+ * The home hero's slides, in order: with two or more the slider starts by itself. To add one, add its photo to
+ * PHOTOS in scripts/hero-images.mjs, run the script (upright 480 and 736 px, wide 2400x1266, WebP + AVIF), then add
+ * a line here. Keep the face clear of the lower left, where the quote sits.
+ */
+const heroSlides: HeroSlide[] = [
+  heroSlide('turn', ['Turn', 'every head.'], '40% 0%', 1308, 'Woman with long, glossy brunette waves looking over her shoulder in a red satin dress'),
+  heroSlide('quiet', ['Quietly', 'unforgettable.'], '50% 0%', 1104, 'Woman with voluminous chestnut waves and a side-swept fringe, wearing black'),
+  heroSlide('mood', ['Good hair.', 'Great mood.'], '45% 0%', 1104, 'Laughing woman with long, layered brunette hair in a black top'),
+  heroSlide('glow', ['Glow like', 'you mean it.'], '60% 0%', 1104, 'Smiling woman with closed eyes and highlighted brunette waves in a cream knit'),
+];
+
 export const hero = {
-  eyebrow: 'Consultation-led salon care in Bangalore',
-  titleLines: ['Beyond Styling.'],
-  titleAccent: 'We Craft Confidence.',
-  text: 'Hair, skin and nails, at Sarjapur Road, HSR Layout and Brookfield.',
-  primaryCta: 'Book Appointment',
-  primaryCaption: 'Extra 5% off when you book online',
-  secondaryCta: 'WhatsApp',
-  assurances: ['Free consultation', 'Walk-ins welcome', 'Price confirmed before we start'],
-  trust: [
-    { icon: 'star', label: ratingHeadline },
-    { icon: 'expert', label: 'Consultation before every transformation' },
-    { icon: 'shield', label: 'Hygienic & safe' },
-    { icon: 'pin', label: '3 salons in Bangalore' },
-  ],
-  badge: 'BEAUTY • CARE • CONFIDENCE • YOU • ',
-  script: ['More', 'Than', 'a Salon'],
+  text: 'Sarjapur, HSR & Brookfield.',
+  primaryCta: 'Book Now',
+  secondaryCta: 'Explore Services',
+  slides: heroSlides,
+  /** The HSR Layout reception photo: no longer in the hero, still the About page's. */
   image: {
     ...img('hero', 'Reception desk and illuminated sign at Xing HSR Layout', 1200, 858),
     srcSet: '/images/hero-480.webp 480w, /images/hero-800.webp 800w, /images/hero.webp 1200w',
   },
-  archImage: img('hero-arch', 'Pedicure lounge at Xing HSR Layout', 520, 800),
 } as const;
 
 export const services = {
@@ -120,13 +146,13 @@ export const services = {
   items: [
     {
       title: 'Hair Care',
-      text: 'Haircuts, hair colour, smoothing and hair treatments.',
+      text: 'Cuts, colour, smoothing and treatments.',
       href: '/services/hair-care',
       image: img('svc-hair', 'Styling stations with round lit mirrors at Xing HSR Layout', 640, 480),
     },
     {
       title: 'Skin Care',
-      text: 'Facials, clean-ups, body polish, waxing, threading and de-tan.',
+      text: 'Facials, clean-ups, polish and waxing.',
       href: '/services/skin-body',
       // Shown over the card photo.
       badge: 'Bestseller',
@@ -134,7 +160,7 @@ export const services = {
     },
     {
       title: 'Nail Care',
-      text: 'Manicure, pedicure, extensions, nail art and quick nail care.',
+      text: 'Mani-pedi, extensions and nail art.',
       href: '/services/nail-care',
       image: img('svc-nails', 'The Nail Bar with neon signs at Xing HSR Layout', 640, 480),
     },
@@ -180,7 +206,7 @@ const serviceMenuSource = [
           'Global Colour (Ammonia Free)',
           'Highlights',
           'Highlights (Per Foil)',
-          'Crazy Colour (Per Foil)',
+          'Crazy Fashion Colour (Per Foil)',
           'Balayage',
         ],
       },
@@ -595,7 +621,7 @@ export const transformations = {
       ],
     },
     {
-      label: 'Crazy Fashion Colours',
+      label: 'Crazy Fashion Colour',
       items: [
         work('work-fashion-3', 'Plum with a purple money piece'),
         work('work-fashion-1', 'Teal green waves'),
@@ -670,30 +696,6 @@ export const serviceHero = (slug: string, alt: string) => ({
   height: 600,
 });
 
-export const why = {
-  eyebrow: 'Why Choose Xing',
-  titleLines: ['More Than a Salon', 'A Complete Beauty Experience'],
-  features: [
-    { icon: 'hygiene', label: 'Hygiene & Care' },
-    { icon: 'consult', label: 'Expert Consultation' },
-    { icon: 'pin', label: 'International Procedures' },
-    { icon: 'products', label: 'Premium Products' },
-    { icon: 'personal', label: 'Personalised Service' },
-  ],
-  journeyEyebrow: 'Your Xing Experience',
-  journey: [
-    { step: 'Explore', text: 'Discover our services and guides' },
-    { step: 'Choose', text: 'Select the service that suits you' },
-    { step: 'Consult', text: 'Get expert advice from our professionals' },
-    { step: 'Transform', text: 'Enjoy a relaxing premium experience' },
-    { step: 'Maintain', text: 'Follow a personalised care routine' },
-  ],
-  script: 'A Beauty Haven',
-  // The same corner of the salon twice: a portrait photo for desktop, a landscape one for phones and tablets.
-  image: img('why-salon', 'Pedicure lounge with armchairs under the “Just Relax” sign at Xing HSR Layout', 520, 700),
-  wideImage: img('why-salon-wide', 'Pedicure lounge and Nail Bar at Xing HSR Layout', 800, 500),
-} as const;
-
 /**
  * Bridal hair care and pre-wedding salon services. Each card links to an existing service page; there is
  * no bridal package. Shown on the landing page and on some service pages.
@@ -766,29 +768,39 @@ export const reviews = {
   rating: site.rating,
   ratingLabel: `Up to, on Google · ${site.reviewCount} reviews`,
   source: 'Google review',
-  // Client feedback as published on xingsalons.com.
+  // Client feedback as published on xingsalons.com. `highlight` is an exact piece of the quote, shown in berry.
   items: [
     {
       quote: 'Went for a hair colour and cut — extremely professional and the outcome was exactly what I showed.',
       name: 'Ananya Misra',
+      service: 'Hair Colour',
+      highlight: 'exactly what I showed',
     },
     {
       quote: 'I’ve done keratin at other salons and it always wore off in 6 weeks. This one lasted nearly 4 months.',
       name: 'Priya S.',
+      service: 'Keratin',
+      highlight: 'lasted nearly 4 months',
     },
     {
       quote: 'Expert advice led to a result I love, plus a classy haircut that complements my personality.',
       name: 'Alina Jana',
+      service: 'Haircut',
+      highlight: 'a result I love',
     },
     {
       quote:
         'They told me my hair wasn’t ready for smoothening and recommended a repair treatment first. I appreciated the honesty.',
       name: 'Kavitha R.',
+      service: 'Hair Treatment',
+      highlight: 'I appreciated the honesty',
     },
     {
       quote:
         'Got Nanoplastia done here. My hair feels so natural and soft — nothing like the stiff straightened look elsewhere.',
       name: 'Ritu K.',
+      service: 'Nanoplastia',
+      highlight: 'so natural and soft',
     },
   ],
 };
@@ -859,8 +871,6 @@ export const gallery = {
   directions: 'Get Directions',
   call: 'Call',
   tabsLabel: 'Choose a salon',
-  pause: 'Pause the salon slideshow',
-  play: 'Play the salon slideshow',
 };
 
 export const locationsSection = {
@@ -881,11 +891,11 @@ export const faq = {
   items: [
     {
       q: 'What services does Xing offer?',
-      a: 'Xing offers haircuts, styling, hair colour, hair treatments and hair spa, alongside skin care, body polish, waxing, threading, de-tan, manicures, pedicures, nail services and men’s grooming. Every visit starts with a professional consultation; explore the full salon menu to choose a service.',
+      a: 'Haircuts, styling, hair colour, treatments and hair spa, plus skin care, body polish, waxing, threading, de-tan, manicures, pedicures, nail services and men’s grooming. Every visit starts with a consultation.',
     },
     {
       q: 'How do I choose the right hair colour?',
-      a: 'Start with a consultation. Our colourists look at your skin undertone, natural shade, hair health and how much upkeep you are comfortable with, then recommend options that suit you.',
+      a: 'Start with a consultation. Our colourists look at your skin undertone, natural shade, hair health and preferred upkeep, then recommend options that suit you.',
     },
     {
       q: 'Does Xing have multiple locations?',
@@ -893,15 +903,15 @@ export const faq = {
     },
     {
       q: 'Can I book a consultation first?',
-      a: 'Absolutely. Choose “Consultation” when booking and one of our experts will guide you on the right service before you commit to anything.',
+      a: 'Yes. Choose “Consultation” when booking, and one of our experts will recommend the right service.',
     },
     {
       q: 'How long does a salon appointment usually take?',
-      a: 'Timing depends on the service and your hair or skin needs. Haircuts and grooming are usually shorter visits, while colour, keratin and smoothing need more time. Each service page shows a guide, and your Xing professional confirms the expected duration before starting.',
+      a: 'It depends on the service and your hair or skin. Haircuts and grooming are usually shorter, while colour, keratin and smoothing take longer. Each service page shows a guide.',
     },
     {
       q: 'How can I see the latest offers?',
-      a: 'Current offers are listed in the Offers section of this page and on our offers page. They can vary by location, so your salon will confirm the final offer during consultation.',
+      a: 'See the Offers section on our home page or our offers page. Offers can vary by location, so your salon confirms the final offer.',
     },
   ],
 };

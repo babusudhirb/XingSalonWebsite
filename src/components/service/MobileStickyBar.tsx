@@ -1,4 +1,5 @@
 import { Navigation, Phone } from 'lucide-react';
+import { contactLabel, salonById } from '../../data/branches';
 import { track } from '../../lib/analytics';
 import { cn } from '../../lib/cn';
 import { PICK_CALL, PICK_DIRECTIONS } from '../../lib/whatsapp';
@@ -27,6 +28,7 @@ interface MobileStickyBarProps {
  * footer leaves room for it (`clear-action-bar`), so it never covers the end of the page.
  */
 export function MobileStickyBar({ whatsappHref, phoneHref = PICK_CALL, directionsHref = PICK_DIRECTIONS, branch, whatsappLabel, contactOnly = false }: MobileStickyBarProps) {
+  const salon = branch ? salonById(branch) : undefined;
   const external = (href: string) => href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' };
 
   return (
@@ -43,20 +45,20 @@ export function MobileStickyBar({ whatsappHref, phoneHref = PICK_CALL, direction
     >
       <ul className="flex h-action-bar items-stretch divide-x divide-ink/10">
         <li className={cn('flex', whatsappLabel ? 'flex-[2.2]' : 'flex-1')}>
-          <a href={whatsappHref} {...external(whatsappHref)} onClick={() => track('sticky_cta_click', { placement: 'sticky_bar', branch: branch ?? 'none', page: location.pathname })} className={cn(BUTTON, 'px-1 text-center text-whatsapp')}>
+          <a href={whatsappHref} aria-label={contactLabel(whatsappHref, whatsappLabel ? `${whatsappLabel} on WhatsApp` : 'WhatsApp')} {...external(whatsappHref)} onClick={() => track('sticky_cta_click', { placement: 'sticky_bar', branch: branch ?? 'none', page: location.pathname })} className={cn(BUTTON, 'px-1 text-center text-whatsapp')}>
             <WhatsAppIcon className={whatsappLabel ? 'size-5' : 'size-6'} />
             <span className="leading-tight text-ink">{whatsappLabel ?? 'WhatsApp'}</span>
           </a>
         </li>
         <li className="flex flex-1">
-          <a href={phoneHref} className={cn(BUTTON, 'text-berry')}>
+          <a href={phoneHref} aria-label={contactLabel(phoneHref, contactOnly ? 'Call now' : 'Call')} className={cn(BUTTON, 'text-berry')}>
             <Phone aria-hidden className="size-5" />
             <span className="text-ink">{contactOnly ? 'Call now' : 'Call'}</span>
           </a>
         </li>
         {!contactOnly && (
           <li className="flex flex-1">
-            <a href={directionsHref} {...external(directionsHref)} className={cn(BUTTON, 'text-berry')}>
+            <a href={directionsHref} aria-label={salon ? `Directions to Xing ${salon.name}` : 'Directions: choose a salon'} {...external(directionsHref)} className={cn(BUTTON, 'text-berry')}>
               <Navigation aria-hidden className="size-5" />
               <span className="text-ink">Directions</span>
             </a>

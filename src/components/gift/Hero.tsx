@@ -56,7 +56,7 @@ export function Hero() {
               <ArrowDown aria-hidden className="size-4" />
             </a>
           </div>
-          <ul aria-label="Why Xing" className="mt-6 flex flex-wrap gap-2">
+          <ul aria-label="At a glance" className="mt-6 flex flex-wrap gap-2">
             {hero.trust.map((chip, i) => (
               <li key={chip} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-berry/15 bg-white/80 px-3 text-sm font-medium text-ink">
                 {i === 0 && <Star aria-hidden className="size-4 fill-current text-golddeep" />}

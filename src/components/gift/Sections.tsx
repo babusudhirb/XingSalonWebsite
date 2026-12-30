@@ -1,6 +1,7 @@
 // The quieter sections of the gift cards & membership page: how it works, reviews, FAQ, the closing call to
 // action, the terms and the optional how-to video.
 import { ArrowRight, ClipboardList, MapPin, MessageCircle, Quote, Star, WalletCards } from 'lucide-react';
+import { getContact } from '../../data/branches';
 import { reviews } from '../../data/content';
 import { defaultTier, faqs, gmPage, howToVideo, nearYou, salons, terms, testimonials } from '../../data/giftMembership';
 import { servicesHubPath } from '../../data/services';
@@ -14,7 +15,7 @@ const STEP_ICONS = [ClipboardList, MessageCircle, WalletCards];
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-title" className="bg-cream py-14 lg:py-24">
+    <section aria-labelledby="how-title" className="bg-cream py-section">
       <div className="container-site">
         <Heading id="how-title" title={gmPage.how.title} />
         {/* Phones: a vertical stepper joined by a line. Larger screens: three columns. */}
@@ -45,7 +46,7 @@ export function Testimonials() {
   // Real reviews only: the gifting/membership ones once the owner adds them, the salon's published reviews until then.
   const items = (testimonials.length ? testimonials : reviews.items).slice(0, 3);
   return (
-    <section aria-labelledby="proof-title" className="bg-blush py-14 lg:py-24">
+    <section aria-labelledby="proof-title" className="bg-blush py-section">
       <div className="container-site">
         <Heading id="proof-title" title={gmPage.proof.title} />
         <div className="mx-auto mt-5 flex w-fit items-center gap-3 rounded-full bg-white px-5 py-2.5 shadow-soft">
@@ -81,7 +82,7 @@ const MORE_LINKS = [
 
 export function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 bg-cream py-14 lg:py-24">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-4 bg-cream py-section">
       <div className="container-site max-w-3xl">
         <Heading id="faq-title" title={gmPage.faqTitle} />
         <div className="mt-8 rounded-3xl border border-berry/10 bg-white px-5 shadow-soft sm:px-7">
@@ -126,7 +127,7 @@ export function FinalCta() {
             {cta.member}
             <ArrowRight aria-hidden className="size-4" />
           </button>
-          <a href={whatsappLink(gmPage.whatsappText)} target="_blank" rel="noopener noreferrer" data-cta="gm_final" className={cn(ON_DARK, 'w-full sm:w-auto')}>
+          <a href={whatsappLink(gmPage.whatsappText)} target="_blank" rel="noopener noreferrer" data-cta="gm_final" aria-label={`${cta.whatsapp}, ${getContact().whatsappName}`} className={cn(ON_DARK, 'w-full sm:w-auto')}>
             <WhatsAppIcon className="size-5" />
             {cta.whatsapp}
           </a>
@@ -156,7 +157,7 @@ export function FinalCta() {
 
 export function Terms() {
   return (
-    <section id="terms" aria-labelledby="terms-title" className="scroll-mt-4 bg-cream py-12 lg:py-16">
+    <section id="terms" aria-labelledby="terms-title" className="scroll-mt-4 bg-cream py-section">
       <div className="container-site max-w-3xl">
         <h2 id="terms-title" className="font-display text-2xl font-medium text-ink">
           Gift Card & Membership Terms

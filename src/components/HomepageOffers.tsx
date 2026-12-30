@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
-import { bookingPath } from '../data/bookingLinks';
-import { individualOfferPath, individualOffers, OFFER_IMAGE_FRAME, type IndividualOffer } from '../data/individualOffers';
+import { offerBookingHref } from '../data/bookingLinks';
+import { individualOfferPath, individualOffers, OFFER_CARD_SIZES, OFFER_IMAGE_FRAME, type IndividualOffer } from '../data/individualOffers';
+import { OfferValue } from './offers/OfferPageCards';
 import { Button } from './ui/Button';
 import { Picture } from './ui/Primitives';
 import { Section, SectionHeader } from './service/SectionHeader';
@@ -24,20 +25,22 @@ export function HomepageOffers() {
         </Button>
       </div>
       <div className="mt-8">
-        <SnapRow carousel autoPlayMs={5_000} itemWidth="w-[82%] sm:w-[24rem] lg:w-[23rem]" label="Current salon offers">
+        <SnapRow carousel autoPlayMs={4_000} itemWidth="w-[88%] sm:w-[24rem] lg:w-[23rem]" label="Current salon offers">
         {homeOffers.map((offer) => (
           <article key={offer.id} className="svc-card flex h-full flex-col overflow-hidden bg-white">
-            <Picture image={offer.image} sizes="(min-width:1024px) 23rem, (min-width:640px) 24rem, 82vw" className={OFFER_IMAGE_FRAME} />
-            <div className="flex flex-1 flex-col p-5">
+            <Picture image={offer.image} sizes={OFFER_CARD_SIZES} className={OFFER_IMAGE_FRAME} />
+            <div className="flex flex-1 flex-col p-4 sm:p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-berry">{offerLabel(offer)}</p>
-              <h3 className="mt-2 font-display text-3xl font-medium leading-tight text-ink">{offer.title}</h3>
-              <p className="mt-3 text-lg font-semibold text-berry">{offer.value}</p>
-              <div className="mt-auto flex gap-3 pt-5">
-                <Button variant="outline" href={individualOfferPath(offer.id)} arrow={false} className="min-w-0 flex-1">
-                  View Offer
-                </Button>
-                <Button href={offer.service ? `${bookingPath}?service=${encodeURIComponent(offer.service)}` : bookingPath} className="shrink-0 whitespace-nowrap">
+              <h3 className="mt-2 font-display text-2xl font-medium leading-tight sm:text-3xl text-ink">{offer.title}</h3>
+              <OfferValue offer={offer} className="mt-2 text-base font-semibold leading-snug text-berry sm:text-lg" />
+              {offer.condition && <p className="mt-1 text-sm text-ink">{offer.condition}</p>}
+              {/* Stacked, booking first, until the card has room for two equal columns (480px screens and up). */}
+              <div className="mt-auto grid gap-2.5 pt-5 min-[480px]:grid-cols-2 [&>*]:min-w-0 [&>*]:!px-3">
+                <Button href={offerBookingHref(offer)} arrow={false}>
                   Book Appointment
+                </Button>
+                <Button variant="outline" href={individualOfferPath(offer.id)} arrow={false}>
+                  View Offer
                 </Button>
               </div>
             </div>
@@ -45,7 +48,7 @@ export function HomepageOffers() {
         ))}
         </SnapRow>
       </div>
-      <p className="mt-4 text-center text-xs text-muted">Terms apply. Your salon confirms final details.</p>
+      <p className="mt-4 text-xs sm:text-center text-muted">Terms apply. Your salon confirms final details.</p>
     </Section>
   );
 }

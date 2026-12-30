@@ -2,10 +2,12 @@
 // rings Sarjapur Road and every general WhatsApp link opens HSR Layout, with the house message
 // ("Hi Xing! I'd like to book …. Preferred salon: "). Links for one named salon ([data-salon]) keep that salon's number.
 // The enquiry forms carry a "Preferred salon" select ("Not sure" goes to HSR Layout) and send to the site's form API.
-// Keep the numbers in step with src/data/branches.ts (DEFAULT_CALL_HREF, DEFAULT_WHATSAPP_HREF).
+// If a form can't be sent, its links go to the salon chosen in it. The numbers come from src/data/branches.ts: the build
+// writes them into the page as JSON (#xing-contacts).
 (() => {
-  const CALL = 'tel:+918970007440';
-  const WHATSAPP = 'https://wa.me/919380812348';
+  const contacts = JSON.parse(document.getElementById('xing-contacts').textContent);
+  const CALL = contacts.general.call;
+  const WHATSAPP = contacts.general.whatsapp;
   const ASK = 'Preferred salon: ';
 
   // "Hi Xing! I would like to inquire about Global Color." -> "Hi Xing! I'd like to book Global Color. Preferred salon: "
@@ -73,7 +75,12 @@
         form.reset();
         status.textContent = 'Thank you. We’ll call you back soon.';
       } catch {
-        status.innerHTML = `We couldn’t send that just now. Please <a href="${CALL}">call</a> or <a href="${WHATSAPP}?text=${encodeURIComponent(houseMessage(`Hi Xing! I'd like to book ${data.get('service') || 'an appointment'}.`))}" target="_blank" rel="noopener">WhatsApp us</a>.`;
+        // data-salon keeps fixLinks from moving a chosen salon's links to the general numbers.
+        const own = contacts.salons[chosen];
+        const to = own || contacts.general;
+        const service = data.get('service') || 'an appointment';
+        const text = own ? `Hi Xing ${chosen}! I'd like to book ${service}.` : houseMessage(`Hi Xing! I'd like to book ${service}.`);
+        status.innerHTML = `We couldn’t send that just now. Please <span${own ? ` data-salon="${own.id}"` : ''}><a href="${to.call}" aria-label="Call ${to.callName}">call</a> or <a href="${to.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" aria-label="WhatsApp us, ${to.whatsappName}">WhatsApp us</a></span>.`;
       } finally {
         button?.removeAttribute('disabled');
       }

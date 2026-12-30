@@ -1,32 +1,22 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, ChevronRight, MapPin, Menu, Phone } from 'lucide-react';
-import { bookingPath } from '../data/bookingLinks';
-import { locations, salonsPath } from '../data/branches';
-import { faqPath, nav, site } from '../data/content';
+import { locations, salonMenuName, salonsPath } from '../data/branches';
+import { faqPath, nav } from '../data/content';
 import { offersPath } from '../data/offers';
-import { officeReadyPath } from '../data/officeReady';
-import { offersMenu, salonsMenu, type NavMenu } from '../data/navMenus';
+import { offersMenu, type NavMenu } from '../data/navMenus';
 import { servicesHubPath } from '../data/services';
 import { useHistoryClose } from '../hooks/useHistoryClose';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
-import { blogRoute, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isOfficeReady, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
-import { bookingWhatsappHref, PICK_CALL, whatsappLink } from '../lib/whatsapp';
-import { StatusDot } from './branch/StatusChip';
+import { blogRoute, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isOfficeReady, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
+import { pageContact } from '../lib/contact';
+import { StatusPill } from './branch/StatusChip';
 import { Button } from './ui/Button';
 
-/** The nav item that stays highlighted on the offers page. */
+/** The nav item that stays highlighted on the offers pages, Office Ready and Refer a Friend. */
 const OFFERS_ID = 'offers';
 
-// A page about one place (the tattoo studio, or a salon) puts that place's phone and WhatsApp in the header.
-const pageContact = () =>
-  currentPage?.contact ??
-  (currentSalon && {
-    phone: currentSalon.phone,
-    phoneHref: currentSalon.phoneHref,
-    whatsappHref: whatsappLink(`Hi Xing ${currentSalon.name}! I’d like to book an appointment. Preferred day/time: `, currentSalon.whatsappHref),
-  });
 import { MobileMenu } from './nav/MobileMenu';
 import { ServicesMegaMenu } from './nav/ServicesMegaMenu';
 import { Logo, WhatsAppIcon } from './ui/Decor';
@@ -40,9 +30,6 @@ const ABOUT_ID = 'about';
 /** The "Salons" item: spied as the salons section on the home page, and a page of its own (/salons) as a link. */
 const SALONS_ID = 'branches';
 const FAQ_ID = 'faq';
-const REFERRAL_ID = 'referral';
-/** Top-level item for the Office Ready packages page. */
-const OFFICE_READY_ID = 'office-ready';
 // "Home" is the home page itself (/), never /#home: a hash link would land below the header.
 const navHref = (id: string) =>
   id === 'home'
@@ -51,10 +38,6 @@ const navHref = (id: string) =>
     ? '/about'
     : id === FAQ_ID
       ? faqPath
-      : id === REFERRAL_ID
-        ? '/referral'
-      : id === OFFICE_READY_ID
-        ? officeReadyPath
       : id === OFFERS_ID
         ? offersPath
       : id === GUIDES_ID && hasBlog
@@ -76,12 +59,12 @@ const UNDERLINE = <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-ful
  * A desktop nav item with a dropdown: opens on hover or from its button, Esc closes it and returns to that button.
  * With `href` the label is a link to the section's page and the chevron is the button.
  */
-function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = false }: { id: string; label: string; href?: string; isActive: boolean; badge?: ReactNode; children: ReactNode; clickOnly?: boolean }) {
+function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = false, wide = false }: { id: string; label: string; href?: string; isActive: boolean; badge?: ReactNode; children: ReactNode; clickOnly?: boolean; wide?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLLIElement>(null);
   const closeTimer = useRef(0);
-  const chevron = <ChevronDown aria-hidden className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} />;
+  const chevron = <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 transition-transform duration-200', open && 'rotate-180')} />;
   const tone = isActive ? 'font-medium text-berry' : 'text-ink';
   const show = () => {
     window.clearTimeout(closeTimer.current);
@@ -154,7 +137,7 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
         </button>
       )}
       {open && (
-        <div id={`${id}-menu`} className="absolute left-1/2 top-full w-80 -translate-x-1/2 rounded-card border border-ink/10 bg-cream p-2 shadow-lift">
+        <div id={`${id}-menu`} className={cn('absolute left-1/2 top-full max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-card border border-ink/10 bg-cream p-2 shadow-lift', wide ? 'w-[26.25rem]' : 'w-80')}>
           {children}
         </div>
       )}
@@ -254,23 +237,23 @@ function TopicMenu({ id, label, href, isActive, items, viewAll }: { id: string; 
 /** Desktop "Salons" item: a small dropdown with one row per salon and whether it is open. */
 function SalonsMenu({ label, isActive }: { label: string; isActive: boolean }) {
   return (
-    <NavDropdown id="salons" label={label} isActive={isActive}>
+    <NavDropdown id="salons" label={label} isActive={isActive} wide>
           <ul>
             {locations.map((salon) => (
               <li key={salon.id}>
                 <a
                   href={salon.path}
                   aria-current={currentSalon?.id === salon.id ? 'page' : undefined}
-                  className="flex min-h-14 items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-blush"
+                  className="flex h-16 items-center gap-3 rounded-lg px-3 transition-colors hover:bg-blush"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-berry">
                     <MapPin aria-hidden className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold text-ink">Xing {salon.name}</span>
-                    <span className="block truncate text-xs text-muted">{salon.area}</span>
+                    <span className="block whitespace-nowrap text-[0.9375rem] font-semibold leading-snug text-ink">{salonMenuName(salon)}</span>
+                    <span className="mt-0.5 block truncate text-[0.8125rem] leading-snug text-muted">{salon.area}</span>
                   </span>
-                  <StatusDot salon={salon} />
+                  <StatusPill salon={salon} />
                 </a>
               </li>
             ))}
@@ -298,11 +281,7 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
         ? ABOUT_ID
         : isFaq
           ? FAQ_ID
-          : isReferral
-            ? REFERRAL_ID
-          : isOfficeReady
-            ? OFFICE_READY_ID
-        : isOffers || isMembership || isCelebrationOffers || isStaticPage
+        : isReferral || isOfficeReady || isOffers || isMembership || isCelebrationOffers || isStaticPage
           ? OFFERS_ID
             : isSalons || currentSalon
               ? SALONS_ID
@@ -310,7 +289,8 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  // Where the visitor is in the drawer: [] the main list, ['services'], then ['services', <category>].
+  const menuButton = useRef<HTMLButtonElement>(null);
+  // Where the visitor is in the drawer: [] the first screen, ['services'], then ['services', <category>].
   const [menuPath, setMenuPath] = useState<string[]>([]);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   // Back goes up a level, then closes the drawer. A link tap closes it without stepping back, so the link isn't undone.
@@ -411,25 +391,27 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
 
           <div className="flex items-center gap-1 md:gap-5">
             <a
-              href={contact?.phoneHref ?? PICK_CALL}
-              className="hidden min-h-11 items-center gap-2 text-sm font-medium text-ink hover:text-berry md:inline-flex lg:hidden xl:inline-flex"
+              href={contact.callHref}
+              aria-label={`Call ${contact.callName}`}
+              className="hidden min-h-11 items-center gap-2 whitespace-nowrap text-sm font-medium text-ink hover:text-berry md:inline-flex lg:hidden xl:inline-flex"
             >
               <Phone aria-hidden className="size-4 text-berry" />
-              {contact?.phone ?? 'Call Salon'}
+              {contact.phone ?? 'Call Salon'}
             </a>
-            <Button size="sm" href={bookingPath} className="hidden min-h-11 md:inline-flex">
+            <Button size="sm" href={contact.bookingHref} className="hidden min-h-11 md:inline-flex">
               Book Appointment
             </Button>
             <a
-              href={contact?.whatsappHref ?? bookingWhatsappHref}
+              href={contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Chat with ${site.name} on WhatsApp`}
+              aria-label={`Chat with ${contact.whatsappName} on WhatsApp`}
               className="grid size-11 place-items-center rounded-full text-berry hover:bg-blush md:hidden"
             >
               <WhatsAppIcon className="size-6" />
             </a>
             <button
+              ref={menuButton}
               type="button"
               aria-label="Open menu"
               aria-haspopup="dialog"
@@ -444,11 +426,8 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
       </header>
 
       {/* Outside <header>: its backdrop-filter would otherwise trap the fixed drawer. */}
-      <Modal open={menuOpen} onClose={closeMenu} label="Site menu" layout="drawer">
+      <Modal open={menuOpen} onClose={closeMenu} label="Site menu" layout="drawer" returnFocus={menuButton}>
         <MobileMenu
-          items={nav.map((item) => ({ id: item.id, label: item.label, href: navHref(item.id), current: active === item.id }))}
-          servicesId={SERVICES_ID}
-          menus={{ [OFFERS_ID]: offersMenu(), [SALONS_ID]: salonsMenu }}
           path={menuPath}
           onEnter={(level) => {
             menuHistory.push();
@@ -457,8 +436,7 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
           onUp={menuHistory.back}
           onClose={closeMenu}
           onNavigate={navigate}
-          whatsappHref={contact?.whatsappHref ?? bookingWhatsappHref}
-          phoneHref={contact?.phoneHref ?? PICK_CALL}
+          contact={contact}
         />
       </Modal>
     </>

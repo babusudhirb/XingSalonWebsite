@@ -631,7 +631,7 @@ export default function LeadFormSheet({ request, onClose }: LeadFormSheetProps) 
         <div id="gm-message-ideas" className="mt-2 flex flex-wrap gap-2">
           <span className="sr-only">Message ideas:</span>
           {occasion.messages.map((idea) => (
-            <button key={idea} type="button" onClick={() => update('message', idea.slice(0, MESSAGE_MAX))} className="min-h-11 rounded-full border border-berry/25 bg-white px-3 text-left text-sm text-ink hover:border-berry">
+            <button key={idea} type="button" onClick={() => update('message', idea.slice(0, MESSAGE_MAX))} className="min-h-12 rounded-full border border-berry/25 bg-white px-3 text-left text-sm text-ink hover:border-berry">
               {idea}
             </button>
           ))}
@@ -852,6 +852,7 @@ export default function LeadFormSheet({ request, onClose }: LeadFormSheetProps) 
                 target="_blank"
                 rel="noopener noreferrer"
                 data-no-track
+                aria-label={`Send on WhatsApp to Xing ${salon.name}`}
                 onClick={() => track('gm_whatsapp_click', { salon: salon.key })}
                 className={cn(WHATSAPP, 'w-full')}
               >

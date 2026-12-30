@@ -30,11 +30,11 @@ export const brookfield: BranchPageContent = {
   },
   offers: {
     title: 'Offers at Xing Brookfield',
-    items: ['hair-colour', 'keratin', 'hydra-facial', 'tuesday', 'membership', 'gift-card'],
+    items: ['balayage', 'keratin', 'hair-spa', 'hydra-facial', 'global-hair-colour', 'nanoplastia'],
   },
   services: {
     title: 'Popular Services at Our Brookfield Salon',
-    text: 'What clients from AECS Layout, Kundalahalli and Whitefield book with us most.',
+    text: 'What our Brookfield clients book most.',
     items: [
       { slug: 'global-hair-color', label: 'Hair Colour & Balayage', text: 'Global colour, highlights and hand-painted balayage, matched to your skin tone.' },
       { slug: 'keratin-treatment', label: 'Keratin & Nanoplastia', text: 'Smooth, frizz-free hair, with the right treatment chosen for your hair type.' },
@@ -50,15 +50,8 @@ export const brookfield: BranchPageContent = {
     text: 'Teal lounge seating, a green plant wall and a quiet treatment room on the first floor of SV Plaza.',
   },
   why: {
-    title: 'Why Clients Near Whitefield & Kundalahalli Choose Xing',
-    items: [
-      { icon: 'users', title: 'Free consultation first', text: 'Talk through the look you want before any colour or treatment begins.' },
-      { icon: 'shield', title: 'Price confirmed before we start', text: 'Your stylist agrees the price with you up front. No surprises at the counter.' },
-      { icon: 'droplets', title: 'Olaplex bond protection', text: 'Add Olaplex to colour or lightening to help protect the strength of your hair.' },
-      { icon: 'sparkles', title: 'Hygiene & premium products', text: 'Clean stations for every client and authentic professional products.' },
-      { icon: 'smile', title: 'Men, women and kids', text: 'Haircuts for the whole family, from a first kids’ cut to men’s fades and beard work.' },
-      { icon: 'brush', title: 'Tattoo studio in the same building', text: 'Xing Premium Tattoo Studio is in SV Plaza too, and Xing Fitness Club is nearby in AECS Layout.' },
-    ],
+    title: 'Why Whitefield & Kundalahalli Choose Xing',
+    atThisSalon: ['Tattoo studio in the same building', 'Xing Fitness Club nearby in AECS Layout', 'Men, women and kids'],
   },
   reviews: { title: 'Reviews from Our Brookfield Clients' },
   reach: {
@@ -72,8 +65,7 @@ export const brookfield: BranchPageContent = {
   areas: {
     title: 'Your Salon Near Whitefield, Kundalahalli & AECS Layout',
     paragraphs: [
-      'Xing Brookfield sits on the first floor of SV Plaza on 60 Feet Road in AECS Layout, close to DMart Ready. Clients come to us from Brookfield, Kundalahalli, Whitefield, ITPL and Marathahalli for hair colour and balayage, keratin and nanoplastia, hair spas, nail extensions and men’s grooming.',
-      'Looking for a salon near you in Brookfield? Whether you need a quick weekday haircut after work or a full colour transformation at the weekend, we’re open every day from 9 AM to 9:30 PM, and walk-ins are welcome.',
+      'Clients come from Brookfield, Kundalahalli, Whitefield, ITPL and Marathahalli for hair colour and balayage, keratin and nanoplastia, hair spas, nail extensions and men’s grooming. Walk-ins are welcome.',
     ],
   },
   faqTitle: 'Brookfield Salon FAQs',
@@ -92,7 +84,7 @@ export const brookfield: BranchPageContent = {
     },
     {
       q: 'Do I need an appointment, or can I walk in?',
-      a: 'Walk-ins are welcome. For longer services such as hair colour, balayage, keratin or nanoplastia, message us on WhatsApp first so a stylist is free when you arrive.',
+      a: 'Walk-ins are welcome. For colour, balayage, keratin or nanoplastia, message us on WhatsApp first so a stylist is free.',
     },
     {
       q: 'Which offers are running at Xing Brookfield?',
@@ -101,15 +93,15 @@ export const brookfield: BranchPageContent = {
     },
     {
       q: 'Do you do balayage and hair colour in Brookfield?',
-      a: 'Yes. We do global colour, root touch-ups (including ammonia-free), highlights, balayage and crazy fashion colours. Every colour starts with a free consultation, and you can add Olaplex bond protection.',
+      a: 'Yes: global colour, root touch-ups (including ammonia-free), highlights, balayage and crazy fashion colour. Each starts with a free consultation, and Olaplex can be added.',
     },
     {
       q: 'Do you offer keratin and nanoplastia near Whitefield?',
-      a: 'Yes. Our Brookfield salon in AECS Layout does keratin, nanoplastia, smoothening and straightening. Your stylist checks your hair first and recommends the treatment that suits it.',
+      a: 'Yes. Our AECS Layout salon does both, plus smoothening and straightening. Your stylist checks your hair first and recommends one.',
     },
     {
       q: 'Do you have nail extensions and nail art?',
-      a: 'Yes. We do acrylic, poly gel and builder gel extensions, overlays and refills, and nail art from chrome and cat-eye to French, ombre and 3D designs, along with manicures and pedicures.',
+      a: 'Yes: acrylic, poly gel and builder gel extensions, overlays and refills, nail art from chrome and cat-eye to French, ombre and 3D, plus manicures and pedicures.',
     },
     {
       q: 'Is it a unisex salon? Do you have men’s grooming and kids’ haircuts?',

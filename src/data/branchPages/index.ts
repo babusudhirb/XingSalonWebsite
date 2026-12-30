@@ -12,10 +12,10 @@ export const branchPages: Record<string, BranchPageContent> = Object.fromEntries
 
 /** The steps of a first visit, the same at every salon. */
 export const visitSteps = [
-  { title: 'Message us or walk in', text: 'Send a WhatsApp, call, or just drop in. We’re open every day.' },
-  { title: 'Free consultation', text: 'Your stylist talks through your hair or skin and the look you want, and confirms the price.' },
-  { title: 'Your service', text: 'Relax while we work, with premium products and Olaplex if you choose it.' },
-  { title: 'Aftercare plan', text: 'You leave with simple care tips and a reminder of when to come back.' },
+  { title: 'Message us or walk in', text: 'We’re open every day.' },
+  { title: 'Free consultation', text: 'We agree the look and confirm the price.' },
+  { title: 'Your service', text: 'Relax while we work.' },
+  { title: 'Aftercare plan', text: 'Simple care tips and when to come back.' },
 ];
 
 /** Shown on /salons, and as the salons' summary elsewhere. */

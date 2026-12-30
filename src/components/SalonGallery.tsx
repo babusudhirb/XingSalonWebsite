@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FocusEvent, type TouchEvent } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowRight, Landmark, Navigation, Pause, Phone, Play } from 'lucide-react';
+import { ArrowRight, Landmark, Navigation, Phone } from 'lucide-react';
 import { gallery, locations } from '../data/content';
 import { onTabKeyDown } from '../lib/a11y';
 import { cn } from '../lib/cn';
@@ -77,7 +77,7 @@ function SalonPanel({ salon }: { salon: Salon }) {
             <Picture
               image={photo}
               sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-              className="aspect-photo w-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="aspect-photo w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </li>
         ))}
@@ -95,7 +95,7 @@ export function SalonGallery() {
   const sectionRef = useRef<HTMLElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [active, setActive] = useState(0);
-  // The visitor's choice: off after picking a salon or pressing pause, until they press play.
+  // Off once the visitor has picked a salon.
   const [playing, setPlaying] = useState(true);
   // Short holds that end by themselves.
   const [hovered, setHovered] = useState(false);
@@ -123,7 +123,7 @@ export function SalonGallery() {
   }, []);
 
   const next = () => setActive((i) => (i + 1) % locations.length);
-  /** A salon the visitor chose: show it and leave autoplay off until they press play. */
+  /** A salon the visitor chose: show it and stop the slideshow. */
   const choose = (index: number) => {
     setActive((index + locations.length) % locations.length);
     setPlaying(false);
@@ -161,7 +161,7 @@ export function SalonGallery() {
           <div
             role="tablist"
             aria-label={gallery.tabsLabel}
-            className="no-scrollbar -mx-4 flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-1"
+            className="no-scrollbar -mx-gutter flex min-w-0 flex-1 gap-2 overflow-x-auto px-gutter py-1 md:mx-0 md:px-1"
           >
             {locations.map((salon, i) => {
               const selected = i === active;
@@ -197,20 +197,6 @@ export function SalonGallery() {
             })}
           </div>
 
-          {!reduceMotion && (
-            <button
-              type="button"
-              aria-label={playing ? gallery.pause : gallery.play}
-              onClick={() => {
-                // Pressing play is a clear request, so it also ends a keyboard-focus hold.
-                setFocused(false);
-                setPlaying(!playing);
-              }}
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-berry text-berry transition-colors duration-200 hover:bg-berry hover:text-cream"
-            >
-              {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
-            </button>
-          )}
         </div>
 
         {/* Every slide shares one grid cell, so the tallest sets the height and nothing jumps as they change. */}

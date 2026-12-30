@@ -1,15 +1,17 @@
 // The Offers, Gifts and Salons menus, for the desktop header and the mobile drawer.
-import { locations, salonsPath } from './branches';
-import type { Img } from './content';
-import { celebrationOffersPath } from './celebrationOffers';
-import { officeReady, officeReadyPath } from './officeReady';
-import { membershipPath } from './membershipLinks';
-import { offerPagePaths, type OfferPageId } from './staticOfferPages';
-
+import { locations, salonMenuName, salonsPath, type Salon } from './branches';
+import { offersPath } from './offers';
+import type { IconKey } from './pages/types';
+import type { GroupId } from './services';
 
 export interface NavMenuItem {
   label: string;
   note?: string;
+  /** The mobile drawer's icon and one-line description. */
+  icon?: IconKey;
+  drawerNote?: string;
+  /** A salon's row shows whether it is open now. */
+  salon?: Salon;
   href: string;
   highlight?: boolean;
   /** A small tag beside the label. */
@@ -25,33 +27,38 @@ export interface NavMenu {
   items: NavMenuItem[];
   /** A last link under the items, e.g. "Compare all salons". */
   viewAll?: { label: string; href: string };
-  /** The big card at the top of the drawer's panel. */
-  feature?: { image: Img; title: string; button: string; href: string };
 }
 
-const GIFT_ITEMS: NavMenuItem[] = [
-  { label: 'Office Ready Packages', href: officeReadyPath, divider: true },
-  { label: 'Birthday & Anniversary Offers', href: celebrationOffersPath },
-  { label: 'Membership Offers', href: `${membershipPath}#membership` },
-  { label: 'Gift Cards', href: `${membershipPath}#gift-cards` },
-];
-
-const OFFER_LINKS: { id: OfferPageId; label: string }[] = [
-  { id: 'hair-colour', label: 'Hair Colour Offers' },
-  { id: 'hair-treatment', label: 'Hair Treatment Offers' },
-  { id: 'skin-care', label: 'Skin Care Offers' },
-];
-
-/** One flat link per treatment, straight to its offer page; the salon is chosen there, on WhatsApp, Call or Book. */
+/** The offers page, opened on one of its filters (OffersPage reads the #hash). */
 export const offersMenu = (): NavMenu => ({
   title: 'Offers',
-  // Phones: the Office Ready packages as the big card at the top of the Offers panel.
-  feature: { image: officeReady.hero.images[0], title: 'XING Office Ready: grooming packages for your workday', button: 'Explore packages', href: officeReadyPath },
-  items: [...OFFER_LINKS.map((offer) => ({ label: offer.label, href: offerPagePaths[offer.id] })), ...GIFT_ITEMS],
+  items: [
+    { label: 'Hair Offers', icon: 'hair', drawerNote: 'Colour, keratin and hair spa', href: `${offersPath}#hair-offers` },
+    { label: 'Skin Offers', icon: 'face', drawerNote: 'Hydra facial and body polish', href: `${offersPath}#skin-offers` },
+    { label: 'Special Offers', icon: 'calendar', drawerNote: 'Birthdays, membership and gifts', href: `${offersPath}#special-offers` },
+  ],
+  viewAll: { label: 'View all offers', href: offersPath },
 });
+
+/** The chips at the top of the mobile drawer. */
+export const popularLinks = [
+  { label: 'Haircut', href: '/services/womens-haircut-styling' },
+  { label: 'Hair Colour', href: '/services/global-hair-color' },
+  { label: 'Keratin', href: '/services/keratin-treatment' },
+  { label: 'Balayage', href: '/services/balayage' },
+  { label: 'Hydra Facial', href: '/services/hydra-facial' },
+  { label: 'Nail Extensions', href: '/services/nail-extensions' },
+];
+
+/** Under each category in the mobile drawer. */
+export const serviceNotes: Record<GroupId, string> = {
+  hair: 'Cuts, colour, treatments',
+  'skin-body': 'Facials, waxing, polish',
+  nails: 'Mani-pedi, extensions, art',
+};
 
 export const salonsMenu: NavMenu = {
   title: 'Salons',
-  items: locations.map((salon) => ({ label: `Xing ${salon.name}`, note: salon.area, href: salon.path })),
+  items: locations.map((salon) => ({ label: salonMenuName(salon), note: salon.area, href: salon.path, salon })),
   viewAll: { label: 'Compare all salons', href: salonsPath },
 };

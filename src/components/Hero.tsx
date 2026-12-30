@@ -1,130 +1,224 @@
-import type { MouseEvent } from 'react';
-import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { Star } from 'lucide-react';
-import { hero, HERO_SIZES } from '../data/content';
-import { ratingHeadline } from '../data/branches';
-import { bookingWhatsappHref } from '../lib/whatsapp';
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { bookingPath } from '../data/bookingLinks';
-import { isPrerender, wasPrerendered } from '../lib/prerender';
+import { hero, HERO_SIZES, type HeroSlide } from '../data/content';
+import { servicesHubPath } from '../data/services';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { track } from '../lib/analytics';
+import { cn } from '../lib/cn';
+import { isPrerender } from '../lib/prerender';
 import { Button } from './ui/Button';
-import { WhatsAppIcon } from './ui/Decor';
-import { Picture } from './ui/Primitives';
 
-// How far (px) each layer drifts as the pointer crosses the hero.
-const PARALLAX = { image: -14, arch: 18 } as const;
+const HOLD_MS = 2200;
+/** The same as the .home-hero-track transition in index.css. */
+const SLIDE_MS = 300;
+const SWIPE_PX = 45;
+const CLONE = 'clone';
 
-// A prerendered hero is on screen before the app starts, and the snapshot must save it as it is shown: neither
-// plays an entrance (no opacity 0 on the first screen, nothing for hydration to disagree with).
-const entrance = !isPrerender && !wasPrerendered;
+const trackCta = (cta: 'book' | 'services') => track('hero_cta_click', { cta, location_on_page: 'hero', page: location.pathname });
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } };
-// The copy only slides: it is readable from the first frame, even if the animation never runs.
-const item = { hidden: { y: 16 }, show: { y: 0, transition: { duration: 0.6, ease: 'easeOut' } } };
+interface SlidePhotoProps {
+  slide: HeroSlide;
+  /** The page's first photo: fetched ahead of everything else. */
+  first?: boolean;
+  /** The copy of slide 1 that closes the loop. */
+  clone?: boolean;
+  onReady?: () => void;
+  onFail?: () => void;
+}
 
+function SlidePhoto({ slide, first = false, clone = false, onReady, onFail }: SlidePhotoProps) {
+  const { image, desktop } = slide;
+  return (
+    <picture>
+      {desktop?.avifSrcSet && <source media="(min-width: 1024px)" type="image/avif" srcSet={desktop.avifSrcSet} sizes="100vw" />}
+      {desktop && <source media="(min-width: 1024px)" type="image/webp" srcSet={desktop.srcSet ?? desktop.src} sizes="100vw" />}
+      {image.avifSrcSet && <source type="image/avif" srcSet={image.avifSrcSet} sizes={HERO_SIZES} />}
+      <img
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes={HERO_SIZES}
+        alt={clone ? '' : image.alt}
+        width={image.width}
+        height={image.height}
+        loading="eager"
+        {...({ fetchpriority: first ? 'high' : 'low' } as Record<string, string>)}
+        decoding="async"
+        draggable={false}
+        style={{ '--position': slide.position, '--desktop-position': slide.desktopPosition } as CSSProperties}
+        // Decoded before it counts as ready, so it never slides in half painted.
+        onLoad={onReady && ((e) => void e.currentTarget.decode().then(onReady, onReady))}
+        onError={onFail}
+      />
+    </picture>
+  );
+}
+
+/**
+ * The home page's first screen: photos sliding right to left, each with its own quote. One slide in content.ts is a
+ * plain photo; from two it plays by itself. A copy of slide 1 sits after the last, so the loop never runs back.
+ */
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, { stiffness: 60, damping: 18 });
-  const y = useSpring(pointerY, { stiffness: 60, damping: 18 });
-  const imageX = useTransform(x, (v) => v * PARALLAX.image);
-  const imageY = useTransform(y, (v) => v * PARALLAX.image);
-  const archX = useTransform(x, (v) => v * PARALLAX.arch);
-  const archY = useTransform(y, (v) => v * PARALLAX.arch);
+  const [failed, setFailed] = useState<string[]>([]);
+  const slides = hero.slides.filter((slide) => !failed.includes(slide.image.src));
+  const count = slides.length;
+  const many = count > 1;
 
-  const onMouseMove = (e: MouseEvent<HTMLElement>) => {
-    if (reduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    pointerX.set((e.clientX - rect.left) / rect.width - 0.5);
-    pointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+  // 0 … count - 1, or `count`: the copy of slide 1, swapped for the real one as soon as it has arrived.
+  const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(false);
+  const [loadRest, setLoadRest] = useState(false);
+  const [ready, setReady] = useState<string[]>([]);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [onScreen, setOnScreen] = useState(true);
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
+
+  const stage = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const movedAt = useRef(-Infinity);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+
+  const isReady = (i: number) => i === 0 || ready.includes(i === count ? CLONE : slides[i]?.image.src);
+  const markReady = (key: string) => setReady((keys) => (keys.includes(key) ? keys : [...keys, key]));
+  const drop = (i: number) => {
+    setFailed((list) => [...list, slides[i].image.src]);
+    setAnimate(false);
+    setIndex((now) => (i < now ? now - 1 : now));
   };
-  const onMouseLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
+
+  const move = (to: number) => {
+    if (!isReady(to)) return;
+    movedAt.current = performance.now();
+    setAnimate(true);
+    setIndex(to);
+  };
+  /** Jumps without a transition; the reflow makes the next move start from here. */
+  const place = (to: number) => {
+    flushSync(() => {
+      setAnimate(false);
+      setIndex(to);
+    });
+    trackRef.current?.getBoundingClientRect();
+  };
+  const goTo = (to: number) => {
+    if (index === count) place(0);
+    move(to);
+  };
+  const next = () => goTo(index === count ? 1 : index + 1);
+  const previous = () => {
+    if (index > 0 && index < count) return move(index - 1);
+    if (!isReady(count) || !isReady(count - 1)) return;
+    if (index === 0) place(count);
+    move(count - 1);
+  };
+
+  // The other photos wait until the page itself has loaded.
+  useEffect(() => {
+    if (!many || isPrerender) return;
+    const start = () => setLoadRest(true);
+    if (document.readyState === 'complete') return start();
+    window.addEventListener('load', start);
+    return () => window.removeEventListener('load', start);
+  }, [many]);
+
+  useEffect(() => {
+    if (!many) return;
+    const onVisibility = () => setTabVisible(!document.hidden);
+    onVisibility();
+    document.addEventListener('visibilitychange', onVisibility);
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(stage.current!);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      observer.disconnect();
+    };
+  }, [many]);
+
+  const playing = many && loadRest && !reduced && tabVisible && onScreen;
+  const nextReady = many && index < count && isReady(index + 1);
+  useEffect(() => {
+    if (!playing || !nextReady) return;
+    const stillMoving = Math.max(0, movedAt.current + SLIDE_MS - performance.now());
+    const timer = window.setTimeout(() => move(index + 1), stillMoving + HOLD_MS);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, nextReady, index]);
+
+  // On the copy of slide 1: once it has arrived, swap to the real one unseen.
+  useEffect(() => {
+    if (!many || index !== count) return;
+    const timer = window.setTimeout(() => {
+      setAnimate(false);
+      setIndex(0);
+    }, SLIDE_MS + 30);
+    return () => window.clearTimeout(timer);
+  }, [many, index, count]);
+
+  const onTouchStart = (e: TouchEvent) => {
+    touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    if (!touch.current) return;
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next();
+    else previous();
   };
 
   return (
-    <section
-      id="home"
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className="relative overflow-hidden bg-blush pt-header-sm lg:pt-header"
-    >
-
-      {/* Portrait: stacked under the copy on small screens, bleeding off the right edge on desktop. */}
-      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-3/5 lg:pt-header">
-        <div className="relative hidden h-full lg:block">
-          <m.div style={{ x: imageX, y: imageY }} className="absolute -inset-4">
-            <Picture image={hero.image} eager priority sizes={HERO_SIZES} className="mask-fade-l size-full object-cover object-top" />
-          </m.div>
-          <m.div
-            style={{ x: archX, y: archY }}
-            initial={entrance ? { opacity: 0, y: 60 } : false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.5, ease: 'easeOut' }}
-            className="absolute bottom-0 right-8 h-5/6 w-52 xl:w-60"
-          >
-            <div className="size-full overflow-hidden rounded-t-full border-4 border-cream/80 shadow-lift">
-              {/* Not eager: this arch is hidden on phones, where an eager image would still download. */}
-              <Picture image={hero.archImage} className="size-full object-cover" />
-              <div className="absolute inset-0 rounded-t-full bg-gradient-to-t from-ink/60 via-transparent" />
+    <section id="home" data-cta="hero" className="home-hero pt-header-sm lg:pt-header">
+      <div
+        ref={stage}
+        className={cn('home-hero-stage', many && 'touch-pan-y')}
+        {...(many && { onTouchStart, onTouchEnd, onTouchCancel: () => (touch.current = null) })}
+      >
+        <div ref={trackRef} className={cn('home-hero-track', animate && 'is-moving')} style={many ? { transform: `translateX(${-100 * index}%)` } : undefined}>
+          {slides.map((slide, i) => (
+            <div key={slide.image.src} className="home-hero-slide" aria-hidden={(many && i !== index % count) || undefined}>
+              {(i === 0 || loadRest) && <SlidePhoto slide={slide} first={i === 0} onReady={i > 0 ? () => markReady(slide.image.src) : undefined} onFail={i > 0 ? () => drop(i) : undefined} />}
             </div>
-            <p aria-hidden className="absolute -left-10 bottom-6 -rotate-6 font-script text-5xl leading-none text-cream drop-shadow-md">
-              {hero.script.map((line, i) => (
-                <span key={line} className="block" style={{ paddingLeft: `${i}rem` }}>
-                  {line}
-                </span>
-              ))}
-            </p>
-          </m.div>
+          ))}
+          {many && (
+            <div className="home-hero-slide" aria-hidden>
+              {loadRest && <SlidePhoto slide={slides[0]} clone onReady={() => markReady(CLONE)} />}
+            </div>
+          )}
         </div>
-      </div>
 
-      <div className="container-site relative">
-        <m.div
-          variants={container}
-          initial={entrance ? 'hidden' : false}
-          animate="show"
-          className="pb-6 md:pb-14 lg:w-1/2 lg:py-16 xl:w-5/12"
-        >
-          {/* Phones and tablets: the heading sits on the photo. The photo fills the right of this band, shifted
-              so the reception desk and sign show beside the text, and fades into the pink on the left, where a
-              soft wash keeps the heading readable. Desktop has its own photo, placed above. */}
-          <div className="relative -mx-4 flex min-h-80 flex-col justify-center overflow-hidden px-4 py-8 md:-mx-8 md:min-h-96 md:px-8 lg:mx-0 lg:block lg:min-h-0 lg:overflow-visible lg:p-0">
-            <div className="absolute inset-y-0 right-0 w-[62%] lg:hidden">
-              <Picture image={hero.image} eager priority sizes={HERO_SIZES} className="mask-fade-l size-full object-cover object-[30%_center]" />
+        <div className="home-hero-copy">
+          <div className="container-site">
+            <div className="home-hero-quotes font-display text-cream">
+              {slides.map((slide, i) => {
+                const shown = i === index % count;
+                // Slide 1's quote is the page's heading.
+                const Quote = i === 0 ? 'h1' : 'p';
+                return (
+                  <Quote key={slide.image.src} aria-hidden={(i > 0 && !shown) || undefined} className={cn('home-hero-title', shown && 'is-shown')}>
+                    <span className="block font-semibold">{slide.lines[0]}</span>
+                    <span className="block font-medium italic"> {slide.lines[1]}</span>
+                  </Quote>
+                );
+              })}
             </div>
-            <div aria-hidden className="absolute inset-y-0 left-0 w-3/5 bg-gradient-to-r from-blush via-blush/80 to-transparent lg:hidden" />
-            <div className="relative max-w-[58%] sm:max-w-[50%] lg:max-w-none">
-              <m.h1 variants={item} className="font-display text-hero font-medium text-ink">
-                {hero.titleLines.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-                <em className="block text-berry">{hero.titleAccent}</em>
-                <span className="sr-only"> At Xing Salon in Bangalore</span>
-              </m.h1>
-              <m.p variants={item} className="mt-4 max-w-sm text-sm leading-relaxed text-ink/80 sm:text-base lg:mt-5 lg:text-muted">
-                {hero.text}
-              </m.p>
+            <p className="mt-4 text-base text-cream lg:mt-6 lg:text-lg">{hero.text}</p>
+            <div className="mt-5 flex items-center gap-6 lg:mt-7">
+              <Button href={bookingPath} arrow={false} onClick={() => trackCta('book')} className="min-h-12 px-7">
+                {hero.primaryCta}
+              </Button>
+              <a
+                href={servicesHubPath}
+                onClick={() => trackCta('services')}
+                className="inline-flex min-h-12 items-center whitespace-nowrap text-sm font-medium text-cream underline decoration-cream/60 underline-offset-8 transition-colors hover:decoration-cream"
+              >
+                {hero.secondaryCta}
+              </a>
             </div>
           </div>
-          <m.div variants={item} className="mt-5 grid grid-cols-2 gap-3 sm:max-w-md sm:gap-4 lg:mt-8">
-            <Button href={bookingPath} className="w-full">{hero.primaryCta}</Button>
-            <Button variant="outline" href={bookingWhatsappHref} external arrow={false} className="w-full">
-              <WhatsAppIcon className="size-5 text-whatsapp" />
-              {hero.secondaryCta}
-            </Button>
-          </m.div>
-          <m.p variants={item} className="mt-3 text-sm font-medium text-berry">{hero.primaryCaption}</m.p>
-          <m.p variants={item} className="mt-4 flex items-center gap-2 text-sm text-ink">
-            <Star aria-hidden className="size-4 shrink-0 fill-gold text-gold" />
-            {ratingHeadline}
-          </m.p>
-        </m.div>
-      </div>
+        </div>
 
+      </div>
     </section>
   );
 }

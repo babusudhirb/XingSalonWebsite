@@ -19,7 +19,7 @@ export const about = {
   hero: {
     eyebrow: 'About Us',
     h1: 'About Xing Premium Unisex Salon — Premium Hair, Skin & Nail Care in Bangalore',
-    sub: 'Since 2020, Xing has helped Bangalore look and feel its best with precision haircuts, expert hair colour, advanced hair treatments, glowing facials and beautiful nails across three salons.',
+    sub: 'Precision haircuts, expert hair colour, advanced hair treatments, glowing facials and beautiful nails across three Bangalore salons.',
     chips: [
       { icon: 'calendar' as IconKey, label: 'Since 2020' },
       { icon: 'pin' as IconKey, label: '3 salons in Bangalore' },
@@ -36,8 +36,8 @@ export const about = {
     title: 'A Premium Salon Built Around You',
     paragraphs: [
       ENTITY_DESCRIPTION,
-      'Xing began in 2020 with a simple idea: premium salon care should feel personal. Every service should start with listening, use genuine professional products and finish with a result you love.',
-      'Today, Xing Premium Unisex Salon has three salons across Bangalore, on Sarjapur Road, in HSR Layout and in Brookfield, plus a dedicated tattoo studio. Our skilled stylists and therapists use international techniques and authentic salon products to deliver precision haircuts, global colour, balayage, keratin, nanoplastia, cysteine, hair spas, facials, waxing and nail services for women, men and kids.',
+      'It began with a simple idea: premium salon care should feel personal. Every service starts with listening, uses genuine professional products and finishes with a result you love.',
+      'Our stylists and therapists offer precision haircuts, global colour, balayage, keratin, nanoplastia, cysteine, hair spas, facials, waxing and nail services for women, men and kids. The group also has a dedicated tattoo studio.',
     ],
   },
   // Figures as published on the service pages.
@@ -48,19 +48,6 @@ export const about = {
     { value: 3, suffix: '', label: 'Salons in Bangalore' },
   ],
   founded: 2020,
-  why: {
-    eyebrow: 'Why Xing',
-    title: 'Why Clients Choose Xing',
-    text: 'Since 2020, Xing has delivered consultation-led hair, skin and nail care across three Bangalore salons. More than 10K advanced haircuts, 10K hair treatments and 5K Hydra Facials inform the standard of care we bring to every appointment.',
-    items: [
-      { icon: 'users' as IconKey, title: 'Consultation and price clarity', text: 'We begin by understanding your goal, hair or skin history and budget, then confirm suitability and the price before work starts.' },
-      { icon: 'scissors' as IconKey, title: 'Experienced, professional teams', text: 'Our stylists, therapists and nail artists work across everyday maintenance as well as colour and treatment transformations.' },
-      { icon: 'star' as IconKey, title: 'International procedures', text: 'Colour placement, smoothing, bond repair and skin-care protocols are chosen around your texture, condition and desired finish.' },
-      { icon: 'award' as IconKey, title: 'Authentic professional products', text: 'We use genuine salon-grade products, including Olaplex bond protection where it is the right choice for your hair.' },
-      { icon: 'shield' as IconKey, title: 'Hygiene and care', text: 'Every appointment is planned around a clean station, careful consultation and professional aftercare guidance.' },
-      { icon: 'crown' as IconKey, title: 'Premium care across three salons', text: 'Choose Sarjapur Road, HSR Layout or Brookfield and expect the same consultation-first approach at every Xing salon.' },
-    ],
-  },
   specialities: {
     title: 'Our Specialities',
     items: [
@@ -97,7 +84,7 @@ export const about = {
     },
     {
       q: 'Which Xing salon should I choose?',
-      a: 'Choose the salon closest to you: Sarjapur Road serves Kasavanahalli and nearby areas, HSR Layout is on 24th Main Road, and Brookfield is in AECS Layout near Whitefield. All three offer consultation-led hair, skin and nail care; check the salon page for its exact services and contact details.',
+      a: 'Choose the closest: Sarjapur Road serves Kasavanahalli and nearby areas, HSR Layout is on 24th Main Road, and Brookfield is in AECS Layout near Whitefield.',
     },
   ],
   cta: 'Visit your nearest Xing salon today.',

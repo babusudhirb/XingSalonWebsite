@@ -2,13 +2,14 @@ import { ArrowRight, Briefcase, Check, Clock, Phone, Star } from 'lucide-react';
 import { BranchesSection } from '../components/BranchesSection';
 import { QuickEnquiry } from '../components/offers/QuickEnquiry';
 import { Reviews } from '../components/Reviews';
+import { WhyXing } from '../components/WhyXing';
 import { FAQAccordion } from '../components/service/FAQAccordion';
 import { Section, SectionHeader } from '../components/service/SectionHeader';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Button } from '../components/ui/Button';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Eyebrow, Picture, Reveal } from '../components/ui/Primitives';
-import { ratingHeadline } from '../data/branches';
+import { getContact, ratingHeadline } from '../data/branches';
 import { officeReady, officeReadyBookingHref, officeReadyWhatsappText, type OfficeReadyPackage } from '../data/officeReady';
 import { track } from '../lib/analytics';
 import { useBranch } from '../lib/branch';
@@ -18,7 +19,7 @@ import { PICK_CALL, whatsappLink } from '../lib/whatsapp';
 const { seo, hero, packagesIntro, packages, how, corporate, faqs, faqTitle, finalCta, whatsappText } = officeReady;
 
 /** One gentle zoom on hover, none for reduced motion. */
-const ZOOM = 'transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100';
+const ZOOM = 'transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100';
 const CTA = 'min-h-12 w-full px-3 text-sm sm:text-base';
 
 /**
@@ -156,7 +157,7 @@ export default function OfficeReadyPage() {
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-8 max-w-xl text-center text-base text-muted">{packagesIntro.note}</p>
+          <p className="mt-6 max-w-xl text-base sm:mx-auto sm:mt-8 sm:text-center text-muted">{packagesIntro.note}</p>
         </div>
       </Section>
 
@@ -182,7 +183,9 @@ export default function OfficeReadyPage() {
         </div>
       </Section>
 
-      <Reviews limit={3} />
+      <WhyXing tone="cream" />
+
+      <Reviews />
 
       <section id="corporate" data-cta="office_ready_corporate" aria-labelledby="corporate-title" className="scroll-mt-20 bg-ink py-14 text-cream lg:py-24">
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-14">
@@ -195,7 +198,7 @@ export default function OfficeReadyPage() {
             <p className="mt-4 max-w-md text-base text-cream/80">{corporate.text}</p>
             <Picture image={corporate.photo.image} sizes="(min-width:1024px) 35rem, 92vw" className={cn('mt-8 aspect-[16/10] w-full max-w-xl rounded-card object-cover', corporate.photo.focus)} />
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-              <a href={whatsappLink(corporate.whatsappText)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-cream underline underline-offset-4 hover:text-gold">
+              <a href={whatsappLink(corporate.whatsappText)} aria-label={`Or WhatsApp us, ${getContact().whatsappName}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-cream underline underline-offset-4 hover:text-gold">
                 <WhatsAppIcon className="size-4" />
                 Or WhatsApp us
               </a>

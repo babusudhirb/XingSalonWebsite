@@ -31,8 +31,8 @@ export const kidsHaircut: ServicePageContent = {
   intro: {
     title: 'A Child-Friendly Salon for Kids Haircuts in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'A kids haircut should be quick, calm and comfortable — for your child and for you. At Xing Premium Unisex Salon, kids haircuts in Bangalore are available for boys and girls up to 10 years at all three of our salons.',
-      'Tell us the look you have in mind, whether it is a tidy school cut, a simple trim or a new fringe. We’ll suggest what suits your child’s hair and is easy to manage at home. Our HSR Layout salon also has a dedicated kids’ corner.',
+      'Kids haircuts in Bangalore should be quick, calm and comfortable, for your child and for you. We cut hair for boys and girls up to 10 years at all three Xing salons.',
+      'Ask for a tidy school cut, a simple trim or a new fringe, and we’ll suggest what suits your child’s hair and is easy to manage at home. Our HSR Layout salon also has a dedicated kids’ corner.',
     ],
   },
   gallery: {
@@ -50,17 +50,16 @@ export const kidsHaircut: ServicePageContent = {
   },
   menu: {
     title: 'Kids Haircut Services',
-    text: 'Pick a haircut and message us to book at the salon nearest to you.',
   },
   highlight: {
     icon: 'heart',
     title: 'Is It Your Child’s First Haircut?',
-    text: 'A first haircut can feel like a big moment. Tell us when you book and we’ll keep things slow and gentle. You’re welcome to stay right beside your child the whole time.',
+    text: 'Tell us when you book and we’ll keep things slow and gentle. You’re welcome to stay right beside your child the whole time.',
   },
   process: {
     title: 'What to Expect at Your Child’s Appointment',
     steps: [
-      { title: 'Say hello', text: 'We talk through the look you want and anything your child is unsure about.' },
+      { title: 'Say hello', text: 'The look you want, and anything your child is unsure about.' },
       { title: 'Get comfortable', text: 'Your child settles into the chair, with you close by.' },
       { title: 'Gentle cut', text: 'We work calmly and take short pauses whenever they are needed.' },
       { title: 'All done', text: 'A quick tidy-up and a look in the mirror before you go.' },
@@ -107,7 +106,7 @@ export const kidsHaircut: ServicePageContent = {
     },
     {
       q: 'Which Xing salons offer kids haircuts?',
-      a: 'All three: Sarjapur Road, HSR Layout and Brookfield in Bangalore. Message us on WhatsApp to book your preferred location.',
+      a: 'All three: Sarjapur Road, HSR Layout and Brookfield. Message us on WhatsApp to book.',
     },
   ],
   related: {

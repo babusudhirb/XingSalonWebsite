@@ -1,311 +1,441 @@
-import { useEffect, useRef, type ReactNode, type RefObject, type TouchEvent } from 'react';
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react';
-import type { NavMenu } from '../../data/navMenus';
-import { servicesHubPath, servicesIn, visibleCategories } from '../../data/services';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from 'react';
+import { ArrowLeft, ArrowRight, BadgePercent, Briefcase, ChevronRight, Gift, MapPin, Navigation, Phone, Scissors, X, type LucideProps } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { contactLabel, salonsPath } from '../../data/branches';
+import { faqPath } from '../../data/content';
+import { membershipPath } from '../../data/membershipLinks';
+import { offersMenu, popularLinks, salonsMenu, serviceNotes } from '../../data/navMenus';
+import { offersPath } from '../../data/offers';
+import { officeReadyPath } from '../../data/officeReady';
+import { menuName, menuOrder, popularServices, servicesHubPath, visibleCategories, type ServiceCategory } from '../../data/services';
 import { cn } from '../../lib/cn';
-import { currentPage, serviceHref } from '../../lib/route';
+import type { PageContact } from '../../lib/contact';
+import { blogRoute, currentCategory, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isIndividualOffer, isMembership, isOffers, isOfficeReady, isReferral, isSalons, isServicePage, isServicesHub, isStaticPage, serviceHref } from '../../lib/route';
+import { StatusPill } from '../branch/StatusChip';
 import { ICONS } from '../service/icons';
 import { Button } from '../ui/Button';
 import { Logo, WhatsAppIcon } from '../ui/Decor';
-import { Picture } from '../ui/Primitives';
-
-interface MobileNavItem {
-  id: string;
-  label: string;
-  href: string;
-  current: boolean;
-}
 
 interface MobileMenuProps {
-  items: MobileNavItem[];
-  /** The id of the item that opens the Services levels instead of linking. */
-  servicesId: string;
-  /** Items that open a panel of links, by item id. */
-  menus: Record<string, NavMenu>;
-  /** Where the visitor is: [] the main list; then Services or another menu and one of its sub-levels. */
+  /** Where the visitor is: [] the first screen, ['services'], then ['services', <category>]. */
   path: string[];
   /** Steps into a level (adds a history entry, so Back comes up again). */
   onEnter: (level: string) => void;
-  /** Goes up one level: the on-screen Back, a swipe right, or the browser's Back. */
+  /** Goes up one level: the on-screen Back, a swipe right, or the phone's Back. */
   onUp: () => void;
   onClose: () => void;
   /** For a link tap: closes without stepping back through history. */
   onNavigate: () => void;
-  whatsappHref: string;
-  phoneHref: string;
+  contact: PageContact;
 }
 
+/** How long a panel slides; `menu-in` in index.css and the duration classes below match it. */
+const SLIDE_MS = 220;
 const SWIPE_PX = 60;
-const SLIDE_S = 0.22;
-const categoryLinkLabel = (title: string) => `View ${title.replace(' Care', '')} Services`;
+const PDF_MENU = '/menu/xing-salons-menu-catalog-2026.pdf';
 
-/** A level's top row: Back (or the logo), its title, and Close. Stays put while the level scrolls under it. */
-function LevelHeader({ title, back, onBack, onClose, headingRef }: { title: string; back?: string; onBack?: () => void; onClose: () => void; headingRef: RefObject<HTMLHeadingElement> }) {
+/** 'page' is the page being shown; 'true' marks the item it belongs under. */
+type Current = 'page' | 'true' | undefined;
+const here = (exact: boolean, under = false): Current => (exact ? 'page' : under ? 'true' : undefined);
+
+const GROUP_LABEL = 'text-[0.75rem] font-semibold uppercase leading-4 tracking-[0.06em] text-muted';
+/** A thin rule between two rows, none after the last. */
+const DIVIDED = "relative [&+li]:before:absolute [&+li]:before:inset-x-4 [&+li]:before:top-0 [&+li]:before:h-px [&+li]:before:bg-ink/10";
+const CHIP = 'inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-berry/25 px-[var(--chip-x,1rem)] text-[0.875rem] font-medium active:bg-blush';
+const TEXT_LINK = 'inline-flex min-h-12 items-center gap-1.5 text-[0.9375rem] font-semibold text-berry active:opacity-60';
+
+interface MenuRowProps {
+  label: string;
+  note?: string;
+  icon?: ComponentType<LucideProps>;
+  /** First-screen rows are taller, with larger labels. */
+  main?: boolean;
+  current?: Current;
+  /** Opens a panel (a button with a chevron) instead of linking. */
+  panel?: { id: string; open: boolean; onOpen: () => void };
+  href?: string;
+  onNavigate?: () => void;
+  /** At the right edge: a "Popular" or "Open" pill. */
+  end?: ReactNode;
+  ariaLabel?: string;
+}
+
+/** Every row in the drawer: icon, label, a short note, and a chevron only when it opens a panel. */
+function MenuRow({ label, note, icon: Icon, main, current, panel, href, onNavigate, end, ariaLabel }: MenuRowProps) {
+  const classes = cn(
+    'flex w-full items-center gap-3 px-4 py-2 text-left active:bg-blush',
+    main || note ? 'min-h-14' : 'min-h-12',
+    current && 'bg-blush/50',
+  );
+  const content = (
+    <>
+      {Icon && (
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-berry">
+          <Icon aria-hidden className="size-[1.125rem]" strokeWidth={1.75} />
+        </span>
+      )}
+      <span className="min-w-0 flex-1">
+        <span className={cn('block whitespace-nowrap leading-6', main ? 'text-[1.0625rem] font-semibold' : 'text-base font-medium', current ? 'text-berry' : 'text-ink')}>{label}</span>
+        {note && <span className="block text-[0.8125rem] leading-[1.125rem] text-muted">{note}</span>}
+      </span>
+      {end}
+      {panel && <ChevronRight aria-hidden className="size-5 shrink-0 text-berry" strokeWidth={1.75} />}
+    </>
+  );
+  return panel ? (
+    <button type="button" data-opens={panel.id} aria-expanded={panel.open} aria-current={current} onClick={panel.onOpen} className={classes}>
+      {content}
+    </button>
+  ) : (
+    <a href={href} onClick={onNavigate} aria-current={current} aria-label={ariaLabel} className={classes}>
+      {content}
+    </a>
+  );
+}
+
+/** The top of every screen: the logo, or Back and the panel's title; then Close. It stays put while the rows scroll. */
+function PanelHeader({ title, onBack, onClose }: { title: string; onBack?: () => void; onClose: () => void }) {
   return (
-    <div className="safe-top shrink-0 border-b border-ink/10 bg-cream">
-      <div className="flex h-header-sm items-center gap-2 px-4">
+    <div className="safe-top shrink-0 border-b border-ink/10">
+      <div className="grid h-header-sm grid-cols-[1fr_auto_1fr] items-center px-4">
         {onBack ? (
-          <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md pr-2 text-base font-medium text-berry">
-            <ChevronLeft aria-hidden className="size-5" />
-            {back}
+          <button type="button" onClick={onBack} className="-ml-2 inline-flex min-h-11 items-center gap-1.5 justify-self-start rounded-full px-2 text-[0.9375rem] font-medium text-berry active:bg-blush">
+            <ArrowLeft aria-hidden className="size-5" strokeWidth={1.75} />
+            Back
           </button>
         ) : (
-          <Logo />
+          <Logo priority className="justify-self-start" />
         )}
-        <h2 ref={headingRef} tabIndex={-1} className={cn('min-w-0 flex-1 truncate text-center font-display text-xl font-medium text-ink outline-none', !onBack && 'sr-only')}>
+        <h2 tabIndex={-1} className={cn('whitespace-nowrap font-sans text-[1.0625rem] font-semibold leading-6 text-ink outline-none', !onBack && 'sr-only')}>
           {title}
         </h2>
-        <button type="button" aria-label="Close menu" onClick={onClose} className="-mr-2 ml-auto grid size-11 shrink-0 place-items-center rounded-md text-ink hover:text-berry">
-          <X aria-hidden className="size-6" />
+        <button type="button" aria-label="Close menu" onClick={onClose} className="col-start-3 -mr-2.5 grid size-11 place-items-center justify-self-end rounded-full text-ink active:bg-blush">
+          <X aria-hidden className="size-6" strokeWidth={1.75} />
         </button>
       </div>
     </div>
   );
 }
 
-/** The site menu on phones and tablets: a main list, then clear one-level-at-a-time choices. */
-export function MobileMenu({ items, servicesId, menus, path, onEnter, onUp, onClose, onNavigate, whatsappHref, phoneHref }: MobileMenuProps) {
-  const reduce = useReducedMotion();
-  const headingRef = useRef<HTMLHeadingElement>(null);
+const FOOTER = 'shrink-0 border-t border-ink/10 px-4 pt-3 [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))]';
+
+/** Side padding to try, in pixels, until the last chip in view is clearly cut by the screen's edge. */
+const CHIP_PADDING = [16, 14, 18, 12, 20, 22, 10];
+
+/** A row of chips that swipes sideways, to the edges of the screen. */
+function ChipRow({ id, label, links, onNavigate }: { id: string; label: string; links: { label: string; href: string }[]; onNavigate: () => void }) {
+  const row = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const el = row.current!;
+    const peeks = () => {
+      const edge = el.clientWidth;
+      const cut = ([...el.children] as HTMLElement[]).find((chip) => chip.offsetLeft + chip.offsetWidth > edge);
+      const shown = cut ? (edge - cut.offsetLeft) / cut.offsetWidth : 0;
+      return shown > 0.25 && shown < 0.8;
+    };
+    for (const pad of CHIP_PADDING) {
+      el.style.setProperty('--chip-x', `${pad}px`);
+      if (peeks()) return;
+    }
+    el.style.removeProperty('--chip-x');
+  }, []);
+
+  return (
+    <div className="pb-3 pt-4">
+      <p id={id} className={cn(GROUP_LABEL, 'px-4')}>
+        {label}
+      </p>
+      <ul ref={row} aria-labelledby={id} data-chips className="no-scrollbar relative mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-4">
+        {links.map((link) => {
+          const current = here(link.href === `/services/${currentPage?.slug}`);
+          return (
+            <li key={link.label} className="shrink-0">
+              <a href={link.href} onClick={onNavigate} aria-current={current} className={cn(CHIP, current ? 'bg-blush/50 text-berry' : 'text-ink')}>
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+const inCategory = (category: ServiceCategory) => category.groups.some((group) => group.services.some((service) => service.slug === currentPage?.slug));
+
+/** The site menu on phones and tablets: a first screen, then one panel at a time over it. */
+export function MobileMenu({ path, onEnter, onUp, onClose, onNavigate, contact }: MobileMenuProps) {
+  const root = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
+  // The panels on screen: a panel gone back from stays until it has slid away. The ones under it keep their scroll.
+  const [panels, setPanels] = useState(path);
+  if (path.some((level, i) => panels[i] !== level)) setPanels(path);
   const depth = path.length;
-  const previousDepth = useRef(depth);
-  const forward = depth >= previousDepth.current;
-  const category = depth === 2 ? visibleCategories.find((entry) => entry.key === path[1]) : undefined;
-  const menu = depth === 1 ? menus[path[0]] : undefined;
-  const parentMenu = depth === 2 ? menus[path[0]] : undefined;
-  const menuItem = parentMenu?.items.find((item) => item.label === path[1]);
-  const title = depth === 0 ? 'Menu' : menu?.title ?? category?.title ?? menuItem?.label ?? 'Services';
 
-  // Each level change moves focus to the new level's heading (not on first open: the dialog takes focus then).
   useEffect(() => {
-    if (previousDepth.current !== depth) headingRef.current?.focus();
-    previousDepth.current = depth;
-  }, [depth, path]);
+    if (panels.length <= depth) return;
+    const timer = window.setTimeout(() => setPanels(path), SLIDE_MS);
+    return () => window.clearTimeout(timer);
+  }, [panels, path, depth]);
 
-  const onTouchStart = (e: TouchEvent) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY });
+  // A second quick tap lands on whatever has just slid under the finger: while a panel moves, taps do nothing.
+  const heldUntil = useRef(0);
+  const hold = () => {
+    heldUntil.current = performance.now() + SLIDE_MS + 30;
+  };
+  useLayoutEffect(hold, [path]);
+  const ignoreWhileMoving = (e: MouseEvent) => {
+    // Keyboard and screen-reader presses (detail 0) are never a stray second tap.
+    if (e.detail === 0 || performance.now() >= heldUntil.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  const up = () => {
+    hold();
+    onUp();
+  };
+
+  // Into a panel: focus its title. Back: the row that opened it.
+  const last = useRef(path);
+  useEffect(() => {
+    const before = last.current;
+    last.current = path;
+    if (before.length === path.length) return;
+    const panel = root.current?.children[path.length];
+    const target = path.length > before.length ? panel?.querySelector<HTMLElement>('h2') : panel?.querySelector<HTMLElement>(`[data-opens="${before[path.length]}"]`);
+    target?.focus({ preventScroll: true });
+  }, [path]);
+
+  const onTouchStart = (e: TouchEvent) => {
+    const onChips = (e.target as HTMLElement).closest('[data-chips]');
+    touch.current = onChips ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
   const onTouchEnd = (e: TouchEvent) => {
     if (!touch.current) return;
     const dx = e.changedTouches[0].clientX - touch.current.x;
     const dy = e.changedTouches[0].clientY - touch.current.y;
     touch.current = null;
-    if (depth > 0 && dx > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) onUp();
+    if (depth > 0 && dx > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() >= heldUntil.current) up();
   };
 
-  let body: ReactNode;
-  if (depth === 0) {
-    body = (
+  const opens = (id: string, level: number) => ({ id, open: path[level] === id, onOpen: () => onEnter(id) });
+
+  const firstScreen = () => {
+    const secondary: { label: string; href: string; current: Current }[] = [
+      { label: 'Home', href: '/', current: here(isHome) },
+      { label: 'About Us', href: '/about', current: here(isAbout) },
+      { label: 'Blogs', href: hasBlog ? '/blog' : homeHref('#guides'), current: here(blogRoute?.kind === 'list' && !blogRoute.category, !!blogRoute) },
+      { label: 'FAQ', href: faqPath, current: here(isFaq) },
+    ];
+    return (
       <>
-        <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
-          <ul className="divide-y divide-ink/10">
-            {items.map((item) => (
-              <li key={item.id}>
-                {item.id === servicesId || menus[item.id] ? (
-                  <button
-                    type="button"
-                    aria-expanded={false}
-                    aria-haspopup="true"
-                    onClick={() => onEnter(item.id === servicesId ? 'services' : item.id)}
-                    className={cn('flex min-h-14 w-full items-center justify-between py-3 text-left font-display text-2xl', item.current ? 'italic text-berry' : 'text-ink')}
-                  >
-                    <span>
-                      {item.label}
-                    </span>
-                    <ChevronRight aria-hidden className="size-6 text-berry" />
-                  </button>
-                ) : (
-                  <a
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={item.current ? 'page' : undefined}
-                    className={cn('flex min-h-14 items-center py-3 font-display text-2xl', item.current ? 'italic text-berry' : 'text-ink')}
-                  >
-                    {item.label}
-                  </a>
-                )}
+        <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <ChipRow id="menu-popular" label="Popular" links={popularLinks} onNavigate={onNavigate} />
+          <ul>
+            <li className={DIVIDED}>
+              <MenuRow main icon={Scissors} label="Services" note="Hair, skin and nails" panel={opens('services', 0)} current={here(false, isServicesHub || !!currentCategory || isServicePage)} />
+            </li>
+            <li className={DIVIDED}>
+              <MenuRow main icon={BadgePercent} label="Offers" note="Current salon offers" panel={opens('offers', 0)} current={here(false, isOffers || isIndividualOffer || isCelebrationOffers || isStaticPage || isReferral)} />
+            </li>
+            <li className={DIVIDED}>
+              <MenuRow main icon={MapPin} label="Salons" note="Sarjapur, HSR, Brookfield" panel={opens('salons', 0)} current={here(false, isSalons || !!currentSalon)} />
+            </li>
+            <li className={DIVIDED}>
+              <MenuRow main icon={Briefcase} label="Office Ready Packages" note="Workday grooming" href={officeReadyPath} onNavigate={onNavigate} current={here(isOfficeReady)} />
+            </li>
+            <li className={DIVIDED}>
+              <MenuRow main icon={Gift} label="Gift Cards & Membership" note="Gift or save" href={membershipPath} onNavigate={onNavigate} current={here(isMembership)} />
+            </li>
+          </ul>
+          <ul className="mx-4 grid grid-cols-2 gap-x-4 border-t border-ink/10 py-2">
+            {secondary.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} onClick={onNavigate} aria-current={link.current} className={cn('-mx-2 flex min-h-11 items-center rounded-lg px-2 text-base font-medium active:bg-blush', link.current ? 'bg-blush/50 text-berry' : 'text-ink')}>
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
-        {/* Pinned to the foot of the menu, clear of the home indicator. */}
-        <div className="safe-bottom shrink-0 space-y-3 border-t border-ink/10 bg-cream px-4 pt-4 [padding-bottom:max(1rem,env(safe-area-inset-bottom))]">
-          <Button href={whatsappHref} external arrow={false} className="min-h-12 w-full">
-            <WhatsAppIcon className="size-5" />
-            Book on WhatsApp
+        <div className={cn(FOOTER, 'grid grid-cols-2 gap-2')}>
+          <Button href={contact.bookingHref} onClick={onNavigate} arrow={false} className="col-span-2">
+            Book Appointment
           </Button>
-          <Button variant="outline" href={phoneHref} arrow={false} className="min-h-12 w-full">
-            <Phone aria-hidden className="size-4" />
+          <Button variant="outline" href={contact.whatsappHref} external arrow={false}>
+            <WhatsAppIcon className="size-5" />
+            WhatsApp
+          </Button>
+          <Button variant="outline" href={contact.callHref} arrow={false}>
+            <Phone aria-hidden className="size-[1.125rem]" strokeWidth={1.75} />
             Call
           </Button>
         </div>
       </>
     );
-  } else if (menu) {
-    body = (
-      <div className="flex min-h-0 flex-1 flex-col">
-        <ul className="min-h-0 flex-1 divide-y divide-ink/10 overflow-y-auto overscroll-contain px-4">
-          {menu.feature && (
-            <li className="py-3">
-              <a href={menu.feature.href} onClick={onNavigate} className="flex items-center gap-3 rounded-3xl bg-blush p-3">
-                <Picture image={menu.feature.image} decorative sizes="96px" className="h-24 w-20 shrink-0 rounded-2xl object-cover" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-ink">{menu.feature.title}</span>
-                  <span className="mt-2 flex min-h-11 items-center justify-center rounded-full bg-berry px-3 text-sm font-semibold text-cream">{menu.feature.button}</span>
-                </span>
-              </a>
-            </li>
-          )}
-          {menu.items.map((item) => (
-            <li key={item.label}>
-              {item.links ? (
-                <button type="button" onClick={() => onEnter(item.label)} className="flex min-h-14 w-full items-center justify-between gap-3 py-2 text-left">
-                  <span className="min-w-0">
-                    <span className={cn('block text-lg font-medium', item.highlight ? 'text-berry' : 'text-ink')}>{item.label}</span>
-                    <span className="block text-sm text-muted">Choose a salon</span>
-                  </span>
-                  <ChevronRight aria-hidden className="size-5 shrink-0 text-berry" />
-                </button>
-              ) : (
-                <a href={item.href} onClick={onNavigate} className="flex min-h-14 items-center justify-between gap-3 py-2">
-                  <span className="min-w-0">
-                    <span className={cn('block text-lg font-medium', item.highlight ? 'text-berry' : 'text-ink')}>{item.label}</span>
-                    {item.note && <span className="block text-sm text-muted">{item.note}</span>}
-                  </span>
-                  <ChevronRight aria-hidden className="size-5 shrink-0 text-berry" />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-        {menu.viewAll && (
-          <div className="shrink-0 border-t border-ink/10 bg-cream px-4 pt-4 [padding-bottom:max(1rem,env(safe-area-inset-bottom))]">
-            <a href={menu.viewAll.href} onClick={onNavigate} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-berry px-5 text-base font-semibold text-cream">
-              {menu.viewAll.label}
-            </a>
-          </div>
-        )}
-      </div>
-    );
-  } else if (depth === 1) {
-    body = (
-      <div className="flex min-h-0 flex-1 flex-col">
-        <ul className="min-h-0 flex-1 divide-y divide-ink/10 overflow-y-auto overscroll-contain px-4">
-          {visibleCategories.map((entry) => {
-            const Icon = ICONS[entry.icon];
-            const count = servicesIn(entry).length;
-            return (
-              <li key={entry.key}>
-                <button type="button" onClick={() => onEnter(entry.key)} className="flex min-h-16 w-full items-center gap-3 py-2 text-left">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blush text-berry">
-                    <Icon aria-hidden className="size-5" strokeWidth={1.5} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-lg font-medium text-ink">{entry.title}</span>
-                    <span className="block text-sm text-muted">
-                      {count} {count === 1 ? 'service' : 'services'}
-                    </span>
-                  </span>
-                  <ChevronRight aria-hidden className="size-5 shrink-0 text-berry" />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="shrink-0 border-t border-ink/10 bg-cream px-4 pt-4 [padding-bottom:max(1rem,env(safe-area-inset-bottom))]">
-          <a href="/menu/xing-salons-menu-catalog-2026.pdf" target="_blank" rel="noopener noreferrer" onClick={onNavigate} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-berry px-5 text-sm font-semibold text-cream">
-            Explore Our Full Salon Menu
-            <ArrowRight aria-hidden className="size-4" />
-          </a>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <a href={servicesHubPath} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-berry underline-offset-4 hover:underline">
-              View All Services
-              <ArrowRight aria-hidden className="size-3.5" />
-            </a>
-            {visibleCategories.map((entry) => (
-              <a key={entry.key} href={entry.path} onClick={onNavigate} className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap text-xs font-medium text-ink underline-offset-4 hover:text-berry hover:underline">
-                {categoryLinkLabel(entry.title)}
-                <ArrowRight aria-hidden className="size-3.5" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  } else if (category) {
-    body = (
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="px-4 py-4">
-          <a href={category.path} onClick={onNavigate} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-berry px-5 text-base font-semibold text-cream">
-            {category.hasPage ? `View all ${category.title}` : `Visit the ${category.title} Studio`}
-          </a>
-        </div>
-        {category.groups.map((group) => (
-          <section key={group.key} aria-label={group.title ?? category.title}>
-            {/* Group names stay at the top of the panel while their services scroll under them. */}
-            {group.title && <h3 className="sticky top-0 z-10 bg-cream px-4 py-2 text-eyebrow font-medium uppercase text-berry">{group.title}</h3>}
-            <ul className="divide-y divide-ink/10 px-4 pb-3">
-              {group.services.map((service) => (
-                <li key={service.slug}>
-                  <a
-                    href={serviceHref(service.slug)}
-                    onClick={onNavigate}
-                    aria-current={currentPage?.slug === service.slug ? 'page' : undefined}
-                    className="flex min-h-[3.25rem] items-center justify-between gap-3 py-2"
-                  >
-                    <span className="min-w-0">
-                      <span className={cn('line-clamp-2 text-base font-medium', currentPage?.slug === service.slug ? 'text-berry' : 'text-ink')}>{service.menuLabel}</span>
-                      <span className="block truncate text-sm text-muted">{service.blurb}</span>
-                    </span>
-                    <ChevronRight aria-hidden className="size-4 shrink-0 text-berry" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-    );
-  } else if (menuItem?.links) {
-    body = (
-      <ul className="min-h-0 flex-1 divide-y divide-ink/10 overflow-y-auto overscroll-contain px-4">
-        {menuItem.links.map((link) => (
-          <li key={link.label}>
-            <a href={link.href} onClick={onNavigate} className="flex min-h-16 items-center justify-between gap-3 py-2">
-              <span className="text-lg font-medium text-ink">{link.label}</span>
-              <ChevronRight aria-hidden className="size-5 shrink-0 text-berry" />
-            </a>
+  };
+
+  const servicesPanel = () => (
+    <>
+      <ul>
+        {visibleCategories.map((entry) => (
+          <li key={entry.key} className={DIVIDED}>
+            <MenuRow icon={ICONS[entry.icon]} label={entry.title} note={serviceNotes[entry.key]} panel={opens(entry.key, 1)} current={here(false, currentCategory?.key === entry.key || inCategory(entry))} />
           </li>
         ))}
       </ul>
+      <div className="mx-4 flex flex-col items-start border-t border-ink/10 py-2">
+        <a href={servicesHubPath} onClick={onNavigate} aria-current={here(isServicesHub)} className={TEXT_LINK}>
+          View All Services
+          <ArrowRight aria-hidden className="size-4" />
+        </a>
+        <a href={PDF_MENU} target="_blank" rel="noopener noreferrer" onClick={onClose} className={TEXT_LINK}>
+          Full Menu (PDF)
+        </a>
+      </div>
+    </>
+  );
+
+  const categoryPanel = (category: ServiceCategory) => (
+    <>
+      <div className="px-4">
+        <a href={category.path} onClick={onNavigate} aria-current={here(currentCategory?.key === category.key)} className={TEXT_LINK}>
+          View all {category.title}
+          <ArrowRight aria-hidden className="size-4" />
+        </a>
+      </div>
+      <div className="mx-4 border-t border-ink/10" />
+      <ChipRow id={`menu-concern-${category.key}`} label="Find by concern" links={category.needs} onNavigate={onNavigate} />
+      {category.groups.map((group) => (
+        <section key={group.key} aria-label={group.title ?? category.title}>
+          {/* Group names stay at the top of the panel while their services scroll under them. */}
+          <h3 className={cn(GROUP_LABEL, 'sticky top-0 z-10 bg-cream px-4 pb-2 pt-4 font-sans')}>{group.menuTitle}</h3>
+          <ul>
+            {menuOrder(group.services).map((service) => {
+              const popular = popularServices.has(service.slug);
+              return (
+                <li key={service.slug} className={DIVIDED}>
+                  <MenuRow
+                    label={menuName(service)}
+                    href={serviceHref(service.slug)}
+                    onNavigate={onNavigate}
+                    ariaLabel={popular ? `${service.menuLabel}, popular` : service.menuLabel}
+                    current={here(currentPage?.slug === service.slug)}
+                    end={popular && <span className="shrink-0 rounded-full bg-blush px-2.5 py-1 text-[0.75rem] font-medium leading-none text-berry">Popular</span>}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </>
+  );
+
+  const offersPanel = () => (
+    <>
+      <ul>
+        {offersMenu().items.map((item) => (
+          <li key={item.label} className={DIVIDED}>
+            <MenuRow icon={ICONS[item.icon!]} label={item.label} note={item.drawerNote} href={item.href} onNavigate={onNavigate} />
+          </li>
+        ))}
+      </ul>
+      <div className="mx-4 border-t border-ink/10 py-2">
+        <a href={offersPath} onClick={onNavigate} aria-current={here(isOffers)} className={TEXT_LINK}>
+          View All Offers
+          <ArrowRight aria-hidden className="size-4" />
+        </a>
+      </div>
+    </>
+  );
+
+  const salonsPanel = () => (
+    <>
+      <ul>
+        {salonsMenu.items.map(({ label, note, href, salon }) => (
+          <li key={label} className={DIVIDED}>
+            <MenuRow icon={MapPin} label={label} note={note} href={href} onNavigate={onNavigate} current={here(currentSalon?.id === salon!.id)} end={<StatusPill salon={salon!} />} />
+            <div className="grid grid-cols-2 gap-2 px-4 pb-3 pt-1">
+              {[
+                { text: 'Call', to: salon!.phoneHref, Icon: Phone },
+                { text: 'Directions', to: salon!.directionsUrl, Icon: Navigation },
+              ].map(({ text, to, Icon }) => (
+                <a
+                  key={text}
+                  href={to}
+                  aria-label={contactLabel(to, text) ?? text}
+                  {...(text === 'Directions' && { target: '_blank', rel: 'noopener noreferrer' })}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-berry/25 text-[0.875rem] font-medium text-berry active:bg-blush"
+                >
+                  <Icon aria-hidden className="size-4" strokeWidth={1.75} />
+                  {text}
+                </a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mx-4 border-t border-ink/10 py-2">
+        <a href={salonsPath} onClick={onNavigate} aria-current={here(isSalons)} className={TEXT_LINK}>
+          Compare all salons
+          <ArrowRight aria-hidden className="size-4" />
+        </a>
+      </div>
+    </>
+  );
+
+  const panelFor = (trail: string[]): { title: string; body: ReactNode } => {
+    const category = trail.length === 2 ? visibleCategories.find((entry) => entry.key === trail[1]) : undefined;
+    if (category) return { title: category.title, body: categoryPanel(category) };
+    if (trail[0] === 'offers') return { title: 'Offers', body: offersPanel() };
+    if (trail[0] === 'salons') return { title: 'Salons', body: salonsPanel() };
+    return { title: 'Services', body: servicesPanel() };
+  };
+
+  /** Under the open panel a screen waits a little to the left; a panel gone back from slides off to the right. */
+  const screen = (level: number) =>
+    cn(
+      'absolute inset-0 flex flex-col bg-cream duration-[220ms] ease-out motion-reduce:transition-none',
+      // Visible at once on the way back, so its row can take focus.
+      level < depth ? 'invisible -translate-x-1/4 transition-[transform,visibility]' : 'transition-transform',
+      level > depth && 'translate-x-full',
+      level > 0 && 'animate-[menu-in_220ms_ease-out] motion-reduce:animate-none',
     );
-  }
+  const inert = (level: number) => (level !== depth && ({ inert: '' } as object)) || {};
 
   return (
-    <div className="relative h-full overflow-hidden" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <p aria-live="polite" className="sr-only">
-        {depth === 0 ? '' : `${title} menu`}
-      </p>
-      {/* One level at a time, full width: the new one slides in and the old one goes at once, so no edge peeks. */}
-      <AnimatePresence initial={false}>
-        <m.div
-          key={path.join('/') || 'root'}
-          className="absolute inset-0 flex flex-col bg-cream"
-          initial={reduce ? { opacity: 0 } : { x: forward ? '100%' : '-30%', opacity: forward ? 1 : 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0 } }}
-          transition={{ duration: SLIDE_S, ease: 'easeOut' }}
-        >
-          <LevelHeader
-            title={title}
-            back={depth === 1 ? 'Back' : parentMenu?.title ?? 'Services'}
-            onBack={depth > 0 ? onUp : undefined}
-            onClose={onClose}
-            headingRef={headingRef}
-          />
-          {body}
-        </m.div>
-      </AnimatePresence>
+    <div ref={root} className="relative h-full overflow-hidden" onClickCapture={ignoreWhileMoving} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <div className={screen(0)} {...inert(0)}>
+        <PanelHeader title="Menu" onClose={onClose} />
+        {firstScreen()}
+      </div>
+      {panels.map((_, index) => {
+        const trail = panels.slice(0, index + 1);
+        const { title, body } = panelFor(trail);
+        return (
+          <div key={trail.join('/')} className={screen(index + 1)} {...inert(index + 1)}>
+            <PanelHeader title={title} onBack={up} onClose={onClose} />
+            <nav aria-label={title} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              {body}
+            </nav>
+            <div className={cn(FOOTER, 'flex gap-2')}>
+              <Button href={contact.bookingHref} onClick={onNavigate} arrow={false} className="flex-1">
+                Book Appointment
+              </Button>
+              <a
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Chat with ${contact.whatsappName} on WhatsApp`}
+                className="grid size-12 shrink-0 place-items-center rounded-full border border-berry text-berry active:bg-blush"
+              >
+                <WhatsAppIcon className="size-5" />
+              </a>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -31,7 +31,12 @@ export type IconKey =
   | 'nail-oval'
   | 'nail-almond'
   | 'nail-coffin'
-  | 'nail-stiletto';
+  | 'nail-stiletto'
+  | 'hair'
+  | 'face'
+  | 'polish'
+  | 'spa'
+  | 'hand';
 
 export type SectionKey =
   | 'intro'
@@ -44,6 +49,7 @@ export type SectionKey =
   | 'miniCompare'
   | 'crossNote'
   | 'benefits'
+  | 'why'
   | 'combo'
   | 'highlight'
   | 'audience'

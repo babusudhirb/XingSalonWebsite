@@ -1,6 +1,3 @@
-import type { SalonOfferId } from '../offers';
-import type { IconKey } from '../pages/types';
-
 /**
  * The copy for one salon's page (/salons/<id>). The salon's name, address, phone, hours, photos and rating come
  * from branches.ts; this file holds only what is written for the page. Each salon's copy is its own, not a
@@ -24,14 +21,16 @@ export interface BranchPageContent {
     /** Alt text for that photo here, with the page's main keyword. */
     photoAlt: string;
   };
-  offers: { title: string; items: SalonOfferId[] };
+  /** The six offers it leads with, by id in individualOffers.ts: the ones that match this salon's popular services. */
+  offers: { title: string; items: string[] };
   services: {
     title: string;
     text: string;
     items: Array<{ slug: string; hash?: string; label: string; text: string }>;
   };
   gallery: { title: string; text: string };
-  why: { title: string; items: Array<{ icon: IconKey; title: string; text: string }> };
+  /** The heading over the six shared promises (data/whyXing.ts), and what only this salon has. */
+  why: { title: string; atThisSalon: string[] };
   reviews: { title: string };
   reach: { title: string; notes: string[] };
   areas: { title: string; paragraphs: string[] };

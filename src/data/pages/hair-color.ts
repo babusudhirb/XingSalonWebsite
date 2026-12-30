@@ -23,17 +23,8 @@ const shared = {
     eyebrow: 'Our Work',
     title: 'Hair Colour by Xing',
     text: 'Balayage, highlights, global and crazy fashion colour on our own clients.',
-    items: workPhotos(['Balayage', 'Highlights', 'Global Colour', 'Crazy Fashion Colours'], 3),
+    items: workPhotos(['Balayage', 'Highlights', 'Global Colour', 'Crazy Fashion Colour'], 3),
     more: { href: instagram.href, label: 'See more on Instagram @xingpremiumsalons' },
-  },
-  benefits: {
-    title: 'Why Choose Xing for Hair Colour',
-    items: [
-      { icon: 'palette', title: 'Shades matched to your skin tone' },
-      { icon: 'shield', title: 'Ammonia-free options' },
-      { icon: 'layers', title: 'Olaplex care for stronger hair' },
-      { icon: 'users', title: 'Consultation before every colour' },
-    ],
   },
   combo: {
     badge: 'Add-on',
@@ -62,6 +53,16 @@ const shared = {
   order: ['intro', 'gallery', 'menu', 'audience', 'process', 'compare', 'combo', 'benefits', 'aftercare', 'offers', 'locations', 'faq', 'related'],
 } satisfies Partial<ServicePageContent>;
 
+const benefitsOf = (service: string): ServicePageContent['benefits'] => ({
+  title: `Benefits of ${service}`,
+  items: [
+    { icon: 'palette', title: 'Shades matched to your skin tone' },
+    { icon: 'shield', title: 'Ammonia-free options' },
+    { icon: 'layers', title: 'Olaplex care for stronger hair' },
+    { icon: 'users', title: 'Consultation before every colour' },
+  ],
+});
+
 const chips: ServicePageContent['hero']['chips'] = [
   { icon: 'palette', label: 'Known for our hair colour' },
   { icon: 'users', label: 'Free shade consultation' },
@@ -71,6 +72,7 @@ const chips: ServicePageContent['hero']['chips'] = [
 export const globalHairColor: ServicePageContent = {
   ...shared,
   slug: 'global-hair-color',
+  benefits: benefitsOf('Global Hair Colour'),
   seo: seoFor('global-hair-color', { serviceType: 'Global Hair Colouring' }),
   hero: {
     eyebrow: 'Hair Care · Hair Colour',
@@ -85,8 +87,8 @@ export const globalHairColor: ServicePageContent = {
     eyebrow: 'Global Hair Colour',
     title: 'Global Hair Colour in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Global hair colour in Bangalore is the simplest way to change your look: one even shade applied from roots to ends. It covers greys, revives faded or uneven colour and can take you warmer, cooler, richer or a few shades lighter. At Xing we offer both classic and ammonia-free global colour, plus root touch-ups to keep regrowth invisible between visits.',
-      'Every appointment at our Sarjapur Road, HSR Layout and Brookfield salons starts with a shade consultation. Your colourist looks at your skin tone, natural base and colour history, then recommends a shade that flatters you and suits your routine. We confirm the price before we start, so you know exactly what to expect. It’s easy to reach from Koramangala, Bellandur, Whitefield and Marathahalli, and a colour refresh fits neatly into a weekend visit.',
+      'Global hair colour in Bangalore is the simplest way to change your look: one even shade from roots to ends. It covers greys, revives faded or uneven colour and can take you warmer, cooler, richer or a few shades lighter. Choose classic or ammonia-free colour, with root touch-ups between visits.',
+      'Your colourist looks at your skin tone, natural base and colour history, then recommends a shade that suits your routine and confirms the price before starting. Our salons are easy to reach from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -116,19 +118,19 @@ export const globalHairColor: ServicePageContent = {
   faqs: [
     {
       q: 'What is global hair colour?',
-      a: 'Global hair colour is one even shade applied to all of your hair, from the roots to the ends. It is the go-to choice for full grey coverage, refreshing faded colour or a complete colour change, and it suits every hair length for both women and men.',
+      a: 'Global hair colour is one even shade applied to all of your hair, from roots to ends. It suits full grey coverage, refreshing faded colour or a complete change, at any hair length, for women and men.',
     },
     {
       q: 'Do you have ammonia-free global hair colour in Bangalore?',
-      a: 'Yes, Xing offers ammonia-free global colour and ammonia-free root touch-ups at all three salons in Sarjapur Road, HSR Layout and Brookfield. It is a popular, gentler option. Your colourist will tell you during the consultation whether it can reach the shade you want.',
+      a: 'Yes. Xing offers ammonia-free global colour and root touch-ups at Sarjapur Road, HSR Layout and Brookfield. Your colourist will tell you during the consultation whether it can reach the shade you want.',
     },
     {
       q: 'How often will I need a root touch-up after global colour?',
-      a: 'Most people book a root touch-up every four to six weeks after global colour. It depends on how fast your hair grows and how visible greys or regrowth are against your shade. A touch-up only colours the new growth, so it is quicker than a full global colour.',
+      a: 'Most people book one every four to six weeks, depending on how fast their hair grows and how visible greys or regrowth are. A touch-up only colours new growth, so it is quicker than a full global colour.',
     },
     {
       q: 'How much does global hair colour cost at Xing?',
-      a: 'The price depends on your hair length, density and whether you choose an ammonia-free formula, so we confirm it with you before we start. Send a photo of your hair on WhatsApp, or ask at the salon, and your colourist will give you a quote after a free consultation.',
+      a: 'It depends on your hair length, density and whether you choose an ammonia-free formula. Send a photo on WhatsApp, or ask at the salon, for a quote after a free consultation. We confirm it before starting.',
     },
   ],
   related: {
@@ -145,6 +147,7 @@ export const globalHairColor: ServicePageContent = {
 export const highlights: ServicePageContent = {
   ...shared,
   slug: 'highlights',
+  benefits: benefitsOf('Highlights'),
   seo: seoFor('highlights', { serviceType: 'Hair Highlights' }),
   hero: {
     eyebrow: 'Hair Care · Hair Colour',
@@ -159,8 +162,8 @@ export const highlights: ServicePageContent = {
     eyebrow: 'Highlights',
     title: 'Hair Highlights in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Hair highlights in Bangalore add brightness, movement and dimension without changing your whole colour. Lighter strands are woven through your hair with foils, or painted freehand, so your natural base still shows through. Choose full highlights for an all-over lift, or a few targeted foils for face-framing pieces and subtle pops of colour.',
-      'At our Sarjapur Road, HSR Layout and Brookfield salons, every highlights appointment starts with a free shade consultation. Your colourist looks at your skin tone, base and colour history, then plans placement and tone, from soft caramel to golden blonde. Ask about Olaplex to protect lightened hair, and we confirm the price before we start. Our salons are close to Koramangala, Bellandur and Whitefield, so a refresh between visits is easy to fit in.',
+      'Hair highlights in Bangalore add brightness and dimension without changing your whole colour. Lighter strands are woven through with foils, or painted freehand, so your natural base still shows. Choose full highlights, or a few foils for face-framing pieces and subtle pops of colour.',
+      'Your colourist plans placement and tone around your skin tone, base and colour history, from soft caramel to golden blonde, and confirms the price before starting. Ask about Olaplex to protect lightened hair. Our salons are close to Koramangala, Bellandur and Whitefield.',
     ],
   },
   menu: {
@@ -190,19 +193,19 @@ export const highlights: ServicePageContent = {
   faqs: [
     {
       q: 'What is the difference between highlights and balayage?',
-      a: 'Highlights are lighter strands placed with foils for brighter, more defined dimension, while balayage is painted by hand for a softer, blended finish. Highlights look crisper and more even; balayage grows out more gradually. Your colourist can combine both if you want brightness with a soft root.',
+      a: 'Highlights are placed with foils for brighter, more defined strands, while balayage is painted by hand for a softer, blended finish that grows out more gradually. Your colourist can combine both if you want brightness with a soft root.',
     },
     {
       q: 'Can I get just a few highlights instead of a full head?',
-      a: 'Yes, you can book highlights per foil at Xing. It is perfect for face-framing pieces, a few bright strands around the parting or a subtle pop of colour. Your colourist will suggest how many foils you need during your free consultation at Sarjapur Road, HSR Layout or Brookfield.',
+      a: 'Yes, you can book highlights per foil at Xing. It suits face-framing pieces, a few bright strands around the parting or a subtle pop of colour. Your colourist suggests how many foils you need.',
     },
     {
       q: 'Do highlights damage your hair?',
-      a: 'Any lightening can weaken hair, so highlights are done carefully, and we recommend adding Olaplex to protect the bonds inside the hair. Regular hair spas, colour-safe shampoo and a heat protectant keep highlighted hair soft and shiny. Your colourist checks your hair’s condition first.',
+      a: 'Any lightening can weaken hair, so your colourist checks its condition first and we recommend adding Olaplex to protect the bonds. Regular hair spas, colour-safe shampoo and a heat protectant keep highlighted hair soft.',
     },
     {
       q: 'How long do hair highlights last?',
-      a: 'Highlights do not wash out; they grow out as your hair grows. Most people refresh them every two to three months to soften the regrowth line and brighten the tone. A toner or gloss between visits keeps blonde and caramel shades from looking brassy.',
+      a: 'Highlights do not wash out; they grow out with your hair. Most people refresh them every two to three months. A toner or gloss between visits keeps blonde and caramel shades from looking brassy.',
     },
   ],
   related: {
@@ -219,6 +222,7 @@ export const highlights: ServicePageContent = {
 export const balayage: ServicePageContent = {
   ...shared,
   slug: 'balayage',
+  benefits: benefitsOf('Balayage'),
   seo: seoFor('balayage', { serviceType: 'Balayage Hair Colouring' }),
   hero: {
     eyebrow: 'Hair Care · Hair Colour',
@@ -233,8 +237,8 @@ export const balayage: ServicePageContent = {
     eyebrow: 'Balayage',
     title: 'Balayage in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Balayage in Bangalore is one of our most requested colour services: lighter colour painted by hand onto the surface of your hair so it melts naturally from a deeper root into brighter lengths. The result looks soft and lived-in, never stripy, and it grows out without a harsh line, so you need fewer colour appointments.',
-      'Every balayage at our Sarjapur Road, HSR Layout and Brookfield salons is designed for you. Your colourist studies your skin tone, base, haircut and the inspiration photos you love, then plans placement and tone, from caramel and honey to cool ash. Add Olaplex to protect lightened hair, and we confirm the price before we start. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli for balayage that still looks fresh months later.',
+      'Balayage in Bangalore is one of our most requested colour services: lighter colour painted by hand so it melts from a deeper root into brighter lengths. It looks soft and lived-in, never stripy, and grows out without a harsh line, so you need fewer appointments.',
+      'Your colourist studies your skin tone, base, haircut and inspiration photos, then plans placement and tone, from caramel and honey to cool ash. The price is confirmed before starting, and Olaplex can be added to protect lightened hair. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -264,19 +268,19 @@ export const balayage: ServicePageContent = {
   faqs: [
     {
       q: 'How long does balayage last?',
-      a: 'Balayage lasts a long time because it grows out softly, without a sharp regrowth line. Many clients refresh it only every three to four months. A toner between visits keeps the tone fresh, and colour-safe shampoo plus regular hair spas keep your lengths glossy and healthy.',
+      a: 'Balayage grows out softly, without a sharp regrowth line, so many clients refresh it only every three to four months. A toner between visits, colour-safe shampoo and regular hair spas keep it fresh.',
     },
     {
       q: 'Does balayage work on dark Indian hair?',
-      a: 'Yes, balayage looks beautiful on dark Indian hair. Caramel, honey, chocolate and bronze tones blend naturally with a dark base. Your colourist will recommend a shade that suits your skin tone, and may suggest building lighter colour over two visits to keep your hair healthy.',
+      a: 'Yes. Caramel, honey, chocolate and bronze tones blend naturally with a dark base. Your colourist recommends a shade for your skin tone, and may suggest building lighter colour over two visits to keep your hair healthy.',
     },
     {
       q: 'Is balayage better than highlights?',
-      a: 'Neither is better for everyone; it depends on the look you want. Balayage gives a softer, blended, low-maintenance result, while highlights give brighter, more defined strands from the root. During your free consultation at Xing, your colourist will help you choose, or combine both.',
+      a: 'Neither is better for everyone. Balayage gives a softer, blended, low-maintenance result, while highlights give brighter, more defined strands from the root. Your colourist will help you choose, or combine both.',
     },
     {
       q: 'Where can I get balayage in Bangalore?',
-      a: 'You can get balayage at Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon, bring an inspiration photo, and your colourist will plan the shade and confirm the price before starting.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon, and bring an inspiration photo.',
     },
   ],
   related: {
@@ -293,6 +297,7 @@ export const balayage: ServicePageContent = {
 export const fashionColor: ServicePageContent = {
   ...shared,
   slug: 'fashion-color',
+  benefits: benefitsOf('Crazy Fashion Colour'),
   seo: seoFor('fashion-color', { serviceType: 'Fashion Hair Colouring' }),
   hero: {
     eyebrow: 'Hair Care · Hair Colour',
@@ -305,10 +310,10 @@ export const fashionColor: ServicePageContent = {
   whatsappText: 'Hi, I’d like a crazy fashion colour consultation at Xing',
   intro: {
     eyebrow: 'Crazy Fashion Colour',
-    title: 'Fashion & Crazy Hair Colour in Sarjapur Road, HSR Layout & Brookfield',
+    title: 'Crazy Fashion Colour in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Fashion hair colour in Bangalore is for anyone who wants their hair to make a statement. At Xing we create vivid and pastel shades, including electric blue, hot pink, lilac, teal, red and purple, as hidden peek-a-boo strands, face-framing streaks or bold sections. Colour is priced per foil, so you can start small or go all in.',
-      'Bright shades usually need lightened hair to show true, so every crazy fashion colour at our Sarjapur Road, HSR Layout and Brookfield salons begins with a consultation. Your colourist checks your hair’s condition, plans any pre-lightening and adds bond protection to keep hair strong. We confirm the price before we start. Many clients start with one hidden streak, then come back from Koramangala, Bellandur or Whitefield to add more.',
+      'Fashion hair colour in Bangalore is for hair that makes a statement. We create vivid and pastel shades, including electric blue, hot pink, lilac, teal, red and purple, as hidden peek-a-boo strands, face-framing streaks or bold sections. It is priced per foil, so you can start small.',
+      'Bright shades usually need lightened hair to show true. Your colourist checks your hair’s condition, plans any pre-lightening, adds bond protection and confirms the price before starting. Clients visit from Koramangala, Bellandur and Whitefield.',
     ],
   },
   menu: {
@@ -334,23 +339,23 @@ export const fashionColor: ServicePageContent = {
     ],
   },
   locationsTitle: 'Fashion Hair Colour Near You in Bangalore',
-  faqTitle: 'Fashion & Crazy Hair Colour FAQs',
+  faqTitle: 'Crazy Fashion Colour FAQs',
   faqs: [
     {
       q: 'Do I need to bleach my hair for crazy fashion colour?',
-      a: 'Usually yes. Bright and pastel shades need lighter hair underneath to show true, especially on dark Indian hair. Your colourist pre-lightens only the sections that need it and adds bond protection, so your hair stays as strong as possible. Darker vivid shades sometimes need less lightening.',
+      a: 'Usually yes. Bright and pastel shades need lighter hair underneath, especially on dark Indian hair. Your colourist pre-lightens only the sections that need it and adds bond protection. Darker vivid shades sometimes need less.',
     },
     {
-      q: 'How long does crazy hair colour last?',
-      a: 'Vivid and pastel colours fade faster than natural shades, often within four to eight weeks, depending on the shade and how often you wash. Wash with cool water, use a sulphate-free shampoo and avoid too much heat to keep the colour bright for longer.',
+      q: 'How long does crazy fashion colour last?',
+      a: 'Vivid and pastel colours fade faster than natural shades, often within four to eight weeks, depending on the shade and how often you wash. Cool water, sulphate-free shampoo and less heat keep them bright for longer.',
     },
     {
       q: 'Can I try crazy fashion colour on just a few strands?',
-      a: 'Yes. Crazy fashion colour at Xing is priced per foil, so you can start with one or two hidden peek-a-boo streaks or face-framing pieces. It is a great way to try a bold shade without committing to a full head of colour. Ask for a free consultation first.',
+      a: 'Yes. It is priced per foil, so you can start with one or two hidden peek-a-boo streaks or face-framing pieces before committing to a full head of colour.',
     },
     {
       q: 'Where can I get fashion hair colour in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Send us your shade inspiration on WhatsApp or visit the salon for a free consultation, and your colourist will plan placement and lightening, then confirm the price before starting.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Send your shade inspiration on WhatsApp or visit for a free consultation on placement, lightening and price.',
     },
   ],
   related: {

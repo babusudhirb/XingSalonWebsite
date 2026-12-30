@@ -1,3 +1,4 @@
+import { contactLabel } from '../../data/branches';
 import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon';
 import { bookingWhatsappHref } from '../../lib/whatsapp';
 import { useState } from 'react';
@@ -75,7 +76,7 @@ export function BlogListPage({ category }: { category?: BlogCategory }) {
           <h1 className="mt-3 max-w-4xl text-balance font-display text-hero font-medium text-ink">
             {category ? `${category.name} Tips & Guides` : LIST_H1}
           </h1>
-          <a href={bookingWhatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full bg-whatsapp px-5 text-sm font-semibold text-white">
+          <a href={bookingWhatsappHref} aria-label={contactLabel(bookingWhatsappHref, 'Book on WhatsApp')} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-whatsapp px-5 text-[0.9375rem] font-semibold text-white">
             <WhatsAppIcon className="size-4" />
             Book on WhatsApp
           </a>
@@ -97,7 +98,7 @@ export function BlogListPage({ category }: { category?: BlogCategory }) {
           </label>
 
           <nav aria-label="Blog categories" className="mt-6">
-            <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            <ul className="no-scrollbar -mx-gutter flex gap-2 overflow-x-auto px-gutter md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
               {[{ name: 'All', slug: '', count: posts.length }, ...categories].map((chip) => {
                 const href = chip.slug ? `/blog/category/${chip.slug}` : '/blog';
                 const current = (category?.slug ?? '') === chip.slug;
@@ -122,7 +123,7 @@ export function BlogListPage({ category }: { category?: BlogCategory }) {
         </div>
       </section>
 
-      <section data-gallery className="bg-cream py-12 lg:py-16">
+      <section data-gallery className="bg-cream py-section">
         <div className="container-site">
           <p aria-live="polite" className="text-sm text-muted">
             {q ? `${matches.length} ${matches.length === 1 ? 'article' : 'articles'} matching “${query.trim()}”` : null}

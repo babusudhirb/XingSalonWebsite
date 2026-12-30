@@ -4,10 +4,9 @@ import { footer, transformations } from '../data/content';
 import { beforeAfter } from '../data/media';
 import { onTabKeyDown } from '../lib/a11y';
 import { cn } from '../lib/cn';
-import { BeforeAfter } from './BeforeAfter';
+import { BeforeAfterRow } from './BeforeAfter';
 import { ArrowLink } from './ui/Button';
 import { Picture, Reveal } from './ui/Primitives';
-import { SnapRow } from './ui/SnapRow';
 import { SectionHeader } from './service/SectionHeader';
 
 const INSTAGRAM_URL = footer.socials[0].href;
@@ -18,7 +17,7 @@ export function Transformations() {
   const category = categories[active];
 
   return (
-    <section id="transformations" className="relative bg-cream py-14 lg:py-24">
+    <section id="transformations" className="relative bg-cream py-section">
       <div className="container-site">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-5">
@@ -31,7 +30,7 @@ export function Transformations() {
           <div
             role="tablist"
             aria-label="Transformation categories"
-            className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0"
+            className="no-scrollbar -mx-gutter mt-6 flex gap-2 overflow-x-auto px-gutter py-1 md:mx-0 md:flex-wrap md:px-0"
           >
             {categories.map((entry, i) => {
               const selected = i === active;
@@ -101,17 +100,13 @@ export function Transformations() {
 /** Kept separate from the transformation gallery so reviews can sit directly before the comparisons. */
 export function BeforeAfterSection() {
   return (
-    <section id="before-after" className="scroll-mt-24 bg-cream py-14 lg:py-24">
+    <section id="before-after" className="scroll-mt-24 bg-cream py-section">
       <div className="container-site border-t border-ink/10 pt-12 md:pt-14">
         <Reveal>
           <SectionHeader eyebrow={beforeAfter.eyebrow} title={beforeAfter.title} text={beforeAfter.text} />
         </Reveal>
         <div className="mt-8">
-          <SnapRow className="md:grid-cols-3 md:gap-6">
-            {beforeAfter.pairs.map((pair) => (
-              <BeforeAfter key={pair.before.src} pair={pair} />
-            ))}
-          </SnapRow>
+          <BeforeAfterRow pairs={beforeAfter.pairs} className="md:grid-cols-3 md:gap-6" />
         </div>
       </div>
     </section>
@@ -124,7 +119,7 @@ export function BeforeAfterSection() {
  */
 export function HomeResults() {
   return (
-    <section id="transformations" className="scroll-mt-24 bg-cream py-14 lg:py-20">
+    <section id="transformations" className="scroll-mt-24 bg-cream py-section">
       <div className="container-site">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-5">
@@ -135,11 +130,7 @@ export function HomeResults() {
           </div>
         </Reveal>
         <div className="mt-8">
-          <SnapRow className="md:grid-cols-2 md:gap-6 lg:grid-cols-4">
-            {beforeAfter.pairs.slice(0, 4).map((pair) => (
-              <BeforeAfter key={pair.before.src} pair={pair} />
-            ))}
-          </SnapRow>
+          <BeforeAfterRow pairs={beforeAfter.pairs.slice(0, 4)} className="md:grid-cols-2 md:gap-6 lg:grid-cols-4" />
         </div>
         <div className="mt-8 text-center lg:hidden">
           <ArrowLink href={INSTAGRAM_URL} external>

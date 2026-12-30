@@ -1,3 +1,4 @@
+import { contactLabel } from '../data/branches';
 import { Section } from '../components/service/SectionHeader';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { privacy } from '../data/privacy';
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
       <Section tone="white" className="!pt-6" gallery>
         <Breadcrumbs trail={[{ label: 'Home', href: '/' }]} current={privacy.crumb} />
         <h1 className="mt-2 font-display text-hero font-medium text-ink">{privacy.h1}</h1>
-        <a href={bookingWhatsappHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-whatsapp px-5 text-sm font-semibold text-white">
+        <a href={bookingWhatsappHref} aria-label={contactLabel(bookingWhatsappHref, CTA.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-12 items-center whitespace-nowrap rounded-full bg-whatsapp px-5 text-[0.9375rem] font-semibold text-white">
           {CTA.whatsapp}
         </a>
         <div className="mt-6 max-w-2xl space-y-6">

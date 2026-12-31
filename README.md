@@ -17,7 +17,7 @@ Every page is its own HTML document: the build writes one file per route with it
 | `/salons`, `/salons/<id>` | All salons, and one page per salon | `src/pages/SalonsPage.tsx`, `src/pages/BranchPage.tsx`, `src/data/branches.ts`, `src/data/branchPages/` |
 | `/faq` | Every salon FAQ, by topic, with search | `src/pages/FaqPage.tsx`, `src/data/faqPage.ts` (imports the answers from their own pages) |
 | `/membership-gift-cards` | Memberships and gift cards | `src/pages/MembershipPage.tsx`, `src/data/giftMembership.ts` |
-| `/blog`, `/blog/<slug>` | 50 hair, skin, nail and tattoo articles | Markdown in `content/blog/`, built by `src/blog/build.ts` |
+| `/blog`, `/blog/<slug>` | 32 hair and skin guides in 7 categories | Markdown in `content/blog/`, built by `src/blog/build.ts` |
 | `/about` | About XING | `src/pages/AboutPage.tsx`, `src/data/about.ts` |
 
 Page titles, descriptions and schema for every route are set in `src/data/seo.ts`. To add a page, add its meta there (and to `extra()` in `vite.config.ts` if it is not in `routes`), add its route check to `src/lib/route.ts` and `src/App.tsx`, and map its chunk in `vite.config.ts` so the build preloads it.

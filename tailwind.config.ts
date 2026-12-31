@@ -31,7 +31,6 @@ export default {
       fontFamily: {
         display: ['"Cormorant Garamond"', '"Cormorant Fallback"', 'Georgia', 'serif'],
         sans: ['Poppins', '"Poppins Fallback"', 'system-ui', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
       },
       fontSize: {
         micro: ['0.5rem', { lineHeight: '0.75rem' }],

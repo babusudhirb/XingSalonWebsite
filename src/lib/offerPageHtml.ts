@@ -154,6 +154,6 @@ export function blendOfferPage(html: string, inject: Inject) {
 const headerBuildVersion = Date.now().toString(36);
 
 export const offerPageAssets: Inject = {
-  head: `${['poppins-400', 'poppins-500', 'cormorant-garamond'].map((font) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${font}.woff2" crossorigin>`).join('')}<link rel="stylesheet" href="/offer-pages/site-theme.css">`,
+  head: `${['poppins-400', 'cormorant-garamond'].map((font) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${font}.woff2" crossorigin>`).join('')}<link rel="stylesheet" href="/offer-pages/site-theme.css">`,
   body: startAfterPaint(`<script type="module" src="/embed/site-header.js?v=${headerBuildVersion}"></script>`),
 };

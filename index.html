@@ -5,8 +5,8 @@
     <!-- First paint, before the stylesheet: the site's colours, fonts with metric-matched fallbacks (as index.css),
          the desktop salon bar's place and the header's. Keep under 2 KB. -->
     <style>
-      @font-face{font-family:'Poppins Fallback';src:local('Arial');size-adjust:112.76%;ascent-override:93.12%;descent-override:31.04%;line-gap-override:8.87%}
-      @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman');size-adjust:88%;ascent-override:105%;descent-override:32.6%;line-gap-override:0%}
+      @font-face{font-family:'Poppins Fallback';src:local('Arial');size-adjust:110.3%;ascent-override:95.2%;descent-override:31.73%;line-gap-override:9.07%}
+      @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman');size-adjust:96.8%;ascent-override:95.45%;descent-override:29.64%;line-gap-override:0%}
       html,body{margin:0;background:#FFF9F8;color:#27151C}
       body{font-family:Poppins,'Poppins Fallback',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
       h1,h2,h3{font-family:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;font-weight:500}
@@ -29,10 +29,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Self-hosted fonts (see index.css). Only the three used on the first screen are fetched early; the build writes
+    <!-- Self-hosted fonts (see index.css). Only the two that set the first screen are fetched early; the build writes
          the stylesheet into the page. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-400.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-500.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond.woff2" crossorigin />
     <!-- The stylesheet, render-blocking in dev and in the build (Vite emits it hashed). -->
     <link rel="stylesheet" href="/src/index.css" />

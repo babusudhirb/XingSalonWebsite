@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { bookingCatalogue } from './src/data/bookingMenu';
+import { individualOffers } from './src/data/individualOffers';
 import { llmsText } from './src/data/llms';
 import { dirname, join, resolve } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -154,7 +155,7 @@ function paintFirst(html: string, css: string) {
     .replace(link, '')
     .replace('</style>', () => `</style>
     <style>${css}</style>`)
-    .replace('</body>', () => `${startAfterPaint(code.join(''))}
+    .replace('</body>', () => `${startAfterPaint([...new Map(code.map((tag) => [tag.match(/(?:href|src)="([^"]+)"/)?.[1], tag])).values()].join(''))}
   </body>`);
 }
 
@@ -279,6 +280,7 @@ function routeChunks(bundle: OutputBundle) {
   const hubPage = files((id) => id.endsWith('/src/pages/ServicesHubPage.tsx'));
   const categoryPage = files((id) => id.endsWith('/src/pages/ServiceCategoryPage.tsx'));
   const individualOfferPage = files((id) => id.endsWith('/src/pages/IndividualOfferPage.tsx'));
+  const offersPage = files((id) => id.endsWith('/src/pages/OffersPage.tsx'));
   const categoryPaths = categories.filter((category) => category.hasPage).map((category) => category.path);
   return (path: string) => {
     if (path === '/') return landing;
@@ -290,6 +292,7 @@ function routeChunks(bundle: OutputBundle) {
     if (path === celebrationOffersPath) return celebrationOffersPage;
     if (path === officeReadyPath) return officeReadyPage;
     if (path === bookingPath) return bookingPage;
+    if (path === offersPath) return offersPage;
     if (path.startsWith('/offers/')) return individualOfferPage;
     if (path === '/404') return notFoundPage;
     if (path === '/salons') return salonsPage;
@@ -549,8 +552,14 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         // The site's header for the salon offer pages (src/embed/siteHeader.tsx), at a fixed address they load. Not
         // under /assets/, which is cached for a year: a new build must reach those pages too.
+        // The data files only declare values. Knowing that, the build leaves out each one a page doesn't use.
+        treeshake: { moduleSideEffects: (id) => !/\/src\/(data|blog)\/[^?]*\.ts$/.test(id.replace(/\\/g, '/')) },
         input: { index: resolve(__dirname, 'index.html'), 'site-header': resolve(__dirname, 'src/embed/siteHeader.tsx') },
-        output: { entryFileNames: (chunk) => (chunk.name === 'site-header' ? 'embed/site-header.js' : 'assets/[name]-[hash].js') },
+        output: {
+          entryFileNames: (chunk) => (chunk.name === 'site-header' ? 'embed/site-header.js' : 'assets/[name]-[hash].js'),
+          // React changes only when it is upgraded, so it stays in visitors' caches when the site is updated.
+          manualChunks: (id) => (/\/node_modules\/(react|react-dom|scheduler)\//.test(id.replace(/\\/g, '/')) ? 'vendor-react' : undefined),
+        },
       },
     },
     plugins: [react(), blogPlugin(state, () => (state.blog = load())), seoPlugin(state, { preview: mode === 'blogpreview', verification: env.VITE_GSC_VERIFICATION, tags: env }), bookingCataloguePlugin(), leadApiPlugin(env)],
@@ -559,6 +568,9 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.VITE_PAYMENTS_ENABLED': JSON.stringify(String(env.PAYMENTS_ENABLED === 'true')),
       __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
       __SERVICE_PAGE_SLUGS__: JSON.stringify(Object.keys(servicePages)),
+      __CATEGORY_SLUGS__: JSON.stringify(categories.filter((category) => category.hasPage).map((category) => category.slug)),
+      __OFFER_IDS__: JSON.stringify(individualOffers.map((offer) => offer.id)),
+      __SERVICE_LABELS__: JSON.stringify(Object.fromEntries(individualOffers.flatMap(({ service }) => (service && services[service] ? [[service, services[service].label]] : [])))),
     },
   };
 });

@@ -2,6 +2,7 @@
 // category pages and the Service schema render from this file. Prices are intentionally not shown on the site.
 // Keep it free of React/asset imports: vite.config.ts also reads it to build SEO tags.
 import type { OfferId } from './offers';
+import type { NailPhotoId } from './nailPhotos';
 import type { IconKey } from './pages/types';
 
 export interface ServiceItem {
@@ -10,6 +11,8 @@ export interface ServiceItem {
   text?: string;
   /** Line icon for the card's visual panel. */
   icon?: IconKey;
+  /** A photo of finished nails (data/nailPhotos.ts) in place of the icon: an idea of the look. */
+  photo?: NailPhotoId;
   /** Two or three short tags shown as chips. */
   tags?: string[];
   /** Slug of this item's own service page: the card links there instead of booking, and the item is left out of this page's schema. */
@@ -770,12 +773,12 @@ const list: ServiceEntry[] = [
         compact: true,
         items: [
           {
-            name: 'Gel Polish', icon: 'droplets', tags: ['Glossy', 'Long-wearing'],
+            name: 'Gel Polish', icon: 'droplets', photo: 'burnt-orange', tags: ['Glossy', 'Long-wearing'],
             text: 'Rich, glossy colour cured under a lamp for a long-wearing finish.',
             page: 'gel-polish', cta: 'Explore Gel Polish',
           },
           {
-            name: 'Chrome', icon: 'sparkles', tags: ['Mirror shine', 'Metallic'],
+            name: 'Chrome', icon: 'sparkles', photo: 'pearl-chrome', tags: ['Mirror shine', 'Metallic'],
             text: 'A high-shine, mirror-like metallic finish, from silver and gold to pearl and rose.',
           },
           {
@@ -783,16 +786,16 @@ const list: ServiceEntry[] = [
             text: 'A magnetic shimmer that moves with the light, creating a glowing cat-eye effect.',
           },
           { name: 'Galaxy', icon: 'sun', tags: ['Cosmic', 'Sparkle'], text: 'Deep, starry, multi-tone galaxy designs with sparkle.' },
-          { name: 'Glitter', icon: 'zap', tags: ['Sparkle', 'Party-ready'], text: 'From subtle shimmer to full sparkle, perfect for celebrations.' },
+          { name: 'Glitter', icon: 'zap', photo: 'lavender-square', tags: ['Sparkle', 'Party-ready'], text: 'From subtle shimmer to full sparkle, perfect for celebrations.' },
         ],
       },
       {
         title: 'Classics',
         compact: true,
         items: [
-          { name: 'French Tips', icon: 'crown', tags: ['Timeless', 'Elegant'], text: 'Clean, elegant tips, classic white or in any colour you choose.' },
+          { name: 'French Tips', icon: 'crown', photo: 'floral-french', tags: ['Timeless', 'Elegant'], text: 'Clean, elegant tips, classic white or in any colour you choose.' },
           { name: 'Ombre', icon: 'palette', tags: ['Soft gradient', 'Blended'], text: 'A seamless colour fade, from subtle nude-to-white to bold gradients.' },
-          { name: 'Liner Art', icon: 'brush', tags: ['Minimal', 'Detailed'], text: 'Fine lines, outlines and minimal patterns for a chic, modern look.' },
+          { name: 'Liner Art', icon: 'brush', photo: 'graphic-teal', tags: ['Minimal', 'Detailed'], text: 'Fine lines, outlines and minimal patterns for a chic, modern look.' },
         ],
       },
       {
@@ -801,7 +804,7 @@ const list: ServiceEntry[] = [
         // OWNER: add "Millers" once the owner confirms what it is (it is on the menu); hidden until then.
         items: [
           { name: 'Marble Art', icon: 'waves', tags: ['Luxe', 'Stone effect'], text: 'Elegant marble swirls for a sophisticated, luxe look.' },
-          { name: '3D Art', icon: 'layers', tags: ['Textured', 'Statement'], text: 'Raised, sculpted designs that make your nails a statement.' },
+          { name: '3D Art', icon: 'layers', photo: 'pastel-florals', tags: ['Textured', 'Statement'], text: 'Raised, sculpted designs that make your nails a statement.' },
           { name: 'Dry Flower', icon: 'heart', tags: ['Botanical', 'Delicate'], text: 'Real dried flowers set into your design for a soft, botanical touch.' },
           { name: 'Stone', icon: 'award', tags: ['Sparkle', 'Embellished'], text: 'Rhinestones and embellishments for added glamour.' },
           { name: 'Sticker Art', icon: 'smile', tags: ['Quick', 'Playful'], text: 'Fun, detailed designs applied quickly with nail stickers.' },

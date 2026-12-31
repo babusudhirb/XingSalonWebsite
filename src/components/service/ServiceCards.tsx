@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { contactLabel } from '../../data/branches';
+import { nailTile } from '../../data/nailPhotos';
 import type { ServiceItem, ServiceList } from '../../data/services';
 import { onTabKeyDown } from '../../lib/a11y';
 import { cn } from '../../lib/cn';
 import { hasPage, serviceHref } from '../../lib/route';
 import { Button } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/Decor';
-import { Eyebrow, Reveal } from '../ui/Primitives';
+import { Eyebrow, Picture, Reveal } from '../ui/Primitives';
 import { ICONS } from './icons';
 import type { Tone } from './SectionHeader';
 
@@ -94,6 +95,8 @@ function ServiceCard({ item, list, bookHref, cta, large, wide, compact }: Servic
   // A service with its own page links there instead of opening WhatsApp, and stands out from its neighbours.
   const ownPage = item.page && hasPage(item.page) ? serviceHref(item.page) : null;
   const badge = item.badge ?? list.badge;
+  // In a list with photos, an icon's panel stretches to line up with the photos beside it.
+  const withPhotos = list.items.some((entry) => entry.photo);
   // The version picked on the card (e.g. "Pedicure") goes into the booking message.
   const booked = list.variants ? { ...item, name: `${item.name} ${list.variants[variant].name}` } : item;
 
@@ -107,14 +110,16 @@ function ServiceCard({ item, list, bookHref, cta, large, wide, compact }: Servic
     >
       <div
         className={cn(
-          'relative grid shrink-0 place-items-center bg-gradient-to-br from-blush to-mint text-berry',
-          wide ? 'h-40 md:h-auto md:w-2/5' : large ? 'h-44' : compact ? 'h-20 sm:h-32' : 'h-32',
+          'relative grid shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-blush to-mint text-berry',
+          item.photo ? 'aspect-[5/6]' : withPhotos ? 'min-h-32 flex-1' : wide ? 'h-40 md:h-auto md:w-2/5' : large ? 'h-44' : compact ? 'h-20 sm:h-32' : 'h-32',
         )}
       >
-        <Icon aria-hidden className={large ? 'size-20' : compact ? 'size-10 sm:size-14' : 'size-14'} strokeWidth={1} />
+        {item.photo ? (
+          <Picture image={nailTile(item.photo)} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 46vw, 88vw" className="absolute inset-0 size-full object-cover" />
+        ) : <Icon aria-hidden className={large || withPhotos ? 'size-20' : compact ? 'size-10 sm:size-14' : 'size-14'} strokeWidth={1} />}
         {badge && <span className="absolute left-3 top-3 rounded-full bg-cream px-3 py-1 text-xs font-medium text-berry">{badge}</span>}
       </div>
-      <div className={cn('flex flex-1 flex-col sm:p-6', compact ? 'p-4' : 'p-5')}>
+      <div className={cn('flex flex-col sm:p-6', !(withPhotos && !item.photo) && 'flex-1', compact ? 'p-4' : 'p-5')}>
         <h3 className={cn('font-display font-medium text-ink', compact ? 'text-lg sm:text-xl' : 'text-xl')}>{item.name}</h3>
         {item.text && <p className={cn('mt-2 text-sm leading-relaxed text-muted', compact && 'line-clamp-2 sm:line-clamp-none')}>{item.text}</p>}
         {item.tags && (

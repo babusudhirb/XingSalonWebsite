@@ -22,6 +22,7 @@ import { ArrowLink, Button } from '../components/ui/Button';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Picture, Reveal } from '../components/ui/Primitives';
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
+import { NailLooks } from '../components/nails/NailLooks';
 import { ReelRow } from '../components/Reels';
 import { SnapRow } from '../components/ui/SnapRow';
 import { servicesHubPath } from '../data/paths';
@@ -45,6 +46,7 @@ const DEFAULT_ORDER: SectionKey[] = [
   'intro',
   'gallery',
   'menu',
+  'looks',
   'lengthGuide',
   'compare',
   'crossNote',
@@ -210,6 +212,7 @@ export function ServicePage({ page }: { page: ServicePageContent }) {
         />
       </Section>
     ),
+    looks: page.looks && ((tone) => <NailLooks key="looks" looks={page.looks!} tone={tone} />),
     lengthGuide:
       lengthGuide &&
       ((tone) => (

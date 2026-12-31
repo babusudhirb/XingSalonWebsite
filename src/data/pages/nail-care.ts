@@ -67,7 +67,7 @@ const offerBand: ServicePageContent['offerBand'] = {
 };
 
 const ritualOrder: ServicePageContent['order'] = ['intro', 'gallery', 'menu', 'audience', 'process', 'compare', 'combo', 'aftercare', 'offers', 'locations', 'faq', 'related'];
-const quickOrder: ServicePageContent['order'] = ['intro', 'menu', 'audience', 'process', 'aftercare', 'offers', 'locations', 'faq', 'related'];
+const quickOrder: ServicePageContent['order'] = ['intro', 'menu', 'looks', 'audience', 'process', 'aftercare', 'offers', 'locations', 'faq', 'related'];
 
 const ritualChips: ServicePageContent['hero']['chips'] = [
   { icon: 'sparkles', label: '5 rituals to choose from' },
@@ -328,6 +328,7 @@ export const nailCuttingFiling: ServicePageContent = {
 export const nailPolish: ServicePageContent = {
   slug: 'nail-polish',
   order: quickOrder,
+  looks: { title: 'Colour Inspiration', text: 'Glossy olive green, for when you want something different from red or nude.', photos: ['olive-gloss'] },
   seo: seoFor('nail-polish', { serviceType: 'Nail Polish Application', providerType: 'NailSalon' }),
   hero: {
     eyebrow: 'Nail Care · Quick Services',
@@ -390,6 +391,7 @@ export const nailPolish: ServicePageContent = {
 export const gelPolish: ServicePageContent = {
   slug: 'gel-polish',
   order: quickOrder,
+  looks: { title: 'Colour Inspiration', text: 'Burnt orange with a high-gloss finish. Bring a photo of the shade you love to your appointment.', photos: ['burnt-orange'] },
   seo: seoFor('gel-polish', { serviceType: 'Gel Polish Application', providerType: 'NailSalon' }),
   hero: {
     eyebrow: 'Nail Care · File & Polish',

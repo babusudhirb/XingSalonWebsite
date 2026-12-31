@@ -2,6 +2,7 @@
 // category pages and the Service schema render from this file. Prices are intentionally not shown on the site.
 // Keep it free of React/asset imports: vite.config.ts also reads it to build SEO tags.
 import type { OfferId } from './offers';
+import type { NailPhotoId } from './nailPhotos';
 import type { IconKey } from './pages/types';
 
 export interface ServiceItem {
@@ -10,6 +11,8 @@ export interface ServiceItem {
   text?: string;
   /** Line icon for the card's visual panel. */
   icon?: IconKey;
+  /** A photo of finished nails (data/nailPhotos.ts) in place of the icon: an idea of the look. */
+  photo?: NailPhotoId;
   /** Two or three short tags shown as chips. */
   tags?: string[];
   /** Slug of this item's own service page: the card links there instead of booking, and the item is left out of this page's schema. */
@@ -333,7 +336,7 @@ const list: ServiceEntry[] = [
     bookAs: 'Crazy Fashion Colour',
     lists: [
       {
-        title: 'Crazy Fashion Colours',
+        title: 'Crazy Fashion Colour',
         items: [
           {
             name: 'Crazy Fashion Colour (Per Foil)',
@@ -770,11 +773,12 @@ const list: ServiceEntry[] = [
         compact: true,
         items: [
           {
-            name: 'Gel Polish', icon: 'droplets', tags: ['Glossy', 'Long-wearing'],
+            name: 'Gel Polish', icon: 'droplets', photo: 'burnt-orange', tags: ['Glossy', 'Long-wearing'],
             text: 'Rich, glossy colour cured under a lamp for a long-wearing finish.',
+            page: 'gel-polish', cta: 'Explore Gel Polish',
           },
           {
-            name: 'Chrome', icon: 'sparkles', tags: ['Mirror shine', 'Metallic'],
+            name: 'Chrome', icon: 'sparkles', photo: 'pearl-chrome', tags: ['Mirror shine', 'Metallic'],
             text: 'A high-shine, mirror-like metallic finish, from silver and gold to pearl and rose.',
           },
           {
@@ -782,16 +786,16 @@ const list: ServiceEntry[] = [
             text: 'A magnetic shimmer that moves with the light, creating a glowing cat-eye effect.',
           },
           { name: 'Galaxy', icon: 'sun', tags: ['Cosmic', 'Sparkle'], text: 'Deep, starry, multi-tone galaxy designs with sparkle.' },
-          { name: 'Glitter', icon: 'zap', tags: ['Sparkle', 'Party-ready'], text: 'From subtle shimmer to full sparkle, perfect for celebrations.' },
+          { name: 'Glitter', icon: 'zap', photo: 'lavender-square', tags: ['Sparkle', 'Party-ready'], text: 'From subtle shimmer to full sparkle, perfect for celebrations.' },
         ],
       },
       {
         title: 'Classics',
         compact: true,
         items: [
-          { name: 'French Tips', icon: 'crown', tags: ['Timeless', 'Elegant'], text: 'Clean, elegant tips, classic white or in any colour you choose.' },
+          { name: 'French Tips', icon: 'crown', photo: 'floral-french', tags: ['Timeless', 'Elegant'], text: 'Clean, elegant tips, classic white or in any colour you choose.' },
           { name: 'Ombre', icon: 'palette', tags: ['Soft gradient', 'Blended'], text: 'A seamless colour fade, from subtle nude-to-white to bold gradients.' },
-          { name: 'Liner Art', icon: 'brush', tags: ['Minimal', 'Detailed'], text: 'Fine lines, outlines and minimal patterns for a chic, modern look.' },
+          { name: 'Liner Art', icon: 'brush', photo: 'graphic-teal', tags: ['Minimal', 'Detailed'], text: 'Fine lines, outlines and minimal patterns for a chic, modern look.' },
         ],
       },
       {
@@ -800,7 +804,7 @@ const list: ServiceEntry[] = [
         // OWNER: add "Millers" once the owner confirms what it is (it is on the menu); hidden until then.
         items: [
           { name: 'Marble Art', icon: 'waves', tags: ['Luxe', 'Stone effect'], text: 'Elegant marble swirls for a sophisticated, luxe look.' },
-          { name: '3D Art', icon: 'layers', tags: ['Textured', 'Statement'], text: 'Raised, sculpted designs that make your nails a statement.' },
+          { name: '3D Art', icon: 'layers', photo: 'pastel-florals', tags: ['Textured', 'Statement'], text: 'Raised, sculpted designs that make your nails a statement.' },
           { name: 'Dry Flower', icon: 'heart', tags: ['Botanical', 'Delicate'], text: 'Real dried flowers set into your design for a soft, botanical touch.' },
           { name: 'Stone', icon: 'award', tags: ['Sparkle', 'Embellished'], text: 'Rhinestones and embellishments for added glamour.' },
           { name: 'Sticker Art', icon: 'smile', tags: ['Quick', 'Playful'], text: 'Fun, detailed designs applied quickly with nail stickers.' },
@@ -835,6 +839,21 @@ const list: ServiceEntry[] = [
         title: 'Polish',
         compact: true,
         items: [{ name: 'Normal Polish', icon: 'brush', tags: ['Fresh colour'], text: 'A fresh coat of colour for hands or feet.' }],
+      },
+    ],
+    notes: [],
+    offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'gel-polish',
+    label: 'Gel Polish',
+    group: 'nails',
+    bookAs: 'Nails',
+    lists: [
+      {
+        title: 'Gel Polish',
+        compact: true,
+        items: [{ name: 'Gel Polish', icon: 'droplets', tags: ['Glossy', 'Long-wearing'], text: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.' }],
       },
     ],
     notes: [],
@@ -1080,6 +1099,14 @@ const catalogue: Record<string, ServiceCatalogue> = {
     keywords: ['nail polish Bangalore'],
     isNew: true,
   },
+  'gel-polish': {
+    menuLabel: 'Gel Polish',
+    blurb: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.',
+    metaTitle: 'Gel Polish in Bangalore – Xing Salon',
+    metaDesc: 'Glossy, long-lasting gel polish at Xing Salon in Sarjapur Road, HSR Layout and Brookfield. Choose your shade and book on WhatsApp.',
+    keywords: ['gel polish Bangalore'],
+    isNew: true,
+  },
   'quick-nail-care': {
     menuLabel: 'Cut, File & Polish',
     blurb: 'Cut, file and polish in one quick session.',
@@ -1113,12 +1140,16 @@ export const services: Record<string, Service> = Object.fromEntries(
 
 // ---------- Categories: the Services menu, /services and the category pages all render from this.
 
-export interface ServiceGroup {
+interface ServiceGroup {
   key: string;
   /** Null for a category shown as one plain list. */
   title: string | null;
   /** Shorter name on the category page's chip bar; defaults to `title`. */
   chip?: string;
+  /** Short name in the Services menus. */
+  menuTitle: string;
+  /** Beside the short name in the Services menus. */
+  icon: IconKey;
   services: Service[];
 }
 
@@ -1137,10 +1168,11 @@ export interface ServiceCategory {
   groups: ServiceGroup[];
   /** Whether this category has its own listing page. */
   hasPage: boolean;
+  /** Quick links by concern ("Dandruff"), at the top of the category in the Services menus. */
+  needs: { label: string; href: string; icon: IconKey }[];
 }
 
-/** /services, the list of all categories. */
-export const servicesHubPath = '/services';
+export { servicesHubPath } from './paths';
 
 const pick = (...slugs: string[]) => slugs.map((slug) => services[slug]);
 
@@ -1152,13 +1184,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/hair-care',
     intro: 'Cuts, colour, smoothing and treatments by expert stylists at Xing Sarjapur Road, HSR Layout and Brookfield — with a free consultation and price confirmed before we start.',
     metaDesc: 'Haircuts, hair colour, keratin, smoothening and hair treatments at Xing Sarjapur Road, HSR Layout & Brookfield. Free consultation, price confirmed first.',
-    icon: 'scissors',
+    icon: 'hair',
     hasPage: true,
+    needs: [
+      { label: 'Frizzy hair', icon: 'waves', href: '/services/keratin-treatment' },
+      { label: 'Hair fall', icon: 'hair', href: '/services/anti-hairfall-hair-spa' },
+      { label: 'Dandruff', icon: 'droplets', href: '/services/anti-dandruff-hair-spa' },
+      { label: 'Damaged hair', icon: 'scissors', href: '/services/olaplex-bond-repair' },
+    ],
     groups: [
-      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
-      { key: 'hair-color', title: 'Hair Colour', services: pick('balayage', 'highlights', 'global-hair-color', 'fashion-color') },
-      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', services: pick('keratin-treatment', 'hair-smoothening', 'nanoplastia', 'olaplex-bond-repair') },
-      { key: 'hair-spa', title: 'Hair Spa', services: pick('moroccan-hair-spa', 'tribond-hair-spa', 'anti-dandruff-hair-spa', 'anti-hairfall-hair-spa') },
+      { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', menuTitle: 'Haircuts', icon: 'scissors', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
+      { key: 'hair-color', title: 'Hair Colour', menuTitle: 'Colour', icon: 'palette', services: pick('balayage', 'highlights', 'global-hair-color', 'fashion-color') },
+      { key: 'treatments', title: 'Hair Treatments', chip: 'Treatments', menuTitle: 'Treatments', icon: 'droplets', services: pick('keratin-treatment', 'hair-smoothening', 'nanoplastia', 'olaplex-bond-repair') },
+      { key: 'hair-spa', title: 'Hair Spa', menuTitle: 'Hair Spa', icon: 'spa', services: pick('moroccan-hair-spa', 'tribond-hair-spa', 'anti-dandruff-hair-spa', 'anti-hairfall-hair-spa') },
     ],
   },
   {
@@ -1168,13 +1206,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/skin-body',
     intro: 'Essential skin care, facials, body polish and manicure-pedicure rituals by expert therapists at Xing Sarjapur Road, HSR Layout and Brookfield.',
     metaDesc: 'Skin care, facials, body polish, waxing, threading and mani-pedi rituals at Xing Sarjapur Road, HSR Layout & Brookfield. Free consultation.',
-    icon: 'sparkles',
+    icon: 'face',
     hasPage: true,
+    needs: [
+      { label: 'Remove tan', icon: 'sun', href: '/services/de-tan' },
+      { label: 'Instant glow', icon: 'sparkles', href: '/services/hydra-facial' },
+      { label: 'Unwanted hair', icon: 'zap', href: '/services/waxing' },
+      { label: 'Rough heels', icon: 'foot', href: '/services/pedicure' },
+    ],
     groups: [
-      { key: 'monthly-essentials', title: 'Monthly Essentials', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
-      { key: 'facials', title: 'Facials', services: pick('ultra-premium-facial', 'hydra-facial', 'premium-facial', 'express-facial') },
-      { key: 'body-polish', title: 'Body Polish', services: pick('body-polish', 'arms-legs-body-polish') },
-      { key: 'manicure-pedicure', title: 'Manicure & Pedicure', services: pick('pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi') },
+      { key: 'monthly-essentials', title: 'Monthly Essentials', menuTitle: 'Essentials', icon: 'calendar', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
+      { key: 'facials', title: 'Facials', menuTitle: 'Facials', icon: 'face', services: pick('ultra-premium-facial', 'hydra-facial', 'premium-facial', 'express-facial') },
+      { key: 'body-polish', title: 'Body Polish', menuTitle: 'Body Polish', icon: 'sparkles', services: pick('body-polish', 'arms-legs-body-polish') },
+      { key: 'manicure-pedicure', title: 'Manicure & Pedicure', menuTitle: 'Mani & Pedi', icon: 'hand', services: pick('pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi') },
     ],
   },
   {
@@ -1184,13 +1228,19 @@ export const categories: ServiceCategory[] = [
     path: '/services/nail-care',
     intro: 'File and polish, extensions, overlays and nail art by Xing nail artists at Sarjapur Road, HSR Layout and Brookfield.',
     metaDesc: 'Nail file and polish, extensions, overlays and nail art at Xing Sarjapur Road, HSR Layout & Brookfield.',
-    icon: 'nail-almond',
+    icon: 'polish',
     hasPage: true,
+    needs: [
+      { label: 'Longer nails', icon: 'nail-stiletto', href: '/services/nail-extensions' },
+      { label: 'Stronger nails', icon: 'shield', href: '/services/uv-builder-overlay' },
+      { label: 'Grown-out nails', icon: 'nail-almond', href: '/services/nail-refilling' },
+      { label: 'Mani & pedi', icon: 'hand', href: '/services/skin-body#manicure-pedicure' },
+    ],
     groups: [
-      { key: 'file-polish', title: 'File & Polish', services: pick('nail-cutting-filing', 'nail-polish', 'quick-nail-care') },
-      { key: 'extensions', title: 'Extensions', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
-      { key: 'overlays', title: 'Overlays', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
-      { key: 'nail-art', title: 'Nail Art', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },
+      { key: 'file-polish', title: 'File & Polish', menuTitle: 'File & Polish', icon: 'nail-squoval', services: pick('nail-cutting-filing', 'nail-polish', 'gel-polish', 'quick-nail-care') },
+      { key: 'extensions', title: 'Extensions', menuTitle: 'Extensions', icon: 'nail-coffin', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
+      { key: 'overlays', title: 'Overlays', menuTitle: 'Overlays', icon: 'layers', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
+      { key: 'nail-art', title: 'Nail Art', menuTitle: 'Nail Art', icon: 'brush', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },
     ],
   },
 ];
@@ -1203,49 +1253,57 @@ export const categoryOf = (service: Pick<Service, 'group'>) => categories.find((
 /** Every service in a category, in menu order. */
 export const servicesIn = (category: ServiceCategory) => category.groups.flatMap((group) => group.services);
 
-/** Retired URLs and the page that replaced them. The server answers each with a 301; the site also redirects. */
-export const redirects: Record<string, string> = {
-  // Tattoo offers now live on the tattoo studio's own site.
-  '/services/tattoo': 'https://www.xingtattoo.in/offer',
-  '/services/uv-builder-extensions': '/services/nail-care',
-  // Blow dry, ironing and curls live on the women's haircut page, so only one page targets those searches.
-  '/services/hair-styling': '/services/womens-haircut-styling',
-  // Category addresses people may guess.
-  '/services/hair': '/services/hair-care',
-  '/services/nails': '/services/nail-care',
-  // Pages renamed or split when the menu was restructured (Oct 2026).
-  '/services/mens-haircut-grooming': '/services/mens-haircut-beard-grooming',
-  '/services/hair-color': '/services/global-hair-color',
-  '/services/keratin-hair-treatment': '/services/keratin-treatment',
-  // Old and retired offer addresses, each one step to its offer page (src/data/staticOfferPages.ts). reports/launch/old-urls.md lists them. The six per-salon pages (Nov 2026) became one page per
-  // offer for all three salons.
-  '/offers/hair-colour': '/hair-colour-offers',
-  '/offers/hair-treatment': '/hair-treatment-offers',
-  '/offers/skin-care': '/skin-care-offers',
-  '/offers/november': '/hair-colour-offers',
-  '/sarjapaurahaircoloroffers': '/hair-colour-offers',
-  '/sarjapurahaircoloroffers': '/hair-colour-offers',
-  '/hsrhaircoloroffers': '/hair-colour-offers',
-  '/hair-color-offer': '/hair-colour-offers',
-  '/sarjapurahairtreatmentoffers': '/hair-treatment-offers',
-  '/hsrhairtreatmentoffers': '/hair-treatment-offers',
-  '/hsrhirtreatmentoffers': '/hair-treatment-offers',
-  '/sarjapurahirtreatmentoffers': '/hair-treatment-offers',
-  '/hair-treatment-offer': '/hair-treatment-offers',
-  '/sarjapuraskincareoffers': '/skin-care-offers',
-  '/hsrskincareoffers': '/skin-care-offers',
-  // The old aftercare guides: the blog's own aftercare posts cover them.
-  '/haircolorcare': '/blog/make-hair-colour-last',
-  '/hairtreatmentacare': '/blog/keratin-aftercare-tips',
-  // Retired hair treatment pages (Nov 2026): the combined page was split into nanoplastia and cysteine.
-  '/services/hair-botox-nanoplastia': '/services/nanoplastia',
-  '/services/hair-botox': '/services/nanoplastia',
-  '/services/nanoplastia-cysteine': '/services/nanoplastia',
-  '/services/cysteine': '/services/hair-smoothening',
-  '/services/hair-straightening': '/services/hair-smoothening',
-  '/services/hair-spa': '/services/hair-care',
-  '/services/root-touch-up': '/services/global-hair-color',
-  '/blog/hair-botox-vs-keratin': '/blog/what-is-nanoplastia',
-  // Its main search term was "manicure"; the manicure page links straight to pedicure.
-  '/services/manicure-pedicure': '/services/manicure',
+/** Marked "Popular" in the two Services menus only (`badge` also shows on service cards). */
+export const popularServices = new Set([
+  'womens-haircut-styling',
+  'mens-haircut-beard-grooming',
+  'global-hair-color',
+  'keratin-treatment',
+  'moroccan-hair-spa',
+  'hydra-facial',
+  'manicure',
+]);
+/** For the Services menus: popular services first, otherwise the same order. */
+export const menuOrder = (list: Service[]) => [
+  ...list.filter((service) => popularServices.has(service.slug)),
+  ...list.filter((service) => !popularServices.has(service.slug)),
+];
+const menuNames: Record<string, string> = {
+  'womens-haircut-styling': 'Women’s Haircut',
+  'blow-drying-styling': 'Blow Dry',
+  'fashion-color': 'Fashion Colour',
+  'keratin-treatment': 'Keratin',
+  'hair-smoothening': 'Straightening',
+  'olaplex-bond-repair': 'Olaplex',
+  'moroccan-hair-spa': 'Moroccan',
+  'tribond-hair-spa': 'Tribond',
+  'anti-dandruff-hair-spa': 'Anti-Dandruff',
+  'anti-hairfall-hair-spa': 'Anti-Hairfall',
+  'ultra-premium-facial': 'Ultra Premium',
+  'hydra-facial': 'Hydra',
+  'premium-facial': 'Skin Brightening',
+  'express-facial': 'Anti-Aging',
+  'body-polish': 'Full Body',
+  'arms-legs-body-polish': 'Arms & Legs',
+  'pedicure': 'Heel Peel',
+  'manicure': 'Deluxe',
+  'alga-mani-pedi': 'Alga',
+  'crystal-mani-pedi': 'Crystal',
+  'nail-polish': 'Polish',
+  'nail-extensions': 'Acrylic',
+  'temporary-nail-extensions': 'Temporary',
+  'hard-gel-extensions': 'Hard Gel',
+  'extension-removal': 'Removal',
+  'uv-builder-overlay': 'UV Builder',
+  'hard-gel-overlay': 'Hard Gel',
+  'nail-refilling': 'Refilling',
+  'poly-gel-overlay': 'Poly Gel',
+  'nail-art': 'Chrome',
+  'cat-eye-nail-art': 'Cat Eye',
+  'marble-nail-art': 'Marble',
+  'french-nail-art': 'French',
 };
+/** Short name in the Services menus, read under its group's heading ("Hair Spa" > "Moroccan"). */
+export const menuName = (service: Service) => menuNames[service.slug] ?? service.menuLabel;
+
+export { redirects } from './redirects';

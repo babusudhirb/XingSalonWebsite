@@ -1,4 +1,5 @@
 import type { Img } from '../content';
+import type { NailPhotoId } from '../nailPhotos';
 import type { ComboId } from '../offers';
 
 export type IconKey =
@@ -25,13 +26,21 @@ export type IconKey =
   | 'users'
   | 'crown'
   | 'camera'
+  | 'briefcase'
+  | 'gift'
   | 'nail-square'
   | 'nail-squoval'
   | 'nail-round'
   | 'nail-oval'
   | 'nail-almond'
   | 'nail-coffin'
-  | 'nail-stiletto';
+  | 'nail-stiletto'
+  | 'hair'
+  | 'face'
+  | 'polish'
+  | 'spa'
+  | 'hand'
+  | 'foot';
 
 export type SectionKey =
   | 'intro'
@@ -39,11 +48,13 @@ export type SectionKey =
   | 'videos'
   | 'picks'
   | 'menu'
+  | 'looks'
   | 'lengthGuide'
   | 'compare'
   | 'miniCompare'
   | 'crossNote'
   | 'benefits'
+  | 'why'
   | 'combo'
   | 'highlight'
   | 'audience'
@@ -197,6 +208,8 @@ export interface ServicePageContent {
     items: Array<Img & { design: string }>;
     more: { href: string; label: string };
   };
+  /** Finished nails photographed at Xing (data/nailPhotos.ts), as ideas: never a claim about the product used. */
+  looks?: { eyebrow?: string; title: string; text?: string; photos: NailPhotoId[] };
   /** "Shop by occasion": cards that each suggest a few styles from the cards above, and link back to them. */
   picks?: { eyebrow: string; title: string; items: Array<{ icon: IconKey; title: string; styles: string[] }> };
   /** A second, smaller comparison, e.g. Extensions vs Overlays. Same shape as `compare`. */

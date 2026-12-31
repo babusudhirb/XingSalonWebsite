@@ -3,20 +3,21 @@ import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { FAQAccordion } from '../components/service/FAQAccordion';
 import { HeroSplit } from '../components/service/HeroSplit';
 import { BranchesSection } from '../components/BranchesSection';
+import { WhyXing } from '../components/WhyXing';
 import { Section, SectionHeader } from '../components/service/SectionHeader';
-import { BenefitGrid, CTABand, OfferCards, RelatedServiceCards } from '../components/service/Sections';
+import { CTABand, OfferCards, RelatedServiceCards } from '../components/service/Sections';
 import { ArrowLink, Button } from '../components/ui/Button';
 import { CountUp } from '../components/ui/CountUp';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Picture, Reveal } from '../components/ui/Primitives';
 import { SnapRow } from '../components/ui/SnapRow';
+import { servicesHubPath } from '../data/paths';
 import { about } from '../data/about';
 import { locations } from '../data/branches';
 import { site } from '../data/content';
 import { offers, type Offer } from '../data/offers';
 import { servicePages } from '../data/pages';
 import { studio } from '../data/pages/tattoo';
-import { servicesHubPath } from '../data/services';
 import { homeHref, serviceHref } from '../lib/route';
 import { bookingWhatsappHref, whatsappLink } from '../lib/whatsapp';
 
@@ -52,14 +53,14 @@ export default function AboutPage() {
           <h2 id="finder-title" className="text-base font-semibold text-ink">
             {about.finder.title}
           </h2>
-          <ul className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+          <ul className="mt-4 grid gap-3 xs:grid-cols-2 sm:flex sm:flex-wrap">
             {locations.map((salon, i) => (
-              <li key={salon.id} className={i === locations.length - 1 && locations.length % 2 ? 'col-span-2 sm:col-span-1' : undefined}>
+              <li key={salon.id} className={i === locations.length - 1 && locations.length % 2 ? 'xs:col-span-2 sm:col-span-1' : undefined}>
                 <a
                   href={`#locations?b=${salon.id}`}
-                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-berry/30 bg-white px-5 text-sm font-medium text-ink transition-colors hover:border-berry hover:text-berry sm:w-auto"
+                  className="flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-berry/30 bg-white px-3 text-[0.9375rem] sm:px-5 md:text-sm font-medium text-ink transition-colors hover:border-berry hover:text-berry sm:w-auto"
                 >
-                  <MapPin aria-hidden className="size-4 text-berry" />
+                  <MapPin aria-hidden className="size-4 shrink-0 text-berry" />
                   {salon.id === 'brookfield' ? 'Brookfield / AECS Layout' : salon.name}
                 </a>
               </li>
@@ -88,7 +89,7 @@ export default function AboutPage() {
               <tr key={loc.id}>
                 <th scope="row" className="py-2 pr-3 align-top font-semibold text-ink">{loc.name}</th>
                 <td className="py-2 text-muted">
-                  {loc.fullName} · {loc.area} · Open daily {loc.hours.label} · {loc.phone}
+                  {loc.area} · Open daily {loc.hours.label} · {loc.phone}
                 </td>
               </tr>
             ))}
@@ -112,7 +113,7 @@ export default function AboutPage() {
 
       <Section tone="white">
         <SectionHeader eyebrow={about.story.eyebrow} title={about.story.title} align="center" />
-        <Reveal className="mx-auto mt-6 max-w-3xl space-y-4 text-center">
+        <Reveal className="mt-5 max-w-3xl space-y-4 sm:mx-auto sm:mt-6 sm:text-center">
           <ReadMore paragraphs={about.story.paragraphs} className="text-base leading-relaxed text-muted" />
         </Reveal>
       </Section>
@@ -133,10 +134,7 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <Section tone="white">
-        <SectionHeader eyebrow={about.why.eyebrow} title={about.why.title} text={about.why.text} />
-        <BenefitGrid items={about.why.items} />
-      </Section>
+      <WhyXing tone="cream" />
 
       <Section tone="tint">
         <SectionHeader eyebrow="What We Do" title={about.specialities.title} />
@@ -152,7 +150,7 @@ export default function AboutPage() {
         </ArrowLink>
       </Section>
 
-      <section className="on-dark bg-gradient-to-br from-berry via-berrydark to-ink py-16 lg:py-20">
+      <section className="on-dark bg-gradient-to-br from-berry via-berrydark to-ink py-section">
         <Reveal className="container-site">
           <blockquote className="mx-auto max-w-3xl text-balance text-center font-display text-hero font-medium leading-tight text-cream">
             “{about.commitment}”

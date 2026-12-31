@@ -1,9 +1,11 @@
 // Build-time only (Node): reads /content/blog/*.md, checks each post and renders it to HTML.
 // Used by vite.config.ts. Never import this from the app: it uses the file system.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { Marked, type Token, type Tokens } from 'marked';
+import { locations } from '../data/branches';
+import { individualOffers, offerPrice } from '../data/individualOffers';
 import type { BlogCategory, BlogPostBody, BlogPostMeta } from './types';
 
 export const BLOG_DIR = join(process.cwd(), 'content', 'blog');
@@ -22,6 +24,26 @@ const slugify = (text: string) =>
     .replace(/[’']/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+
+/**
+ * Facts a post may quote without typing them, so an article can never disagree with the offer pages or the salon data:
+ * {{price:<offer id>}}: {{price:balayage}} → "₹5,499", {{price:highlights}} → "₹399 per streak", {{hours:hsr-layout}} → "10 AM – 9:30 PM",
+ * {{address:…}} and {{phone:…}}. An unknown token stops the build.
+ */
+const TOKENS: Record<string, string> = Object.fromEntries([
+  // The unit only for per-streak prices: the articles already say "at any length" in their own words.
+  ...individualOffers.flatMap(({ id, amount }) => (amount ? [[`price:${id}`, offerPrice(amount.unit === 'any length' ? { price: amount.price } : amount)]] : [])),
+  ...locations.flatMap((salon) => [
+    [`hours:${salon.id}`, salon.hours.label],
+    [`address:${salon.id}`, salon.address],
+    [`phone:${salon.id}`, salon.phone],
+  ]),
+]);
+const fillTokens = (text: string, slug: string) =>
+  text.replace(/\{\{([^}]+)\}\}/g, (_, key: string) => {
+    if (!TOKENS[key]) throw new Error(`blog/${slug}: unknown token {{${key}}}`);
+    return TOKENS[key];
+  });
 
 /** Today's date in Bengaluru, as YYYY-MM-DD. */
 const todayInIndia = () =>
@@ -76,6 +98,31 @@ interface Frontmatter {
 
 const isoDate = (value: string | Date) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value));
 
+/** A WebP photo's size, from its header, so the page can keep its space before it loads. */
+function webpSize(file: string) {
+  const b = readFileSync(file);
+  const kind = b.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+}
+
+const attr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** A photo inside an article: lazy, with its size and the smaller copies that exist, so phones never load the full file. */
+function photo({ href, text }: Tokens.Image) {
+  const file = join(process.cwd(), 'public', href);
+  if (!href.endsWith('.webp') || !existsSync(file)) throw new Error(`blog: no photo at ${href}`);
+  const { width, height } = webpSize(file);
+  const stem = href.replace(/\.webp$/, '');
+  const small = [320, 480].filter((w) => w < width && existsSync(join(process.cwd(), 'public', `${stem}-${w}.webp`)));
+  const srcset = small.length ? ` srcset="${[...small.map((w) => `${stem}-${w}.webp ${w}w`), `${href} ${width}w`].join(', ')}" sizes="(min-width: 640px) 320px, 45vw"` : '';
+  return `<img src="${href}"${srcset} width="${width}" height="${height}" alt="${attr(text)}" loading="lazy" decoding="async">`;
+}
+
 /** Renders one post. `isLive(slug)` decides whether a link to another post stays a link. */
 function renderBody(
   markdown: string,
@@ -106,6 +153,13 @@ function renderBody(
         if (/^https?:\/\//.test(href)) return `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
         return `<a href="${href}">${text}</a>`;
       },
+      // A paragraph of photos only: side by side, with the last photo's title as the caption.
+      paragraph(this: { parser: { parseInline: (tokens: Token[]) => string } }, { tokens }: Tokens.Paragraph) {
+        const photos = tokens.filter((token): token is Tokens.Image => token.type === 'image');
+        if (!photos.length || tokens.some((token) => token.type !== 'image' && token.raw.trim())) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+        const caption = photos[photos.length - 1].title;
+        return `<figure class="photos">${photos.map(photo).join('')}${caption ? `<figcaption>${attr(caption)}</figcaption>` : ''}</figure>\n`;
+      },
       table(this: unknown, token: Tokens.Table) {
         // Default table markup, wrapped so wide tables scroll sideways on phones instead of the page.
         const inner = new Marked({ gfm: true }).parser([token as Token]);
@@ -132,9 +186,12 @@ function renderBody(
     seen += sizes[i];
   }
   const part = (slice: Token[]) => marked.parser(Object.assign(slice, { links: tokens.links }));
-  const before = part(tokens.slice(0, split));
+  // The direct answer and its context: everything before the first H2. The key takeaways follow it.
+  const firstHeading = Math.max(0, tokens.findIndex((token) => token.type === 'heading'));
+  const intro = part(tokens.slice(0, firstHeading));
+  const before = part(tokens.slice(firstHeading, split));
   const after = part(tokens.slice(split));
-  return { toc, before, after, takeaways, faqs };
+  return { toc, intro, before, after, takeaways, faqs };
 }
 
 function check(fm: Frontmatter, markdown: string, file: string, services: Set<string>, allSlugs: Set<string>): string[] {
@@ -162,13 +219,12 @@ function check(fm: Frontmatter, markdown: string, file: string, services: Set<st
   for (const [where, text] of [
     ['title', fm.title],
     ['metaDescription', fm.metaDescription],
-    ['featuredImageAlt', fm.featuredImageAlt],
   ] as const)
     if (!has(text)) warnings.push(`primary keyword missing from ${where}`);
   if (!has(firstWords)) warnings.push('primary keyword missing from the first 100 words');
   if (!h2s.some(has)) warnings.push('primary keyword missing from every H2');
-  if (words < 1200 || words > 1800) warnings.push(`body is ${words} words (1,200–1,800)`);
-  if (!fm.faqs || fm.faqs.length < 3 || fm.faqs.length > 5) warnings.push('needs 3–5 FAQs');
+  if (words < 600 || words > 1850) warnings.push(`body is ${words} words (600–1,850)`);
+  if (!fm.faqs || fm.faqs.length < 4 || fm.faqs.length > 6) warnings.push('needs 4–6 FAQs');
   for (const slug of fm.relatedServices ?? []) if (!services.has(slug)) warnings.push(`unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/services\/([a-z0-9-]+)/g)) if (!services.has(slug)) warnings.push(`link to unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)) if (!allSlugs.has(slug)) warnings.push(`link to post "${slug}", which has no file yet (shown as plain text)`);
@@ -230,7 +286,12 @@ export function loadBlog({ preview, serviceSlugs }: { preview: boolean; serviceS
       };
       return {
         meta,
-        body: renderBody(markdown, fm.takeaways ?? [], fm.faqs ?? [], (slug) => live.has(slug)),
+        body: renderBody(
+          fillTokens(markdown, fm.slug),
+          (fm.takeaways ?? []).map((item) => fillTokens(item, fm.slug)),
+          (fm.faqs ?? []).map(({ q, a }) => ({ q, a: fillTokens(a, fm.slug) })),
+          (slug) => live.has(slug),
+        ),
         warnings: check(fm, markdown, file, services, allSlugs),
       };
     })

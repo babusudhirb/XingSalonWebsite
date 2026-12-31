@@ -1,15 +1,14 @@
 // Per-route <head> data: title, description, canonical and JSON-LD. Read by vite.config.ts at build time.
+import { officeReadyPath, bookingPath, offersPath, faqPath, referralPath, privacyPath, servicesHubPath } from './paths';
 import { about } from './about';
 import { salonsPath, type Salon } from './branches';
 import { celebrationOffersPath } from './celebrationOffers';
-import { officeReady, officeReadyPath } from './officeReady';
-import { bookingPath } from './bookingLinks';
+import { comboItemName, corporateCombos, officeReady } from './officeReady';
 import { offersPage } from './offersPage';
-import { offersPath } from './offers';
-import { individualOfferPath, individualOffers } from './individualOffers';
+import { individualOfferById, individualOfferPath, individualOffers, offerHeadline, type IndividualOffer, type OfferAmount } from './individualOffers';
 import { branchPages, salonsPage, type BranchPageContent } from './branchPages';
 import { allFaqs, faqGroups, faqPage } from './faqPage';
-import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, referralPath, seo, SERVICE_HERO_SIZES, signatureColor, site } from './content';
+import { faq, footer, guidePath, guides, hero, HERO_SIZES, locations, seo, SERVICE_HERO_SIZES, signatureColor, site, type Img } from './content';
 import { faqs as gmFaqs, gmPage, howToVideo, membershipPath, occasions, tiers } from './giftMembership';
 import { notFound } from './notFound';
 import {
@@ -23,11 +22,20 @@ import {
 } from './offers';
 import { fitness } from './fitness';
 import { categoryFaqs, hubFaqs } from './hubFaqs';
-import { privacy, privacyPath } from './privacy';
+import { privacy } from './privacy';
 import { ENTITY_DESCRIPTION } from './style';
 import { servicePages, type ServicePageContent } from './pages';
-import { categories, categoryOf, services, servicesHubPath, servicesIn, type ServiceCategory } from './services';
+import { categories, categoryOf, services, servicesIn, type ServiceCategory } from './services';
 import type { BlogCategory, BlogPostMeta } from '../blog/types';
+import { NAIL_HERO_SIZES, nailCareHero } from './nailPhotos';
+
+interface PreloadImage {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  type?: string;
+  media?: string;
+}
 
 export interface PageMeta {
   path: string;
@@ -37,7 +45,10 @@ export interface PageMeta {
   image: { src: string; width: number; height: number; alt?: string };
   /** Image to preload for the first paint; left out when the first screen is text only. `type` (e.g. AVIF) makes
    * browsers that can't show that format skip the preload instead of fetching a file they won't use. */
-  preload?: { src: string; srcSet?: string; sizes?: string; type?: string };
+  preload?: PreloadImage & {
+    /** The same place's photo on other screens; each then has its own `media`. */
+    also?: PreloadImage;
+  };
   jsonLd: object[];
   /** Open Graph type; posts are articles. */
   type?: 'website' | 'article';
@@ -72,6 +83,9 @@ const LOGO = { '@type': 'ImageObject', url: `${site.url}${site.logo.square}`, wi
 const SOCIALS = footer.socials.map((social) => social.href);
 const abs = (path: string) => `${site.url}${path}`;
 
+const avif = (src: string) => src.replace('.webp', '.avif');
+/** The preload for a photo shown with <Picture>: the same files the browser will pick from there. */
+const preloadOf = (image: Img, sizes: string): PreloadImage => ({ src: image.src, srcSet: image.avifSrcSet ?? image.srcSet, sizes, ...(image.avifSrcSet && { type: 'image/avif' }) });
 const crumbs = (items: Array<[string, string]>) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -122,7 +136,15 @@ const home: PageMeta = {
   title: seo.title,
   description: seo.description,
   image: OG_IMAGE,
-  preload: { src: hero.image.src, srcSet: hero.image.srcSet, sizes: HERO_SIZES },
+  // Slide 1 of the hero, as Hero.tsx picks it: the upright photo below 1024px, the wide one from there.
+  preload: {
+    src: avif(hero.slides[0].image.src),
+    srcSet: hero.slides[0].image.avifSrcSet,
+    sizes: HERO_SIZES,
+    type: 'image/avif',
+    media: '(max-width: 1023.98px)',
+    also: hero.slides[0].desktop && { src: avif(hero.slides[0].desktop.src), srcSet: hero.slides[0].desktop.avifSrcSet, sizes: '100vw', type: 'image/avif', media: '(min-width: 1024px)' },
+  },
   jsonLd: [
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.fullName, inLanguage: 'en-IN', publisher: { '@id': `${site.url}/#organization` } },
     // The organisation and its three salons. Each salon keeps the @id of its own page, so every page
@@ -184,23 +206,33 @@ const offersMeta: PageMeta = {
   ],
 };
 
+/** The same words in the meta description and the schema: the amount, any condition, then the benefit. */
+const offerSummary = (offer: IndividualOffer) => `${offerHeadline(offer)}. ${offer.description}`;
+const priceSpecification = (amount: OfferAmount) => ({
+  '@type': amount.unit === 'per streak' ? 'UnitPriceSpecification' : 'PriceSpecification',
+  priceCurrency: 'INR',
+  ...(amount.from ? { minPrice: amount.price } : { price: amount.price }),
+  ...(amount.unit === 'per streak' && { unitText: 'streak' }),
+});
+
 /** Each evergreen offer has its own crawlable, shareable URL; campaign landing pages remain separate below. */
 const individualOfferMetas: PageMeta[] = individualOffers.map((offer) => {
   const path = individualOfferPath(offer.id);
   return {
     path,
     title: `${offer.title} in Bangalore | Xing Premium Salon`,
-    description: offer.description,
+    description: offerSummary(offer),
     image: offer.image,
-    preload: { src: offer.image.src, srcSet: offer.image.srcSet, sizes: '(min-width:1024px) 40vw, 90vw' },
+    preload: preloadOf(offer.image, '(min-width:1024px) 30rem, 90vw'),
     jsonLd: [
       crumbs([['Home', '/'], ['Offers', offersPath], [offer.title, path]]),
       {
         '@context': 'https://schema.org',
         '@type': 'Offer',
         name: offer.title,
-        description: offer.description,
+        description: offerSummary(offer),
         url: abs(path),
+        ...(offer.amount && { priceSpecification: priceSpecification(offer.amount) }),
         seller: { '@id': `${site.url}/#organization` },
         itemOffered: { '@type': 'Service', name: offer.title },
         eligibleRegion: { '@type': 'City', name: 'Bengaluru' },
@@ -303,7 +335,7 @@ function serviceMeta(page: ServicePageContent): PageMeta {
     title: service.metaTitle ?? page.seo.title ?? `${page.seo.titleLead} | ${BRAND}`,
     description: service.metaDesc ?? page.seo.description,
     image: OG_BY_GROUP[service.group] ?? OG_IMAGE,
-    preload: { src: page.hero.image.src, srcSet: page.hero.image.srcSet, sizes: SERVICE_HERO_SIZES },
+    preload: preloadOf(page.hero.image, SERVICE_HERO_SIZES),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -380,7 +412,7 @@ function branchMeta(loc: Salon, page: BranchPageContent): PageMeta {
     title: page.seo.title,
     description: page.seo.description,
     image: salonShare(loc),
-    preload: { src: hero.src, srcSet: hero.srcSet, sizes: SERVICE_HERO_SIZES },
+    preload: preloadOf(hero, SERVICE_HERO_SIZES),
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -495,10 +527,11 @@ const servicesHubMeta: PageMeta = {
 function categoryMeta(category: ServiceCategory): PageMeta {
   const path = category.path;
   // The first card's photo can be on the first screen of a phone: fetch it with the page.
+  // Nail Care opens with its own photo.
   const first = servicePages[servicesIn(category)[0].slug].hero.image;
   return {
     path,
-    preload: { src: first.src, srcSet: first.srcSet, sizes: first.srcSet ? '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : undefined },
+    preload: category.key === 'nails' ? preloadOf(nailCareHero, NAIL_HERO_SIZES) : { src: first.src, srcSet: first.srcSet, sizes: first.srcSet ? '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : undefined },
     title: `${category.title} Services in Bangalore – Xing Salon`,
     description: category.metaDesc,
     image: OG_BY_GROUP[category.key] ?? OG_IMAGE,
@@ -545,7 +578,18 @@ export function metaFor(url: string, extra: PageMeta[] = []) {
 
 const BLOG_TITLE = 'Hair, Skin & Nail Care Blog | Xing Premium Salon Bangalore';
 const BLOG_DESCRIPTION =
-  'Practical hair, skin and nail care advice from Xing Premium Unisex Salon in Bangalore: hair spas, keratin, colour, facials, waxing and nails.';
+  'Hair and skin guides from Xing Premium Unisex Salon in Bangalore: keratin, nanoplastia, hair colour, hair spas, facials, aftercare and choosing a salon.';
+
+/** Search descriptions for /blog/category/<slug>. */
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  'hair-treatments': 'Keratin, nanoplastia, smoothening and hair Botox compared: how each works, what it costs, who it suits and how long it lasts. From Xing Salon, Bangalore.',
+  'hair-colour': 'Hair colour guides from Xing Salon, Bangalore: balayage, highlights, global colour, grey coverage, shades for Indian skin tones, cost and upkeep.',
+  'hair-care': 'Hair care guides from Xing Salon, Bangalore: help after colour damage, hair spa, Olaplex and bond repair compared, and haircuts by face shape and texture.',
+  'skin-and-beauty': 'Skin guides from Xing Salon, Bangalore: Hydra Facial, facials and clean-ups, de-tan, body polishing, pre-bridal timing and what home care can do.',
+  'bangalore-concerns': 'How Bangalore affects your hair and skin: hard water, humidity, dust, the monsoon, strong sun and pollution, with simple habits that help. By Xing Salon.',
+  'salon-guides': 'How to choose a salon in Bangalore, what a colour consultation covers, how often to visit, and finding Xing in HSR Layout, Sarjapur Road or Brookfield.',
+  aftercare: 'Aftercare timelines from Xing Salon, Bangalore: what to do and avoid after hair colour, keratin, nanoplastia and a Hydra Facial, and when to call us.',
+};
 
 const organization = {
   '@type': 'Organization',
@@ -562,7 +606,7 @@ export const aboutMeta: PageMeta = {
   title: about.seo.title,
   description: about.seo.description,
   image: OG_IMAGE,
-  preload: { src: about.hero.image.src, srcSet: about.hero.image.srcSet, sizes: SERVICE_HERO_SIZES },
+  preload: preloadOf(about.hero.image, SERVICE_HERO_SIZES),
   jsonLd: [
     crumbs([
       ['Home', '/'],
@@ -664,7 +708,7 @@ export const bookingMeta: PageMeta = {
   ],
 };
 
-/** /office-ready-packages: grooming packages for working professionals, with its FAQ. No prices in the schema. */
+/** /office-ready-packages: the corporate combos with their offer prices, and the page's FAQ. */
 export const officeReadyMeta: PageMeta = {
   path: officeReadyPath,
   title: officeReady.seo.title,
@@ -692,6 +736,21 @@ export const officeReadyMeta: PageMeta = {
       '@type': 'FAQPage',
       mainEntity: officeReady.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
     },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'OfferCatalog',
+      name: `Xing ${officeReady.offers.eyebrow}`,
+      url: `${abs(officeReadyPath)}#corporate-offers`,
+      itemListElement: corporateCombos.map((combo) => ({
+        '@type': 'Offer',
+        name: combo.title,
+        price: combo.price,
+        priceCurrency: 'INR',
+        url: `${abs(officeReadyPath)}#${combo.id}`,
+        seller: { '@id': `${site.url}/#organization` },
+        itemOffered: { '@type': 'Service', name: combo.title, description: `${combo.items.map(comboItemName).join(', ')}.` },
+      })),
+    },
   ],
 };
 
@@ -699,7 +758,7 @@ export const officeReadyMeta: PageMeta = {
 export const celebrationOffersMeta: PageMeta = {
   path: celebrationOffersPath,
   title: 'Birthday & Anniversary Offers in Bangalore | Xing Salon',
-  description: 'Celebrate your birthday or anniversary at Xing Premium Salon with flat 20% off within seven days of your special date. Monday–Thursday terms apply.',
+  description: 'Celebrate your birthday or anniversary at Xing Premium Salon with flat 20% off, Monday to Thursday, within seven days of the date. Please book in advance.',
   image: { src: '/images/birthday-offer.png', width: 1280, height: 684, alt: 'Xing birthday offer: flat 20% off' },
   preload: { src: '/images/birthday-offer.png', sizes: '(min-width: 1024px) 50vw, 100vw', type: 'image/png' },
   jsonLd: [
@@ -712,24 +771,17 @@ export const celebrationOffersMeta: PageMeta = {
       '@type': 'OfferCatalog',
       name: 'Xing Birthday & Anniversary Offers',
       url: abs(celebrationOffersPath),
-      itemListElement: [
-        {
+      itemListElement: ['birthday', 'anniversary'].map((id) => {
+        const offer = individualOfferById(id)!;
+        return {
           '@type': 'Offer',
-          name: 'Birthday offer — Flat 20% off',
-          description: 'Flat 20% off, valid within seven days of your birthday. Monday through Thursday only; show ID at the salon; advance booking preferred.',
-          url: `${abs(celebrationOffersPath)}#birthday`,
+          name: `${offer.title}: ${offer.value}`,
+          description: `${offerSummary(offer)} ${offer.terms.join(' ')}`,
+          url: `${abs(celebrationOffersPath)}#${id}`,
           seller: { '@id': `${site.url}/#organization` },
-          itemOffered: { '@type': 'Service', name: 'Birthday salon celebration' },
-        },
-        {
-          '@type': 'Offer',
-          name: 'Anniversary offer — Flat 20% off',
-          description: 'Flat 20% off, valid within seven days of your anniversary. Monday through Thursday only; mention at booking; advance booking required.',
-          url: `${abs(celebrationOffersPath)}#anniversary`,
-          seller: { '@id': `${site.url}/#organization` },
-          itemOffered: { '@type': 'Service', name: 'Anniversary salon celebration' },
-        },
-      ],
+          itemOffered: { '@type': 'Service', name: `${id === 'birthday' ? 'Birthday' : 'Anniversary'} salon celebration` },
+        };
+      }),
     },
   ],
 };
@@ -890,10 +942,7 @@ export function blogRoutes(posts: Array<BlogPostMeta & { faqs: Array<{ q: string
     return {
       path,
       title: `${category.name} Tips & Guides | Xing Salon Blog`.slice(0, 60),
-      description: `${category.name} advice from the team at Xing Premium Unisex Salon, Bangalore: ${inCategory
-        .slice(0, 2)
-        .map((post) => post.title.split(':')[0])
-        .join(', ')} and more.`.slice(0, 155),
+      description: CATEGORY_DESCRIPTIONS[category.slug] ?? `${category.name} guides from the team at Xing Premium Unisex Salon, Bangalore.`,
       image: OG_BLOG,
       preload: { src: inCategory[0].featuredImage.src },
       jsonLd: [
@@ -933,7 +982,8 @@ export function blogRoutes(posts: Array<BlogPostMeta & { faqs: Array<{ q: string
           image: abs(post.featuredImage.src.endsWith('.svg') ? OG_IMAGE.src : post.featuredImage.src),
           datePublished: post.publishDate,
           dateModified: post.updatedDate,
-          author: organization,
+          // The byline on the page.
+          author: { '@type': 'Organization', name: post.author, url: site.url },
           publisher: organization,
           mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
           articleSection: post.category,

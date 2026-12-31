@@ -2,7 +2,7 @@
 // so it can't go stale. Keep this file free of React/asset imports: vite.config.ts reads it.
 import { locations, ratingLabel } from './branches';
 import { site } from './content';
-import { individualOfferPath, individualOffers } from './individualOffers';
+import { individualOfferPath, individualOffers, offerHeadline } from './individualOffers';
 import { servicePages } from './pages';
 import { services } from './services';
 import { ENTITY_DESCRIPTION } from './style';
@@ -32,7 +32,7 @@ const serviceLines = () =>
 const offerLines = () => [
   '## Offers',
   '',
-  ...individualOffers.map((offer) => `- ${offer.title}: ${offer.value}. ${site.url}${individualOfferPath(offer.id)}`),
+  ...individualOffers.map((offer) => `- ${offer.title}: ${offerHeadline(offer)}. ${site.url}${individualOfferPath(offer.id)}`),
   '',
 ];
 

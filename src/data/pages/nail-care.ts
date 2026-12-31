@@ -10,6 +10,7 @@
 //   4. "Walk-ins welcome" (search copy for manicure, nail cutting and quick nail care): confirm.
 import { footer, serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -56,7 +57,7 @@ const aftercare: ServicePageContent['aftercare'] = {
     'Use a cuticle oil a few times a week.',
     'Let polish dry fully before slipping on closed shoes.',
     'Book a manicure or pedicure every 3–4 weeks to keep nails and cuticles neat.',
-    'Have diabetes, circulation issues, cuts or a nail or skin infection? Tell your therapist before your session.',
+    'Have diabetes, circulation issues, cuts or a nail or skin infection? Tell your therapist first.',
   ],
 };
 
@@ -66,7 +67,7 @@ const offerBand: ServicePageContent['offerBand'] = {
 };
 
 const ritualOrder: ServicePageContent['order'] = ['intro', 'gallery', 'menu', 'audience', 'process', 'compare', 'combo', 'aftercare', 'offers', 'locations', 'faq', 'related'];
-const quickOrder: ServicePageContent['order'] = ['intro', 'menu', 'audience', 'process', 'aftercare', 'offers', 'locations', 'faq', 'related'];
+const quickOrder: ServicePageContent['order'] = ['intro', 'menu', 'looks', 'audience', 'process', 'aftercare', 'offers', 'locations', 'faq', 'related'];
 
 const ritualChips: ServicePageContent['hero']['chips'] = [
   { icon: 'sparkles', label: '5 rituals to choose from' },
@@ -255,6 +256,7 @@ const quickRelated = (exclude: string): ServicePageContent['related'] => ({
     { slug: 'quick-nail-care', text: 'Cut, file and polish in one quick session.' },
     { slug: 'nail-cutting-filing', text: 'Neat trimming and shaping in minutes.' },
     { slug: 'nail-polish', text: 'A fresh coat of colour, neatly applied.' },
+    { slug: 'gel-polish', text: 'Glossy, chip-resistant colour, cured to last longer.' },
     { slug: 'manicure', text: 'The full ritual: cuticle care, massage and polish.' },
   ]
     .filter((item) => item.slug !== exclude)
@@ -271,15 +273,15 @@ export const nailCuttingFiling: ServicePageContent = {
     sub: 'Neat trimming and shaping for hands or feet, in a quick visit that fits any day.',
     cta: 'Book on WhatsApp',
     chips: quickChips,
-    image: photo(5, 'Nail filing', 'Toenails filed and shaped during a pedicure'),
+    image: serviceImage('nail-cutting-filing'),
   },
   whatsappText: 'Hi, I’d like to book nail cutting & filing at Xing',
   intro: {
     eyebrow: 'Nail Cutting & Filing',
     title: 'Nail Cutting & Filing in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Nail cutting and filing in Bangalore, done properly, keeps nails strong, even and comfortable. At Xing our nail technicians trim your nails to the length you like and file them into a clean, even shape, square, round, oval or almond, for hands or feet. It takes only a short visit, so it fits easily into a busy day.',
-      'It’s ideal between manicures, before an event, or simply when you prefer a professional shape over cutting at home. Visit our Sarjapur Road, HSR Layout or Brookfield salon. Want colour as well? Choose our Quick Nail Care combo for a cut, file and polish in one sitting. Clients across Koramangala, Bellandur, Whitefield and Marathahalli often pop in for it on the way to work or between errands.',
+      'Nail cutting and filing in Bangalore, done properly, keeps nails strong, even and comfortable. Our technicians trim your nails to the length you like and file them square, round, oval or almond, for hands or feet.',
+      'It’s a short visit that works between manicures, before an event or instead of cutting at home. Want colour as well? Choose our Quick Nail Care combo for a cut, file and polish in one sitting. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -304,19 +306,19 @@ export const nailCuttingFiling: ServicePageContent = {
   faqs: [
     {
       q: 'Can I get just my nails cut and filed?',
-      a: 'Yes. Nail cutting and filing is its own quick service at Xing, for hands or feet, without a full manicure or pedicure. Your technician trims your nails to the length you like and files them into a neat, even shape. Add polish with our Quick Nail Care combo.',
+      a: 'Yes. It is its own quick service at Xing, for hands or feet, without a full manicure or pedicure. Add polish with our Quick Nail Care combo.',
     },
     {
       q: 'Which nail shape should I choose?',
-      a: 'Round and squoval shapes are the easiest to maintain and suit short nails, while oval and almond make fingers look longer. Square suits a clean, modern look. Your technician will suggest a shape that suits your nail beds and lifestyle during your visit.',
+      a: 'Round and squoval are the easiest to maintain and suit short nails, oval and almond make fingers look longer, and square gives a clean, modern look. Your technician will suggest one for your nail beds and lifestyle.',
     },
     {
       q: 'How often should I get my nails cut and filed?',
-      a: 'Fingernails usually need shaping every two to three weeks and toenails every three to four weeks, depending on how fast they grow. Regular filing keeps edges smooth so nails are less likely to snag, split or break between appointments. Your technician can suggest how often to come back.',
+      a: 'Fingernails usually need shaping every two to three weeks and toenails every three to four, depending on growth. Regular filing keeps edges smooth so nails are less likely to snag, split or break.',
     },
     {
       q: 'Where can I get nail cutting and filing in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book on WhatsApp or ask at the salon; it is a quick visit that fits easily before work, between errands or alongside another service. Booking ahead on WhatsApp gets you your preferred time.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book ahead on WhatsApp to get your preferred time, or ask at the salon.',
     },
   ],
   related: quickRelated('nail-cutting-filing'),
@@ -326,6 +328,7 @@ export const nailCuttingFiling: ServicePageContent = {
 export const nailPolish: ServicePageContent = {
   slug: 'nail-polish',
   order: quickOrder,
+  looks: { title: 'Colour Inspiration', text: 'Glossy olive green, for when you want something different from red or nude.', photos: ['olive-gloss'] },
   seo: seoFor('nail-polish', { serviceType: 'Nail Polish Application', providerType: 'NailSalon' }),
   hero: {
     eyebrow: 'Nail Care · Quick Services',
@@ -333,27 +336,27 @@ export const nailPolish: ServicePageContent = {
     sub: 'A fresh coat of colour in your favourite shade, neatly applied on hands or feet.',
     cta: 'Book on WhatsApp',
     chips: quickChips,
-    image: photo(4, 'Nude polish', 'Hands with a neat nude polish finish'),
+    image: serviceImage('nail-polish'),
   },
   whatsappText: 'Hi, I’d like to book a nail polish at Xing',
   intro: {
     eyebrow: 'Nail Polish',
     title: 'Nail Polish Application in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Nail polish application in Bangalore, done by a professional, simply looks neater: clean edges, even coats and no smudges on your cuticles. At Xing we apply regular polish in your favourite shade on hands or feet, from soft nudes and classic reds to brights and pastels, for a polished look in a quick visit.',
-      'It’s perfect before a meeting, a dinner or a family function, or whenever you want a fresh colour without a full manicure. Visit our Sarjapur Road, HSR Layout or Brookfield salon. Want your nails shaped first? Choose our Quick Nail Care combo, or try gel polish for a longer-wearing finish. Clients from Koramangala, Bellandur, Whitefield and Marathahalli often drop in for a quick colour change before an evening out.',
+      'Nail polish application in Bangalore, done by a professional, looks neater: clean edges, even coats and no smudges on your cuticles. We apply regular polish on hands or feet, from soft nudes and classic reds to brights and pastels.',
+      'It’s a quick visit before a meeting, dinner or family function, without a full manicure. Want your nails shaped first? Choose our Quick Nail Care combo, or try gel polish for a longer-wearing finish. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
     eyebrow: 'Quick Service',
     title: 'Regular Nail Polish',
     askText: 'Looking for a particular shade? Ask us on WhatsApp.',
-    moreLink: { slug: 'quick-nail-care', text: 'Want your nails shaped too?', label: 'Quick Nail Care combo', also: [{ slug: 'nail-art', label: 'Gel polish & nail art' }] },
+    moreLink: { slug: 'quick-nail-care', text: 'Want your nails shaped too?', label: 'Quick Nail Care combo', also: [{ slug: 'gel-polish', label: 'Gel Polish' }, { slug: 'nail-art', label: 'Nail art' }] },
   },
   audience: {
     title: 'Who It’s For',
     items: ['Anyone who wants fresh colour without a full manicure', 'Last-minute plans: meetings, dinners and functions', 'Toenails that are tricky to paint neatly yourself'],
-    note: 'Prefer longer-lasting colour? Ask about gel polish on our nail art menu.',
+    note: 'Prefer longer-lasting colour? Choose our Gel Polish instead.',
   },
   process: {
     title: 'What to Expect',
@@ -366,23 +369,80 @@ export const nailPolish: ServicePageContent = {
   faqs: [
     {
       q: 'Can I get just nail polish without a manicure?',
-      a: 'Yes. Regular nail polish is its own quick service at Xing, for hands or feet. Your technician cleans and preps your nails, then applies base, colour and top coat for a neat finish. Add cutting and filing with our Quick Nail Care combo.',
+      a: 'Yes. Regular nail polish is its own quick service, for hands or feet: your technician preps your nails, then applies base, colour and top coat. Add cutting and filing with our Quick Nail Care combo.',
     },
     {
       q: 'How long does regular nail polish last?',
-      a: 'Regular nail polish usually looks fresh for about a week, depending on your routine. Wearing gloves for cleaning and applying a top coat every few days helps it last longer. For two weeks or more of shine, ask about gel polish instead.',
+      a: 'Usually about a week, depending on your routine. Gloves for cleaning and a fresh top coat every few days help it last longer. For two weeks or more of shine, ask about gel polish.',
     },
     {
       q: 'What is the difference between regular and gel polish?',
-      a: 'Regular polish air-dries and is quick to change, but chips sooner. Gel polish is cured under a lamp, stays glossy for longer and needs professional removal. Both are available at Xing; regular polish is here, and gel polish is on our nail art menu.',
+      a: 'Regular polish air-dries and is quick to change, but chips sooner. Gel polish is cured under a lamp, stays glossy for longer and needs professional removal. Both are available at Xing.',
     },
     {
       q: 'Where can I get my nails painted in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book on WhatsApp or ask at the salon, pick your shade, and leave with neatly painted nails after a quick visit. Booking ahead on WhatsApp is the easiest way to get your preferred time, especially on weekends.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book ahead on WhatsApp to get your preferred time, especially on weekends, or ask at the salon.',
     },
   ],
   related: quickRelated('nail-polish'),
   cta: 'Fresh colour, neatly done. Book a nail polish at Xing today.',
+};
+
+export const gelPolish: ServicePageContent = {
+  slug: 'gel-polish',
+  order: quickOrder,
+  looks: { title: 'Colour Inspiration', text: 'Burnt orange with a high-gloss finish. Bring a photo of the shade you love to your appointment.', photos: ['burnt-orange'] },
+  seo: seoFor('gel-polish', { serviceType: 'Gel Polish Application', providerType: 'NailSalon' }),
+  hero: {
+    eyebrow: 'Nail Care · File & Polish',
+    h1: h1For('gel-polish'),
+    sub: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.',
+    cta: 'Book on WhatsApp',
+    chips: [
+      { icon: 'sparkles', label: 'Glossy finish' },
+      { icon: 'sun', label: 'Cured under a lamp' },
+      { icon: 'pin', label: '3 salons across Bangalore' },
+    ],
+    image: serviceImage('gel-polish'),
+  },
+  whatsappText: 'Hi, I’d like to book gel polish at Xing',
+  intro: {
+    eyebrow: 'Gel Polish',
+    title: 'Gel Polish in Sarjapur Road, HSR Layout & Brookfield',
+    paragraphs: [
+      'Gel polish gives you rich, glossy colour that stays neat for longer than regular polish. Your technician shapes and preps your nails, applies the shade you choose in thin coats and cures each one under a lamp, so it is set before you leave.',
+      'It’s a good choice before a holiday, a wedding or a busy few weeks when you don’t want to think about chips. Want a design on top? Pair it with nail art. Prefer to change colours often? Regular polish is quicker to take off at home.',
+    ],
+  },
+  menu: {
+    eyebrow: 'File & Polish',
+    title: 'Gel Polish',
+    askText: 'Looking for a particular shade? Ask us on WhatsApp.',
+    moreLink: { slug: 'nail-polish', text: 'Prefer regular polish?', label: 'Normal Polish', also: [{ slug: 'nail-art', label: 'Nail art' }] },
+  },
+  audience: {
+    title: 'Who It’s For',
+    items: ['Anyone who wants glossy colour that lasts longer than regular polish', 'Weddings, holidays and busy weeks', 'Natural nails that you want to keep neat between visits'],
+    note: 'Cuts, a nail infection or a past reaction to gel products? Tell your technician first.',
+  },
+  process: {
+    title: 'What to Expect',
+    steps: [{ title: 'Pick your shade' }, { title: 'Prep and shape' }, { title: 'Apply and cure' }, { title: 'Glossy top coat' }],
+  },
+  aftercare: {
+    title: 'Make Your Gel Polish Last',
+    tips: ['Use a cuticle oil a few times a week.', 'Wear gloves for cleaning and washing dishes.', 'Avoid using your nails as tools.', 'Don’t peel or pick the polish. Book a professional removal.'],
+  },
+  offerBand,
+  locationsTitle: 'Gel Polish Near You in Bangalore',
+  faqTitle: 'Gel Polish FAQs',
+  faqs: [
+    { q: 'How long does gel polish last?', a: 'Often around two weeks. It varies with your nails, your routine and how you care for them.' },
+    { q: 'How is it different from normal polish?', a: 'Gel polish is cured under a lamp and lasts longer. Normal polish air-dries, chips sooner and is easier to change often.' },
+    { q: 'How is it removed?', a: 'Have it removed professionally at the salon. Don’t peel it, as that can damage your natural nails.' },
+  ],
+  related: quickRelated('gel-polish'),
+  cta: 'Glossy colour that lasts. Book gel polish at Xing today.',
 };
 
 export const quickNailCare: ServicePageContent = {
@@ -396,15 +456,15 @@ export const quickNailCare: ServicePageContent = {
     cta: 'Book on WhatsApp',
     badge: 'Combo',
     chips: quickChips,
-    image: photo(3, 'Soft, groomed hands', 'Soft, well-groomed hands after a manicure'),
+    image: serviceImage('quick-nail-care'),
   },
   whatsappText: 'Hi, I’d like to book Quick Nail Care (cut, file & polish) at Xing',
   intro: {
     eyebrow: 'Quick Nail Care',
     title: 'Quick Nail Care in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Quick nail care in Bangalore, our cut, file and polish combo, gives you neat, polished nails without booking a full manicure. Your technician trims your nails to the length you like, files them into a clean, even shape and finishes with a fresh coat of regular polish in your favourite shade, on hands or feet.',
-      'It’s ideal between full manicures, before a meeting or function, or whenever you want tidy nails in one short sitting. Visit our Sarjapur Road, HSR Layout or Brookfield salon. Want more pampering? Upgrade to a manicure or pedicure ritual with cuticle care, exfoliation and massage. Clients from Koramangala, Bellandur, Whitefield and Marathahalli often pop in for it on the way to work, a meeting or an evening out, and leave with tidy nails.',
+      'Quick nail care in Bangalore, our cut, file and polish combo, gives you neat nails without a full manicure. Your technician trims and shapes your nails, then finishes with regular polish in your favourite shade, on hands or feet.',
+      'It’s ideal between manicures or before a meeting or function. Want more pampering? Upgrade to a manicure or pedicure ritual with cuticle care, exfoliation and massage. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -429,19 +489,19 @@ export const quickNailCare: ServicePageContent = {
   faqs: [
     {
       q: 'What is included in Quick Nail Care?',
-      a: 'Quick Nail Care includes nail cutting, filing and a coat of regular polish, for hands or feet, in one short sitting. It does not include the cuticle care, exfoliation and massage of a full manicure or pedicure, which makes it a fast way to get neat, polished nails.',
+      a: 'Nail cutting, filing and a coat of regular polish, for hands or feet, in one short sitting. It does not include the cuticle care, exfoliation and massage of a full manicure or pedicure.',
     },
     {
       q: 'Is Quick Nail Care the same as a manicure?',
-      a: 'No. Quick Nail Care covers the essentials: cut, file and polish. A manicure adds a soak, cuticle care, exfoliation, a mask and a hand massage. Choose Quick Nail Care when you are short on time, and a manicure when you want the full pampering ritual.',
+      a: 'No. Quick Nail Care covers the essentials: cut, file and polish. A manicure adds a soak, cuticle care, exfoliation, a mask and a hand massage.',
     },
     {
       q: 'Can I get Quick Nail Care on my toenails?',
-      a: 'Yes. Quick Nail Care works for hands or feet. Your technician trims and files your toenails into a neat shape and finishes with regular polish. For rough heels or tired feet, a full pedicure ritual with exfoliation and massage is the better choice.',
+      a: 'Yes. Your technician trims and files your toenails and finishes with regular polish. For rough heels or tired feet, a full pedicure with exfoliation and massage is the better choice.',
     },
     {
       q: 'Where can I get a quick nail cut, file and polish in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book on WhatsApp or ask at the salon; it is a quick visit that fits easily before work, between errands or alongside another service. Booking ahead on WhatsApp gets you your preferred time.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book ahead on WhatsApp to get your preferred time, or ask at the salon.',
     },
   ],
   related: quickRelated('quick-nail-care'),

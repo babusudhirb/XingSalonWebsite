@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type TouchEvent } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Play, Volume2, VolumeX, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { reels, type Reel } from '../data/media';
 import { services } from '../data/services';
 import { useHistoryClose } from '../hooks/useHistoryClose';
@@ -63,6 +63,7 @@ function ReelCard({ reel, playing, preload = 'none', onOpen }: ReelCardProps) {
     else el.pause();
   };
 
+  const small = reel.poster.replace(/\.webp$/, '');
   return (
     <figure className="mx-auto max-w-[18rem] md:max-w-none">
       <button
@@ -72,7 +73,11 @@ function ReelCard({ reel, playing, preload = 'none', onOpen }: ReelCardProps) {
         className="group relative block aspect-[9/16] w-full overflow-hidden rounded-card bg-ink shadow-soft"
       >
         {/* The poster as a lazy image: a video's poster downloads with the page, even far below the screen. */}
-        <img src={reel.poster} alt="" width={reel.width} height={reel.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <picture className="contents">
+          {/* From scripts/avif-images.mjs. The full-size poster is for the open video; a card is never wider than 18rem. */}
+          <source type="image/avif" srcSet={`${small}-360.avif 360w, ${small}-576.avif 576w`} sizes="18rem" />
+          <img src={reel.poster} alt="" width={reel.width} height={reel.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
         <video
           ref={video}
           src={reel.src}
@@ -203,13 +208,12 @@ function ReelViewer({ items, start, open, onClose }: { items: Reel[]; start: num
 
 /**
  * A row of clips. Phones: a swipe row of cards 72% of the screen wide, snapping to the centre with the next one
- * peeking, with arrows, a counter and dots. Tablet up: a grid. Only the card most in view plays (at most one), the
+ * peeking. Tablet up: a grid. Only the card most in view plays (at most one), the
  * next one fetches its first frame, and nothing loads before the row nears the screen. A tap opens the viewer.
  */
 export function ReelRow({ items }: { items: Reel[] }) {
   const list = useRef<HTMLUListElement>(null);
   const [shown, setShown] = useState<number[]>([]);
-  const [current, setCurrent] = useState(0);
   const [viewer, setViewer] = useState<number | null>(null);
 
   // How much of each card is on screen.
@@ -231,53 +235,20 @@ export function ReelRow({ items }: { items: Reel[] }) {
   const best = shown.reduce((top, ratio, i) => (ratio > (shown[top] ?? 0) ? i : top), 0);
   const playing = (shown[best] ?? 0) >= 0.6 && viewer === null ? best : -1;
 
-  const onScroll = () => {
-    const row = list.current;
-    if (!row) return;
-    const middle = row.scrollLeft + row.clientWidth / 2;
-    const cards = [...row.children] as HTMLElement[];
-    const nearest = cards.reduce((top, card, i) => (Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle) < Math.abs(cards[top].offsetLeft + cards[top].offsetWidth / 2 - middle) ? i : top), 0);
-    setCurrent(nearest);
-  };
-  const scrollTo = (i: number) => {
-    const card = list.current?.children[Math.min(items.length - 1, Math.max(0, i))] as HTMLElement | undefined;
-    card?.scrollIntoView({ behavior: window.matchMedia(REDUCED_MOTION).matches ? 'instant' : 'smooth', block: 'nearest', inline: 'center' });
-  };
 
   return (
     <div>
       <ul
         ref={list}
-        onScroll={onScroll}
         aria-label="Transformation videos"
-        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[14vw] pb-2 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5"
+        className="no-scrollbar relative -mx-gutter flex snap-x snap-mandatory gap-3 overflow-x-auto px-[14vw] pb-2 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-5"
       >
         {items.map((reel, i) => (
-          <li key={reel.src} className="w-[72vw] max-w-[22rem] shrink-0 snap-center md:w-auto md:max-w-none">
+          <li key={reel.src} className="w-[74vw] max-w-[22rem] shrink-0 snap-center md:w-auto md:max-w-none">
             <ReelCard reel={reel} playing={i === playing} preload={i === playing + 1 && playing >= 0 ? 'metadata' : 'none'} onOpen={() => setViewer(i)} />
           </li>
         ))}
       </ul>
-      {items.length > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-3 md:hidden">
-          <button type="button" onClick={() => scrollTo(current - 1)} disabled={current === 0} aria-label="Previous video" className={cn(ROUND, 'border border-berry/30 bg-white text-berry disabled:opacity-40')}>
-            <ChevronLeft aria-hidden className="size-5" />
-          </button>
-          <div className="flex flex-col items-center gap-2">
-            <p className="text-sm font-medium tabular-nums text-ink">
-              {current + 1} / {items.length}
-            </p>
-            <div aria-hidden className="flex gap-1.5">
-              {items.map((reel, i) => (
-                <span key={reel.src} className={cn('h-1.5 rounded-full transition-all motion-reduce:transition-none', i === current ? 'w-5 bg-berry' : 'w-1.5 bg-berry/25')} />
-              ))}
-            </div>
-          </div>
-          <button type="button" onClick={() => scrollTo(current + 1)} disabled={current === items.length - 1} aria-label="Next video" className={cn(ROUND, 'border border-berry/30 bg-white text-berry disabled:opacity-40')}>
-            <ChevronRight aria-hidden className="size-5" />
-          </button>
-        </div>
-      )}
       {viewer !== null && <ReelViewer items={items} start={viewer} open onClose={() => setViewer(null)} />}
     </div>
   );

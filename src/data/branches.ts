@@ -129,6 +129,7 @@ const salon = (input: SalonInput) => {
       return {
         src: `${file}.webp`,
         srcSet: `${file}-480.webp 480w, ${file}.webp 800w`,
+        avifSrcSet: `${file}-480.avif 480w, ${file}.avif 800w`,
         alt: `${description.charAt(0).toUpperCase()}${description.slice(1)} at Xing Salon, ${input.name}, Bangalore`,
         width: 800,
         height: 600,
@@ -262,10 +263,64 @@ export const salonById = (id: string) => locations.find((loc) => loc.id === id);
 export const primaryLocation = salonById('hsr-layout')!;
 
 /** One-tap contact: every general "Call" button rings Sarjapur Road, every general WhatsApp button opens HSR Layout. */
-export const defaultCallSalon = salonById('sarjapur-road')!;
-export const defaultWhatsappSalon = salonById('hsr-layout')!;
-export const DEFAULT_CALL_HREF = defaultCallSalon.phoneHref;
-export const DEFAULT_WHATSAPP_HREF = defaultWhatsappSalon.whatsappHref;
+const defaultCallSalon = salonById('sarjapur-road')!;
+const defaultWhatsappSalon = salonById('hsr-layout')!;
+
+export interface Contact {
+  /** The salon every link goes to; undefined for the general contact, where Call and WhatsApp reach two salons. */
+  salon?: Salon;
+  callHref: string;
+  /** Who picks up: "Xing Sarjapura Road". */
+  callName: string;
+  /** The bare wa.me link; add a message with `whatsappLink(text, base)`. */
+  whatsappHref: string;
+  whatsappName: string;
+  /** Undefined for the general contact: the visitor is asked which salon. */
+  directionsUrl?: string;
+}
+
+/**
+ * The one place a button's numbers come from: a salon (or its id or name) gets its own, anything else the general
+ * contact above. Buttons never carry a number of their own.
+ */
+export function getContact(salon?: Salon | string | null): Contact {
+  // Older links and messages write "Sarjapur Road".
+  const wanted = typeof salon === 'string' ? salon.replace(/^Sarjapur Road$/, 'Sarjapura Road') : undefined;
+  const found = typeof salon === 'string' ? locations.find((loc) => loc.id === wanted || loc.name === wanted) : (salon ?? undefined);
+  const call = found ?? defaultCallSalon;
+  const whatsapp = found ?? defaultWhatsappSalon;
+  return {
+    salon: found,
+    callHref: call.phoneHref,
+    callName: `Xing ${call.name}`,
+    whatsappHref: whatsapp.whatsappHref,
+    whatsappName: `Xing ${whatsapp.name}`,
+    directionsUrl: found?.directionsUrl,
+  };
+}
+
+/** The salon a tel:, wa.me or directions link reaches. Undefined for other links, and for other businesses' numbers. */
+const salonForHref = (href: string) =>
+  locations.find((loc) => href === loc.phoneHref || href === loc.whatsappHref || href.startsWith(`${loc.whatsappHref}?`) || href === loc.directionsUrl);
+
+/** A contact link's aria-label: its visible words, then the salon it reaches ("Call now, Xing HSR Layout"). */
+export const contactLabel = (href: string, text: string) => {
+  const salon = salonForHref(href);
+  const words = text.replace(/\s+/g, ' ').trim();
+  return !salon || words.includes(salon.name) ? undefined : `${words}, Xing ${salon.name}`;
+};
+
+export const DEFAULT_CALL_HREF = getContact().callHref;
+export const DEFAULT_WHATSAPP_HREF = getContact().whatsappHref;
+
+/** The offer pages' contact tokens (content/offer-pages/): {{contact.call}} and {{contact.whatsapp}} for the general
+ * contact, {{contact.call.brookfield}} and so on for one salon. An unknown token stops the build. */
+export const fillContactTokens = (html: string) =>
+  html.replace(/\{\{contact\.(call|whatsapp)(?:\.([a-z-]+))?\}\}/g, (token, kind: string, id?: string) => {
+    if (id && !salonById(id)) throw new Error(`offer page: unknown salon in ${token}`);
+    const contact = getContact(id);
+    return kind === 'call' ? contact.callHref : contact.whatsappHref;
+  });
 
 /** A review count rounded down with a plus (1,638 → "1,600+"), so it stays true as the count grows. */
 export const reviewsLabel = (count: number) => {
@@ -303,6 +358,9 @@ export const fillRatingTokens = (html: string) => html.replace(/\{\{((?:rating|r
 /** "Open every day: Sarjapur Road 10 AM – 9:30 PM, HSR Layout 10 AM – 10 PM, Brookfield 9 AM – 9:30 PM." */
 export const allHoursText = `Open every day: ${locations.map((loc) => `${loc.name} ${loc.hours.shortLabel}`).join(', ')}.`;
 /** The answer to "Is Xing HSR Layout open on Sunday?". */
+/** The salon's name in menus and headings, in the common spelling: "Xing Sarjapur Road". */
+export const salonMenuName = (salon: Salon) => `Xing ${salon.name.replace('Sarjapura', 'Sarjapur')}`;
+
 export const sundayAnswer = (salon: Salon) => `Yes. ${salon.fullName} is open every day, ${salon.hours.shortLabel}.`;
 
 /** How close to opening or closing time counts as "soon", in minutes. */

@@ -1,12 +1,13 @@
 // The salon offer pages (content/offer-pages/*.html) as the site serves them: the supplied files with only their look
-// changed to the site's. Their text, pictures, sections and scripts stay exactly as supplied. What changes:
+// changed to the site's. Their prices, offer names and numbers are filled in first (lib/campaignPage.ts). What changes:
 //   - colours: every colour in the pages' CSS moves onto the site's palette (berry, blush, cream, ink), keeping its
 //     lightness and transparency, so light stays light and dark stays dark;
 //   - fonts: Poppins and Cormorant Garamond (public/offer-pages/site-theme.css) instead of Manrope;
 //   - logo: the site's logo in place of the "xing." wordmark in the footer;
 //   - header: the site's own header (src/embed/siteHeader.tsx) in place of the page's.
 // Used by the build (vite.config.ts writes dist/<slug>.html) and by the dev server, which serves the same result.
-import { DEFAULT_CALL_HREF, DEFAULT_WHATSAPP_HREF } from '../data/branches';
+import { startAfterPaint } from './startAfterPaint';
+import { getContact } from '../data/branches';
 
 /** Colours the pages use as their accents, set to the site's own exactly. */
 const EXACT: Record<string, string> = {
@@ -54,7 +55,7 @@ const toRgb = ([h, s, l]: Rgb): Rgb => {
  * lightness, no more saturated than the site's own; near-black becomes ink. Greys, the gold stars and WhatsApp green
  * stay as they are.
  */
-export function siteColour(rgb: Rgb): Rgb {
+function siteColour(rgb: Rgb): Rgb {
   const [h, s, l] = toHsl(rgb);
   if (s < 0.12) return l < 0.16 ? [39, 21, 28] : rgb;
   const pinkish = h >= 250 || h <= 15;
@@ -76,7 +77,7 @@ const mapHex = (value: string) => {
 };
 
 /** Every colour in a piece of CSS, on the site's palette. */
-export function siteColours(css: string) {
+function siteColours(css: string) {
   return css
     .replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, (_, value: string) => mapHex(value))
     .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, (_, r, g, b, alpha = '') => {
@@ -87,7 +88,11 @@ export function siteColours(css: string) {
 
 /** The site's logo for dark backgrounds, as in the site footer. */
 const FOOTER_LOGO =
-  '<img class="site-logo" src="/brand/logo-light.webp" srcset="/brand/logo-light.webp 1x, /brand/logo-light@2x.webp 2x" alt="Xing Premium Unisex Salon" width="240" height="118" loading="lazy" decoding="async">';
+  '<img class="site-logo" src="/brand/logo-light.webp" srcset="/brand/logo-light.webp 240w, /brand/logo-light@2x.webp 480w" sizes="106px" alt="Xing Premium Unisex Salon" width="240" height="118" loading="lazy" decoding="async">';
+
+/** Holds the header's place, with the logo in it, until the header itself (/embed/site-header.js) takes over. */
+const HEADER_LOGO =
+  '<a href="/" class="header-logo"><img src="/brand/logo.webp" srcset="/brand/logo.webp 240w, /brand/logo@2x.webp 480w" sizes="(min-width: 1024px) 130px, 106px" alt="Xing Premium Unisex Salon" width="240" height="118" decoding="async"></a>';
 
 interface Inject {
   /** Into <head>, after the page's own styles. */
@@ -102,8 +107,9 @@ interface Inject {
  * buttons, and the page keeps room for it so it covers nothing.
  */
 const offerContact = () => {
+  const general = getContact();
   const message = encodeURIComponent('Hi Xing! I’d like to book an offer on this page. Preferred salon: ');
-  return `<nav class="xing-offer-contact" aria-label="Contact Xing"><a href="${DEFAULT_CALL_HREF}">Call now</a><a href="${DEFAULT_WHATSAPP_HREF}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><style>.xing-offer-contact{position:fixed;z-index:999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(39,21,28,.12);border-radius:999px;background:#fff9f8;box-shadow:0 12px 30px rgba(39,21,28,.18);font:600 14px Poppins,Arial,sans-serif}.xing-offer-contact a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;background:#a8325e;color:#fff9f8;text-decoration:none}.xing-offer-contact a:last-child{background:#1f8a4c}@media(max-width:640px){body{padding-bottom:76px}.xing-offer-contact{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.xing-offer-contact a{flex:1;min-height:48px;font-size:15px}}</style>`;
+  return `<nav class="xing-offer-contact" aria-label="Contact Xing"><a href="${general.callHref}" aria-label="Call now, ${general.callName}">Call now</a><a href="${general.whatsappHref}?text=${message}" aria-label="WhatsApp, ${general.whatsappName}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav><style>.xing-offer-contact{position:fixed;z-index:999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px;border:1px solid rgba(39,21,28,.12);border-radius:999px;background:#fff9f8;box-shadow:0 12px 30px rgba(39,21,28,.18);font:600 14px Poppins,Arial,sans-serif}.xing-offer-contact a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 18px;border-radius:999px;background:#a8325e;color:#fff9f8;text-decoration:none}.xing-offer-contact a:last-child{background:#1f8a4c}@media(max-width:640px){body{padding-bottom:76px}.xing-offer-contact{left:0;right:0;bottom:0;border-radius:0;border-width:1px 0 0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.xing-offer-contact a{flex:1;min-height:48px;font-size:15px}}</style>`;
 };
 
 const must = (html: string, pattern: RegExp, what: string) => {
@@ -128,7 +134,9 @@ export function blendOfferPage(html: string, inject: Inject) {
       .replace(/(<meta name="theme-color" content=")(#[0-9a-fA-F]{3,8})"/g, (_, open: string, value: string) => `${open}${siteColours(value)}"`)
       // The site's header in place of the page's: its slot opens the body, above the page's promo bar.
       .replace(header, '')
-      .replace(/<body([^>]*)>/, '<body$1>\n<div data-site-header></div>')
+      .replace(/<body([^>]*)>/, `<body$1>\n<div data-site-header>${HEADER_LOGO}</div>`)
+      // The hero poster is hidden on phones, so it loads only where it shows.
+      .replace(/<img[^>]*id="heroOfferImage"[^>]*>/, (img) => img.replace(/ fetchpriority="high"/, '').replace(/loading="eager"/, 'loading="lazy"'))
       .replace(wordmark, `$1${FOOTER_LOGO}$2`)
       // These supplied pages live at clean URLs such as /hair-colour-offers. Their original `images/...`
       // references would therefore resolve to /hair-colour-offers/images/... instead of the shared public
@@ -146,6 +154,6 @@ export function blendOfferPage(html: string, inject: Inject) {
 const headerBuildVersion = Date.now().toString(36);
 
 export const offerPageAssets: Inject = {
-  head: '<link rel="stylesheet" href="/offer-pages/site-theme.css">',
-  body: `<script type="module" src="/embed/site-header.js?v=${headerBuildVersion}"></script>`,
+  head: `${['poppins-400', 'cormorant-garamond'].map((font) => `<link rel="preload" as="font" type="font/woff2" href="/fonts/${font}.woff2" crossorigin>`).join('')}<link rel="stylesheet" href="/offer-pages/site-theme.css">`,
+  body: startAfterPaint(`<script type="module" src="/embed/site-header.js?v=${headerBuildVersion}"></script>`),
 };

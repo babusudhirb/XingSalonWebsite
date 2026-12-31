@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -31,15 +32,15 @@ export const waxing: ServicePageContent = {
       { icon: 'sparkles', label: 'Face, body & bikini' },
       { icon: 'offer', label: 'Waxing combo available' },
     ],
-    image: serviceHero('waxing', 'Warm wax applied to the leg during a waxing treatment'),
+    image: serviceImage('waxing'),
   },
   whatsappText: 'Hi, I’d like to book waxing (areas: ___) at Xing',
   intro: {
     eyebrow: 'Hair Removal',
     title: 'Professional Waxing in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Waxing removes hair from the root, so your skin stays smooth for longer than shaving. At Xing Premium Unisex Salon, you can choose the wax that suits your skin and the area being treated: classic flavored wax, quick and even roll-on cartridge wax, or stripless wax for delicate areas like the face, underarms and bikini line.',
-      'Our therapists work quickly and carefully to keep you comfortable. Book a single area, go for full body waxing, or save time with our waxing combo, which includes threading, a manicure and a pedicure. Waxing is available at all our salons across Bangalore.',
+      'Waxing removes hair from the root, so skin stays smooth for longer than shaving. Choose classic flavored wax, quick and even roll-on cartridge wax, or stripless wax for delicate areas like the face, underarms and bikini line.',
+      'Book a single area, full body waxing or our waxing combo with threading, a manicure and a pedicure, at any of our Bangalore salons.',
     ],
   },
   gallery: {
@@ -56,7 +57,7 @@ export const waxing: ServicePageContent = {
   combo: {
     badge: 'Combo',
     title: 'Confidence with Smooth Skin — Waxing Combo',
-    text: 'Full arms, half legs and underarms waxing, plus threading, a Crystal Pedicure and a D-Lux Manicure, all in one visit at special combo pricing.',
+    text: 'Everything in one visit, at special combo pricing.',
     includes: ['Full arms wax', 'Half legs wax', 'Underarms wax', 'Threading', 'Crystal Pedicure', 'D-Lux Manicure'],
     cta: 'Book the waxing combo',
     linkTo: ['manicure', 'pedicure'],

@@ -36,6 +36,8 @@ type AnalyticsEvent =
   | 'view_promotion'
   | 'select_promotion'
   | 'booking_open'
+  // The home hero's two links: `cta` is "book" or "services".
+  | 'hero_cta_click'
   | 'booking_submit'
   | 'scroll_depth'
   | 'faq_open'

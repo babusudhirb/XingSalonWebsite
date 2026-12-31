@@ -31,7 +31,6 @@ export default {
       fontFamily: {
         display: ['"Cormorant Garamond"', '"Cormorant Fallback"', 'Georgia', 'serif'],
         sans: ['Poppins', '"Poppins Fallback"', 'system-ui', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
       },
       fontSize: {
         micro: ['0.5rem', { lineHeight: '0.75rem' }],
@@ -44,9 +43,15 @@ export default {
         stat: ['clamp(3.25rem, 5vw, 4.25rem)', { lineHeight: '1' }],
       },
       spacing: {
-        header: '4.75rem',
-        'header-sm': '3.75rem',
-        section: 'clamp(2.75rem, 4.5vw, 4rem)',
+        // The header's height: 88px from 1024px, 68px below. index.html and public/offer-pages/site-theme.css repeat it.
+        header: '5.5rem',
+        'header-sm': '4.25rem',
+        // A salon page's section links, under the header.
+        subnav: '3rem',
+        13: '3.25rem',
+        // Between sections (48px phones, 80px desktop) and the page's side margin, both from index.css.
+        section: 'var(--section, 3rem)',
+        gutter: 'var(--gutter, 1rem)',
         badge: '8.5rem',
         'action-bar': '4rem',
       },

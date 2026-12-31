@@ -1,23 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
-import { site } from '../data/content';
-import { bookingWhatsappHref } from '../lib/whatsapp';
-import { currentPage } from '../lib/route';
-import { useMediaQuery } from '../hooks/useMediaQuery';
+import { from } from '../lib/motionReady';
+import { pageContact } from '../lib/contact';
 import { WhatsAppIcon } from './ui/Decor';
 
 const SHOW_TOP_AFTER_PX = 600;
 
-/**
- * Back-to-top button, plus the WhatsApp bubble on larger screens. On phones the quick-actions bar
- * (MobileStickyBar) runs along the foot of the screen, so the button sits just above it.
- */
+/** Back to top and the WhatsApp bubble, from tablet up. Phones have the quick-actions bar (MobileStickyBar) instead. */
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
-  // Phones: sections marked data-hide-fab (the offer cards) would sit under the button, so it steps aside.
-  const [overCards, setOverCards] = useState(false);
-  const isPhone = !useMediaQuery('(min-width: 768px)');
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > SHOW_TOP_AFTER_PX);
@@ -26,27 +18,16 @@ export function FloatingActions() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    // Checked again once the button is due, by when the lazily loaded page sections are in place.
-    const targets = document.querySelectorAll('[data-hide-fab]');
-    if (!isPhone || !targets.length) return setOverCards(false);
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
-      setOverCards(visible.size > 0);
-    });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, [isPhone, showTop]);
+  const contact = pageContact();
 
   return (
-    <div className="fixed bottom-[calc(theme(spacing.action-bar)+1rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-center gap-3 md:bottom-5 md:right-5">
+    <div data-floating-actions className="fixed bottom-5 right-5 z-30 hidden flex-col items-center gap-3 md:flex">
       <AnimatePresence>
-        {showTop && !overCards && (
+        {showTop && (
           <m.a
             href="#page-top"
             aria-label="Back to top"
-            initial={{ opacity: 0, scale: 0.6 }}
+            initial={from({ opacity: 0, scale: 0.6 })}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
             whileTap={{ scale: 0.9 }}
@@ -57,13 +38,13 @@ export function FloatingActions() {
         )}
       </AnimatePresence>
       <m.a
-        href={currentPage?.contact?.whatsappHref ?? bookingWhatsappHref}
+        href={contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat with ${site.name} on WhatsApp`}
+        aria-label={`Chat with ${contact.whatsappName} on WhatsApp`}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className="hidden size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lift md:grid"
+        className="grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lift"
       >
         <WhatsAppIcon className="size-7" />
       </m.a>

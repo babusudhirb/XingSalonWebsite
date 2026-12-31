@@ -30,11 +30,11 @@ export const hsrLayout: BranchPageContent = {
   },
   offers: {
     title: 'Offers at Xing HSR Layout',
-    items: ['tuesday', 'hair-colour', 'keratin', 'hydra-facial', 'membership', 'gift-card'],
+    items: ['global-hair-colour', 'balayage', 'keratin', 'nanoplastia', 'anti-dandruff-scalp-treatment', 'hair-spa'],
   },
   services: {
     title: 'Popular Services at Our HSR Layout Salon',
-    text: 'From the Nail Bar to colour and smoothing, here’s what HSR books most.',
+    text: 'What HSR books most.',
     items: [
       { slug: 'manicure', label: 'Manicure & Pedicure', text: 'Relaxing mani-pedis in the pedicure lounge, from D-Lux to Detox.' },
       { slug: 'global-hair-color', label: 'Hair Colour & Balayage', text: 'Root touch-ups to full balayage, with a free colour consultation.' },
@@ -52,14 +52,7 @@ export const hsrLayout: BranchPageContent = {
   },
   why: {
     title: 'Why HSR Layout Chooses Xing',
-    items: [
-      { icon: 'brush', title: 'A dedicated Nail Bar', text: 'Extensions, overlays and nail art have their own space, separate from the styling floor.' },
-      { icon: 'heart', title: 'Pedicure lounge', text: 'Armchairs under the “Just Relax” sign for manicures, pedicures and foot care.' },
-      { icon: 'smile', title: 'Kids’ corner', text: 'A corner for children, so family visits and first haircuts are easy.' },
-      { icon: 'users', title: 'Free consultation, price first', text: 'We talk through your look and confirm the price before we start.' },
-      { icon: 'droplets', title: 'Olaplex bond protection', text: 'An add-on for colour and lightening that helps protect your hair’s strength.' },
-      { icon: 'sparkles', title: 'Hygiene & premium products', text: 'A clean station for every client and authentic professional products.' },
-    ],
+    atThisSalon: ['Dedicated Nail Bar', 'Pedicure lounge', 'Kids’ corner'],
   },
   reviews: { title: 'Reviews from Our HSR Layout Clients' },
   reach: {
@@ -72,8 +65,7 @@ export const hsrLayout: BranchPageContent = {
   areas: {
     title: 'Your Salon Across HSR Layout’s Sectors',
     paragraphs: [
-      'Xing HSR Layout is at GSR Arcade, at the corner of 9th Cross and 24th Main Road. Clients from Sectors 1, 2, 3, 4 and 6 drop in for a lunchtime threading appointment, a mani-pedi at the Nail Bar after work, or a weekend balayage.',
-      'If you live in nearby Agara, BTM Layout or Koramangala and want a calm, family-friendly salon with a kids’ corner, this is the Xing for you. We’re open every day from 10 AM to 10 PM, and walk-ins are welcome.',
+      'Clients from Sectors 1, 2, 3, 4 and 6 drop in for a lunchtime threading appointment, a mani-pedi at the Nail Bar after work, or a weekend balayage. Nearby Agara, BTM Layout and Koramangala are close too, and walk-ins are welcome.',
     ],
   },
   faqTitle: 'HSR Layout Salon FAQs',
@@ -92,15 +84,15 @@ export const hsrLayout: BranchPageContent = {
     },
     {
       q: 'Can I walk in, or should I book?',
-      a: 'Walk-ins are welcome. For colour, smoothing treatments or nail extensions, a quick WhatsApp message first means your stylist or nail artist is ready when you arrive.',
+      a: 'Walk-ins are welcome. For colour, smoothing treatments or nail extensions, message us on WhatsApp first so your stylist or nail artist is ready.',
     },
     {
       q: 'Is there a nail bar at Xing HSR Layout?',
-      a: 'Yes. HSR Layout has a dedicated Nail Bar for extensions, overlays, refills and nail art, and a pedicure lounge for manicures, pedicures and foot care.',
+      a: 'Yes, for extensions, overlays, refills and nail art, alongside a pedicure lounge for manicures, pedicures and foot care.',
     },
     {
       q: 'Do you cut kids’ hair in HSR Layout?',
-      a: 'Yes. We cut hair for children up to 10, and the salon has a kids’ corner to keep little ones comfortable.',
+      a: 'Yes, for children up to 10. The salon has a kids’ corner to keep little ones comfortable.',
     },
     {
       q: 'Which offers can I use at Xing HSR Layout?',
@@ -109,11 +101,11 @@ export const hsrLayout: BranchPageContent = {
     },
     {
       q: 'Do you do balayage and highlights in HSR Layout?',
-      a: 'Yes: balayage, highlights, global colour and crazy fashion colours, plus ammonia-free root touch-ups. Each colour starts with a free consultation, and Olaplex can be added.',
+      a: 'Yes, plus global colour, crazy fashion colour and ammonia-free root touch-ups. Each starts with a free consultation, and Olaplex can be added.',
     },
     {
       q: 'Which smoothing treatments do you offer in HSR Layout?',
-      a: 'Keratin, nanoplastia, smoothening and straightening. Your stylist checks your hair’s condition first and recommends the one that suits it.',
+      a: 'Keratin, nanoplastia, smoothening and straightening. Your stylist checks your hair first and recommends one.',
     },
     {
       q: 'Is Xing HSR Layout a men’s salon too?',

@@ -1,12 +1,19 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App, { preloadPage } from './App';
 import { startHydration } from './lib/hydration';
 
 const root = document.getElementById('root')!;
+/** Tells the page's loader (lib/startAfterPaint.ts) that buttons work now, so it can replay an early tap. */
+function Ready() {
+  useEffect(() => void window.dispatchEvent(new Event('xing:ready')), []);
+  return null;
+}
+
 const app = (
   <StrictMode>
     <App />
+    <Ready />
   </StrictMode>
 );
 

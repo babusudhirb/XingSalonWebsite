@@ -4,24 +4,19 @@
 // site's cannot reach each other. The same components as every other page, so the header never drifts.
 import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { LazyMotion, MotionConfig } from 'framer-motion';
 import css from '../index.css?inline';
 import { BranchPicker } from '../components/BranchPicker';
 import { Header } from '../components/Header';
-import { BookingProvider } from '../context/booking';
+import { Providers } from '../components/Providers';
 import { trackContactClicks } from '../lib/analytics';
 
 function SiteHeader() {
   useEffect(() => trackContactClicks(), []);
   return (
-    <LazyMotion features={() => import('../lib/motionFeatures').then((module) => module.default)}>
-      <MotionConfig reducedMotion="user">
-        <BookingProvider>
-          <Header utilityBar={false} />
-          <BranchPicker />
-        </BookingProvider>
-      </MotionConfig>
-    </LazyMotion>
+    <Providers>
+      <Header utilityBar={false} />
+      <BranchPicker />
+    </Providers>
   );
 }
 

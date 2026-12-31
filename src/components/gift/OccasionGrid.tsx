@@ -92,7 +92,7 @@ function CardArt({ occasion, season }: { occasion: Occasion; season: boolean }) 
 function FeatureCard({ occasion, season, onGift }: { occasion: Occasion; season: boolean; onGift: (occasion: Occasion) => void }) {
   const value = occasion.slug === 'value';
   return (
-    <FadeIn as="li" className={cn('flex flex-col overflow-hidden rounded-3xl border shadow-soft', value ? 'border-berry/20 bg-cream' : 'border-berry/10 bg-white')}>
+    <FadeIn as="li" className={cn('flex flex-col overflow-hidden rounded-3xl border shadow-soft max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start', value ? 'border-berry/20 bg-cream' : 'border-berry/10 bg-white')}>
       <CardArt occasion={occasion} season={season} />
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-berry">{occasion.kind === 'value' ? 'Value Card' : 'Experience Card'}</p>
@@ -140,7 +140,7 @@ function MiniCard({ occasion, onGift }: { occasion: Occasion; onGift: (occasion:
   const Icon = ICONS[occasion.icon];
   const dark = occasion.theme.text === 'light';
   return (
-    <li className="max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start flex flex-col overflow-hidden rounded-3xl border border-berry/10 bg-white shadow-soft">
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-berry/10 bg-white shadow-soft">
       <div aria-hidden className="grid h-16 place-items-center" style={{ backgroundImage: `linear-gradient(135deg, ${occasion.theme.from}, ${occasion.theme.to})` }}>
         <Icon className={cn('size-7', dark ? 'text-gold' : 'text-berry')} strokeWidth={1.5} />
       </div>
@@ -148,7 +148,7 @@ function MiniCard({ occasion, onGift }: { occasion: Occasion; onGift: (occasion:
         <h3 className="text-balance text-base font-semibold leading-snug text-ink">{occasion.heading}</h3>
         <p className="mt-1 text-sm text-muted">{occasion.title}</p>
         <div className="mt-auto pt-3">
-          <button type="button" onClick={() => onGift(occasion)} className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-berry text-sm font-semibold text-berry transition-colors hover:bg-berry hover:text-cream">
+          <button type="button" onClick={() => onGift(occasion)} className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full border border-berry px-3 text-[0.9375rem] font-semibold text-berry transition-colors hover:bg-berry hover:text-cream">
             {gmPage.gifts.cta}
           </button>
         </div>
@@ -226,13 +226,13 @@ export function OccasionGrid() {
   const teaser = occasions[0];
 
   return (
-    <section id="gift-cards" aria-labelledby="gift-cards-title" className="scroll-mt-4 bg-cream py-14 lg:py-24">
+    <section id="gift-cards" aria-labelledby="gift-cards-title" className="scroll-mt-4 bg-cream py-section">
       <div className="container-site">
         <Heading id="gift-cards-title" eyebrow={gifts.eyebrow} title={gifts.title} sub={gifts.sub} />
         <FilterChips value={filter} onChange={(key) => setFilter(key)} />
         <p className="mt-4 text-base text-muted">{gifts.kinds}</p>
 
-        <ul data-swipe className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:pb-2">
+        <ul data-swipe className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 max-sm:no-scrollbar max-sm:relative max-sm:-mx-gutter max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-gutter max-sm:px-gutter max-sm:pb-2">
           {pinned.map((occasion) => (
             <FeatureCard key={occasion.slug} occasion={occasion} season onGift={gift} />
           ))}
@@ -257,7 +257,7 @@ export function OccasionGrid() {
           <div className="mx-auto w-full max-w-md">
             <GiftCardPreview theme={teaser.theme} label={teaser.cardLabel} recipient={gifts.teaser.recipient} message={gifts.teaser.message} sender={gifts.teaser.sender} />
           </div>
-          <div className="text-center lg:text-left">
+          <div className="sm:text-center lg:text-left">
             <h3 className="font-display text-3xl font-medium text-ink">Personalised, the moment you type</h3>
             <p className="mt-3 text-base text-muted">Add their name and your message, and watch the card come to life. We deliver it on WhatsApp or email on the day you choose, or as a printed card at the salon.</p>
             <button type="button" onClick={() => gift(teaser)} className={cn(PRIMARY, 'mt-6 w-full sm:w-auto')}>

@@ -2,8 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { bySalonOrder, locations, SALON_ORDER } from '../src/data/branches';
 import { salons, SALON_KEYS } from '../src/data/giftMembership';
 import { allFaqs, faqGroups, faqPage } from '../src/data/faqPage';
-import { offersMenu, salonsMenu } from '../src/data/navMenus';
-import { ALL_BRANCHES, promoHref } from '../src/data/offers';
+import { categoryHref, salonsMenu } from '../src/data/navMenus';
+import { individualOffers } from '../src/data/individualOffers';
+import { otherOffers } from '../src/data/offerCards';
+import { categoryFromHash, offerCategories, offerCount } from '../src/data/offerCategories';
+import { ALL_BRANCHES } from '../src/data/offers';
+import { bookingMenu } from '../src/data/bookingMenu';
 import { faqPageMeta } from '../src/data/seo';
 
 const ist = (time: string) => new Date(`${time}:00+05:30`);
@@ -22,18 +26,25 @@ describe('salon order', () => {
   });
 });
 
-describe('nav menus', () => {
-  it('lists the three offer pages in order, without the gift items twice', () => {
-    const items = offersMenu().items.map((item) => item.href);
-    expect(items.slice(0, 3)).toEqual(['/hair-colour-offers', '/hair-treatment-offers', '/skin-care-offers']);
-    expect(items).not.toContain(promoHref('membership'));
-    expect(items).not.toContain(promoHref('gift-card'));
+describe('offer categories', () => {
+  const names = ['Hair Colour', 'Hair Treatments', 'Skin & Body', 'Corporate', 'Celebrations', 'Membership & Gifts'];
+
+  it('holds all 19 offers once, in six categories', () => {
+    expect(offerCategories.map((category) => category.name)).toEqual(names);
+    expect(offerCategories.map((category) => category.offers.length)).toEqual([4, 5, 3, 2, 2, 3]);
+    const ids = offerCategories.flatMap((category) => category.offers.map((offer) => offer.id));
+    expect(offerCount).toBe(19);
+    expect(new Set(ids).size).toBe(19);
+    expect([...ids].sort()).toEqual([...individualOffers.map((offer) => offer.id), ...Object.keys(otherOffers)].sort());
   });
 
-  it('lists memberships and gift cards under Offers', () => {
-    const hrefs = offersMenu().items.map((item) => item.href);
-    expect(hrefs).toContain('/membership-gift-cards#membership');
-    expect(hrefs).toContain('/membership-gift-cards#gift-cards');
+  it('links each category to its section, and keeps the old links working', () => {
+    expect(offerCategories.map(categoryHref)).toEqual(['hair-colour', 'hair-treatment', 'skin-body', 'corporate', 'celebration', 'membership-gift'].map((id) => `/offers#${id}-offers`));
+    expect(['#hair-offers', '#skin-offers', '#special-offers', '#faq', ''].map((hash) => categoryFromHash(hash)?.name)).toEqual(['Hair Colour', 'Skin & Body', 'Celebrations', undefined, undefined]);
+  });
+
+  it('gives the booking page the same names and order', () => {
+    expect(bookingMenu.offers.map((group) => group.title)).toEqual(names);
   });
 });
 

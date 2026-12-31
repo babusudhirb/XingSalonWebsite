@@ -129,7 +129,7 @@ export function MembershipTiers() {
   };
 
   return (
-    <section data-gallery id="membership" aria-labelledby="membership-title" className="scroll-mt-4 bg-blush py-14 lg:py-24">
+    <section data-gallery id="membership" aria-labelledby="membership-title" className="scroll-mt-4 bg-blush py-section">
       <div className="container-site">
         <Heading id="membership-title" eyebrow={membership.eyebrow} title={membership.title} sub={membership.sub} />
 
@@ -176,7 +176,8 @@ export function MembershipTiers() {
                 {...(!shown && ({ inert: '', 'aria-hidden': true } as object))}
                 className={cn(
                   'col-start-1 row-start-1 transition duration-200 ease-out motion-reduce:transition-none lg:col-start-auto lg:row-start-auto',
-                  !shown && 'invisible translate-y-2 opacity-0',
+                  // By CSS width, not `shown`: the built page shows before the app that sets it has started.
+                  active !== i && 'max-lg:invisible max-lg:translate-y-2 max-lg:opacity-0',
                 )}
               >
                 <TierCard tier={tier} onChoose={choose} />
@@ -186,9 +187,7 @@ export function MembershipTiers() {
         </div>
 
         <FadeIn className="mx-auto mt-10 max-w-2xl text-center">
-          <p className="text-base text-ink">{membership.note}</p>
-          <p className="mt-2 text-base font-medium text-berry">{membership.loss}</p>
-          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+          <ul className="flex flex-wrap justify-center gap-2">
             {[membership.reciprocity, ...gmPage.risk].map((entry) => (
               <li key={entry} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 text-sm text-ink shadow-soft">
                 <ShieldCheck aria-hidden className="size-4 text-success" />

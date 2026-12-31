@@ -5,12 +5,25 @@ import { createServer } from 'node:http';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
+import { usedCss } from './used-css.mjs';
 
 const DIST = resolve('dist');
 const SITE = 'https://www.xingsalons.com';
 // The page's root: empty, or holding the dev skeleton (index.html), which the snapshot replaces.
 const ROOT = /<div id="root">(?:<!--skeleton-->[\s\S]*?<!--\/skeleton-->)?\s*<\/div>/;
 const WORKERS = 4;
+// The build writes the whole stylesheet into each page. The finished page keeps the rules it uses, so it paints at once,
+// and fetches the file with the app's code (or straight away without JavaScript).
+const STYLESHEET = readdirSync(join(DIST, 'assets')).find((name) => /^index-.*\.css$/.test(name));
+const CSS = readFileSync(join(DIST, 'assets', STYLESHEET), 'utf8');
+const cssFor = usedCss(CSS);
+const LINK = `<link rel="stylesheet" href="/assets/${STYLESHEET}">`;
+const withUsedCss = (html) =>
+  html
+    // The template's notes for developers.
+    .replace(/^[\s\S]*?<\/head>/, (head) => head.replace(/\s*<!--(?!seo:)[\s\S]*?-->/g, ''))
+    .replace(`<style>${CSS}</style>`, () => `<style>${cssFor(html)}</style>\n    <noscript>${LINK}</noscript>`)
+    .replace('<template id="app-code">', () => `<template id="app-code">${LINK}`);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4' };
 
 const pageFiles = (path) => (path === '/' ? [join(DIST, 'index.html')] : [join(DIST, `${path}.html`), join(DIST, path, 'index.html')].filter(existsSync));
@@ -46,7 +59,7 @@ async function worker() {
     const path = paths[i];
     try {
       await page.goto(`${base}${path}?prerender=${snapshot}`, { waitUntil: 'networkidle' });
-      await page.waitForFunction(() => document.querySelector('h1'), null, { timeout: 15_000 });
+      await page.waitForFunction(() => document.querySelector('h1') && !document.querySelector('[data-island]:empty'), null, { timeout: 15_000 });
       const html = await page.evaluate(() => {
         // Anything still waiting for its entrance animation would be saved as hidden.
         for (const el of document.querySelectorAll('#root [style]')) {
@@ -75,7 +88,8 @@ async function worker() {
         const source = readFileSync(file, 'utf8');
         if (!ROOT.test(source)) throw new Error(`no empty root in ${file}`);
         // The time it was taken, so hydration renders the same countdowns and day as the HTML (src/lib/hydration.ts).
-        writeFileSync(file, source.replace(ROOT, () => `<div id="root" data-snapshot="${snapshot}">${html}</div>`));
+        const page = source.replace(ROOT, () => `<div id="root" data-snapshot="${snapshot}">${html}</div>`);
+        writeFileSync(file, withUsedCss(page));
       }
     } catch (error) {
       failures.push(`${path}: ${error.message.split('\n')[0]}`);
@@ -107,6 +121,8 @@ const generatedHtml = (dir) =>
 for (const source of generatedHtml(DIST)) {
   const pathname = relative(DIST, source).replace(/\\/g, '/');
   if (pathname === 'index.html' || pathname === '404.html' || pathname.endsWith('/index.html')) continue;
+  // Not the retired addresses: Apache adds a slash to a folder's address before any redirect rule runs, a second hop.
+  if (readFileSync(source, 'utf8').includes('http-equiv="refresh"')) continue;
   const path = pathname.slice(0, -'.html'.length);
   const destination = join(DIST, path, 'index.html');
   mkdirSync(dirname(destination), { recursive: true });

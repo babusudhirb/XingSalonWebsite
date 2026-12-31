@@ -17,7 +17,7 @@ Every page is its own HTML document: the build writes one file per route with it
 | `/salons`, `/salons/<id>` | All salons, and one page per salon | `src/pages/SalonsPage.tsx`, `src/pages/BranchPage.tsx`, `src/data/branches.ts`, `src/data/branchPages/` |
 | `/faq` | Every salon FAQ, by topic, with search | `src/pages/FaqPage.tsx`, `src/data/faqPage.ts` (imports the answers from their own pages) |
 | `/membership-gift-cards` | Memberships and gift cards | `src/pages/MembershipPage.tsx`, `src/data/giftMembership.ts` |
-| `/blog`, `/blog/<slug>` | 50 hair, skin, nail and tattoo articles | Markdown in `content/blog/`, built by `src/blog/build.ts` |
+| `/blog`, `/blog/<slug>` | 32 hair and skin guides in 7 categories | Markdown in `content/blog/`, built by `src/blog/build.ts` |
 | `/about` | About XING | `src/pages/AboutPage.tsx`, `src/data/about.ts` |
 
 Page titles, descriptions and schema for every route are set in `src/data/seo.ts`. To add a page, add its meta there (and to `extra()` in `vite.config.ts` if it is not in `routes`), add its route check to `src/lib/route.ts` and `src/App.tsx`, and map its chunk in `vite.config.ts` so the build preloads it.
@@ -156,7 +156,7 @@ npm start                    # serves dist/ and the API on PORT (default 8787); 
 
 ## Booking form
 
-The booking modal validates the three steps and ends with a summary plus a "Confirm on WhatsApp" button that opens a pre-written message to the WhatsApp number of the salon the client chose. It does **not** send the request anywhere by itself — to store bookings or send notifications, post the form data to your booking system or API in `onSubmit` in `src/components/BookingModal.tsx`.
+The booking form (`src/components/booking/BookingFlow.tsx`, shown on `/book-appointment`) takes the visit step by step and sends it to `public/api/`, which stores it and emails the salon.
 
 ### The Offers page: `/offers/november`
 
@@ -297,7 +297,6 @@ Text that waits behind "Read more" (blog sections, service detail, gift card inc
 
 ## AEO and GEO
 
-- **Quick answers:** service and salon pages open with `QuickAnswers`, built from each page's own FAQ.
 - **`llms.txt` and `llms-full.txt`:** written from the data on every build (`src/data/llms.ts`).
 - **AI crawlers:** allowed in `public/robots.txt`. `GPTBot` is a commented owner decision.
 - **Sitemaps:** `sitemap.xml` is an index of `sitemap-pages.xml`, `sitemap-blog.xml` and `sitemap-images.xml`.
@@ -376,13 +375,9 @@ Set `VITE_GTM_ID`, `VITE_GA4_ID` (only without Tag Manager) and `VITE_CLARITY_ID
 
 Form fields carry `data-clarity-mask`, and no event carries personal data.
 
-## Map section
-
-`MapSection` on the home page shows a salon photo until someone taps Show Map, so no map loads with the page. It uses the plain embed in `mapEmbedUrl`, with no API key.
-
 ## Writing a blog post
 
-Add a Markdown file to `content/blog/` with the front matter of an existing post: title, slug, category, `publishDate`, `updatedDate`, `relatedServices`, key takeaways and FAQs. Use at least 3 question headings, start each section with the direct answer, link 2 services and 2 posts, and name Bangalore and a salon area. Never invent statistics or sources. Set `draft: true` until reviewed.
+Add a Markdown file to `content/blog/` with the front matter of an existing post: title, slug, category, `publishDate`, `updatedDate`, `relatedServices`, key takeaways and FAQs. Use at least 3 question headings, start each section with the direct answer, link 2 services and 2 posts, and name Bangalore and a salon area. Never invent statistics or sources. Set `draft: true` until reviewed. Never type a price, address, phone number or opening time: use the tokens `{{price:balayage}}`, `{{address:hsr-layout}}`, `{{phone:hsr-layout}}` and `{{hours:hsr-layout}}`, which `src/blog/build.ts` fills in from `offerPages.ts` and `branches.ts`. Alt text says what is in the photo, never the keyword for its own sake.
 
 ## Deploy
 

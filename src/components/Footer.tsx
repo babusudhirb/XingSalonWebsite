@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowUp, ChevronDown, Dumbbell, Facebook, Instagram, Mail, Navigation, Phone } from 'lucide-react';
-import { bookingPath } from '../data/bookingLinks';
+import { bookingPath } from '../data/paths';
 import { builtBy, cta, footer, locations, site } from '../data/content';
 import { fitness } from '../data/fitness';
 import { GRIEVANCES, salonsPath } from '../data/branches';
@@ -39,7 +39,7 @@ export function CtaBand() {
 }
 
 /** A link column: always open from tablet up, an accordion on phones so the footer stays short. */
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+function FooterColumn({ title, href, children }: { title: string; href?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -54,7 +54,13 @@ function FooterColumn({ title, children }: { title: string; children: ReactNode 
           {title}
           <ChevronDown aria-hidden className={cn('size-4 transition-transform duration-200', open && 'rotate-180')} />
         </button>
-        <span className="hidden md:block">{title}</span>
+        {href ? (
+          <a href={href} className="hidden min-h-11 items-center transition-colors hover:text-gold md:inline-flex lg:min-h-0">
+            {title}
+          </a>
+        ) : (
+          <span className="hidden md:block">{title}</span>
+        )}
       </h2>
       {/* Collapsed, not removed: the links stay in the page for search engines and screen readers. */}
       <div className={cn('pb-3 md:mt-4 md:block md:pb-0', !open && 'hidden')}>{children}</div>
@@ -68,10 +74,11 @@ const FOOTER_LINK = 'inline-flex min-h-11 min-w-11 items-center text-xs text-cre
 export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
   return (
     <footer className="clear-action-bar on-dark bg-ink text-cream">
-      <div className="container-site grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <div className="container-site grid gap-x-6 gap-y-4 py-8 sm:grid-cols-2 md:gap-8 md:py-12 lg:grid-cols-12 lg:gap-8">
         <div className="sm:col-span-2 lg:col-span-3">
-          <Logo tone="dark" size="h-12" />
-          <ul className="mt-6 flex gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 lg:block">
+          <Logo tone="dark" size="h-13 md:h-[3.625rem] lg:h-16" />
+          <ul className="flex gap-3 lg:mt-6">
             {footer.socials.map((social) => {
               const Icon = SOCIAL_ICONS[social.icon as SocialIcon];
               return (
@@ -89,6 +96,7 @@ export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
               );
             })}
           </ul>
+          </div>
           {!bookingOnly && (
             <a
               href={studio.instagram.href}
@@ -129,13 +137,9 @@ export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
         </div>
 
         {/* Name, address and phone for each salon, as plain text with tap-to-call and directions. */}
-        <div className="sm:col-span-2 lg:col-span-4">
-          <h2 className="text-sm font-semibold text-cream">
-            <a href={salonsPath} className="inline-flex min-h-11 items-center transition-colors hover:text-gold lg:min-h-0">
-              {footer.contactTitle}
-            </a>
-          </h2>
-          <ul className="mt-4 space-y-5 text-xs text-cream/70">
+        <div className="max-md:-mt-4 sm:col-span-2 lg:col-span-4">
+          <FooterColumn title={footer.contactTitle} href={salonsPath}>
+          <ul className="space-y-4 md:space-y-5 text-xs text-cream/70">
             {locations.map((loc) => (
               <li key={loc.id}>
                 <SalonNap salon={loc} tone="dark" linked className="!text-xs">
@@ -148,9 +152,10 @@ export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
                   )}
                   <a
                     href={loc.directionsUrl}
+                    aria-label={`Directions to Xing ${loc.name}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold lg:min-h-8"
+                    className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold"
                   >
                     <Navigation aria-hidden className="size-3.5 shrink-0 text-gold" />
                     Directions
@@ -168,13 +173,14 @@ export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
               </a>
             </li>
           </ul>
+          </FooterColumn>
         </div>
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="container-site flex flex-col items-center justify-between gap-1 py-5 text-xs text-cream/70 sm:flex-row sm:gap-3">
+        <div className="container-site flex flex-col items-center justify-between gap-1 py-3 text-xs md:py-5 text-cream/70 sm:flex-row sm:gap-3">
           <p>{site.copyright}</p>
-          <a href="#page-top" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold">
+          <a href="#page-top" className="hidden min-h-11 items-center gap-2 transition-colors hover:text-gold sm:inline-flex">
             {footer.backToTop}
             <ArrowUp aria-hidden className="size-3.5" />
           </a>
@@ -182,15 +188,15 @@ export function Footer({ bookingOnly = false }: { bookingOnly?: boolean }) {
       </div>
 
       {/* Credit to the agency that built the site, with a followed link back to it. */}
-      <div data-no-track data-hide-fab className="border-t border-cream/10">
-        <div className="container-site flex flex-col items-center gap-2 py-4 text-center text-xs leading-relaxed text-cream/60 md:flex-row md:justify-center md:gap-4">
+      <div data-no-track className="border-t border-cream/10">
+        <div className="container-site flex flex-col items-center gap-1 py-3 text-center text-[0.8125rem] leading-relaxed text-cream/60 md:py-4 md:text-xs md:flex-row md:justify-center md:gap-4">
           <a
             href={builtBy.url}
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-11 items-center gap-2.5 transition-colors hover:text-gold lg:min-h-0"
+            className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-gold lg:min-h-0"
           >
-            <span>{builtBy.label}</span>
+            <span className="whitespace-nowrap">{builtBy.label}</span>
             <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1">
               <img
                 src={builtBy.logo.src}

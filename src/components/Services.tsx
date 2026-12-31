@@ -4,12 +4,14 @@ import { ArrowRight, BookOpen, ChevronDown, Search, Sparkles, X } from 'lucide-r
 import { useBooking } from '../context/booking';
 import { serviceMenu, services } from '../data/content';
 import type { IconKey } from '../data/pages/types';
-import { servicesHubPath } from '../data/services';
+import { servicesHubPath } from '../data/paths';
+import { from } from '../lib/motionReady';
 import { cn } from '../lib/cn';
 import { hasPage, serviceHref } from '../lib/route';
 import { ICONS } from './service/icons';
 import { ArrowLink, Button } from './ui/Button';
 import { Eyebrow, Picture, Reveal, SectionIntro } from './ui/Primitives';
+import { SnapRow } from './ui/SnapRow';
 
 type Service = (typeof services.items)[number];
 type Category = (typeof serviceMenu)[number] & { page?: string };
@@ -52,15 +54,16 @@ function ServiceCard({ service }: { service: Service }) {
         )}
         <Picture
           image={service.image}
-          className="aspect-photo w-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          sizes="(min-width: 1024px) 28vw, (min-width: 768px) 32vw, 80vw"
+          className="aspect-photo w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">{service.title}</h3>
-        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted">{service.text}</p>
+        <h3 className="heavy-sm text-sm font-semibold uppercase tracking-wide text-ink">{service.title}</h3>
+        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:line-clamp-none">{service.text}</p>
         <a
           href={service.href}
-          className="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-xs font-medium text-berry after:absolute after:inset-0 md:mt-3 lg:min-h-0"
+          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-xs font-medium text-berry after:absolute after:inset-0 md:pt-3 lg:min-h-0"
         >
           View services
           <span className="sr-only"> in {service.title}</span>
@@ -258,12 +261,12 @@ function ServiceMenu({ openId, query, scrollTo, onToggle, onQuery }: ServiceMenu
                       id={`service-panel-${category.id}`}
                       role="region"
                       aria-labelledby={`service-card-${category.id}`}
-                      initial={{ height: 0, opacity: 0 }}
+                      initial={from({ height: 0, opacity: 0 })}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                       onAnimationComplete={() => scrollToCard(category.id)}
-                      className="col-span-full -mx-4 overflow-hidden px-4"
+                      className="col-span-full -mx-gutter overflow-hidden px-gutter"
                     >
                       {/* The padding leaves room for the card's shadow inside the clipped box. */}
                       <div className="pb-6 pt-1">
@@ -305,15 +308,13 @@ export function Services({ showMenu = false }: { showMenu?: boolean }) {
           <SectionIntro eyebrow={services.eyebrow} title={services.title} text={services.text} className="lg:col-span-3">
             <ArrowLink href={servicesHubPath}>{services.cta}</ArrowLink>
           </SectionIntro>
-          <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:col-span-9 lg:gap-5">
-            {services.items.map((service, i) => (
-              <li key={service.title}>
-                <Reveal delay={i * 0.08} className="h-full">
-                  <ServiceCard service={service} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          <div className="min-w-0 lg:col-span-9">
+            <SnapRow autoPlayMs={3_500} itemWidth="w-[76vw]" className="md:grid-cols-3 lg:gap-5">
+              {services.items.map((service) => (
+                <ServiceCard key={service.title} service={service} />
+              ))}
+            </SnapRow>
+          </div>
         </div>
 
         {showMenu && <ServiceMenu openId={openId} query={query} scrollTo={scrollTo} onToggle={toggle} onQuery={search} />}

@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { OCCASION_SLUGS, SALON_KEYS, SERVICE_CHOICES, TIER_KEYS, tierByKey } from '../data/giftMembership';
 
-export const LEAD_TYPES = ['gift', 'membership', 'corporate'] as const;
+const LEAD_TYPES = ['gift', 'membership', 'corporate'] as const;
 export type LeadType = (typeof LEAD_TYPES)[number];
 
 /** A submission sooner than this after the form opened is treated as a bot. */

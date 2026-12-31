@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { locations, primaryLocation } from '../../data/branches';
+import { getContact, locations, primaryLocation } from '../../data/branches';
+import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
+import { SalonContactLinks } from '../ui/SalonContactLinks';
 
 const NOT_SURE = 'Not sure';
 const FIELD = 'mt-1.5 block min-h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-base text-ink focus:border-berry focus:outline-none focus:ring-2 focus:ring-berry/20';
@@ -25,6 +27,8 @@ export function QuickEnquiry({
   submitLabel?: string;
 }) {
   const corporate = type === 'corporate';
+  const [salon, setSalon] = useState('');
+  const [service, setService] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -36,7 +40,7 @@ export function QuickEnquiry({
     input.setCustomValidity(/^[6-9]\d{9}$/.test(phone) ? '' : 'Please enter a valid 10-digit Indian mobile number.');
     if (!form.reportValidity()) return;
     const chosen = String(data.get('salon') ?? '');
-    const salon = chosen === NOT_SURE ? `${primaryLocation.name} (not sure)` : chosen;
+    const leadSalon = chosen === NOT_SURE ? `${primaryLocation.name} (not sure)` : chosen;
     setState('sending');
     try {
       const response = await fetch('/api/form-submit.php', {
@@ -48,8 +52,8 @@ export function QuickEnquiry({
           phone: `+91${phone}`,
           service: data.get('service'),
           offer: corporate ? `${source} · Team size: ${data.get('teamSize') || 'not given'}` : data.get('service'),
-          salon,
-          location: salon,
+          salon: leadSalon,
+          location: leadSalon,
           detail: source,
           ...(corporate && { corporate: { company: String(data.get('company') ?? '').trim() } }),
           company_website: data.get('company_website') ?? '',
@@ -58,14 +62,18 @@ export function QuickEnquiry({
       const body = await response.json().catch(() => ({}));
       if (!response.ok || !body.ok) throw new Error(body.code ?? 'failed');
       form.reset();
+      setSalon('');
+      setService('');
       setState('sent');
     } catch {
       setState('failed');
     }
   };
 
+  const chosenSalon = getContact(salon).salon;
+
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-card border border-ink/10 bg-white p-5 shadow-soft sm:p-6">
+    <form onSubmit={onSubmit} className={cn('grid gap-4 rounded-card border border-ink/10 bg-white p-5 shadow-soft sm:p-6', corporate && 'md:grid-cols-2 md:gap-5 md:p-8')}>
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" hidden aria-hidden />
       <label className="text-sm font-medium text-ink">
         Your name
@@ -76,7 +84,7 @@ export function QuickEnquiry({
         <input name="phone" type="tel" inputMode="tel" required maxLength={20} autoComplete="tel" placeholder="98765 43210" onInput={(e) => e.currentTarget.setCustomValidity('')} className={FIELD} />
       </label>
       {corporate && (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <>
           <label className="text-sm font-medium text-ink">
             Company
             <input name="company" required maxLength={80} autoComplete="organization" className={FIELD} />
@@ -85,27 +93,28 @@ export function QuickEnquiry({
             Team size <span className="font-normal text-muted">(optional)</span>
             <input name="teamSize" type="number" inputMode="numeric" min={1} max={100000} className={FIELD} />
           </label>
-        </div>
+        </>
       )}
       <label className="text-sm font-medium text-ink">
         {serviceLabel}
-        <select name="service" required defaultValue="" className={FIELD}>
+        <select name="service" required value={service} onChange={(e) => setService(e.target.value)} className={FIELD}>
           <option value="" disabled>Choose one</option>
           {services.map((service) => <option key={service}>{service}</option>)}
         </select>
       </label>
       <label className="text-sm font-medium text-ink">
         Preferred salon
-        <select name="salon" required defaultValue="" className={FIELD}>
+        <select name="salon" required value={salon} onChange={(e) => setSalon(e.target.value)} className={FIELD}>
           <option value="" disabled>Choose a salon</option>
           {locations.map((loc) => <option key={loc.id}>{loc.name}</option>)}
           <option>{NOT_SURE}</option>
         </select>
       </label>
-      <Button type="submit" className={state === 'sending' ? 'pointer-events-none opacity-70' : undefined}>{state === 'sending' ? 'Sending…' : submitLabel}</Button>
-      <p role="status" className="text-sm text-ink empty:hidden">
+      <Button type="submit" className={cn(corporate && 'md:col-span-2', state === 'sending' && 'pointer-events-none opacity-70')}>{state === 'sending' ? 'Sending…' : submitLabel}</Button>
+      <p role="status" className={cn('text-sm text-ink empty:hidden', corporate && 'md:col-span-2')}>
         {state === 'sent' ? 'Thank you. We’ll call you back soon.' : state === 'failed' ? 'We couldn’t send that just now. Please call or WhatsApp us.' : ''}
       </p>
+      {state === 'failed' && <SalonContactLinks salon={chosenSalon} text={`Hi Xing${chosenSalon ? ` ${chosenSalon.name}` : ''}! I’d like to ask about ${service}.`} />}
     </form>
   );
 }

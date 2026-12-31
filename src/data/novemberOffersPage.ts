@@ -43,7 +43,7 @@ export const novemberOffersPage = {
   slides: {
     'nov-global-colour': 'Your whole head coloured in one even shade, from roots to ends. Short, medium or long hair, you pay the same price. It takes about 1.5 to 2 hours.',
     'nov-highlights': `Brighter strands placed through your hair for depth and shine, without colouring all of it. You pay per streak: the 8 to 10 we recommend cost about ${streakRange()} in total.`,
-    'nov-colour-menu': 'Four colour services at November prices. Pick soft, sun-kissed balayage, bold crazy colour, or global colour and highlights.',
+    'nov-colour-menu': 'Four colour services at November prices. Pick soft, sun-kissed balayage, bold crazy fashion colour, or global colour and highlights.',
   } satisfies Record<CampaignOfferId, string>,
   offersTitle: 'Compare the 3 offers',
   offersText: 'Tap a photo to see it larger.',
@@ -112,7 +112,7 @@ export const novemberOffersPage = {
     },
     {
       q: 'How much is balayage this November?',
-      a: `Balayage starts from ${formatPrice(balayage.now)}, down from ${formatPrice(balayage.was)}. Crazy colour is ${formatPrice(crazy.now)} per streak. Balayage is a starting price: your colourist confirms the final price before any colour goes on.`,
+      a: `Balayage starts from ${formatPrice(balayage.now)}, down from ${formatPrice(balayage.was)}. Crazy fashion colour is ${formatPrice(crazy.now)} per streak. Balayage is a starting price: your colourist confirms the final price before any colour goes on.`,
     },
     {
       q: 'Till when is the November offer valid?',

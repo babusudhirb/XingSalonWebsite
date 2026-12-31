@@ -40,7 +40,3 @@ export const whatsappLink = (text: string, base?: string) =>
 
 /** General booking message for pages that are not about one service. */
 export const bookingWhatsappHref = whatsappLink('Hi Xing! I’d like to book an appointment.');
-
-/** Puts a salon's name into a message written with a "___ (location)" blank, for links to that one salon. */
-export const fillBranch = (text: string, branch: string) =>
-  text.replace(/___ \(location\)/g, branch).replace(/Location: ___/g, `Location: ${branch}`);

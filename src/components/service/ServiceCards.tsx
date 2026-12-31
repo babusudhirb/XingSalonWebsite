@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { m } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { contactLabel } from '../../data/branches';
+import { nailTile } from '../../data/nailPhotos';
 import type { ServiceItem, ServiceList } from '../../data/services';
 import { onTabKeyDown } from '../../lib/a11y';
 import { cn } from '../../lib/cn';
 import { hasPage, serviceHref } from '../../lib/route';
 import { Button } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/Decor';
-import { Eyebrow, Reveal } from '../ui/Primitives';
+import { Eyebrow, Picture, Reveal } from '../ui/Primitives';
 import { ICONS } from './icons';
 import type { Tone } from './SectionHeader';
 
@@ -20,7 +22,7 @@ interface ServiceTabsProps {
 /** Pill-style category switcher, e.g. Haircuts | Beard | Colour | Add-ons. */
 function ServiceTabs({ lists, active, onSelect }: ServiceTabsProps) {
   return (
-    <div role="tablist" aria-label="Service categories" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+    <div role="tablist" aria-label="Service categories" className="no-scrollbar -mx-gutter flex gap-2 overflow-x-auto px-gutter md:mx-0 md:px-0">
       {lists.map((list, i) => {
         const selected = i === active;
         return (
@@ -75,9 +77,9 @@ interface ServiceCardGridProps {
 export function ServiceCardGrid({ list, bookHref, cta, large = false, wide = false, compact = list.compact ?? false }: ServiceCardGridProps) {
   const swipes = list.items.length > 1;
   return (
-    <ul data-swipe={swipes || undefined} className={cn('grid gap-5', swipes && 'max-sm:no-scrollbar max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:pb-2', compact && 'gap-3 min-[390px]:grid-cols-2 sm:gap-5', !wide && 'sm:grid-cols-2', !wide && !large && 'lg:grid-cols-3')}>
+    <ul data-swipe={swipes || undefined} className={cn('grid gap-5', swipes && 'max-sm:no-scrollbar max-sm:relative max-sm:-mx-gutter max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-gutter max-sm:px-gutter max-sm:pb-2', compact && 'gap-3 min-[390px]:grid-cols-2 sm:gap-5', !wide && 'sm:grid-cols-2', !wide && !large && 'lg:grid-cols-3')}>
       {list.items.map((item, i) => (
-        <li key={item.name} className={cn(swipes && 'max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start')}>
+        <li key={item.name} className={cn(swipes && 'max-sm:w-[88%] max-sm:shrink-0 max-sm:snap-start')}>
           <Reveal delay={i * 0.05} className="h-full">
             <ServiceCard item={item} list={list} bookHref={bookHref} cta={cta} large={large} wide={wide} compact={compact} />
           </Reveal>
@@ -93,6 +95,8 @@ function ServiceCard({ item, list, bookHref, cta, large, wide, compact }: Servic
   // A service with its own page links there instead of opening WhatsApp, and stands out from its neighbours.
   const ownPage = item.page && hasPage(item.page) ? serviceHref(item.page) : null;
   const badge = item.badge ?? list.badge;
+  // In a list with photos, an icon's panel stretches to line up with the photos beside it.
+  const withPhotos = list.items.some((entry) => entry.photo);
   // The version picked on the card (e.g. "Pedicure") goes into the booking message.
   const booked = list.variants ? { ...item, name: `${item.name} ${list.variants[variant].name}` } : item;
 
@@ -106,14 +110,16 @@ function ServiceCard({ item, list, bookHref, cta, large, wide, compact }: Servic
     >
       <div
         className={cn(
-          'relative grid shrink-0 place-items-center bg-gradient-to-br from-blush to-mint text-berry',
-          wide ? 'h-40 md:h-auto md:w-2/5' : large ? 'h-44' : compact ? 'h-20 sm:h-32' : 'h-32',
+          'relative grid shrink-0 place-items-center overflow-hidden bg-gradient-to-br from-blush to-mint text-berry',
+          item.photo ? 'aspect-[5/6]' : withPhotos ? 'min-h-32 flex-1' : wide ? 'h-40 md:h-auto md:w-2/5' : large ? 'h-44' : compact ? 'h-20 sm:h-32' : 'h-32',
         )}
       >
-        <Icon aria-hidden className={large ? 'size-20' : compact ? 'size-10 sm:size-14' : 'size-14'} strokeWidth={1} />
+        {item.photo ? (
+          <Picture image={nailTile(item.photo)} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 46vw, 88vw" className="absolute inset-0 size-full object-cover" />
+        ) : <Icon aria-hidden className={large || withPhotos ? 'size-20' : compact ? 'size-10 sm:size-14' : 'size-14'} strokeWidth={1} />}
         {badge && <span className="absolute left-3 top-3 rounded-full bg-cream px-3 py-1 text-xs font-medium text-berry">{badge}</span>}
       </div>
-      <div className={cn('flex flex-1 flex-col sm:p-6', compact ? 'p-4' : 'p-5')}>
+      <div className={cn('flex flex-col sm:p-6', !(withPhotos && !item.photo) && 'flex-1', compact ? 'p-4' : 'p-5')}>
         <h3 className={cn('font-display font-medium text-ink', compact ? 'text-lg sm:text-xl' : 'text-xl')}>{item.name}</h3>
         {item.text && <p className={cn('mt-2 text-sm leading-relaxed text-muted', compact && 'line-clamp-2 sm:line-clamp-none')}>{item.text}</p>}
         {item.tags && (
@@ -147,7 +153,7 @@ function ServiceCard({ item, list, bookHref, cta, large, wide, compact }: Servic
         {/* The link's ::after covers the card, so the whole card is one tap target. */}
         <a
           href={ownPage ?? bookHref(booked)}
-          {...(!ownPage && { target: '_blank', rel: 'noopener noreferrer' })}
+          {...(!ownPage && { target: '_blank', rel: 'noopener noreferrer', 'aria-label': contactLabel(bookHref(booked), `${cta}: ${booked.name}`) })}
           className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 text-sm font-medium text-berry after:absolute after:inset-0"
         >
           {ownPage ? (item.cta ?? 'Explore') : cta}
@@ -188,7 +194,7 @@ export function ServiceCards({
     <>
       {lists.length > 1 && (
         // Stays under the header while the cards scroll past.
-        <div className={cn('under-header sticky z-20 -mx-4 mt-6 px-4 py-3 backdrop-blur md:mx-0 md:px-0', tone === 'tint' ? 'bg-blush/90' : 'bg-cream/90')}>
+        <div className={cn('under-header sticky z-20 -mx-gutter mt-6 px-gutter py-3 backdrop-blur md:mx-0 md:px-0', tone === 'tint' ? 'bg-blush/90' : 'bg-cream/90')}>
           <ServiceTabs lists={lists} active={active} onSelect={setActive} />
         </div>
       )}

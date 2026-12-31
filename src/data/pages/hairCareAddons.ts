@@ -1,5 +1,5 @@
-import { img, serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { IconKey, ServicePageContent } from './types';
 
 type HairCarePageConfig = {
@@ -12,7 +12,6 @@ type HairCarePageConfig = {
   menuTitle: string;
   concern: string;
   benefits: Array<{ icon: IconKey; title: string }>;
-  heroImage?: ServicePageContent['hero']['image'];
   related: Array<{ slug: string; text: string }>;
 };
 
@@ -31,35 +30,36 @@ function createHairCarePage(config: HairCarePageConfig): ServicePageContent {
       h1: h1For(config.slug),
       sub: config.sub,
       chips: standardChips,
-      image: config.heroImage ?? serviceHero('hair-spa', 'Relaxing hair spa wash and scalp massage at Xing Salon'),
+      image: serviceImage(config.slug),
     },
     whatsappText: `Hi, I’d like to book ${config.label} at Xing`,
     whatsappSuffix: '. My hair concern is ___.',
     intro: {
       eyebrow: config.eyebrow,
       title: config.introTitle,
+      // One paragraph: the hero already carries the intro on pages where the two are the same.
       paragraphs: [
-        config.intro,
-        'Your Xing stylist begins with a quick consultation to understand your hair, routine and the result you want. We recommend the right service for you and confirm the price before we begin at Sarjapur Road, HSR Layout or Brookfield.',
+        config.intro === config.sub
+          ? 'Available at all three Xing salons in Bangalore. Your stylist starts with a quick consultation about your hair, routine and the result you want, then recommends the right service.'
+          : config.intro,
       ],
     },
     menu: {
       title: config.menuTitle,
-      text: 'Available at all three Xing salons in Bangalore.',
       askText: `Not sure whether this is right for your ${config.concern}? Ask us on WhatsApp.`,
     },
     audience: {
       title: `Who ${config.label} Is For`,
-      items: [`People looking for help with ${config.concern}`, 'Clients who want a professional consultation before choosing a service', 'Anyone booking at Xing Sarjapur Road, HSR Layout or Brookfield'],
-      note: 'Your stylist checks your hair and scalp first, then recommends the service that fits your needs.',
+      items: [`People looking for help with ${config.concern}`],
+      note: 'Your stylist checks your hair and scalp first, free of charge.',
     },
-    benefits: { title: `Why Choose Xing for ${config.label}`, items: config.benefits },
+    benefits: { title: `Benefits of ${config.label}`, items: config.benefits },
     process: {
       title: 'What to Expect',
       steps: [
-        { title: 'Consultation', text: 'We check your hair and talk through the finish you want.' },
-        { title: 'Service chosen for you', text: 'Your stylist selects the right approach for your hair and concern.' },
-        { title: 'Care & finish', text: 'We complete your service and share simple aftercare advice.' },
+        { title: 'Hair check & consultation' },
+        { title: 'Service chosen for your hair' },
+        { title: 'Finish & aftercare advice' },
       ],
     },
     aftercare: {
@@ -74,8 +74,8 @@ function createHairCarePage(config: HairCarePageConfig): ServicePageContent {
     locationsTitle: `${config.label} Near You in Bangalore`,
     faqTitle: `${config.label} FAQs`,
     faqs: [
-      { q: `Who is ${config.label} for?`, a: `It is suited to clients who want help with ${config.concern}. Your stylist will assess your hair and recommend the right option during a free consultation.` },
-      { q: `Is ${config.label} available at every Xing salon?`, a: 'Yes. You can book at Xing Sarjapur Road, HSR Layout or Brookfield in Bangalore.' },
+      { q: `Who is ${config.label} for?`, a: `It suits clients who want help with ${config.concern}. Your stylist checks your hair and recommends the right option at a free consultation.` },
+      { q: `Is ${config.label} available at every Xing salon?`, a: 'Yes. Book at Xing Sarjapur Road, HSR Layout or Brookfield in Bangalore.' },
       { q: `How is the price decided?`, a: 'The price depends on your hair length, density and the care required. We confirm it with you before we begin.' },
     ],
     related: { title: 'More Hair Care Services', items: config.related },
@@ -87,9 +87,8 @@ export const blowDryingStyling = createHairCarePage({
   slug: 'blow-drying-styling', label: 'Blow Drying & Styling', eyebrow: 'Haircuts & Styling',
   sub: 'Professional blow dries, ironing, curls and waves for a polished everyday or event-ready finish.',
   introTitle: 'Blow Drying & Hair Styling in Sarjapur Road, HSR Layout & Brookfield',
-  intro: 'Whether you want smooth volume, sleek straight hair, soft waves or defined curls, Xing stylists create a finish that suits your hair texture and plans for the day.',
+  intro: 'Choose smooth volume, sleek straight hair, soft waves or defined curls. Xing stylists create a finish that suits your hair texture and your plans for the day.',
   menuTitle: 'Blow Drying & Styling Services', concern: 'desired finish',
-  heroImage: img('svc-hair', 'Professional blow dry and hair styling at Xing Salon Bangalore', 640, 480),
   benefits: [{ icon: 'sun', title: 'Smooth volume' }, { icon: 'waves', title: 'Curls and waves' }, { icon: 'sparkles', title: 'Event-ready finish' }],
   related: [{ slug: 'womens-haircut-styling', text: 'Haircuts, layers and complete styling.' }, { slug: 'keratin-treatment', text: 'Frizz control and glossy manageability.' }],
 });
@@ -98,7 +97,7 @@ export const olaplexBondRepair = createHairCarePage({
   slug: 'olaplex-bond-repair', label: 'Olaplex Bond Repair', eyebrow: 'Hair Treatments',
   sub: 'Bond-building care for hair affected by colouring, bleaching, heat styling or dryness.',
   introTitle: 'Olaplex Bond Repair in Sarjapur Road, HSR Layout & Brookfield',
-  intro: 'Olaplex bond repair is designed for hair that feels stressed after chemical colour, bleaching or frequent heat styling. Your stylist will advise whether it works best as a focused treatment or alongside another service.',
+  intro: 'Designed for hair stressed by chemical colour, bleaching or frequent heat styling. Your stylist advises whether it works best as a focused treatment or alongside another service.',
   menuTitle: 'Olaplex Bond Repair Treatment', concern: 'colour or heat-stressed hair',
   benefits: [{ icon: 'layers', title: 'Bond-building care' }, { icon: 'shield', title: 'Supports colour-treated hair' }, { icon: 'sparkles', title: 'Softer-feeling lengths' }],
   related: [{ slug: 'moroccan-hair-spa', text: 'Nourishing care for dry or frizzy hair.' }, { slug: 'global-hair-color', text: 'Global colour with optional bond care.' }],

@@ -253,6 +253,8 @@ jobs:
                   reason='Uncompiled source reference found'
                 elif ! grep -Fq "$marker" "$output"; then
                   reason="Expected build marker missing"
+                elif [[ "$path" == '/' ]] && ! has_home_assets "$output"; then
+                  reason='Homepage asset missing'
                 elif [[ "$path" != '/' ]] && ! grep -Fq 'data-site-header' "$output"; then
                   reason='Offer page header marker missing'
                 else
@@ -266,9 +268,16 @@ jobs:
             fail "$label verification failed: $reason ($url)"
           }
 
+          mapfile -t assets < <(grep -oE '/assets/index-[A-Za-z0-9_-]+\.(js|css)' dist/index.html | sort -u)
+          has_home_assets() {
+            local asset
+            for asset in "${assets[@]}"; do
+              grep -Fq -- "$asset" "$1" || return 1
+            done
+          }
           verify_page / dist/index.html "$entry_bundle" Homepage
           for path in /hair-colour-offers /hair-treatment-offers /skin-care-offers; do
-            local_file="dist$path.html"
+            local_file="dist$path/index.html"
             # The header version is unique to this build, so an older cached offer
             # page cannot accidentally pass verification.
             header_bundle="$(grep -oE '/embed/site-header\.js\?v=[A-Za-z0-9]+' "$local_file" | sort -u || true)"

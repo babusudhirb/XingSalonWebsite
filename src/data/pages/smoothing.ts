@@ -1,6 +1,7 @@
 // Keratin and the combined straightening & smoothening page share the gallery, comparison, Acai oil offer and aftercare.
 import { footer, img, workPhotos } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -73,21 +74,15 @@ export const keratinTreatment: ServicePageContent = {
     sub: 'Frizz-free, glossy, manageable hair that keeps its natural body and movement, for months.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: {
-      src: '/images/keratin-hair-treatment-bangalore.webp',
-      srcSet: '/images/keratin-hair-treatment-bangalore-480.webp 480w, /images/keratin-hair-treatment-bangalore.webp 800w',
-      alt: 'Glass-smooth, frizz-free hair after a smoothing treatment at Xing Premium Salon Bangalore',
-      width: 800,
-      height: 600,
-    },
+    image: serviceImage('keratin-treatment'),
   },
   whatsappText: 'Hi, I’d like a keratin treatment consultation at Xing',
   intro: {
     eyebrow: 'Keratin Treatment',
     title: 'Keratin Treatment in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'A keratin treatment in Bangalore is the answer to frizz that humidity, pollution and heat styling make worse. Keratin smooths the hair’s surface, seals in shine and makes your hair easier to blow dry, while keeping its natural body and movement. You get soft, glossy, manageable hair, not a flat, poker-straight look.',
-      'Every keratin treatment at our Sarjapur Road, HSR Layout and Brookfield salons starts with a hair analysis. Your stylist checks your texture, porosity and chemical history, then tailors the treatment to your hair. With more than 10,000 hair treatments delivered and a complimentary Acai oil treatment included, you’re in experienced hands. Our salons are easy to reach from Koramangala, Bellandur, Whitefield and Marathahalli, and the treatment is done in a single visit.',
+      'A keratin treatment in Bangalore tackles frizz that humidity, pollution and heat styling make worse. It smooths the hair’s surface, seals in shine and makes blow drying easier, while keeping your natural body and movement. The result is soft and glossy, not poker-straight.',
+      'Your stylist checks your texture, porosity and chemical history, then tailors the treatment, done in a single visit with a complimentary Acai oil treatment included. Our salons are easy to reach from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -117,19 +112,19 @@ export const keratinTreatment: ServicePageContent = {
   faqs: [
     {
       q: 'How long does a keratin treatment last?',
-      a: 'A keratin treatment usually stays smooth and frizz-free for a few months, softening gradually rather than stopping suddenly. How long it lasts depends on your hair type, how often you wash and your aftercare. Sulphate-free shampoo and regular hair spas help your results last longer.',
+      a: 'A few months, softening gradually rather than stopping suddenly. It depends on your hair type, how often you wash and your aftercare. Sulphate-free shampoo and regular hair spas help it last longer.',
     },
     {
       q: 'Will keratin make my hair completely straight?',
-      a: 'No, keratin mainly removes frizz and adds shine while keeping your hair’s natural body and movement. Wavy hair becomes smoother and easier to style, but not poker-straight. If you want straight hair, ask your stylist about hair smoothening or hair straightening instead.',
+      a: 'No. Keratin mainly removes frizz and adds shine while keeping your natural body, so wavy hair becomes smoother but not poker-straight. For straight hair, ask your stylist about smoothening or straightening instead.',
     },
     {
       q: 'Is keratin treatment good for frizzy hair in Bangalore?',
-      a: 'Yes, keratin is one of the best options for frizzy hair in Bangalore’s humid weather. It seals the hair’s surface so it resists humidity, dries faster and stays smoother through the day. Your stylist analyses your hair first to confirm keratin is the right fit for you.',
+      a: 'Yes. Keratin seals the hair’s surface so it resists humidity, dries faster and stays smoother through the day. Your stylist analyses your hair first to confirm it is the right fit.',
     },
     {
       q: 'Where can I get a keratin treatment in HSR Layout?',
-      a: 'At Xing Premium Unisex Salon on 24th Main Road, HSR Layout, and at our Sarjapur Road and Brookfield salons. Book a free consultation on WhatsApp or visit the salon; your stylist analyses your hair and confirms the price before starting.',
+      a: 'At Xing Premium Unisex Salon on 24th Main Road, HSR Layout, and at our Sarjapur Road and Brookfield salons. Book a free consultation on WhatsApp or visit the salon.',
     },
   ],
   related: {
@@ -152,15 +147,15 @@ export const hairSmoothening: ServicePageContent = {
     sub: 'Choose soft, natural smoothening or a sleeker straightening finish after an expert consultation for your hair.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: img('work-smoothing-1', 'Sleek, frizz-free lengths at Xing Salon Bangalore', 600, 800),
+    image: serviceImage('hair-smoothening'),
   },
   whatsappText: 'Hi, I’d like a hair straightening and smoothening consultation at Xing',
   intro: {
     eyebrow: 'Straightening / Smoothening',
     title: 'Straightening / Smoothening in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Straightening and smoothening in Bangalore relax waves, curls and frizz into hair that is easier to style. Smoothening gives a soft, natural fall, while straightening creates a sleeker finish. Your stylist will help you choose the result that suits your texture, desired look and hair history.',
-      'At our Sarjapur Road, HSR Layout and Brookfield salons, every appointment starts with a consultation and hair analysis. Your stylist checks your texture, density and chemical history, then recommends smoothening or straightening and the right strength for your hair. A complimentary Acai oil treatment is included, and we confirm the price before we start. Your appointment includes tailored aftercare advice to help the chosen finish stay glossy and manageable. Clients come from Koramangala, Bellandur, Whitefield and Marathahalli.',
+      'Straightening and smoothening in Bangalore relax waves, curls and frizz into hair that is easier to style. Smoothening gives a soft, natural fall, while straightening creates a sleeker finish.',
+      'Your stylist checks your texture, density and chemical history, then recommends the right finish and strength for your hair. A complimentary Acai oil treatment and tailored aftercare advice are included, and the price is confirmed before starting. Clients visit from Koramangala, Bellandur, Whitefield and Marathahalli.',
     ],
   },
   menu: {
@@ -190,19 +185,19 @@ export const hairSmoothening: ServicePageContent = {
   faqs: [
     {
       q: 'What is the difference between smoothening and keratin?',
-      a: 'Smoothening relaxes waves and curls into straighter hair, while keratin mainly removes frizz and adds shine and keeps your natural volume. Smoothening gives a sleeker, more lasting change to your texture. Your stylist will recommend the right one after checking your hair at Xing.',
+      a: 'Smoothening relaxes waves and curls into straighter hair, a more lasting change to your texture. Keratin mainly removes frizz and adds shine while keeping your natural volume. Your stylist recommends one after checking your hair.',
     },
     {
       q: 'How long does hair smoothening last?',
-      a: 'Hair smoothening lasts on the treated hair until it grows out or is cut, while new growth comes in with your natural texture. Most people book a root touch-up every four to six months. Sulphate-free shampoo and regular hair spas keep smoothened hair soft.',
+      a: 'It lasts on treated hair until it grows out or is cut, while new growth keeps your natural texture. Most people book a root touch-up every four to six months.',
     },
     {
       q: 'Does hair smoothening damage hair?',
-      a: 'Smoothening is a chemical treatment, so it is done carefully and only on hair that can take it. Your stylist analyses your hair first and chooses the right strength. Good aftercare, a heat protectant and regular hair spas keep your hair healthy and glossy after smoothening.',
+      a: 'Smoothening is a chemical treatment, so it is done only on hair that can take it. Your stylist analyses your hair and chooses the right strength. Good aftercare, a heat protectant and regular hair spas help keep it healthy.',
     },
     {
       q: 'Where can I get hair smoothening in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon; your stylist will check your hair, explain what to expect and confirm the price before starting. Clients visit from across Bangalore.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon, and your stylist will check your hair first.',
     },
   ],
   related: {

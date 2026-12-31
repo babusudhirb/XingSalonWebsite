@@ -15,7 +15,7 @@ export function QuickChooser({ onChoose }: { onChoose: (choice: Choice) => void 
   return (
     <section id="choose" aria-labelledby="choose-title" className="bg-cream pb-12 pt-2 lg:pb-16">
       <div className="container-site">
-        <h2 id="choose-title" className="heading text-balance text-center text-ink">
+        <h2 id="choose-title" className="heading text-balance text-ink sm:text-center">
           {chooser.title}
         </h2>
         <ul className="mx-auto mt-6 grid max-w-4xl gap-3 sm:grid-cols-2 sm:gap-5">

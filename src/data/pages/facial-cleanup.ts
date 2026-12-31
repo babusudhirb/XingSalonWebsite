@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -27,7 +28,7 @@ export const facialCleanup: ServicePageContent = {
       { icon: 'layers', label: 'Clean-ups to premium facials' },
       { icon: 'pin', label: '3 salons across Bangalore' },
     ],
-    image: serviceHero('facial-cleanup', 'Facial treatment with a mask brushed onto the skin'),
+    image: serviceImage('facial-cleanup'),
   },
   whatsappText: 'Hi, I’d like to book a facial/clean-up at Xing',
   whatsappSuffix: '. My skin concern is ___',
@@ -35,8 +36,8 @@ export const facialCleanup: ServicePageContent = {
     eyebrow: 'Skin Care',
     title: 'Facials & Clean-ups in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'City life is hard on your skin. Pollution, sun, screen time and stress can leave it dull, congested and tired-looking. At Xing Premium Unisex Salon, our facials and face clean-ups help you reset. Choose a quick clean-up to clear away grime and refresh your skin, or a full facial for deeper nourishment, relaxation and visible glow.',
-      'Every session starts with a quick skin check, so your therapist can tailor the treatment to your skin’s needs. Whether you want a regular skin-care routine or glowing skin before a celebration, you’ll find the right facial at our salons across Bangalore.',
+      'Pollution, sun, screen time and stress can leave skin dull, congested and tired-looking. Choose a quick clean-up to clear away grime and refresh your skin, or a full facial for deeper nourishment, relaxation and visible glow.',
+      'Your therapist starts with a quick skin check and tailors the treatment, whether it is regular care or preparation for a celebration.',
     ],
   },
   gallery: {
@@ -132,11 +133,11 @@ export const facialCleanup: ServicePageContent = {
   faqs: [
     {
       q: 'What is the difference between a clean-up and a facial?',
-      a: 'A clean-up is a quicker treatment focused on cleansing and freshening your skin. A facial goes further with massage, nourishment and masks for a deeper glow and relaxation.',
+      a: 'A clean-up is a quicker treatment focused on cleansing and freshening. A facial adds massage, nourishment and masks for a deeper glow and relaxation.',
     },
     {
       q: 'Which facial is best for glowing skin?',
-      a: 'For targeted mature-skin care, choose our Anti-Aging Facial. For brightening nourishment, try the Skin Brightening / Vit E Facial. For maximum hydration and radiance, our bestselling 7-Step Hydra Facial is the top choice.',
+      a: 'For maximum hydration and radiance, choose our bestselling 7-Step Hydra Facial. For brightening nourishment, try the Skin Brightening / Vit E Facial; for mature skin, the Anti-Aging Facial.',
     },
     {
       q: 'How often should I get a facial?',

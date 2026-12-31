@@ -1,4 +1,5 @@
 import { footer, workPhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -22,12 +23,7 @@ export const womensHaircutStyling: ServicePageContent = {
       { icon: 'pin', label: '3 salons across Bangalore' },
       { icon: 'sparkles', label: 'All hair lengths' },
     ],
-    image: {
-      src: '/images/womens-haircut-blow-dry-bangalore.webp',
-      alt: 'Women’s layered haircut with a blow dry at Xing Premium Salon Bangalore',
-      width: 800,
-      height: 600,
-    },
+    image: serviceImage('womens-haircut-styling'),
   },
   whatsappText: 'Hi, I’d like to book a women’s haircut/styling at Xing',
   gallery: {
@@ -40,17 +36,16 @@ export const womensHaircutStyling: ServicePageContent = {
   intro: {
     title: 'A Women’s Hair Salon in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'A great haircut changes how you feel every morning. At Xing Premium Unisex Salon, every women’s haircut in Bangalore starts with a one-on-one consultation. We look at your face shape, hair texture, length goals and how much time you spend styling. Then our stylists shape a cut that grows out well and is easy to manage at home.',
-      'Want a low-maintenance trim, soft face-framing layers or a complete makeover? You’ll leave with hair that looks styled and feels like you. With more than 10,000 advanced haircuts delivered, we’re a trusted choice for women across Sarjapur Road, HSR Layout and Brookfield.',
+      'Every women’s haircut in Bangalore starts with a one-on-one consultation about your face shape, hair texture, length goals and styling time. Our stylists then shape a cut that grows out well and is easy to manage at home.',
+      'Choose a low-maintenance trim, soft face-framing layers or a complete makeover. With more than 10,000 advanced haircuts delivered, Xing serves clients across Sarjapur Road, HSR Layout and Brookfield.',
     ],
   },
   menu: {
     title: 'Women’s Haircut & Styling Services',
-    text: 'Tap any service to book it at the salon nearest to you.',
   },
   lengthGuide: {
     title: 'Styling for Every Hair Length',
-    text: 'We style all lengths: short, shoulder-length, below the shoulder and waist-length or longer. Longer and thicker hair takes more time and product, so your stylist will confirm the details before starting.',
+    text: 'We style short, shoulder-length, below-shoulder and waist-length hair. Longer and thicker hair takes more time and product, so your stylist confirms the details first.',
   },
   compare: {
     title: 'Which Styling Is Right for You?',
@@ -67,18 +62,18 @@ export const womensHaircutStyling: ServicePageContent = {
     id: 'womenFaceLift',
     linkTo: ['hair-spa', 'threading-detan', 'manicure'],
     title: 'Get a Face Lift — Women’s Combo',
-    text: 'Haircut, nourishing hair spa, O3+ de-tan, eyebrow threading and nail cut, file & polish, all in one visit at special combo pricing.',
+    text: 'Five services in one visit, at special combo pricing.',
   },
   process: {
     title: 'What to Expect at Your Appointment',
     steps: [
       {
         title: 'Consultation',
-        text: 'We talk through your face shape, hair texture, lifestyle and any reference photos.',
+        text: 'Face shape, hair texture, lifestyle and any reference photos.',
       },
-      { title: 'Wash & condition', text: 'Your hair is washed and conditioned, ready for the cut.' },
-      { title: 'Precision cut', text: 'Your stylist shapes the cut you agreed on together.' },
-      { title: 'Style & finish', text: 'A salon finish, plus tips for styling it at home.' },
+      { title: 'Wash & condition', text: 'Ready for the cut.' },
+      { title: 'Precision cut', text: 'Shaped to the plan you agreed.' },
+      { title: 'Style & finish', text: 'With tips for styling it at home.' },
     ],
   },
   aftercare: {
@@ -100,7 +95,7 @@ export const womensHaircutStyling: ServicePageContent = {
   faqs: [
     {
       q: 'Which is the best salon for a women’s haircut in HSR Layout?',
-      a: 'Xing Premium Unisex Salon in HSR Layout offers consultation-led women’s haircuts and professional styling, with more than 10,000 advanced haircuts delivered. We also have salons in Sarjapur Road and Brookfield.',
+      a: 'Xing Premium Unisex Salon in HSR Layout offers consultation-led women’s haircuts and styling, with more than 10,000 advanced haircuts delivered. We are also in Sarjapur Road and Brookfield.',
     },
     {
       q: 'How is pricing for a women’s haircut decided?',

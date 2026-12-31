@@ -1,7 +1,8 @@
 // Hair treatments: Nanoplastia. No prices.
-import { img, workPhotos } from '../content';
+import { workPhotos } from '../content';
 import { h1For, seoFor } from './catalogue';
 import { chips, compare, crossNoteLink, instagramMore, shared } from './hairTreatments';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 export const nanoplastia: ServicePageContent = {
@@ -14,7 +15,7 @@ export const nanoplastia: ServicePageContent = {
     sub: 'Next-level smoothing for frizzy, wavy or curly hair, with silky, straighter results that still look natural.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: img('work-nanoplastia-1', 'Sleek V-cut lengths at Xing Salon Bangalore', 600, 800),
+    image: serviceImage('nanoplastia'),
   },
   whatsappText: 'Hi, I’d like a nanoplastia consultation at Xing',
   whatsappSuffix: '. My hair concern is ___',
@@ -22,8 +23,8 @@ export const nanoplastia: ServicePageContent = {
     eyebrow: 'Nanoplastia',
     title: 'Nanoplastia in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Nanoplastia in Bangalore is for anyone who wants smoother, shinier hair without a flat, over-processed look. It gives frizzy, wavy or curly hair a silky, noticeably straighter finish that is easy to style. Results usually last a few months, and new growth comes in with your natural texture.',
-      'At our Sarjapur Road, HSR Layout and Brookfield salons, every treatment starts with a hair analysis. Your stylist checks your texture, damage level and chemical history, then confirms nanoplastia matches your goals. A complimentary Acai oil treatment is included, and we confirm the price before we start. Not sure which you need? Your stylist will compare nanoplastia, cysteine and keratin for your hair, and clients from Koramangala, Bellandur and Whitefield often pair it with a hair spa.',
+      'Nanoplastia in Bangalore gives frizzy, wavy or curly hair a silky, noticeably straighter finish that is easy to style, without a flat, over-processed look. Results usually last a few months, and new growth comes in with your natural texture.',
+      'Your stylist checks your texture, damage level and chemical history, compares nanoplastia, cysteine and keratin for your hair, and confirms the price before starting. A complimentary Acai oil treatment is included. Clients visit from Koramangala, Bellandur and Whitefield.',
     ],
   },
   gallery: {
@@ -48,7 +49,7 @@ export const nanoplastia: ServicePageContent = {
   compare: compare('nanoplastia'),
   crossNote: {
     title: 'How Does Nanoplastia Compare to Keratin?',
-    text: 'Keratin focuses on frizz control with natural volume. Nanoplastia gives a smoother, straighter finish. Not sure which is right? Your stylist will help you decide.',
+    text: 'Keratin focuses on frizz control with natural volume. Nanoplastia gives a smoother, straighter finish.',
     link: crossNoteLink,
   },
   locationsTitle: 'Nanoplastia Near You in Bangalore',
@@ -56,19 +57,19 @@ export const nanoplastia: ServicePageContent = {
   faqs: [
     {
       q: 'Is nanoplastia better than keratin?',
-      a: 'Neither is better for everyone. Nanoplastia gives a smoother, noticeably straighter finish, while keratin keeps more of your natural volume and mainly controls frizz. During a free consultation at Xing, your stylist looks at your texture and goals and recommends the one that suits your hair.',
+      a: 'Neither is better for everyone. Nanoplastia gives a smoother, noticeably straighter finish, while keratin keeps more natural volume and mainly controls frizz. Your stylist recommends one after looking at your texture and goals.',
     },
     {
       q: 'What is the difference between nanoplastia and cysteine?',
-      a: 'Cysteine tames frizz and improves manageability while keeping your natural movement. Nanoplastia goes further, giving frizzy, wavy or curly hair a silky, noticeably straighter finish that is easy to style. Your stylist checks your hair first and recommends the option that matches your goals.',
+      a: 'Cysteine tames frizz while keeping your natural movement. Nanoplastia goes further, giving frizzy, wavy or curly hair a silky, noticeably straighter finish. Your stylist checks your hair and recommends the right one.',
     },
     {
       q: 'How long do nanoplastia results last?',
-      a: 'Nanoplastia results usually last a few months, depending on your hair type, growth and aftercare. New growth comes in with your natural texture. Using sulphate-free shampoo, a heat protectant and regular hair spas helps your hair stay smooth and silky for longer.',
+      a: 'Usually a few months, depending on your hair type, growth and aftercare. New growth keeps your natural texture. Sulphate-free shampoo, a heat protectant and regular hair spas help it stay smooth for longer.',
     },
     {
       q: 'Where can I get nanoplastia in Bangalore?',
-      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon; your stylist will analyse your hair, confirm nanoplastia suits it and confirm the price before starting. Our salons are easy to reach from Bellandur and Whitefield.',
+      a: 'At Xing Premium Unisex Salon in Sarjapur Road, HSR Layout and Brookfield. Book a free consultation on WhatsApp or at the salon. We are easy to reach from Bellandur and Whitefield.',
     },
   ],
   related: {

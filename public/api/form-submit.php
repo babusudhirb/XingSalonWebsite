@@ -19,6 +19,7 @@ $isUat = $host === 'uat.xingsalons.com';
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = ['https://xingsalons.com', 'https://www.xingsalons.com'];
 if ($isUat) $allowedOrigins[] = 'https://uat.xingsalons.com';
+if (PHP_SAPI === 'cli-server') $allowedOrigins[] = 'http://' . $host; // PHP's own test server, never used on the hosting.
 if ($origin !== '' && !in_array($origin, $allowedOrigins, true)) respond(403, ['ok' => false, 'code' => 'invalid_origin']);
 
 $raw = file_get_contents('php://input');
@@ -27,6 +28,13 @@ $lead = json_decode($raw, true);
 if (!is_array($lead)) respond(400, ['ok' => false, 'code' => 'invalid_json']);
 if (!empty($lead['company_website'])) respond(200, ['ok' => true, 'leadId' => 'XG-' . date('ymd') . '-OK']); // Honeypot.
 
+// The booking cart names its services by id. (The short callback forms also send `appointment`, without `items`, and
+// carry on below as before.)
+if (($lead['type'] ?? '') === 'appointment' && array_key_exists('items', $lead)) {
+    require __DIR__ . '/_booking/submit.php';
+    handleBooking($lead);
+}
+
 // uat.xingsalons.com is served from public_html/uat, one level deeper than
 // production. Its configuration lives outside public_html beside production's
 // credentials, and is deliberately separate from live form delivery.
@@ -34,6 +42,8 @@ $config = dirname(__DIR__, $isUat ? 3 : 2) . '/.xing-private/' . ($isUat ? 'uat-
 if (!is_file($config)) respond(503, ['ok' => false, 'code' => 'mail_not_configured']);
 $mail = require $config;
 if (!is_array($mail) || empty($mail['smtp_password_b64'])) respond(503, ['ok' => false, 'code' => 'mail_not_configured']);
+
+require_once __DIR__ . '/_booking/mailer.php';
 
 function clean(mixed $value, int $limit = 500): string {
     return substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string) $value) ?? ''), 0, $limit);
@@ -44,52 +54,6 @@ function valueAt(array $source, string $path): string {
         $source = $source[$key];
     }
     return is_array($source) ? implode(', ', array_map(fn ($item) => clean($item), $source)) : clean($source);
-}
-function smtpRead($socket): string {
-    $message = '';
-    while (($line = fgets($socket, 515)) !== false) {
-        $message .= $line;
-        if (preg_match('/^\d{3} /', $line)) break;
-    }
-    return $message;
-}
-function smtpCommand($socket, string $command, array $expected): void {
-    fwrite($socket, $command . "\r\n");
-    $reply = smtpRead($socket);
-    $status = (int) substr($reply, 0, 3);
-    if ($reply === '') throw new RuntimeException('smtp_no_reply');
-    if (!in_array($status, $expected, true)) throw new RuntimeException('smtp_rejected_' . $status);
-}
-function sendMail(array $mail, array $to, string $subject, string $html, string $replyTo = ''): void {
-    $socket = stream_socket_client('tls://' . $mail['smtp_host'] . ':' . $mail['smtp_port'], $errno, $error, 20, STREAM_CLIENT_CONNECT);
-    if (!$socket) throw new RuntimeException('smtp_connect_failed_' . $errno);
-    stream_set_timeout($socket, 20);
-    try {
-        $welcome = smtpRead($socket);
-        if ((int) substr($welcome, 0, 3) !== 220) throw new RuntimeException('smtp_unavailable');
-        smtpCommand($socket, 'EHLO xingsalons.com', [250]);
-        smtpCommand($socket, 'AUTH LOGIN', [334]);
-        smtpCommand($socket, base64_encode($mail['smtp_user']), [334]);
-        // SMTP AUTH LOGIN expects the Base64 token itself; the deployment already stores the password encoded.
-        smtpCommand($socket, $mail['smtp_password_b64'], [235]);
-        smtpCommand($socket, 'MAIL FROM:<' . $mail['smtp_user'] . '>', [250]);
-        foreach ($to as $recipient) smtpCommand($socket, 'RCPT TO:<' . $recipient . '>', [250, 251]);
-        smtpCommand($socket, 'DATA', [354]);
-        $headers = [
-            'From: Xing Salon Appointments <' . $mail['smtp_user'] . '>',
-            'To: ' . implode(', ', $to),
-            'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
-            'MIME-Version: 1.0',
-            'Content-Type: text/html; charset=UTF-8',
-        ];
-        if ($replyTo !== '' && filter_var($replyTo, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $replyTo;
-        fwrite($socket, implode("\r\n", $headers) . "\r\n\r\n" . str_replace("\n.", "\n..", $html) . "\r\n.\r\n");
-        $accepted = smtpRead($socket);
-        if ((int) substr($accepted, 0, 3) !== 250) throw new RuntimeException('Mail server did not accept the message.');
-        smtpCommand($socket, 'QUIT', [221]);
-    } finally {
-        fclose($socket);
-    }
 }
 
 $type = clean($lead['type'] ?? '', 30);

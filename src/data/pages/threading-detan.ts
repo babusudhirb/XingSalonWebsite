@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -51,15 +52,15 @@ export const threadingDetan: ServicePageContent = {
       { label: 'Threading', href: '#threading' },
       { label: 'De-tan', href: '#detan' },
     ],
-    image: serviceHero('threading-detan', 'Eyebrow threading to shape the brows'),
+    image: serviceImage('threading-detan'),
   },
   whatsappText: 'Hi, I’d like to book threading/de-tan (___) at Xing',
   intro: {
     eyebrow: 'Face & Skin Essentials',
     title: 'Threading & De‑tan in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Some of the smallest services make the biggest difference. Well-shaped eyebrows frame your face, and smooth, hair-free facial skin makes makeup sit better. A de-tan treatment helps reduce the look of tan from Bangalore’s strong sun, so skin looks brighter and more even.',
-      'At Xing Premium Unisex Salon, our therapists offer precise threading for brows and face, and de-tan treatments for your face and neck, underarms, arms, legs and feet. They’re quick, affordable add-ons you can book on their own or pair with a facial, waxing or body polish, at any of our salons across Bangalore.',
+      'Well-shaped eyebrows frame your face, and hair-free facial skin helps makeup sit better. A de-tan treatment helps reduce the look of tan from Bangalore’s strong sun, so skin looks brighter and more even.',
+      'We offer threading for brows and face, and de-tan for face and neck, underarms, arms, legs and feet. Book them on their own or with a facial, waxing or body polish.',
     ],
   },
   gallery: {
@@ -116,7 +117,7 @@ export const threadingDetan: ServicePageContent = {
   combo: {
     badge: 'Combos',
     title: 'Threading & De‑tan in Our Combos',
-    text: 'Save time with combos: the women’s Get a Face Lift includes O3+ de-tan and eyebrow threading, the men’s Get a Face Lift includes a face de-tan, and the Waxing Combo includes threading. All at special combo pricing.',
+    text: 'Threading and de-tan are also part of these combos, at special combo pricing.',
     includes: [
       'Women’s Get a Face Lift: O3+ De-tan & Eyebrow Threading',
       'Men’s Get a Face Lift: Face De-tan',

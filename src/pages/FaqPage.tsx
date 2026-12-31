@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Phone, Search } from 'lucide-react';
+import { contactLabel } from '../data/branches';
 import { FAQAccordion } from '../components/service/FAQAccordion';
 import { Section } from '../components/service/SectionHeader';
 import { CTABand } from '../components/service/Sections';
@@ -102,11 +103,11 @@ export default function FaqPage() {
           <h2 className="heading text-ink">{faqPage.still.title}</h2>
           <p className="text-sm text-muted sm:text-base">{faqPage.still.text}</p>
           <div className="flex w-full flex-col justify-center gap-3 sm:flex-row">
-            <a href={ASK_HREF} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 text-sm font-semibold text-white hover:brightness-105">
+            <a href={ASK_HREF} aria-label={contactLabel(ASK_HREF, faqPage.still.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 text-sm font-semibold text-white hover:brightness-105">
               <WhatsAppIcon className="size-5" />
               {faqPage.still.whatsapp}
             </a>
-            <a href={PICK_CALL} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-berry px-6 text-sm font-semibold text-berry hover:bg-berry hover:text-cream">
+            <a href={PICK_CALL} aria-label={contactLabel(PICK_CALL, faqPage.still.call)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-berry px-6 text-sm font-semibold text-berry hover:bg-berry hover:text-cream">
               <Phone aria-hidden className="size-4" />
               {faqPage.still.call}
             </a>

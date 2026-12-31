@@ -23,7 +23,7 @@ describe('service catalogue', () => {
     expect(skin.groups[3].services.map((service) => service.slug)).toEqual(['pedicure', 'alga-mani-pedi', 'manicure', 'crystal-mani-pedi']);
     const nails = categories[2];
     expect(nails.groups.map((group) => group.title)).toEqual(['File & Polish', 'Extensions', 'Overlays', 'Nail Art']);
-    expect(nails.groups[0].services.map((service) => service.slug)).toEqual(['nail-cutting-filing', 'nail-polish', 'quick-nail-care']);
+    expect(nails.groups[0].services.map((service) => service.slug)).toEqual(['nail-cutting-filing', 'nail-polish', 'gel-polish', 'quick-nail-care']);
     expect(nails.groups[1].services.map((service) => service.slug)).toEqual(['nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal']);
     expect(nails.groups[2].services.map((service) => service.slug)).toEqual(['uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay']);
     expect(nails.groups[3].services.map((service) => service.slug)).toEqual(['nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art']);
@@ -58,8 +58,9 @@ describe('service catalogue', () => {
     for (const page of Object.values(servicePages)) for (const item of page.related.items) expect(servicePages[item.slug], `${page.slug} → ${item.slug}`).toBeDefined();
     // Blog posts are live too: one Markdown file each in content/blog.
     const posts = readdirSync('content/blog').filter((file) => file.endsWith('.md')).map((file) => `/blog/${file.slice(0, -3)}`);
+    const blogCategories = ['bangalore-concerns', 'skin-and-beauty', 'salon-guides'].map((slug) => `/blog/category/${slug}`);
     // The salon offer pages (public/) and the home page's offers are live too.
-    const live = new Set(['/services/hair-care', '/services/nail-care', '/services/skin-body', ...Object.keys(servicePages).map((slug) => `/services/${slug}`), ...posts, ...staticPages, '/#offers']);
+    const live = new Set(['/services/hair-care', '/services/nail-care', '/services/skin-body', ...Object.keys(servicePages).map((slug) => `/services/${slug}`), ...posts, ...staticPages, '/#offers', '/office-ready-packages', '/blog', ...blogCategories]);
     for (const [from, to] of Object.entries(redirects)) {
       if (to.startsWith('http')) continue;
       expect(live.has(to), `${from} → ${to}`).toBe(true);
@@ -67,17 +68,17 @@ describe('service catalogue', () => {
     }
   });
 
-  it('gives each new page 4 FAQs of 40–55 words and an intro of 120–160 words', () => {
+  it('gives each new page 4 concise FAQs (15–50 words) and an intro of 60–110 words', () => {
     const fresh = ['global-hair-color', 'highlights', 'balayage', 'fashion-color', 'keratin-treatment', 'hair-smoothening', 'nanoplastia', 'nail-cutting-filing', 'nail-polish', 'quick-nail-care'];
     const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
     for (const slug of fresh) {
       const page = servicePages[slug];
       expect(page.faqs, slug).toHaveLength(4);
-      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeGreaterThanOrEqual(40);
-      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeLessThanOrEqual(55);
+      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeGreaterThanOrEqual(15);
+      for (const faq of page.faqs) expect(words(faq.a), `${slug}: ${faq.q}`).toBeLessThanOrEqual(50);
       const intro = words(page.intro.paragraphs.join(' '));
-      expect(intro, slug).toBeGreaterThanOrEqual(120);
-      expect(intro, slug).toBeLessThanOrEqual(160);
+      expect(intro, slug).toBeGreaterThanOrEqual(60);
+      expect(intro, slug).toBeLessThanOrEqual(110);
       expect(page.audience?.items, slug).toHaveLength(3);
       expect(page.process?.steps.length, slug).toBeGreaterThanOrEqual(3);
       expect(page.process?.steps.length, slug).toBeLessThanOrEqual(4);

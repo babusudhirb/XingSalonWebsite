@@ -1,13 +1,24 @@
+// Every current offer: the one source for the offer cards, the offers' own pages, the salon pages, the campaign pages
+// (/hair-colour-offers, /hair-treatment-offers, /skin-care-offers), the booking form, the FAQs, the meta tags, the
+// schema, llms.txt and the blog's price tokens. Change a name, an amount or a term here and it changes everywhere.
+// Never add a price, discount, inclusion or term the salon has not published.
+// Keep this file free of React and browser code: vite.config.ts also reads it.
 import type { Img } from './content';
-
-export type IndividualOfferCategory = 'Hair Colour' | 'Hair Treatments' | 'Skin & Care' | 'Celebrations & Value';
+import { offerCategories, type OfferCategoryName } from './offerCategories';
 
 export interface IndividualOffer {
   id: string;
-  category: IndividualOfferCategory;
+  /** Set from offerCategories.ts, which also decides the order. */
+  category: OfferCategoryName;
   title: string;
   kicker: string;
+  /** The amount in words, e.g. "₹3,499 (was ₹5,499) · 35% off": built from `amount` for priced offers. */
   value: string;
+  /** In rupees; undefined for offers without a published price. */
+  amount?: OfferAmount;
+  /** When the offer can be used, shown beside `value` everywhere. */
+  condition?: string;
+  /** Why to book it, in one or two short sentences (under 20 words): on every card, the offer's page and its meta description. */
   description: string;
   image: Img;
   service?: string;
@@ -16,86 +27,215 @@ export interface IndividualOffer {
   bestFor: string[];
   terms: string[];
   faqs: Array<{ q: string; a: string }>;
+  /** Its card on a campaign page: the anchor, a short name for the tabs, and the page's own poster if it has one. */
+  campaign?: { anchor: string; tab: string; poster?: string };
 }
 
-const photo = (name: string, alt: string): Img => ({ src: `/images/offers/${name}-800.webp`, srcSet: `/images/offers/${name}-480.webp 480w, /images/offers/${name}-800.webp 800w`, avifSrcSet: `/images/offers/${name}-480.avif 480w, /images/offers/${name}-800.avif 800w`, width: 800, height: 1000, alt });
+export interface OfferAmount {
+  price: number;
+  /** "Starting from": the final price depends on the hair. */
+  from?: boolean;
+  unit?: 'any length' | 'per streak';
+  /** The saving, from the two prices: "Save ₹2,000". */
+  deal?: string;
+  /** The usual price, where the salon publishes one. */
+  was?: number;
+}
+
+export const rupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
+/** "₹399 per streak": the price on its own. */
+export const offerPrice = ({ price, unit }: OfferAmount) => `${rupees(price)}${unit ? ` ${unit}` : ''}`;
+const amountText = (amount: OfferAmount) =>
+  `${amount.from ? 'Starting from ' : ''}${offerPrice(amount)}${amount.was ? ` (was ${rupees(amount.was)})` : ''}${amount.deal ? ` · ${amount.deal}` : ''}`;
+
+/** The offer's name in a sentence, without saying "offer" twice: "Hair Spa 2 + 1 offer", "Hydra Facial offer". */
+export const offerPhrase = (title: string) => (/(Membership|Gift Cards?)$/.test(title) ? title : `${title.replace(/ Offer$/, '')} offer`);
+/** The message a WhatsApp button opens with. */
+export const offerMessage = (offer: IndividualOffer) =>
+  offer.id === 'gift-cards' ? 'Hi Xing! I’d like to buy a Xing Gift Card.' : offer.id === 'membership' ? 'Hi Xing! I’d like to know more about Xing Membership.' : `Hi Xing! I’d like to book the ${offerPhrase(offer.title)}.`;
+
+/** A square poster from the salon (public/images/offers/<name>-480 and -800, WebP and AVIF). For cards that aren't in the list below too. */
+export const offerPoster = (name: string, alt: string): Img => ({ src: `/images/offers/${name}-800.webp`, srcSet: `/images/offers/${name}-480.webp 480w, /images/offers/${name}-800.webp 800w`, avifSrcSet: `/images/offers/${name}-320.avif 320w, /images/offers/${name}-480.avif 480w, /images/offers/${name}-800.avif 800w`, width: 800, height: 800, alt });
 const limited = ['Limited-time offer; availability and final details are confirmed by your salon before starting.', 'One offer per service; offers cannot be combined unless your salon confirms otherwise.'];
 
-const serviceOffer = (id: string, category: IndividualOfferCategory, title: string, kicker: string, value: string, image: Img, service: string, duration: string, includes: string[], bestFor: string[]): IndividualOffer => ({
-  id, category, title, kicker, value, description: value, image, service, duration, includes, bestFor, terms: limited,
-  faqs: [
-    { q: `What does the ${title} offer cover?`, a: `Your stylist or therapist confirms what is included in this ${title.toLowerCase()} offer before the appointment begins.` },
-    { q: 'Can I book at any Xing salon?', a: 'Yes. Choose Sarjapur Road, HSR Layout or Brookfield when you book, and the salon will confirm availability.' },
-  ],
-});
+type OfferCopy = Omit<IndividualOffer, 'category'>;
+type ServiceOffer = Omit<OfferCopy, 'value' | 'image' | 'terms' | 'faqs'> & { amount: OfferAmount; photo: string };
 
-export const individualOffers: IndividualOffer[] = [
+const serviceOffer = ({ photo: name, ...offer }: ServiceOffer): OfferCopy => {
+  const value = amountText(offer.amount);
+  return {
+    ...offer,
+    value,
+    image: offerPoster(name, `${offerPhrase(offer.title)} at Xing Salon: ${value.replace(/^S/, 's')}`),
+    terms: limited,
+    faqs: [
+      { q: `What does the ${offerPhrase(offer.title)} cover?`, a: `It covers ${offer.includes.map((item) => item.toLowerCase()).join(', ')}. Your salon confirms the final details before starting.` },
+      { q: 'Can I book at any Xing salon?', a: 'Yes, at Sarjapur Road, HSR Layout or Brookfield, subject to availability.' },
+    ],
+  };
+};
+
+/** Birthday and Anniversary share one benefit and one set of terms, worded the same way everywhere. */
+const CELEBRATION = { value: 'Flat 20% off', condition: 'Monday to Thursday, within seven days of the date' };
+const BOOK_AHEAD = { q: 'Do I need to book in advance?', a: 'Yes, please book in advance so your salon can confirm your time.' };
+
+const offerCopy: OfferCopy[] = [
+  serviceOffer({
+    id: 'global-hair-colour', title: 'Global Hair Colour', kicker: 'Any-length offer',
+    amount: { price: 3999, unit: 'any length', deal: 'Save ₹2,000', was: 5999 },
+    description: 'Rich, even colour from root to tip. One price for any length.',
+    photo: 'global-hair-colour-poster', service: 'global-hair-color', duration: '1–2 hours',
+    includes: ['Colour consultation', 'Shade selection', 'All-over colour application', 'Finish styling'],
+    bestFor: ['Grey coverage', 'Refreshing faded colour', 'A complete colour change'],
+    campaign: { anchor: 'global-color', tab: 'Global Colour' },
+  }),
+  serviceOffer({
+    id: 'highlights', title: 'Hair Highlights', kicker: 'Priced per streak',
+    amount: { price: 399, unit: 'per streak', deal: 'Save ₹200', was: 599 },
+    description: 'Brightness and depth, streak by streak. We suggest 8–10 for a soft blend.',
+    photo: 'highlights-poster', service: 'highlights', duration: '2–3 hours',
+    includes: ['Colour consultation', 'Placement plan', 'Lightening and toning where needed', 'Finish styling'],
+    bestFor: ['A first step into colour', 'Adding brightness', 'Dimension without all-over colour'],
+    campaign: { anchor: 'highlights', tab: 'Highlights' },
+  }),
+  serviceOffer({
+    id: 'balayage', title: 'Premium Balayage Hair Colour', kicker: 'Hand-painted colour',
+    amount: { price: 5499, from: true },
+    description: 'Soft, hand-painted colour that’s easy to wear as it grows out.',
+    photo: 'balayage-poster', service: 'balayage', duration: '2–3 hours',
+    includes: ['Colour consultation', 'Personalised placement', 'Toning where needed', 'Finish styling'],
+    bestFor: ['Low-maintenance colour', 'Soft brightness', 'A lived-in dimension'],
+    campaign: { anchor: 'balayage', tab: 'Balayage' },
+  }),
+  serviceOffer({
+    id: 'crazy-fashion-colour', title: 'Crazy Fashion Colour', kicker: 'Priced per streak',
+    amount: { price: 499, unit: 'per streak', deal: 'Save ₹300', was: 799 },
+    description: 'Go bold in a shade you choose, from one streak to a whole new look.',
+    photo: 'crazy-colour-poster', service: 'fashion-color', duration: '3–5 hours',
+    includes: ['Colour consultation', 'Shade and placement plan', 'Colour application', 'Finish styling'],
+    bestFor: ['A bold change', 'Creative streaks', 'Statement colour'],
+    campaign: { anchor: 'fashion-color', tab: 'Crazy Fashion Colour' },
+  }),
+  serviceOffer({
+    id: 'keratin', title: 'Hair Keratin', kicker: 'One flat price',
+    amount: { price: 4999, unit: 'any length', deal: 'Save ₹3,000', was: 7999 },
+    description: 'Less frizz, more shine, easier mornings. One price for any length.',
+    photo: 'keratin-poster', service: 'keratin-treatment', duration: '2–3 hours',
+    includes: ['Hair consultation', 'Treatment plan', 'Keratin application', 'Aftercare guidance'],
+    bestFor: ['Frizz control', 'A smoother finish', 'Easier daily styling'],
+    campaign: { anchor: 'keratin', tab: 'Keratin' },
+  }),
+  serviceOffer({
+    id: 'nanoplastia', title: 'Hair Nanoplastia', kicker: 'Smoother, easier styling',
+    amount: { price: 5999, from: true },
+    description: 'Smoother, shinier hair, planned around your natural texture.',
+    photo: 'nanoplastia-poster', service: 'nanoplastia', duration: '2–3 hours',
+    includes: ['Hair consultation', 'Texture assessment', 'Treatment application', 'Care plan'],
+    bestFor: ['Wavy or curly hair', 'A natural smoother finish', 'Easy styling'],
+    campaign: { anchor: 'nanoplastia', tab: 'Nanoplastia' },
+  }),
+  serviceOffer({
+    id: 'olaplex-bond-repair', title: 'Olaplex Bond Repair Treatment', kicker: 'Care for stressed hair',
+    amount: { price: 2999, deal: 'Save ₹1,000', was: 3999 },
+    description: 'Bond care that helps coloured or heat-styled hair feel stronger.',
+    photo: 'olaplex-poster', service: 'olaplex-bond-repair', duration: 'About 60 minutes',
+    includes: ['Hair assessment', 'Bond-repair treatment', 'Conditioning care', 'Aftercare advice'],
+    bestFor: ['Colour-treated hair', 'Heat-stressed hair', 'Hair that feels weak or dry'],
+    campaign: { anchor: 'olaplex', tab: 'Olaplex Bond Repair' },
+  }),
+  serviceOffer({
+    id: 'hydra-facial', title: 'Hydra Facial', kicker: 'Complete 6-step process',
+    amount: { price: 3499, deal: 'Save ₹2,000', was: 5499 },
+    description: 'Deep cleanse and hydrate in six steps, for brighter-looking skin.',
+    photo: 'hydra-facial-poster', service: 'hydra-facial', duration: '60–90 minutes',
+    includes: ['Skin check', 'Cleanse and exfoliation', 'Pore care and hydration', 'Glow finish'],
+    bestFor: ['Dull-looking skin', 'A pre-event reset', 'Dehydrated skin'],
+    campaign: { anchor: 'hydra-facial', tab: 'Hydra Facial' },
+  }),
+  serviceOffer({
+    id: 'body-polish', title: 'Head-to-Toe Body Polish', kicker: 'Smooth and refreshed',
+    amount: { price: 4999, deal: 'Save ₹3,000', was: 7999 },
+    description: 'Head-to-toe exfoliation for softer, smoother-feeling skin.',
+    photo: 'body-polish-poster', service: 'body-polish', duration: '2–3 hours',
+    includes: ['Consultation', 'Exfoliation', 'Polishing ritual', 'Moisture finish'],
+    bestFor: ['Dry-looking skin', 'A special occasion', 'A full-body reset'],
+    campaign: { anchor: 'body-polish', tab: 'Body Polish' },
+  }),
+  serviceOffer({
+    id: 'hair-spa', title: 'Hair Spa 2 + 1 Offer', kicker: 'Relax and nourish',
+    // OWNER: confirm what 2 + 1 means (sessions paid and free, validity, shareable or not). Nothing here explains it yet.
+    amount: { price: 1999, from: true },
+    description: 'Dry, tired hair? Lie back and bring back the softness and shine.',
+    photo: 'hair-spa-poster', service: 'moroccan-hair-spa', duration: 'About 60 minutes per visit',
+    includes: ['Hair and scalp check', 'Nourishing spa care', 'Relaxing finish', 'Home-care guidance'],
+    bestFor: ['Dry or stressed hair', 'Regular hair care', 'A relaxing routine'],
+    campaign: { anchor: 'hair-spa', tab: 'Hair Spa 2 + 1' },
+  }),
+  serviceOffer({
+    id: 'anti-dandruff-scalp-treatment', title: 'Anti-Dandruff Scalp Treatment', kicker: 'Fresh scalp care',
+    amount: { price: 1999, deal: 'Save ₹1,000', was: 2999 },
+    description: 'Schwarzkopf care to help reduce visible flakes and freshen your scalp.',
+    photo: 'anti-dandruff-poster', service: 'anti-dandruff-hair-spa', duration: 'About 60 minutes',
+    includes: ['Scalp assessment', 'Targeted anti-dandruff care', 'Soothing scalp treatment', 'Aftercare guidance'],
+    bestFor: ['Visible flakes', 'A dry-feeling scalp', 'A cleaner scalp reset'],
+    campaign: { anchor: 'dandruff', tab: 'Anti-Dandruff Scalp' },
+  }),
+  serviceOffer({
+    // OWNER: Express Facial or Anti-Aging Facial? The address says anti-aging, the poster and the content say Express.
+    id: 'anti-aging-facial', title: 'Monthly Express Facial', kicker: 'Monthly facial offer',
+    amount: { price: 2499 },
+    description: 'Your monthly skin reset: six steps to cleanse, hydrate and refresh.',
+    photo: 'monthly-facial-poster', service: 'express-facial', duration: '45–90 minutes',
+    includes: ['Skin check', 'Cleanse and treatment', 'Nourishing care', 'Aftercare guidance'],
+    bestFor: ['A refreshed look', 'Dry or tired-looking skin', 'A regular skin-care ritual'],
+    campaign: { anchor: 'express-facial', tab: 'Express Facial' },
+  }),
   {
-    ...serviceOffer('global-hair-colour', 'Hair Colour', 'Global Hair Colour', 'Any-length offer', '₹3,999 · Save ₹2,000', photo('global-hair-colour-offer', 'Global hair colour offer at Xing Salon: ₹3,999 at any length, saving ₹2,000'), 'global-hair-color', '1–2 hours', ['Colour consultation', 'Shade selection', 'All-over colour application', 'Finish styling'], ['Grey coverage', 'Refreshing faded colour', 'A complete colour change']),
-    description: 'One even, all-over shade selected in consultation for your hair goals, skin tone and desired finish.',
+    id: 'birthday', title: 'Birthday Offer', kicker: 'Celebrate you', ...CELEBRATION,
+    description: 'It’s your day. Treat yourself and save 20% on your salon visit.',
+    image: offerPoster('birthday-poster', 'Xing Birthday Offer: flat 20% off'), duration: 'Confirmed with your salon',
+    includes: ['Birthday consultation', 'Service recommendation', 'Celebration benefit confirmation', 'Booking support'],
+    bestFor: ['Your birthday', 'A self-care plan', 'Celebrating with friends'],
+    terms: ['Valid Monday to Thursday only, within seven days of your birthday.', 'Please book in advance and show your ID at the salon.'],
+    faqs: [{ q: 'When can I use the Birthday offer?', a: 'Monday to Thursday, within seven days of your birthday, subject to availability.' }, BOOK_AHEAD, { q: 'Do I need proof of my birthday?', a: 'Please carry a valid ID to the salon.' }],
   },
   {
-    ...serviceOffer('highlights', 'Hair Colour', 'Hair Highlights', 'Limited-time offer', '40% off · ₹399 per streak', photo('highlights-offer', 'Hair highlights offer at Xing Salon: ₹399 per streak with 40% off'), 'highlights', '2–3 hours', ['Colour consultation', 'Placement plan', 'Lightening and toning where needed', 'Finish styling'], ['A first step into colour', 'Adding brightness', 'Dimension without all-over colour']),
-    description: 'Brighter, dimensional strands with 8–10 streaks recommended for a beautifully blended result.',
+    id: 'anniversary', title: 'Anniversary Offer', kicker: 'Celebrate together', ...CELEBRATION,
+    description: 'Look your best for your day together, and save 20% on your visit.',
+    image: offerPoster('anniversary-poster', 'Xing Anniversary Offer: flat 20% off'), duration: 'Confirmed with your salon',
+    includes: ['Advance booking support', 'Service recommendation', 'Celebration benefit confirmation', 'Salon consultation'],
+    bestFor: ['Your anniversary', 'A couple’s self-care plan', 'A meaningful treat'],
+    terms: ['Valid Monday to Thursday only, within seven days of your anniversary.', 'Please book in advance and mention the offer when you book.'],
+    faqs: [{ q: 'When can I use the Anniversary offer?', a: 'Monday to Thursday, within seven days of your anniversary, subject to availability.' }, BOOK_AHEAD],
   },
   {
-    ...serviceOffer('balayage', 'Hair Colour', 'Premium Balayage Hair Colour', 'Premium quality. Stunning results.', 'Starting from ₹5,499', photo('balayage-offer', 'Premium balayage hair colour offer at Xing Salon, starting from ₹5,499'), 'balayage', '2–3 hours', ['Colour consultation', 'Personalised placement', 'Toning where needed', 'Finish styling'], ['Low-maintenance colour', 'Soft brightness', 'A lived-in dimension']),
-    description: 'Hand-painted, dimensional colour designed around your inspiration, skin tone and preferred finish.',
+    id: 'membership', title: 'Xing Membership', kicker: 'More care. More value.', value: 'Up to 30% off', description: 'Visit often? Save up to 30% on hair, skin and nails for a year.', image: offerPoster('membership-poster', 'Xing Membership: up to 30% off hair, skin and nail care'), duration: 'Valid for one year', includes: ['Up to 30% off', 'Use across salon services', 'One-year validity', 'Personal booking support'], bestFor: ['Regular salon visits', 'Treatment or colour upkeep', 'Families'], terms: ['Valid for one year from purchase.', 'Your salon confirms the plan, value and branch use before purchase.'], faqs: [{ q: 'How does Xing Membership work?', a: 'You choose a plan with the salon and use its value on eligible services during the year.' }, { q: 'Can membership be used for different services?', a: 'Ask your salon to confirm the eligible services and use conditions for your selected plan.' }],
   },
   {
-    ...serviceOffer('crazy-fashion-colour', 'Hair Colour', 'Crazy Hair Colour', 'Limited-time offer', 'Flat 40% off · ₹499 per streak', photo('crazy-fashion-offer', 'Crazy hair colour offer at Xing Salon: ₹499 per streak with 40% off'), 'fashion-color', '3–5 hours', ['Colour consultation', 'Shade and placement plan', 'Colour application', 'Finish styling'], ['A bold change', 'Creative streaks', 'Statement colour']),
-    description: 'Bold, creative colour streaks in shades chosen around your look, with expert placement and finish styling.',
-  },
-  {
-    ...serviceOffer('keratin', 'Hair Treatments', 'Hair Keratin', 'Flat · any length', '₹4,999', photo('keratin-offer', 'Hair keratin offer at Xing Salon: ₹4,999 at any length'), 'keratin-treatment', '2–3 hours', ['Hair consultation', 'Treatment plan', 'Keratin application', 'Aftercare guidance'], ['Frizz control', 'A smoother finish', 'Easier daily styling']),
-    description: 'A professional keratin treatment for smoother hair, frizz control and long-lasting manageability.',
-  },
-  {
-    ...serviceOffer('nanoplastia', 'Hair Treatments', 'Hair Nanoplastia', 'Sleeker. Smoother. Stronger.', 'Starting from ₹5,999', photo('nanoplastia-offer', 'Hair Nanoplastia offer at Xing Salon, starting from ₹5,999'), 'nanoplastia', '2–3 hours', ['Hair consultation', 'Texture assessment', 'Treatment application', 'Care plan'], ['Wavy or curly hair', 'A natural smoother finish', 'Easy styling']),
-    description: 'A smoothing option chosen around your texture for frizz control, natural shine and lasting smoothness.',
-  },
-  {
-    ...serviceOffer('olaplex-bond-repair', 'Hair Treatments', 'Olaplex Bond Repair Treatment', 'Stronger. Healthier. Shinier.', '₹2,999', photo('olaplex-offer', 'Olaplex bond repair treatment offer at Xing Salon: ₹2,999'), 'olaplex-bond-repair', 'About 60 minutes', ['Hair assessment', 'Bond-repair treatment', 'Conditioning care', 'Aftercare advice'], ['Colour-treated hair', 'Heat-stressed hair', 'A softness and strength reset']),
-    description: 'Targeted bond-repair care that helps improve strength, elasticity, smoothness and shine.',
-  },
-  {
-    ...serviceOffer('hydra-facial', 'Skin & Care', 'Hydra Facial', 'Complete 6-step process', '35% off · ₹3,499', photo('hydra-facial-offer', 'Hydra Facial offer at Xing Salon: ₹3,499 with 35% off'), 'hydra-facial', '60–90 minutes', ['Skin check', 'Cleanse and exfoliation', 'Pore care and hydration', 'Glow finish'], ['Dull-looking skin', 'A pre-event reset', 'Dehydrated skin']),
-    description: 'A six-step facial with deep cleansing, pore care and intense hydration for glowing, radiant-looking skin.',
-  },
-  {
-    ...serviceOffer('body-polish', 'Skin & Care', 'Head-to-Toe Body Polish', 'Smooth. Radiant. Refreshingly you.', '₹4,999', photo('body-polish-offer', 'Head-to-toe body polish offer at Xing Salon: ₹4,999'), 'body-polish', '2–3 hours', ['Consultation', 'Exfoliation', 'Polishing ritual', 'Moisture finish'], ['Dry-looking skin', 'A special occasion', 'A full-body reset']),
-    description: 'A relaxing full-body ritual with deep exfoliation to lift tan and dullness, leaving skin softer and glowing.',
-  },
-  {
-    ...serviceOffer('hair-spa', 'Hair Treatments', 'Hair Spa 2 + 1 Offer', 'Relax. Repair. Rejuvenate.', 'Starting from ₹1,999', photo('hair-spa-offer', 'Hair Spa 2 plus 1 offer at Xing Salon, starting from ₹1,999'), 'moroccan-hair-spa', 'About 60 minutes per visit', ['Hair and scalp check', 'Nourishing spa care', 'Relaxing finish', 'Home-care guidance'], ['Dry or stressed hair', 'Regular hair care', 'A restorative routine']),
-    description: 'A nourishing hair-spa series to deeply condition hair, improve softness and add a healthy-looking shine.',
-  },
-  {
-    ...serviceOffer('anti-dandruff-scalp-treatment', 'Hair Treatments', 'Anti-Dandruff Scalp Treatment', 'Cleanse. Soothe. Revive.', '₹1,999', photo('anti-dandruff-scalp-offer', 'Anti-dandruff scalp treatment offer at Xing Salon: ₹1,999'), 'anti-dandruff-hair-spa', 'About 60 minutes', ['Scalp assessment', 'Targeted anti-dandruff care', 'Soothing scalp treatment', 'Aftercare guidance'], ['Visible dandruff', 'An irritated scalp', 'A cleaner scalp reset']),
-    description: 'A scalp-focused treatment to help remove dandruff, soothe irritation and leave hair feeling refreshed.',
-  },
-  {
-    ...serviceOffer('anti-aging-facial', 'Skin & Care', 'Monthly Express Facial', 'Monthly facial offer', '₹2,499', photo('monthly-facial-offer', 'Monthly Express Facial offer at Xing Salon: ₹2,499'), 'express-facial', '45–90 minutes', ['Skin check', 'Cleanse and treatment', 'Nourishing care', 'Aftercare guidance'], ['A refreshed look', 'Dry or tired-looking skin', 'A regular skin-care ritual']),
-    description: 'A six-step express facial with deep cleansing, intense hydration and a healthy, radiant-looking finish.',
-  },
-  {
-    id: 'birthday', category: 'Celebrations & Value', title: 'Birthday Offer', kicker: 'Celebrate you', value: '20% off for your entire birthday week', description: 'Make your birthday week your salon week with a celebratory 20% off offer, confirmed by your preferred Xing salon.', image: photo('birthday-offer', 'Xing Birthday Offer: 20% off for your entire birthday week'), duration: 'Confirmed with your salon', includes: ['Birthday consultation', 'Service recommendation', 'Celebration benefit confirmation', 'Booking support'], bestFor: ['Your birthday week', 'A self-care plan', 'Celebrating with friends'], terms: ['Valid within seven days of your birthday.', 'Monday to Thursday only; show ID at the salon and book ahead where possible.'], faqs: [{ q: 'When can I use the birthday offer?', a: 'It is valid within seven days of your birthday, subject to salon confirmation.' }, { q: 'Do I need proof of my birthday?', a: 'Please carry a valid ID to the salon.' }],
-  },
-  {
-    id: 'anniversary', category: 'Celebrations & Value', title: 'Anniversary Offer', kicker: 'Celebrate together', value: '20% off for your entire anniversary week', description: 'Celebrate your special week with a shared salon plan or personal service, with 20% off confirmed by your preferred Xing salon.', image: photo('anniversary-offer', 'Xing Anniversary Offer: 20% off for your entire anniversary week'), duration: 'Confirmed with your salon', includes: ['Advance booking support', 'Service recommendation', 'Celebration benefit confirmation', 'Salon consultation'], bestFor: ['Your anniversary week', 'A couple’s self-care plan', 'A meaningful treat'], terms: ['Valid within seven days of your anniversary.', 'Monday to Thursday only; mention it when booking and reserve ahead.'], faqs: [{ q: 'When can I use the anniversary offer?', a: 'It is valid within seven days of your anniversary, subject to availability.' }, { q: 'Do I need to book in advance?', a: 'Yes, advance booking is required so your salon can confirm the plan.' }],
-  },
-  {
-    id: 'membership', category: 'Celebrations & Value', title: 'Xing Membership', kicker: 'More care. More value.', value: 'Up to 30% off', description: 'A membership for regular hair, skin and nail care, giving you more value across a year of visits.', image: photo('membership-offer', 'Xing Membership: up to 30% off hair, skin and nail care'), duration: 'Valid for one year', includes: ['Up to 30% off', 'Use across salon services', 'One-year validity', 'Personal booking support'], bestFor: ['Regular salon visits', 'Treatment or colour upkeep', 'Families'], terms: ['Valid for one year from purchase.', 'Your salon confirms the plan, value and branch use before purchase.'], faqs: [{ q: 'How does Xing Membership work?', a: 'You choose a plan with the salon and use its value on eligible services during the year.' }, { q: 'Can membership be used for different services?', a: 'Ask your salon to confirm the eligible services and use conditions for your selected plan.' }],
-  },
-  {
-    id: 'gift-cards', category: 'Celebrations & Value', title: 'Xing Gift Cards', kicker: 'Gift a Xing experience', value: 'A thoughtful gift for hair, skin or nail care', description: 'Choose a value, add a personal message and give friends or family the freedom to choose a Xing experience they will love.', image: photo('gift-cards-offer', 'Xing Gift Cards for hair, skin and nail care'), duration: 'Redeem when convenient', includes: ['A chosen value', 'Personal message', 'Use toward salon services', 'Booking support'], bestFor: ['Birthdays', 'Anniversaries', 'Thank-you gifts'], terms: ['Redeemable on salon services.', 'Your salon confirms current bonus value and redemption details.'], faqs: [{ q: 'How do I buy a gift card?', a: 'Message or visit your preferred Xing salon to choose the value and personal message.' }, { q: 'What can a gift card be used for?', a: 'Your salon confirms the eligible hair, skin and nail services when it is purchased or redeemed.' }],
+    id: 'gift-cards', title: 'Xing Gift Cards', kicker: 'Gift a Xing experience', value: 'Choose your value for hair, skin or nail care', description: 'Let them choose the treat. Pick a value and add your message.', image: offerPoster('gift-cards-poster', 'Xing Gift Cards for hair, skin and nail care'), duration: 'Redeem when convenient', includes: ['A chosen value', 'Personal message', 'Use toward salon services', 'Booking support'], bestFor: ['Birthdays', 'Anniversaries', 'Thank-you gifts'], terms: ['Redeemable on salon services.', 'Your salon confirms current bonus value and redemption details.'], faqs: [{ q: 'How do I buy a gift card?', a: 'Message or visit your preferred Xing salon to choose the value and personal message.' }, { q: 'What can a gift card be used for?', a: 'Your salon confirms the eligible hair, skin and nail services when it is purchased or redeemed.' }],
   },
 ];
 
+/** Every offer with a page of its own, in the order of offerCategories.ts. */
+export const individualOffers: IndividualOffer[] = offerCategories.flatMap(({ name, offers }) =>
+  offers.flatMap(({ id }) => offerCopy.filter((offer) => offer.id === id).map((offer) => ({ ...offer, category: name }))),
+);
+if (individualOffers.length !== offerCopy.length) throw new Error('offerCategories.ts: every offer must be in exactly one category');
+
 export const individualOfferPath = (id: string) => `/offers/${id}`;
+/** The offers on one campaign page, in page order. */
+export const campaignOffers = (category: OfferCategoryName) => individualOffers.filter((offer) => offer.category === category && offer.campaign);
+/** A campaign page's "Offers from": its lowest price, e.g. "₹399 per streak". */
+export const lowestPrice = (category: OfferCategoryName) =>
+  campaignOffers(category).map((offer) => offer.amount!).reduce((low, amount) => (amount.price < low.price ? amount : low));
+/** The value with its condition, for one-line uses: "Flat 20% off, Monday to Thursday, within seven days of the date". */
+export const offerHeadline = (offer: IndividualOffer) => [offer.value, offer.condition].filter(Boolean).join(', ');
+/** One short line per card: who the offer suits, from the offer's own data. */
+export const offerBestFor = (offer: IndividualOffer) => `Best for ${offer.bestFor.slice(0, 2).join(' and ').toLowerCase()}.`;
 export const individualOfferById = (id: string) => individualOffers.find((offer) => offer.id === id);
-/** One consistent crop for every current-offer card or hero image. */
-export const OFFER_IMAGE_FRAME = 'aspect-square w-full object-cover';
+/** The posters are square, and carry text: always shown whole. */
+export const OFFER_CARD_SIZES = '(min-width: 1024px) 23rem, (min-width: 640px) 24rem, 80vw';
+export const OFFER_IMAGE_FRAME = 'aspect-square w-full object-contain';
 
 /** Keeps repeated offer slots fresh while remaining stable for a particular page and its prerendered HTML. */
 export function rotatedIndividualOffers(seed: string, count = individualOffers.length) {

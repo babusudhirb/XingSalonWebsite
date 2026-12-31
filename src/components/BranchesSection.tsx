@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from 'react';
-import { ArrowRight, ArrowUpRight, Clock, Landmark, LocateFixed, MapPin, Navigation, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Clock, Landmark, LocateFixed, MapPin, Navigation, Phone } from 'lucide-react';
 import { fitness } from '../data/fitness';
 import { locations, type Salon } from '../data/branches';
 import { fitnessClub, tattooWork } from '../data/media';
@@ -18,7 +18,7 @@ import { Picture, Reveal } from './ui/Primitives';
 const COPY = {
   eyebrow: 'Our Branches',
   title: 'Visit Xing at 3 Salons Across Bangalore',
-  text: 'Sarjapur Road · HSR Layout · Brookfield. Pick your nearest salon for offers, directions and booking.',
+  text: 'Pick your nearest salon for offers, directions and booking.',
 };
 
 const SWIPE_THRESHOLD_PX = 50;
@@ -43,7 +43,7 @@ const ICON_ACTION =
  * One salon at a glance, leading to its own page. The whole card links there (through the main link, stretched
  * over the card); the WhatsApp, Call and Directions buttons sit above that link and go straight to the salon.
  */
-function BranchCard({ salon, distance, eager = false, compact = false }: { salon: Salon; distance?: number; eager?: boolean; compact?: boolean }) {
+function BranchCard({ salon, distance, compact = false }: { salon: Salon; distance?: number; compact?: boolean }) {
   const book = whatsappLink(`Hi Xing ${salon.name}! I’d like to book an appointment. Preferred day/time: `, salon.whatsappHref);
 
   return (
@@ -56,9 +56,8 @@ function BranchCard({ salon, distance, eager = false, compact = false }: { salon
       <div className="relative aspect-[16/10] overflow-hidden bg-blush">
         <Picture
           image={salon.photos[0]}
-          eager={eager}
           sizes={PHOTO_SIZES}
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
 
@@ -87,7 +86,7 @@ function BranchCard({ salon, distance, eager = false, compact = false }: { salon
           <Clock aria-hidden className="size-3.5 shrink-0 text-berry" />
           Open daily {salon.hours.label}
         </p>
-        <a href={salon.phoneHref} className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-berry lg:min-h-8">
+        <a href={salon.phoneHref} aria-label={`Call ${salon.phone}, Xing ${salon.name}`} className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-berry">
           <Phone aria-hidden className="size-3.5 shrink-0 text-berry" />
           {salon.phone}
         </a>
@@ -100,21 +99,25 @@ function BranchCard({ salon, distance, eager = false, compact = false }: { salon
           </p>
         )}
 
-        <p className={cn('mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden', compact && 'hidden')}>Serving within a 5 km radius</p>
-        <ul className={cn('mt-2 flex flex-wrap gap-2 max-sm:hidden', compact && 'hidden')}>
-          {salon.areasServed.map((area) => (
-            <li key={area} className="rounded-full bg-blush px-3 py-1 text-xs text-berrydark">
-              {area}
-            </li>
-          ))}
-        </ul>
+        {!compact && (
+          <>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-berry max-sm:hidden">Serving within a 5 km radius</p>
+            <ul className="mt-2 flex flex-wrap gap-2 max-sm:hidden">
+              {salon.areasServed.map((area) => (
+                <li key={area} className="rounded-full bg-blush px-3 py-1 text-xs text-berrydark">
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="mt-auto pt-6">
           {/* Stretched over the whole card, so a tap anywhere on it opens the salon's page. */}
           <a
             href={salon.path}
             data-branch-card=""
-            className="group/link flex min-h-12 items-center justify-center gap-2 rounded-full bg-berry px-5 text-sm font-medium text-cream transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-berrydark"
+            className="group/link flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-berry px-4 text-[0.9375rem] font-medium md:text-sm text-cream transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-berrydark"
           >
             Explore {salon.name} Salon
             <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/link:translate-x-1 motion-reduce:transition-none" />
@@ -152,7 +155,7 @@ interface BranchesSectionProps {
 
 /**
  * All three salons, each leading to its own page. Phones: pill tabs over one large card that cross-fades (or
- * swipes) between salons, with dots. Tablets: two columns. Desktop: three cards side by side. The chosen salon
+ * swipes) between salons. Tablets: two columns. Desktop: three cards side by side. The chosen salon
  * is remembered and shared with the branch picker and the sticky bar; links like "/#branches?b=hsr-layout"
  * choose one.
  */
@@ -206,7 +209,7 @@ export function BranchesSection({ id = 'branches', tone = 'cream', className, ch
   };
 
   return (
-    <section id={id} data-gallery aria-labelledby={`${id}-title`} className={cn('relative py-14 lg:py-24', tone === 'blush' ? 'bg-blush' : 'bg-cream', className)}>
+    <section id={id} data-gallery aria-labelledby={`${id}-title`} className={cn('relative py-section', tone === 'blush' ? 'bg-blush' : 'bg-cream', className)}>
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-4">
           {header ?? (
@@ -271,25 +274,18 @@ export function BranchesSection({ id = 'branches', tone = 'cream', className, ch
                 {...(hidden && { inert: '', 'aria-hidden': true })}
                 className={cn(
                   'max-md:col-start-1 max-md:row-start-1 max-md:transition-opacity max-md:duration-200 max-md:ease-out motion-reduce:transition-none',
-                  hidden && 'pointer-events-none opacity-0',
+                  // By CSS width, not `hidden`: the built page shows before the app that sets it has started.
+                  i !== selectedIndex && 'max-md:pointer-events-none max-md:opacity-0',
                 )}
               >
                 <Reveal delay={isPhone ? 0 : i * 0.08} className="h-full">
-                  <BranchCard salon={salon} distance={distances[salon.id]} eager={i === 0} compact={compact} />
+                  <BranchCard salon={salon} distance={distances[salon.id]} compact={compact} />
                 </Reveal>
               </li>
             );
           })}
         </ul>
 
-        <div aria-hidden className="mt-4 flex justify-center gap-1.5 md:hidden">
-          {locations.map((salon, i) => (
-            <span
-              key={salon.id}
-              className={cn('h-2 rounded-full bg-berry transition-all duration-300 motion-reduce:transition-none', i === selectedIndex ? 'w-6' : 'w-2 opacity-30')}
-            />
-          ))}
-        </div>
 
         {!compact && <SisterBusinesses />}
       </div>
@@ -298,7 +294,8 @@ export function BranchesSection({ id = 'branches', tone = 'cream', className, ch
 }
 
 /** The tattoo studio (same building as Brookfield) and the gym (AECS Layout): separate businesses with their own sites. */
-export function SisterBusinesses({ intro }: { intro?: string }) {
+export function SisterBusinesses({ intro, folded = false }: { intro?: string; /** Phones: the two businesses open on a tap. They stay in the HTML. */ folded?: boolean }) {
+  const [open, setOpen] = useState(!folded);
   const tattooOutletName = 'Xing Premium Tattoo Studio - Brookefield, Bangalore';
   const fitnessOutletName = 'Xing Fitness Premium Gym - Brookefield';
   const tattooGmbSearch = `https://www.google.com/search?q=${encodeURIComponent(tattooOutletName)}`;
@@ -307,8 +304,15 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
     <div className="mt-8">
       <p className="mb-3 text-eyebrow font-medium uppercase text-berry">Other Outlets</p>
       {intro && <p className="mb-4 font-display text-xl font-medium text-ink sm:text-2xl">{intro}</p>}
+      {folded && (
+        <button type="button" aria-expanded={open} aria-controls="other-outlets" onClick={() => setOpen(!open)} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-berry sm:hidden">
+          {open ? 'Hide' : 'See'} the tattoo studio and gym
+          <ChevronDown aria-hidden className={cn('size-4 transition-transform', open && 'rotate-180')} />
+        </button>
+      )}
+      <div id="other-outlets" className={cn(!open && 'max-sm:hidden')}>
       <Reveal>
-        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+        <div className="svc-card flex flex-col gap-3 p-4 sm:flex-row sm:gap-4 sm:items-center sm:justify-between sm:gap-6 sm:p-6">
           <div className="flex min-w-0 flex-1 items-start gap-4">
             {/* The studio's own work, not an icon. */}
             <Picture image={tattooWork} sizes="64px" className="size-16 shrink-0 rounded-2xl object-cover" />
@@ -319,7 +323,7 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
               <p className="mt-1 text-sm leading-relaxed text-muted">Same building as our Brookfield salon, SV Plaza · {studio.phone}</p>
             </div>
           </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <div className="cta-row shrink-0">
             <Button variant="outline" href="https://www.xingtattoo.in/offer" external rel="noopener" arrow={false}>
               Tattoo Offers
               <ArrowUpRight aria-hidden className="size-4" />
@@ -333,7 +337,7 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
       </Reveal>
 
       <Reveal className="mt-4">
-        <div className="svc-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+        <div className="svc-card flex flex-col gap-3 p-4 sm:flex-row sm:gap-4 sm:items-center sm:justify-between sm:gap-6 sm:p-6">
           <div className="flex min-w-0 flex-1 items-start gap-4">
             <Picture image={fitnessClub} sizes="64px" className="size-16 shrink-0 rounded-2xl object-cover" />
             <div className="min-w-0">
@@ -345,7 +349,7 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <div className="cta-row shrink-0">
             <Button variant="outline" href={fitness.offersUrl} external rel="noopener" arrow={false}>
               Gym Offers
               <ArrowUpRight aria-hidden className="size-4" />
@@ -357,6 +361,7 @@ export function SisterBusinesses({ intro }: { intro?: string }) {
           </div>
         </div>
       </Reveal>
+      </div>
     </div>
   );
 }

@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronDown, Phone, X } from 'lucide-react';
 import { useBooking } from '../../context/booking';
-import { locations, salonById } from '../../data/branches';
+import { getContact, locations, salonById } from '../../data/branches';
 import { formatPrice, savingPercent, sheetOfferById, SHOW_PRICES, type SheetOffer } from '../../data/offers';
 import { CTA } from '../../data/style';
 import { track } from '../../lib/analytics';
 import { getBranch, setBranch } from '../../lib/branch';
 import { cn } from '../../lib/cn';
 import { CLAIM_DAYS, claimText, type ClaimDay } from '../../lib/offers';
-import { PICK_CALL } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/Decor';
 import { Modal } from '../ui/Modal';
 import { Picture } from '../ui/Primitives';
@@ -68,7 +67,7 @@ function Details({ offer, titleId, onClose, onClaim }: { offer: SheetOffer; titl
     <>
       <SheetHeader offer={offer} titleId={titleId} title={offer.title} onClose={onClose} />
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">
-        <ul className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5">
+        <ul className="no-scrollbar relative -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5">
           {photos.map((photo, i) => (
             <li key={photo.src} className="w-[78%] shrink-0 snap-start">
               <Picture image={photo} eager={i === 0} sizes="(min-width: 768px) 360px, 78vw" className="aspect-[4/3] w-full rounded-2xl object-cover" />
@@ -246,6 +245,7 @@ function Claim({ offer, titleId, state, onClose, onBack }: { offer: SheetOffer; 
               track('offer_claim_whatsapp', params);
               if (offer.campaign) track('nov_offer_claim', params);
             }}
+            aria-label={`Send on WhatsApp to Xing ${salon.name}`}
             className={cn(MAIN, 'bg-whatsapp text-white hover:brightness-105')}
           >
             <WhatsAppIcon className="size-5" />
@@ -258,7 +258,8 @@ function Claim({ offer, titleId, state, onClose, onBack }: { offer: SheetOffer; 
         )}
         <div className="grid grid-cols-2 gap-2">
           <a
-            href={salon?.phoneHref ?? PICK_CALL}
+            href={getContact(salon).callHref}
+            aria-label={`Call salon, ${getContact(salon).callName}`}
             onClick={() => track('offer_claim_call', params)}
             className={cn(PILL, 'gap-2 border-berry text-berry hover:bg-berry hover:text-cream')}
           >

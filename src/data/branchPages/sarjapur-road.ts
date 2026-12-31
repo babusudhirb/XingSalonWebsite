@@ -30,11 +30,11 @@ export const sarjapurRoad: BranchPageContent = {
   },
   offers: {
     title: 'Offers at Xing Sarjapur Road',
-    items: ['tuesday', 'hair-colour', 'keratin', 'hydra-facial', 'membership', 'gift-card'],
+    items: ['global-hair-colour', 'keratin', 'hydra-facial', 'highlights', 'nanoplastia', 'hair-spa'],
   },
   services: {
     title: 'Popular Services at Our Sarjapur Road Salon',
-    text: 'Quick after-work favourites and longer weekend treatments, all under one roof.',
+    text: 'Quick after-work favourites and longer weekend treatments.',
     items: [
       { slug: 'womens-haircut-styling', label: 'Haircuts & Blow-Dries', text: 'Layered cuts, trims and blow-dries that fit a weekday evening.' },
       { slug: 'global-hair-color', label: 'Hair Colour & Highlights', text: 'Global colour, highlights and balayage, after a free consultation.' },
@@ -52,28 +52,19 @@ export const sarjapurRoad: BranchPageContent = {
   },
   why: {
     title: 'Why Kasavanahalli & Kaikondrahalli Choose Xing',
-    items: [
-      { icon: 'clock', title: 'Open till 9:30 PM daily', text: 'Time for a cut or colour after work, any day of the week.' },
-      { icon: 'pin', title: 'On Sarjapur–Marathahalli Road', text: 'First floor of Samvit Greens, close to the apartment communities around Kasavanahalli.' },
-      { icon: 'users', title: 'Free consultation, price first', text: 'We agree the look and the price before we begin.' },
-      { icon: 'droplets', title: 'Olaplex bond protection', text: 'Add it to colour or lightening to help keep hair strong.' },
-      { icon: 'sparkles', title: 'Hygiene & premium products', text: 'A clean station for every client and authentic professional products.' },
-      { icon: 'smile', title: 'Men, women and kids', text: 'One salon for the household, from kids’ cuts to beard styling.' },
-    ],
+    atThisSalon: ['On Sarjapur–Marathahalli Road', 'Close to Kasavanahalli’s apartment communities', 'Open till 9:30 PM daily', 'Men, women and kids'],
   },
   reviews: { title: 'Reviews from Our Sarjapur Road Clients' },
   reach: {
     title: 'How to Reach Xing Sarjapur Road',
     notes: [
-      'We’re on the first floor of Samvit Greens, on Sarjapur–Marathahalli Road in Kasavanahalli.',
       'The salon has a glass front facing the road, so look up for the Xing sign when you reach Samvit Greens.',
     ],
   },
   areas: {
     title: 'Your Salon on Sarjapur–Marathahalli Road',
     paragraphs: [
-      'Xing Sarjapur Road is on the first floor of Samvit Greens in Kasavanahalli, right on the Sarjapur–Marathahalli Road. It’s a convenient stop for the apartment communities in Kasavanahalli and Kaikondrahalli and for anyone working in the tech parks along the road.',
-      'If you’re in nearby Bellandur or off Haralur Road, come in for a weekday-evening haircut, a Tuesday Happy Hours mani-pedi or a weekend keratin. We’re open every day from 10 AM to 9:30 PM, and walk-ins are welcome.',
+      'A convenient stop for the apartment communities in Kasavanahalli and Kaikondrahalli, and for anyone working in the tech parks along the road. Nearby Bellandur and Haralur Road clients come in for weekday-evening haircuts, Tuesday Happy Hours mani-pedis and weekend keratin. Walk-ins are welcome.',
     ],
   },
   faqTitle: 'Sarjapur Road Salon FAQs',
@@ -84,7 +75,7 @@ export const sarjapurRoad: BranchPageContent = {
     },
     {
       q: 'What are the timings of the Sarjapur Road salon?',
-      a: `We’re open every day, Monday to Sunday, from ${salon.hours.opensLabel} to ${salon.hours.closesLabel}, so weekday evenings and weekends both work.`,
+      a: `We’re open every day, Monday to Sunday, from ${salon.hours.opensLabel} to ${salon.hours.closesLabel}.`,
     },
     {
       q: 'Is Xing Sarjapur Road open on Sunday?',
@@ -92,7 +83,7 @@ export const sarjapurRoad: BranchPageContent = {
     },
     {
       q: 'Can I come in after work without an appointment?',
-      a: 'Yes, walk-ins are welcome until closing. For colour or smoothing treatments, which take a few hours, message us on WhatsApp first and we’ll suggest a start time.',
+      a: 'Yes, walk-ins are welcome until closing. For colour or smoothing treatments, message us on WhatsApp first and we’ll suggest a start time.',
     },
     {
       q: 'Which offers are on at Xing Sarjapur Road?',
@@ -101,11 +92,11 @@ export const sarjapurRoad: BranchPageContent = {
     },
     {
       q: 'Do you do hair colour and highlights on Sarjapur Road?',
-      a: 'Yes: global colour, ammonia-free root touch-ups, highlights, balayage and crazy fashion colours, all after a free consultation. Olaplex can be added to protect your hair.',
+      a: 'Yes: global colour, ammonia-free root touch-ups, highlights, balayage and crazy fashion colour, after a free consultation. Olaplex can be added.',
     },
     {
       q: 'Do you offer keratin and nanoplastia near Kasavanahalli?',
-      a: 'Yes. We do keratin, nanoplastia, smoothening and straightening. Your stylist checks your hair first and recommends the right one.',
+      a: 'Yes, along with smoothening and straightening. Your stylist checks your hair first and recommends the right one.',
     },
     {
       q: 'Is there a hair spa at the Sarjapur Road salon?',
@@ -113,7 +104,7 @@ export const sarjapurRoad: BranchPageContent = {
     },
     {
       q: 'Do you do nail extensions on Sarjapur Road?',
-      a: 'Yes. We do acrylic, poly gel and builder gel extensions, overlays, refills and nail art, as well as manicures and pedicures.',
+      a: 'Yes: acrylic, poly gel and builder gel extensions, overlays, refills and nail art, plus manicures and pedicures.',
     },
     {
       q: 'Is it a unisex salon with men’s grooming?',

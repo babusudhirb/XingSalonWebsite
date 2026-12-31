@@ -1,7 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { bookingCatalogue } from './src/data/bookingMenu';
+import { individualOffers } from './src/data/individualOffers';
 import { llmsText } from './src/data/llms';
 import { dirname, join, resolve } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -21,6 +23,7 @@ import { servicePages } from './src/data/pages';
 import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, officeReadyMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, referralMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
 import { tagSnippets, type TagEnv } from './src/lib/tags';
 import { novemberCampaign } from './src/data/offers';
+import { offersHashScript } from './src/lib/offersHash';
 import { categories, categoryOf, redirects, services, servicesHubPath } from './src/data/services';
 import { membershipPath } from './src/data/membershipLinks';
 import { celebrationOffersPath } from './src/data/celebrationOffers';
@@ -29,7 +32,9 @@ import { bookingPath } from './src/data/bookingLinks';
 import { offersPath } from './src/data/offers';
 import { staticPages } from './src/data/staticOfferPages';
 import { blendOfferPage, offerPageAssets } from './src/lib/offerPageHtml';
-import { fillRatingTokens } from './src/data/branches';
+import { startAfterPaint } from './src/lib/startAfterPaint';
+import { fillCampaignPage } from './src/lib/campaignPage';
+import { whyXingHtml } from './src/lib/whyXingHtml';
 
 const SLOT = '<!--seo-->';
 const START = '<!--seo:start-->';
@@ -93,13 +98,15 @@ function renderHead(meta: PageMeta, preloads: string[] = [], options: HeadOption
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
-    ...(meta.preload
-      ? [
-          `<link rel="preload" as="image" href="${meta.preload.src}"${
-            meta.preload.srcSet ? ` imagesrcset="${meta.preload.srcSet}" imagesizes="${meta.preload.sizes}"` : ''
-          }${meta.preload.type ? ` type="${meta.preload.type}"` : ''} fetchpriority="high" />`,
-        ]
-      : []),
+    ...[meta.preload, meta.preload?.also].flatMap((image) =>
+      image
+        ? [
+            `<link rel="preload" as="image" href="${image.src}"${image.srcSet ? ` imagesrcset="${image.srcSet}" imagesizes="${image.sizes}"` : ''}${
+              image.type ? ` type="${image.type}"` : ''
+            }${image.media ? ` media="${image.media}"` : ''} fetchpriority="high" />`,
+          ]
+        : [],
+    ),
     // The code for this page type, fetched alongside the main bundle instead of after it.
     ...preloads.map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
     // "<" is escaped so no string in the data can close the script tag early.
@@ -134,28 +141,25 @@ function withPageExtras(html: string, path: string, env: TagEnv) {
 }
 
 /**
- * Paint first, then start the app. On a slow connection everything the page asks for shares the bandwidth, so the
- * stylesheet goes first in the head and the app's code (the entry and its preloads) waits in a <template> until
- * the inline script after it runs, which is only once the stylesheet has loaded. The HTML is prerendered, so
- * nothing on screen waits for it.
+ * Paint first, then start the app: the stylesheet is written into the page, so the prerendered HTML paints as soon as it
+ * arrives, and the app's code waits (lib/startAfterPaint.ts).
  */
-function startAfterPaint(html: string) {
+function paintFirst(html: string, css: string) {
   const code: string[] = [];
   const out = html
     .replace(/\s*<link rel="modulepreload"[^>]*>/g, (tag) => (code.push(tag.trim()), ''))
     .replace(/\s*<script type="module"[^>]*><\/script>/g, (tag) => (code.push(tag.trim()), ''));
-  const css = out.match(/<link rel="stylesheet"[^>]*>/)?.[0];
-  if (!css || !code.length) return html;
-  return out
-    .replace(css, '')
-    .replace('</style>', `</style>
-    ${css}`)
-    .replace(
-      '</body>',
-      `<template id="app-code">${code.join('')}</template>
-    <script>for(const tag of document.getElementById('app-code').content.children){const copy=document.createElement(tag.tagName);for(const {name,value} of tag.attributes)copy.setAttribute(name,value);document.head.append(copy)}</script>
-  </body>`,
-    );
+  const link = out.match(/<link rel="stylesheet"[^>]*>/)?.[0];
+  // On a page that opens with a photo, the photo has the connection to itself. The fonts are asked for a moment later,
+  // by the styles in the page, and the stand-ins hold their place (index.css).
+  const ready = /<link rel="preload" as="image"/.test(out) ? out.replace(/\s*<link rel="preload" as="font"[^>]*>/g, '') : out;
+  if (!link || !code.length) return html;
+  return ready
+    .replace(link, '')
+    .replace('</style>', () => `</style>
+    <style>${css}</style>`)
+    .replace('</body>', () => `${startAfterPaint([...new Map(code.map((tag) => [tag.match(/(?:href|src)="([^"]+)"/)?.[1], tag])).values()].join(''))}
+  </body>`);
 }
 
 function withShell(html: string, path: string) {
@@ -168,7 +172,11 @@ function withShell(html: string, path: string) {
 type Blog = ReturnType<typeof loadBlog>;
 
 /** The blog categories that belong with each service category, and the fewest posts a service page should link to. */
-const BLOG_CATEGORIES: Record<string, string[]> = { 'hair-care': ['hair-care', 'hair-colour', 'hair-treatments'], 'skin-body': ['skin-care'] };
+const BLOG_CATEGORIES: Record<string, string[]> = {
+  'hair-care': ['hair-care', 'hair-colour', 'hair-treatments'],
+  'skin-body': ['skin-and-beauty'],
+  'nail-care': ['salon-guides'],
+};
 const MIN_GUIDES = 2;
 
 const INDEX_ID = 'virtual:blog-index';
@@ -279,6 +287,7 @@ function routeChunks(bundle: OutputBundle) {
   const hubPage = files((id) => id.endsWith('/src/pages/ServicesHubPage.tsx'));
   const categoryPage = files((id) => id.endsWith('/src/pages/ServiceCategoryPage.tsx'));
   const individualOfferPage = files((id) => id.endsWith('/src/pages/IndividualOfferPage.tsx'));
+  const offersPage = files((id) => id.endsWith('/src/pages/OffersPage.tsx'));
   const categoryPaths = categories.filter((category) => category.hasPage).map((category) => category.path);
   return (path: string) => {
     if (path === '/') return landing;
@@ -290,6 +299,7 @@ function routeChunks(bundle: OutputBundle) {
     if (path === celebrationOffersPath) return celebrationOffersPage;
     if (path === officeReadyPath) return officeReadyPage;
     if (path === bookingPath) return bookingPage;
+    if (path === offersPath) return offersPage;
     if (path.startsWith('/offers/')) return individualOfferPage;
     if (path === '/404') return notFoundPage;
     if (path === '/salons') return salonsPage;
@@ -316,15 +326,15 @@ function lastCommit(paths: string[]) {
 
 /** The data file a route's content comes from, for its sitemap date. */
 function contentFiles(path: string) {
-  if (path === '/') return ['src/data/content.ts'];
+  if (path === '/') return ['src/data/homeContent.ts', 'src/data/heroSlides.ts', 'src/data/reviews.ts', 'src/data/workPhotos.ts', 'src/data/moreContent.ts'];
   if (path === '/about') return ['src/data/about.ts'];
   if (path === '/faq') return ['src/data/faqPage.ts'];
-  if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/content.ts'];
+  if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/moreContent.ts'];
   if (path === membershipPath) return ['src/data/giftMembership.ts'];
   if (path === celebrationOffersPath) return ['src/data/celebrationOffers.ts'];
   if (path === officeReadyPath) return ['src/data/officeReady.ts'];
-  if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/BookingModal.tsx'];
-  if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offersPage.ts'];
+  if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/booking/BookingFlow.tsx'];
+  if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offerCategories.ts', 'src/data/offerCards.ts', 'src/data/offersPage.ts'];
   if (path.startsWith('/offers/')) return ['src/data/individualOffers.ts'];
   if (path === '/salons') return ['src/data/branchPages/index.ts', 'src/data/branches.ts'];
   if (path.startsWith('/salons/')) return [`src/data/branchPages${path.slice('/salons'.length)}.ts`, 'src/data/branches.ts'];
@@ -339,8 +349,8 @@ function contentFiles(path: string) {
 
 /** An offer page as supplied (content/offer-pages/), for /hair-colour-offers and the rest. */
 const OFFER_PAGES = resolve(__dirname, 'content/offer-pages');
-// The pages type no rating: {{rating.top}} and {{reviews.total}} come from the salons' Google data (data/branches.ts).
-const suppliedOfferPage = async (path: string) => fillRatingTokens(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'));
+// The pages type no rating, price, offer name or phone number: tokens fill them from the site's data (lib/campaignPage.ts).
+const suppliedOfferPage = async (path: string) => fillCampaignPage(await readFile(join(OFFER_PAGES, `${path.slice(1)}.html`), 'utf8'), path, await whyXingHtml());
 
 /** The offer pages' own CSS and scripts (public/offer-pages/) with ?v=<content hash>. Hostinger caches them for a
  * week under a fixed name, so without it a returning visitor keeps an old copy next to the new page. */
@@ -394,9 +404,10 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       const all = [...routes, ...extra()];
 
       const inlineScripts = new Set<string>();
+      const css = Object.values(bundle).flatMap((file) => (file.type === 'asset' && file.fileName.endsWith('.css') && home.includes(file.fileName) ? [String(file.source)] : [])).join('');
       for (const route of all) {
-        const html = startAfterPaint(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}));
-        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
+        const html = paintFirst(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}), css).replace('</head>', () => `${route.path === offersPath ? `${offersHashScript}\n` : ''}</head>`);
+        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         if (route.path === '/') {
           await writeFile(join(outDir, 'index.html'), html);
           continue;
@@ -410,13 +421,14 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       // The offer pages (content/offer-pages/): the supplied files in the site's colours, fonts, logo and header. Their
       // own inline scripts (tags, galleries, forms) go into the CSP's hashes like the site's.
       for (const path of staticPages) {
-        const html = versionOfferAssets(blendOfferPage(await suppliedOfferPage(path), offerPageAssets));
-        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
+        const theme = await readFile(resolve(__dirname, 'public/offer-pages/site-theme.css'), 'utf8');
+        const html = versionOfferAssets(blendOfferPage(await suppliedOfferPage(path), offerPageAssets)).replace(/<link rel="stylesheet" href="\/offer-pages\/site-theme\.css[^>]*>/, () => `<style>${theme.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '')}</style>`);
+        for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         await writeFile(join(outDir, `${path}.html`), html);
       }
 
       for (const [from, to] of Object.entries(redirects)) {
-        const html = `<!doctype html>\n<meta charset="UTF-8" />\n<title>Redirecting…</title>\n<meta name="robots" content="noindex,follow" />\n<link rel="canonical" href="${site.url}${to}" />\n<meta http-equiv="refresh" content="0; url=${to}" />\n<a href="${to}">Continue</a>\n`;
+        const html = `<!doctype html>\n<meta charset="UTF-8" />\n<title>Redirecting…</title>\n<meta name="robots" content="noindex,follow" />\n<link rel="canonical" href="${new URL(to, site.url)}" />\n<meta http-equiv="refresh" content="0; url=${to}" />\n<a href="${to}">Continue</a>\n`;
         const file = join(outDir, `${from}.html`);
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, html);
@@ -440,6 +452,19 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
           ...pages.map((path) => `${path}.html ${path} 301!`),
           ...Object.entries(redirects).flatMap(([from, to]) => [`${from} ${to} 301!`, `${from}.html ${to} 301!`]),
         ].join('\n')}\n`,
+      );
+
+      // The same list for Hostinger (Apache / LiteSpeed), which reads .htaccess. Pages are folders there and answer at
+      // /page/, so each address goes straight to the slash: one 301, not two. Added after public/.htaccess, if any.
+      const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const hostinger = (to: string) => (/^http|[#?]|\/$/.test(to) ? to : `${to}/`);
+      const htaccess = join(outDir, '.htaccess');
+      const kept = existsSync(htaccess) ? `${(await readFile(htaccess, 'utf8')).trimEnd()}\n\n` : '';
+      await writeFile(
+        htaccess,
+        `${kept}# Retired addresses, from src/data/redirects.ts (written by the build).\n<IfModule mod_rewrite.c>\nRewriteEngine On\n${Object.entries(redirects)
+          .map(([from, to]) => `RewriteRule ^${literal(from.slice(1))}(\\.html)?/?$ ${hostinger(to)} [R=301,L${to.includes('#') ? ',NE' : ''}]`)
+          .join('\n')}\n</IfModule>\n`,
       );
 
       // Content-Security-Policy: the site's own files, Google Tag Manager / Analytics / Ads, Clarity and the Google
@@ -521,6 +546,19 @@ function leadApiPlugin(env: Record<string, string>): Plugin {
   };
 }
 
+/** Writes the booking API's list of services, offers, salons and times from the site's own data, so they always match. */
+function bookingCataloguePlugin(): Plugin {
+  return {
+    name: 'xing-booking-catalogue',
+    apply: 'build',
+    async writeBundle({ dir }) {
+      const folder = join(dir!, 'api', '_booking');
+      await mkdir(folder, { recursive: true });
+      await writeFile(join(folder, 'catalogue.json'), JSON.stringify(bookingCatalogue()));
+    },
+  };
+}
+
 // `npm run dev` and `npm run build:preview` include drafts and future-dated posts for review; `npm run build`
 // publishes only approved posts whose publish date has arrived (so rebuild daily to release scheduled posts).
 export default defineConfig(({ command, mode }) => {
@@ -534,16 +572,25 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         // The site's header for the salon offer pages (src/embed/siteHeader.tsx), at a fixed address they load. Not
         // under /assets/, which is cached for a year: a new build must reach those pages too.
+        // The data files only declare values. Knowing that, the build leaves out each one a page doesn't use.
+        treeshake: { moduleSideEffects: (id) => !/\/src\/(data|blog)\/[^?]*\.ts$/.test(id.replace(/\\/g, '/')) },
         input: { index: resolve(__dirname, 'index.html'), 'site-header': resolve(__dirname, 'src/embed/siteHeader.tsx') },
-        output: { entryFileNames: (chunk) => (chunk.name === 'site-header' ? 'embed/site-header.js' : 'assets/[name]-[hash].js') },
+        output: {
+          entryFileNames: (chunk) => (chunk.name === 'site-header' ? 'embed/site-header.js' : 'assets/[name]-[hash].js'),
+          // React changes only when it is upgraded, so it stays in visitors' caches when the site is updated.
+          manualChunks: (id) => (/\/node_modules\/(react|react-dom|scheduler)\//.test(id.replace(/\\/g, '/')) ? 'vendor-react' : undefined),
+        },
       },
     },
-    plugins: [react(), blogPlugin(state, () => (state.blog = load())), seoPlugin(state, { preview: mode === 'blogpreview', verification: env.VITE_GSC_VERIFICATION, tags: env }), leadApiPlugin(env)],
+    plugins: [react(), blogPlugin(state, () => (state.blog = load())), seoPlugin(state, { preview: mode === 'blogpreview', verification: env.VITE_GSC_VERIFICATION, tags: env }), bookingCataloguePlugin(), leadApiPlugin(env)],
     // The form enables "Pay online" only when the server takes payments.
     define: {
       'import.meta.env.VITE_PAYMENTS_ENABLED': JSON.stringify(String(env.PAYMENTS_ENABLED === 'true')),
       __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
       __SERVICE_PAGE_SLUGS__: JSON.stringify(Object.keys(servicePages)),
+      __CATEGORY_SLUGS__: JSON.stringify(categories.filter((category) => category.hasPage).map((category) => category.slug)),
+      __OFFER_IDS__: JSON.stringify(individualOffers.map((offer) => offer.id)),
+      __SERVICE_LABELS__: JSON.stringify(Object.fromEntries(individualOffers.flatMap(({ service }) => (service && services[service] ? [[service, services[service].label]] : [])))),
     },
   };
 });

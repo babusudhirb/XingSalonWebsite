@@ -1,8 +1,7 @@
 import { Button } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Primitives';
+import { offersPath, servicesHubPath } from '../data/paths';
 import { notFound } from '../data/notFound';
-import { offersPath } from '../data/offers';
-import { servicesHubPath } from '../data/services';
 
 /** Shown for an address no page answers to. The build also writes it to 404.html for the host to serve. */
 export default function NotFoundPage() {

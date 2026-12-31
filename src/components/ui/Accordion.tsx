@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { track } from '../../lib/analytics';
+import { from } from '../../lib/motionReady';
 import { cn } from '../../lib/cn';
 import { isSnapshotRender } from '../../lib/prerender';
 
@@ -34,12 +35,12 @@ export function Accordion({ items, idPrefix, openFirst = false }: AccordionProps
                   setOpen(expanded ? null : i);
                   if (!expanded) track('faq_open', { question_id: `${idPrefix}-${i}` });
                 }}
-                className="group flex w-full items-center gap-3 py-4 text-left text-sm font-medium text-ink hover:text-berry"
+                className="group flex w-full items-center min-h-11 gap-3 py-2.5 text-left sm:py-4 text-sm font-medium text-ink hover:text-berry"
               >
                 <ArrowRight
                   aria-hidden
                   className={cn(
-                    'size-4 shrink-0 text-berry transition-transform duration-300 motion-reduce:transition-none',
+                    'hidden size-4 shrink-0 text-berry transition-transform duration-300 sm:block motion-reduce:transition-none',
                     expanded && 'rotate-90',
                   )}
                 />
@@ -59,13 +60,13 @@ export function Accordion({ items, idPrefix, openFirst = false }: AccordionProps
                   id={`${idPrefix}-panel-${i}`}
                   role="region"
                   aria-labelledby={`${idPrefix}-button-${i}`}
-                  initial={{ height: 0, opacity: 0 }}
+                  initial={from({ height: 0, opacity: 0 })}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-4 pl-7 pr-8 text-sm leading-relaxed text-muted">
+                  <p className="no-clamp pb-4 pr-6 sm:pl-7 sm:pr-8 text-sm leading-relaxed text-muted">
                     {item.a}
                     {item.href && (
                       <>

@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { locations, salonById } from '../src/data/branches';
 import { novemberOffersPage, pageClaimMessage } from '../src/data/novemberOffersPage';
-import { offersMenu } from '../src/data/navMenus';
 import {
   campaignCountdown,
   campaignCta,
@@ -102,17 +100,5 @@ describe('claiming', () => {
   it('keeps salons in order on the strip', () => {
     expect(locations.map((loc) => loc.name)).toEqual(['Sarjapura Road', 'HSR Layout', 'Brookfield']);
     expect(novemberCampaign.branches).toEqual(['sarjapur-road', 'hsr-layout', 'brookfield']);
-  });
-});
-
-describe('nav', () => {
-  it('opens Offers as the three offer pages, then Office Ready, birthday, membership and gift cards', () => {
-    const menu = offersMenu();
-    expect(menu.items.map((item) => item.label)).toEqual(['Hair Colour Offers', 'Hair Treatment Offers', 'Skin Care Offers', 'Office Ready Packages', 'Birthday & Anniversary Offers', 'Membership Offers', 'Gift Cards']);
-    expect(menu.items.slice(0, 3).map((item) => item.href)).toEqual(['/hair-colour-offers', '/hair-treatment-offers', '/skin-care-offers']);
-    expect(menu.items.some((item) => item.links)).toBe(false);
-    expect(menu.viewAll).toBeUndefined();
-    // The label is a button: no link of its own.
-    expect(readFileSync('src/components/Header.tsx', 'utf8')).toMatch(/<LinksMenu key=\{item.id\} id="offers" label=\{item.label\} isActive/);
   });
 });

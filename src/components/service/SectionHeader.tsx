@@ -16,7 +16,7 @@ interface SectionProps {
 /** Service-page section: roomy padding and an alternating background. Kids pages get a wavy top edge. */
 export function Section({ tone, id, children, className, gallery = false }: SectionProps) {
   return (
-    <section id={id} data-gallery={gallery || undefined} className={cn('relative py-14 lg:py-24', tone === 'tint' ? 'bg-blush' : 'bg-cream', className)}>
+    <section id={id} data-gallery={gallery || undefined} className={cn('relative py-section', tone === 'tint' ? 'bg-blush' : 'bg-cream', className)}>
       {/* Drawn in the colour of the section above, so the two backgrounds meet in a wave. */}
       <svg
         aria-hidden
@@ -52,11 +52,11 @@ const INTRO_WORDS = 25;
 export function SectionHeader({ eyebrow, title, text, align = 'left', tone = 'light', children, className }: SectionHeaderProps) {
   const dark = tone === 'dark';
   return (
-    <Reveal className={cn(align === 'center' && 'mx-auto max-w-3xl text-center', className)}>
+    <Reveal className={cn(align === 'center' && 'max-w-3xl sm:mx-auto sm:text-center', className)}>
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
-      <h2 className={cn('heading mt-3 text-balance', dark ? 'text-cream' : 'text-ink')}>{title}</h2>
+      <h2 className={cn('heading mt-2 text-balance sm:mt-3', dark ? 'text-cream' : 'text-ink')}>{title}</h2>
       {text && (
-        <p className={cn('mt-4 max-w-2xl text-sm leading-relaxed sm:text-base', align === 'center' && 'mx-auto', dark ? 'text-cream/90' : 'text-muted', text.split(/\s+/).length > INTRO_WORDS && 'max-sm:line-clamp-3')}>
+        <p className={cn('mt-2.5 max-w-2xl text-sm leading-normal sm:mt-4 sm:leading-relaxed sm:text-base', align === 'center' && 'sm:mx-auto', dark ? 'text-cream/90' : 'text-muted', text.split(/\s+/).length > INTRO_WORDS && 'max-sm:line-clamp-3')}>
           {text}
         </p>
       )}

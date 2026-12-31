@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -32,15 +33,15 @@ export const bodyPolish: ServicePageContent = {
       { icon: 'offer', label: 'Free head massage with full body polish' },
       { icon: 'pin', label: '3 salons across Bangalore' },
     ],
-    image: serviceHero('body-polish', 'Body polish scrub being massaged over the back'),
+    image: serviceImage('body-polish'),
   },
   whatsappText: 'Hi, I’d like to book a body polish (___ full body / area) at Xing',
   intro: {
     eyebrow: 'Body Care',
     title: 'Body Polishing for Women in Sarjapur Road, HSR Layout & Brookfield',
     paragraphs: [
-      'Your skin deserves the same care below the neck. Sun, pollution and dryness can leave arms, legs and back looking dull and feeling rough. Body polishing at Xing Premium Unisex Salon gently exfoliates away dull, dry skin and follows with a polish and a nourishing lotion. Your skin is left soft, smooth and visibly glowing.',
-      'Choose a full body polish for the complete experience, including a refreshing shower and a complimentary head massage, or polish just the areas you want. It’s a popular choice before weddings, holidays and celebrations, or simply as a self-care ritual. Our body polish service is for women, at our salons across Bangalore.',
+      'Sun, pollution and dryness can leave arms, legs and back looking dull and feeling rough. Body polishing gently exfoliates dry skin, then follows with a polish and a nourishing lotion for a soft, smooth, glowing finish.',
+      'Choose a full body polish, with a refreshing shower and a complimentary head massage, or polish just the areas you want. The service is for women, at our salons across Bangalore.',
     ],
   },
   gallery: {
@@ -57,7 +58,7 @@ export const bodyPolish: ServicePageContent = {
   combo: {
     badge: 'Signature',
     title: 'Full Body Polish + Free Head Massage',
-    text: 'Our signature full-body refresh: shower, scrub, polish and nourishing body lotion, followed by a complimentary relaxing head massage.',
+    text: 'Our signature head-to-toe refresh, finished with a complimentary head massage.',
     includes: ['Shower', 'Full-body scrub', 'Polish', 'Nourishing lotion', 'Free head massage'],
     cta: 'Book full body polish',
   },
@@ -144,7 +145,7 @@ export const bodyPolish: ServicePageContent = {
     },
     {
       q: 'When should I get a body polish before an event?',
-      a: 'Book your final session 1–3 days before the occasion. If you are trying body polish for the first time, ask your therapist about a plan a few weeks earlier so your skin has time to settle.',
+      a: 'Book your final session 1–3 days before the occasion. First time? Ask your therapist about a plan a few weeks earlier so your skin has time to settle.',
     },
     {
       q: 'Can I polish just my arms or legs?',

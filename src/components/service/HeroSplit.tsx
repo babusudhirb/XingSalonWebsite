@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronRight, Phone } from 'lucide-react';
+import { servicesHubPath } from '../../data/paths';
+import { contactLabel } from '../../data/branches';
 import { SERVICE_HERO_SIZES } from '../../data/content';
 import type { ServicePageContent } from '../../data/pages/types';
-import { servicesHubPath } from '../../data/services';
 import { cn } from '../../lib/cn';
 import { PICK_CALL } from '../../lib/whatsapp';
 import { Button } from '../ui/Button';
@@ -23,7 +24,12 @@ interface HeroSplitProps {
   actions?: ReactNode;
   /** A shorter photo on phones, for pages whose long heading would push the main button off the first screen. */
   compactPhoto?: boolean;
+  /** A slim row between the header and the hero, e.g. the salon switcher. */
+  top?: ReactNode;
 }
+
+/** Longer button labels than this don't fit one line on a phone. */
+const LONG_LABEL = 24;
 
 /** Service-page hero: copy beside the photo on desktop, photo first on phones. */
 export function HeroSplit({
@@ -34,18 +40,20 @@ export function HeroSplit({
   phone = { href: PICK_CALL, label: 'a salon' },
   actions,
   compactPhoto = false,
+  top,
 }: HeroSplitProps) {
   const { hero } = page;
 
   return (
     // id="home": the back-to-top links in the footer and floating actions target it.
     <section id="home" className="relative overflow-hidden bg-blush pt-header-sm lg:pt-header">
-      <div className="container-site grid gap-1 pb-12 pt-3 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pb-24 lg:pt-12">
+      {top}
+      <div className="container-site grid gap-1 pb-6 pt-3 lg:grid-cols-2 lg:items-center lg:gap-14 lg:pb-section lg:pt-10">
         <div className="relative order-first min-w-0 lg:order-last">
           {/* Soft shape behind the photo */}
           <span aria-hidden className="absolute -right-6 -top-6 hidden size-2/3 rounded-full bg-mint lg:block" />
           <span aria-hidden className="absolute -bottom-6 -left-6 hidden size-1/2 rounded-full bg-berry/10 lg:block" />
-          <Picture image={hero.image} eager priority sizes={SERVICE_HERO_SIZES} className={cn('svc-card hero-photo relative aspect-guide w-full object-cover shadow-lift lg:aspect-photo', compactPhoto && 'max-lg:!max-h-[19svh]')} />
+          <Picture image={hero.image} eager priority sizes={SERVICE_HERO_SIZES} className={cn('svc-card hero-photo relative aspect-guide w-full object-cover shadow-lift lg:aspect-photo', compactPhoto && 'max-lg:!max-h-[17svh]')} />
           {hero.badge && (
             <span className="absolute left-4 top-4 rounded-full bg-berry px-4 py-1.5 text-xs font-medium text-cream shadow-soft">
               {hero.badge}
@@ -88,7 +96,16 @@ export function HeroSplit({
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:mt-7">
             <Button href={whatsappHref} external arrow={false} wrap>
               <WhatsAppIcon className="size-4" />
-              {hero.cta ?? 'Book on WhatsApp'}
+              {hero.cta && hero.cta.length > LONG_LABEL ? (
+                <>
+                  <span aria-hidden className="sm:hidden">
+                    Book on WhatsApp
+                  </span>
+                  <span className="max-sm:hidden">{hero.cta}</span>
+                </>
+              ) : (
+                hero.cta ?? 'Book on WhatsApp'
+              )}
             </Button>
             {hero.secondary ? (
               // Sister-brand site: a normal followed link that keeps the referrer.
@@ -104,7 +121,7 @@ export function HeroSplit({
             )}
           </div>
           {hero.secondary && (
-            <a href={phone.href} className="mt-2 inline-flex min-h-11 min-w-11 items-center gap-2 text-sm font-medium text-berry underline-offset-4 hover:underline">
+            <a href={phone.href} aria-label={contactLabel(phone.href, `Call ${phone.label}`)} className="mt-2 inline-flex min-h-11 min-w-11 items-center gap-2 text-sm font-medium text-berry underline-offset-4 hover:underline">
               <Phone aria-hidden className="size-4" />
               Call {phone.label}
             </a>
@@ -112,7 +129,7 @@ export function HeroSplit({
           </>
           )}
           {hero.chips.length > 0 && (
-          <ul className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          <ul className="mt-6 flex flex-wrap gap-2">
             {hero.chips.map((chip) => {
               const Icon = ICONS[chip.icon];
               return (
@@ -130,7 +147,7 @@ export function HeroSplit({
                 <a
                   key={jump.href}
                   href={jump.href}
-                  className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-full bg-berry/10 px-5 text-sm font-medium text-berry transition-colors hover:bg-berry hover:text-cream"
+                  className="inline-flex min-h-12 min-w-11 items-center gap-2 rounded-full bg-berry/10 px-5 text-sm font-medium text-berry transition-colors hover:bg-berry hover:text-cream"
                 >
                   {jump.label}
                   <ArrowDown aria-hidden className="size-4" />

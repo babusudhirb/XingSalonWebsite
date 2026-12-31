@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '../../lib/cn';
 
 /** Phones: three lines, then "Read more". Desktop: everything. All of it stays in the HTML either way. */
-export function ReadMore({ paragraphs, className = 'text-sm leading-relaxed text-muted sm:text-base' }: { paragraphs: readonly string[]; className?: string }) {
+export function ReadMore({ paragraphs, className = 'text-sm leading-normal text-muted sm:text-base sm:leading-relaxed' }: { paragraphs: readonly string[]; className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>

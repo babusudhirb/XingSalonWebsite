@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react';
+import { getContact } from '../../data/branches';
 import { servicePages } from '../../data/pages';
+import { serviceCardImage } from '../../data/serviceImages';
 import type { Service } from '../../data/services';
 import { whatsappLink } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
@@ -8,29 +10,37 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 const CARD_SIZES = '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
 
-/** The card photo: the service page's hero photo. An illustration or a missing photo gets a typographic panel. */
+/** The card photo: the service's own card photo, or its page's hero photo. An illustration or a missing photo gets a typographic panel. */
 function CardImage({ service, priority }: { service: Service; priority: boolean }) {
-  const image = servicePages[service.slug]?.hero.image;
+  const image = serviceCardImage(service.slug) ?? servicePages[service.slug]?.hero.image;
   if (!image || image.src.endsWith('.svg')) {
     return (
-      <div aria-hidden className="grid aspect-video place-items-center bg-gradient-to-br from-blush to-[#F2B8C6] px-6 text-center">
+      <div aria-hidden className="grid aspect-photo place-items-center bg-gradient-to-br from-blush to-[#F2B8C6] px-6 text-center">
         <span className="font-display text-3xl font-medium italic leading-tight text-berry">{service.menuLabel}</span>
       </div>
     );
   }
-  return (
+  const photo = (
     <img
       src={image.src}
       srcSet={image.srcSet}
       sizes={image.srcSet ? CARD_SIZES : undefined}
-      alt={`${service.label} at Xing salon Bangalore`}
+      alt={image.alt}
+      style={image.focus ? { objectPosition: image.focus } : undefined}
       width={image.width}
       height={image.height}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       {...(priority && ({ fetchpriority: 'high' } as Record<string, string>))}
-      className="aspect-video w-full object-cover"
+      className="aspect-photo w-full object-cover"
     />
+  );
+  if (!image.avifSrcSet) return photo;
+  return (
+    <picture className="contents">
+      <source type="image/avif" srcSet={image.avifSrcSet} sizes={CARD_SIZES} />
+      {photo}
+    </picture>
   );
 }
 
@@ -64,8 +74,8 @@ export function ServiceListingCard({ service, priority = false, compact = false 
             href={whatsappLink(`Hi XING! I'd like to book ${service.label}.`)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Book ${service.label} on WhatsApp`}
-            className={`grid shrink-0 place-items-center rounded-full bg-whatsapp text-white transition hover:brightness-110 ${compact ? 'size-10' : 'size-11'}`}
+            aria-label={`Book ${service.label} on WhatsApp, ${getContact().whatsappName}`}
+            className={`grid shrink-0 place-items-center rounded-full bg-whatsapp text-white transition hover:brightness-110 ${'size-11'}`}
           >
             <WhatsAppIcon className="size-5" />
           </a>

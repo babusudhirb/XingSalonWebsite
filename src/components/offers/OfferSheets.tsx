@@ -1,8 +1,10 @@
 import { createContext, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { offerFromHash, offersPath, type CampaignOfferId, type SalonOfferId } from '../../data/offers';
+import type { CampaignOfferId, SalonOfferId } from '../../data/offers';
+import { offersPath } from '../../data/paths';
 import { track } from '../../lib/analytics';
 import { getBranch } from '../../lib/branch';
 import type { OfferPlacement } from '../../lib/offers';
+import { LoadGuard } from '../ui/LoadGuard';
 
 // The sheet's code loads the first time an offer is opened.
 const OfferSheet = lazy(() => import('./OfferSheet'));
@@ -28,6 +30,9 @@ interface OfferSheetsValue {
 }
 
 const Ctx = createContext<OfferSheetsValue | null>(null);
+
+/** The offer the address asks for ("#keratin"). The offers' data loads only when there is a hash to look up. */
+const linkedOffer = async () => (window.location.hash ? (await import('../../data/offers')).offerFromHash(window.location.hash) : undefined);
 
 const onOffersPage = () => window.location.pathname.replace(/\/+$/, '') === offersPath;
 
@@ -68,7 +73,7 @@ export function OfferSheetsProvider({ children }: { children: ReactNode }) {
       return;
     }
     setCurrent(null);
-    if (offerFromHash(window.location.hash)) history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    void linkedOffer().then((offer) => offer && history.replaceState(history.state, '', window.location.pathname + window.location.search));
   }, []);
 
   const setMode = useCallback((mode: SheetMode) => {
@@ -78,19 +83,23 @@ export function OfferSheetsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // /offers#keratin: open that offer straight away.
-    const linked = onOffersPage() ? offerFromHash(window.location.hash) : undefined;
-    if (linked) {
-      show({ id: linked.id, mode: 'details', placement: 'offers' });
-      track('offer_details_open', { offer_id: linked.id, placement: 'offers', branch: getBranch() ?? 'none' });
-    }
+    let gone = false;
+    if (onOffersPage())
+      void linkedOffer().then((linked) => {
+        if (!linked || gone) return;
+        show({ id: linked.id, mode: 'details', placement: 'offers' });
+        track('offer_details_open', { offer_id: linked.id, placement: 'offers', branch: getBranch() ?? 'none' });
+      });
     const onPop = () => {
       pushed.current = false;
-      const offer = offerFromHash(window.location.hash);
-      if (offer && onOffersPage()) show({ id: offer.id, mode: 'details', placement: 'offers' });
-      else setCurrent(null);
+      if (!onOffersPage() || !window.location.hash) return setCurrent(null);
+      void linkedOffer().then((offer) => (offer ? show({ id: offer.id, mode: 'details', placement: 'offers' }) : setCurrent(null)));
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    return () => {
+      gone = true;
+      window.removeEventListener('popstate', onPop);
+    };
   }, [show]);
 
   const value = useMemo(
@@ -102,9 +111,11 @@ export function OfferSheetsProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={value}>
       {children}
       {last && (
-        <Suspense fallback={null}>
-          <OfferSheet state={last} open={!!current} onClose={close} setMode={setMode} />
-        </Suspense>
+        <LoadGuard fallback={null}>
+          <Suspense fallback={null}>
+            <OfferSheet state={last} open={!!current} onClose={close} setMode={setMode} />
+          </Suspense>
+        </LoadGuard>
       )}
     </Ctx.Provider>
   );

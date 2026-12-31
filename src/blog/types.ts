@@ -37,6 +37,8 @@ export interface BlogPostMeta {
 /** The article itself, split where the mid-article CTA goes. */
 export interface BlogPostBody {
   toc: Array<{ id: string; text: string; level: 2 | 3 }>;
+  /** The direct answer: everything before the first heading. */
+  intro: string;
   before: string;
   after: string;
   takeaways: string[];

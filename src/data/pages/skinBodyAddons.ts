@@ -1,8 +1,9 @@
-import { serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { IconKey, ServicePageContent } from './types';
 
 type Config = {
+  looks?: ServicePageContent['looks'];
   slug: string;
   label: string;
   section: string;
@@ -22,25 +23,27 @@ function createSkinBodyPage(config: Config): ServicePageContent {
   return {
     slug: config.slug,
     seo: seoFor(config.slug),
-    hero: { eyebrow: `Skin Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceHero('hydra-facial', `${config.label} at Xing Salon Bangalore`) },
+    hero: { eyebrow: `Skin Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceImage(config.slug) },
     whatsappText: `Hi, I’d like to book ${config.label} at Xing`,
     intro: {
       eyebrow: config.section,
       title: `${config.label} in Sarjapur Road, HSR Layout & Brookfield`,
-      paragraphs: [config.intro, 'Every Xing appointment starts with a quick consultation, so your therapist can understand your skin or care goal and recommend the right service. We confirm the price before we begin at Sarjapur Road, HSR Layout or Brookfield.'],
+      // The hero already carries config.intro.
+      paragraphs: ['Available at all three Xing salons in Bangalore. Your therapist starts with a quick consultation about your skin or care goal, then recommends the right service.'],
     },
-    menu: { title: config.label, text: 'Available at all three Xing salons in Bangalore.', askText: `Not sure whether this is right for your ${config.concern}? Ask us on WhatsApp.` },
-    audience: { title: `Who ${config.label} Is For`, items: [`People looking for help with ${config.concern}`, 'Clients who want professional care and a consultation first', 'Anyone booking at Xing Sarjapur Road, HSR Layout or Brookfield'], note: 'Your therapist checks your needs first and recommends the right service for you.' },
-    benefits: { title: `Why Choose Xing for ${config.label}`, items: config.benefits },
-    process: { title: 'What to Expect', steps: [{ title: 'Consultation', text: 'We understand your skin or care goal before starting.' }, { title: 'Tailored service', text: 'Your therapist selects the appropriate care for your needs.' }, { title: 'Finish & guidance', text: 'We complete your service and share simple aftercare advice.' }] },
+    looks: config.looks,
+    menu: { title: config.label, askText: `Not sure whether this is right for your ${config.concern}? Ask us on WhatsApp.` },
+    audience: { title: `Who ${config.label} Is For`, items: [`People looking for help with ${config.concern}`], note: 'Tell your therapist about sensitivity, a skin condition or recent treatments before you start.' },
+    benefits: { title: `Benefits of ${config.label}`, items: config.benefits },
+    process: { title: 'What to Expect', steps: [{ title: 'Consultation' }, { title: 'Care chosen for your needs' }, { title: 'Finish & aftercare advice' }] },
     aftercare: { title: 'Aftercare Tips', tips: ['Follow the aftercare advice from your therapist.', 'Use gentle products that suit your skin or nail-care needs.', 'Book your next visit when you want to maintain the result.'] },
     offerBand: { title: 'Care for Yourself at Xing', text: 'Ask your salon about the current offer that best fits your appointment.' },
     locationsTitle: `${config.label} Near You in Bangalore`,
     faqTitle: `${config.label} FAQs`,
     faqs: [
-      { q: `Who is ${config.label} for?`, a: `It is suited to clients looking for help with ${config.concern}. Your therapist will discuss your needs and recommend the right approach during a free consultation.` },
-      { q: `Is ${config.label} available at every Xing salon?`, a: 'Yes. You can book at Xing Sarjapur Road, HSR Layout or Brookfield in Bangalore.' },
-      { q: 'How is the price decided?', a: 'The price depends on the care required and the service selected. We confirm it with you before we begin.' },
+      { q: `Who is ${config.label} for?`, a: `It suits clients looking for help with ${config.concern}. Your therapist discusses your needs and recommends the right approach at a free consultation.` },
+      { q: `Is ${config.label} available at every Xing salon?`, a: 'Yes. Book at Xing Sarjapur Road, HSR Layout or Brookfield in Bangalore.' },
+      { q: 'How is the price decided?', a: 'It depends on the care and service you choose. We confirm it with you before we begin.' },
     ],
     related: { title: 'More Skin Care Services', items: config.related },
     cta: `Ready to book ${config.label}? Visit Xing today.`,
@@ -54,5 +57,5 @@ export const expressFacial = createSkinBodyPage({ slug: 'express-facial', label:
 export const armsLegsBodyPolish = createSkinBodyPage({ slug: 'arms-legs-body-polish', label: 'Arms & Legs Body Polish', section: 'Body Polish', intro: 'Focused exfoliation and polish for arms and legs, helping skin feel soft, smooth and ready for your favourite outfits.', concern: 'dry or dull-looking arms and legs', benefits: [{ icon: 'sparkles', title: 'Smooth feel' }, { icon: 'sun', title: 'Even-looking glow' }, { icon: 'heart', title: 'Focused care' }], related: [{ slug: 'body-polish', text: 'A full head-to-toe body-polish ritual.' }, { slug: 'waxing', text: 'Smooth skin for arms, legs and more.' }] });
 export const algaManiPedi = createSkinBodyPage({ slug: 'alga-mani-pedi', label: 'Alga Mani & Pedi', section: 'Manicure & Pedicure', intro: 'A rejuvenating manicure and pedicure with deeper nourishment and a longer massage for cared-for hands and feet.', concern: 'tired hands and feet that need deeper nourishment', benefits: [{ icon: 'waves', title: 'Deep nourishment' }, { icon: 'smile', title: 'Longer massage' }, { icon: 'sparkles', title: 'Cared-for finish' }], related: [{ slug: 'manicure', text: 'A complete deluxe classic-care ritual.' }, { slug: 'crystal-mani-pedi', text: 'Extra softness for hands and feet.' }] });
 export const crystalManiPedi = createSkinBodyPage({ slug: 'crystal-mani-pedi', label: 'Crystal Mani & Pedi', section: 'Manicure & Pedicure', intro: 'An elevated manicure and pedicure with extra exfoliation and nourishment for visibly softer, smoother hands and feet.', concern: 'extra softness and nourishment for hands and feet', benefits: [{ icon: 'droplets', title: 'Extra softness' }, { icon: 'sparkles', title: 'Polished finish' }, { icon: 'heart', title: 'Nourishing ritual' }], related: [{ slug: 'manicure', text: 'A complete deluxe classic-care ritual.' }, { slug: 'alga-mani-pedi', text: 'Deep nourishment and a longer massage.' }] });
-export const deluxeManiPedi = createSkinBodyPage({ slug: 'manicure', label: 'Deluxe Mani & Pedi', section: 'Manicure & Pedicure', intro: 'A complete manicure and pedicure ritual with nail shaping, cuticle care, exfoliation, massage and polish for neat, refreshed hands and feet.', concern: 'regular care for hands and feet', benefits: [{ icon: 'sparkles', title: 'Classic care' }, { icon: 'smile', title: 'Relaxing massage' }, { icon: 'heart', title: 'Hands and feet' }], related: [{ slug: 'alga-mani-pedi', text: 'Deep nourishment and a longer massage.' }, { slug: 'crystal-mani-pedi', text: 'Extra softness for hands and feet.' }] });
+export const deluxeManiPedi = createSkinBodyPage({ slug: 'manicure', label: 'Deluxe Mani & Pedi', section: 'Manicure & Pedicure', looks: { title: 'Finish Inspiration', text: 'Pink French tips with small daisies. Nail art like this is an extra, not part of the standard manicure and pedicure.', photos: ['floral-pedicure-2'] }, intro: 'A complete manicure and pedicure ritual with nail shaping, cuticle care, exfoliation, massage and polish for neat, refreshed hands and feet.', concern: 'regular care for hands and feet', benefits: [{ icon: 'sparkles', title: 'Classic care' }, { icon: 'smile', title: 'Relaxing massage' }, { icon: 'heart', title: 'Hands and feet' }], related: [{ slug: 'alga-mani-pedi', text: 'Deep nourishment and a longer massage.' }, { slug: 'crystal-mani-pedi', text: 'Extra softness for hands and feet.' }] });
 export const heelPeelTreatment = createSkinBodyPage({ slug: 'pedicure', label: 'Heel Peel Treatment', section: 'Manicure & Pedicure', intro: 'A targeted foot treatment that helps soften and smooth rough, dry or cracked-looking heels for more comfortable-feeling feet.', concern: 'rough, dry or cracked-looking heels', benefits: [{ icon: 'layers', title: 'Targeted heel care' }, { icon: 'sparkles', title: 'Smoother feel' }, { icon: 'heart', title: 'Comfortable feet' }], related: [{ slug: 'alga-mani-pedi', text: 'Deep nourishment for hands and feet.' }, { slug: 'manicure', text: 'A complete deluxe classic-care ritual.' }] });

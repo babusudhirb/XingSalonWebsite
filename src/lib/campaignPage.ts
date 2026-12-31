@@ -2,14 +2,15 @@
 // the salons' contacts (data/branches.ts), so those pages type no price, offer name or phone number of their own.
 // Build and dev server only (vite.config.ts). An unknown token stops the build.
 import { contactLabel, fillContactTokens, fillRatingTokens, getContact, locations } from '../data/branches';
-import { campaignOffers, individualOfferById, individualOfferPath, lowestPrice, offerBestFor, offerMessage, offerPhrase, offerPrice, rupees, type IndividualOffer, type IndividualOfferCategory } from '../data/individualOffers';
+import { campaignOffers, individualOfferById, individualOfferPath, lowestPrice, offerBestFor, offerMessage, offerPhrase, offerPrice, rupees, type IndividualOffer } from '../data/individualOffers';
+import type { OfferCategoryName } from '../data/offerCategories';
 import { offerPagePaths } from '../data/staticOfferPages';
 import { whatsappLink } from './whatsapp';
 
-const CATEGORY: Record<string, IndividualOfferCategory> = {
+const CATEGORY: Record<string, OfferCategoryName> = {
   [offerPagePaths['hair-colour']]: 'Hair Colour',
   [offerPagePaths['hair-treatment']]: 'Hair Treatments',
-  [offerPagePaths['skin-care']]: 'Skin & Care',
+  [offerPagePaths['skin-care']]: 'Skin & Body',
 };
 const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 
@@ -27,7 +28,7 @@ const card = (offer: IndividualOffer, i: number, all: IndividualOffer[]) => {
   return `<article class="offer-card" id="${offer.campaign!.anchor}"><div class="offer-image"><img src="${poster(offer)}" srcset="${poster(offer).replace('-800.', '-480.')} 480w, ${poster(offer)} 800w" sizes="(max-width: 640px) 104px, 34rem" alt="${esc(offer.image.alt ?? offer.title)}" width="800" height="800" loading="lazy" decoding="async"></div><div class="offer-info"><div class="offer-category"><span>${esc(offer.kicker)}</span><span>${two(i + 1)} / ${two(all.length)}</span></div><div class="offer-title-row"><h3>${title}</h3><div class="offer-price"><small>${esc(priceNote(offer.amount!))}</small>${rupees(offer.amount!.price)}</div></div><p>${esc(offer.description)}</p><p class="offer-meta">${esc(offerBestFor(offer))} ${esc(offer.duration)}. <a href="${individualOfferPath(offer.id)}" aria-label="What’s included and terms: ${esc(offerPhrase(offer.title))}">What’s included and terms</a></p><div class="offer-actions"><button class="btn btn-primary" type="button" data-lead-open data-service="${title}">Enquire about this offer ${ARROW}</button><a class="text-link" href="${esc(whatsappLink(offerMessage(offer)))}" target="_blank" rel="noopener">WhatsApp ↗</a></div></div></article>`;
 };
 
-function offerTokens(category: IndividualOfferCategory): Record<string, string> {
+function offerTokens(category: OfferCategoryName): Record<string, string> {
   const offers = campaignOffers(category);
   const label = (offer: IndividualOffer) => `${offer.campaign!.tab} · ${offer.value}`;
   return {

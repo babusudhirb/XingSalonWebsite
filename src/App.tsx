@@ -58,6 +58,8 @@ async function loadPage() {
   }
   const page = isIndividualOffer
     ? IndividualOfferPage
+    : isOffers
+    ? OffersPage
     : isServicePage
     ? ServicePage
     : currentCategory

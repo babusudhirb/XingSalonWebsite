@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { bookingCatalogue } from './src/data/bookingMenu';
 import { llmsText } from './src/data/llms';
 import { dirname, join, resolve } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -21,6 +22,7 @@ import { servicePages } from './src/data/pages';
 import { aboutMeta, blogRoutes, bookingMeta, celebrationOffersMeta, officeReadyMeta, faqPageMeta, metaFor, membershipMeta, notFoundMeta, privacyMeta, referralMeta, robotsMeta, robotsTxt, routes, siteNodes, type PageMeta } from './src/data/seo';
 import { tagSnippets, type TagEnv } from './src/lib/tags';
 import { novemberCampaign } from './src/data/offers';
+import { offersHashScript } from './src/lib/offersHash';
 import { categories, categoryOf, redirects, services, servicesHubPath } from './src/data/services';
 import { membershipPath } from './src/data/membershipLinks';
 import { celebrationOffersPath } from './src/data/celebrationOffers';
@@ -322,7 +324,7 @@ function contentFiles(path: string) {
   if (path === celebrationOffersPath) return ['src/data/celebrationOffers.ts'];
   if (path === officeReadyPath) return ['src/data/officeReady.ts'];
   if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/BookingModal.tsx'];
-  if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offersPage.ts'];
+  if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offerCategories.ts', 'src/data/offerCards.ts', 'src/data/offersPage.ts'];
   if (path.startsWith('/offers/')) return ['src/data/individualOffers.ts'];
   if (path === '/salons') return ['src/data/branchPages/index.ts', 'src/data/branches.ts'];
   if (path.startsWith('/salons/')) return [`src/data/branchPages${path.slice('/salons'.length)}.ts`, 'src/data/branches.ts'];
@@ -394,7 +396,7 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       const inlineScripts = new Set<string>();
       const css = Object.values(bundle).flatMap((file) => (file.type === 'asset' && file.fileName.endsWith('.css') && home.includes(file.fileName) ? [String(file.source)] : [])).join('');
       for (const route of all) {
-        const html = paintFirst(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}), css);
+        const html = paintFirst(withPageExtras(withShell(home.slice(0, start) + renderHead(route, chunksFor(route.path), options) + home.slice(end), route.path), route.path, options.tags ?? {}), css).replace('</head>', () => `${route.path === offersPath ? `${offersHashScript}\n` : ''}</head>`);
         for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/(?:ld\+)?json)[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) inlineScripts.add(m[1]);
         if (route.path === '/') {
           await writeFile(join(outDir, 'index.html'), html);
@@ -521,6 +523,19 @@ function leadApiPlugin(env: Record<string, string>): Plugin {
   };
 }
 
+/** Writes the booking API's list of services, offers, salons and times from the site's own data, so they always match. */
+function bookingCataloguePlugin(): Plugin {
+  return {
+    name: 'xing-booking-catalogue',
+    apply: 'build',
+    async writeBundle({ dir }) {
+      const folder = join(dir!, 'api', '_booking');
+      await mkdir(folder, { recursive: true });
+      await writeFile(join(folder, 'catalogue.json'), JSON.stringify(bookingCatalogue()));
+    },
+  };
+}
+
 // `npm run dev` and `npm run build:preview` include drafts and future-dated posts for review; `npm run build`
 // publishes only approved posts whose publish date has arrived (so rebuild daily to release scheduled posts).
 export default defineConfig(({ command, mode }) => {
@@ -538,7 +553,7 @@ export default defineConfig(({ command, mode }) => {
         output: { entryFileNames: (chunk) => (chunk.name === 'site-header' ? 'embed/site-header.js' : 'assets/[name]-[hash].js') },
       },
     },
-    plugins: [react(), blogPlugin(state, () => (state.blog = load())), seoPlugin(state, { preview: mode === 'blogpreview', verification: env.VITE_GSC_VERIFICATION, tags: env }), leadApiPlugin(env)],
+    plugins: [react(), blogPlugin(state, () => (state.blog = load())), seoPlugin(state, { preview: mode === 'blogpreview', verification: env.VITE_GSC_VERIFICATION, tags: env }), bookingCataloguePlugin(), leadApiPlugin(env)],
     // The form enables "Pay online" only when the server takes payments.
     define: {
       'import.meta.env.VITE_PAYMENTS_ENABLED': JSON.stringify(String(env.PAYMENTS_ENABLED === 'true')),

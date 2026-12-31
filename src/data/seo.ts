@@ -2,7 +2,7 @@
 import { about } from './about';
 import { salonsPath, type Salon } from './branches';
 import { celebrationOffersPath } from './celebrationOffers';
-import { officeReady, officeReadyPath } from './officeReady';
+import { comboItemName, corporateCombos, officeReady, officeReadyPath } from './officeReady';
 import { bookingPath } from './bookingLinks';
 import { offersPage } from './offersPage';
 import { offersPath } from './offers';
@@ -696,7 +696,7 @@ export const bookingMeta: PageMeta = {
   ],
 };
 
-/** /office-ready-packages: grooming packages for working professionals, with its FAQ. No prices in the schema. */
+/** /office-ready-packages: the corporate combos with their offer prices, and the page's FAQ. */
 export const officeReadyMeta: PageMeta = {
   path: officeReadyPath,
   title: officeReady.seo.title,
@@ -723,6 +723,21 @@ export const officeReadyMeta: PageMeta = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: officeReady.faqs.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'OfferCatalog',
+      name: `Xing ${officeReady.offers.eyebrow}`,
+      url: `${abs(officeReadyPath)}#corporate-offers`,
+      itemListElement: corporateCombos.map((combo) => ({
+        '@type': 'Offer',
+        name: combo.title,
+        price: combo.price,
+        priceCurrency: 'INR',
+        url: `${abs(officeReadyPath)}#${combo.id}`,
+        seller: { '@id': `${site.url}/#organization` },
+        itemOffered: { '@type': 'Service', name: combo.title, description: `${combo.items.map(comboItemName).join(', ')}.` },
+      })),
     },
   ],
 };

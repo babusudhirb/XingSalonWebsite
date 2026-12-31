@@ -466,9 +466,23 @@
     transition: top 0.3s;
   }
 
+  /* The header keeps its full height here (index.html holds its place with a min-height). */
+  @media (min-width: 1024px) {
+    .under-header {
+      top: theme('spacing.header');
+    }
+  }
+
   @media (max-width: 1023px) {
     .header-hidden .under-header {
       top: 0;
+    }
+  }
+
+  /* The booking cart's bar replaces the floating buttons, which would cover its Continue button. */
+  @media (max-width: 1023px) {
+    body:has([data-booking-bar]) [data-floating-actions] {
+      display: none;
     }
   }
 
@@ -546,6 +560,98 @@
   }
 
   .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Brand strip on the home page (BrandStrip.tsx): two identical groups slide left by exactly one group, forever. The
+   heights are fixed, so nothing moves as logos load. */
+.brand-strip {
+  @apply overflow-hidden border-y border-berry/15 bg-cream py-[1.125rem] md:py-7;
+}
+
+.brand-window {
+  @apply mt-3 overflow-hidden md:mt-[1.125rem];
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.brand-track {
+  display: flex;
+  width: max-content;
+  animation: brand-drift 28s linear infinite;
+}
+
+.brand-group {
+  @apply m-0 flex min-w-[100vw] shrink-0 list-none justify-around p-0;
+}
+
+.brand-item {
+  @apply flex shrink-0 flex-col items-center px-5 md:px-9;
+}
+
+.brand-logo {
+  @apply flex h-8 items-center justify-center md:h-11;
+}
+
+.brand-logo img {
+  width: auto;
+  max-width: none;
+  height: calc(100% * var(--logo-scale));
+}
+
+/* One dark tone for every logo; white-only logos turn dark too, so they show on the cream. */
+.brand-mono {
+  filter: brightness(0);
+  opacity: 0.78;
+}
+
+.brand-word {
+  @apply whitespace-nowrap font-display text-xl font-medium leading-none text-ink/80 md:text-[1.625rem];
+}
+
+.brand-name {
+  @apply mt-1.5 whitespace-nowrap text-[0.6875rem] font-medium uppercase leading-none tracking-[0.12em] text-muted md:mt-2 md:text-xs;
+}
+
+.brand-window:is([data-away], [data-held]) .brand-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .brand-window:hover .brand-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 768px) {
+  .brand-track {
+    animation-duration: 40s;
+  }
+}
+
+@keyframes brand-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Without motion: every brand once, centred, on as many rows as it takes. */
+@media (prefers-reduced-motion: reduce) {
+  .brand-window {
+    mask-image: none;
+  }
+
+  .brand-track {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+
+  .brand-group {
+    @apply min-w-0 flex-1 flex-wrap justify-center gap-y-3;
+  }
+
+  .brand-strip [data-copy] {
     display: none;
   }
 }

@@ -103,7 +103,7 @@ const measure = () => {
   const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
   const above = [...roots.flatMap((root) => [...root.querySelectorAll('a[href],button')])].filter(visible).filter((el) => {
     const box = el.getBoundingClientRect();
-    // `data-primary-cta`: a chooser whose label is a choice, not a verb (Office Ready's "For Men · From ₹1,999" tiles).
+    // `data-primary-cta`: a chooser whose label is a choice, not a verb (Office Ready's "For Men" tiles).
     return box.top >= header - 1 && box.bottom <= foldBottom + 1 && box.height >= 40 && (CTA.test(el.innerText) || el.hasAttribute('data-primary-cta'));
   });
   out.ctas = above.length;

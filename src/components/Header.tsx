@@ -1,13 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChevronDown, ChevronRight, MapPin, Menu, Phone } from 'lucide-react';
+import { ChevronDown, MapPin, Menu, Phone } from 'lucide-react';
 import { locations, salonMenuName, salonsPath } from '../data/branches';
 import { faqPath, nav } from '../data/content';
 import { offersPath } from '../data/offers';
-import { offersMenu, type NavMenu } from '../data/navMenus';
 import { servicesHubPath } from '../data/services';
 import { useHistoryClose } from '../hooks/useHistoryClose';
 import { useScrollSpy } from '../hooks/useScrollSpy';
-import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
 import { blogRoute, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isOfficeReady, isMembership, isOffers, isReferral, isSalons, isStaticPage } from '../lib/route';
 import { pageContact } from '../lib/contact';
@@ -18,6 +16,7 @@ import { Button } from './ui/Button';
 const OFFERS_ID = 'offers';
 
 import { MobileMenu } from './nav/MobileMenu';
+import { OffersMegaMenu } from './nav/OffersMegaMenu';
 import { ServicesMegaMenu } from './nav/ServicesMegaMenu';
 import { Logo, WhatsAppIcon } from './ui/Decor';
 import { UtilityBar } from './UtilityBar';
@@ -59,10 +58,9 @@ const UNDERLINE = <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-ful
  * A desktop nav item with a dropdown: opens on hover or from its button, Esc closes it and returns to that button.
  * With `href` the label is a link to the section's page and the chevron is the button.
  */
-function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = false, wide = false }: { id: string; label: string; href?: string; isActive: boolean; badge?: ReactNode; children: ReactNode; clickOnly?: boolean; wide?: boolean }) {
+function NavDropdown({ id, label, href, isActive, children, wide = false }: { id: string; label: string; href?: string; isActive: boolean; children: ReactNode; wide?: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLLIElement>(null);
   const closeTimer = useRef(0);
   const chevron = <ChevronDown aria-hidden className={cn('size-3.5 shrink-0 transition-transform duration-200', open && 'rotate-180')} />;
   const tone = isActive ? 'font-medium text-berry' : 'text-ink';
@@ -75,27 +73,13 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
     closeTimer.current = window.setTimeout(() => setOpen(false), 350);
   };
 
-  useEffect(() => {
-    if (!clickOnly || !open) return;
-    const closeOnOutsideClick = (event: PointerEvent) => {
-      // On the six legacy offer pages Header is rendered inside a Shadow DOM.
-      // At document level, `event.target` is retargeted to the shadow host, so a
-      // normal contains(target) check incorrectly treats every menu click as an
-      // outside click. The composed path preserves the actual clicked element.
-      if (!event.composedPath().includes(menu.current!)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', closeOnOutsideClick);
-    return () => document.removeEventListener('pointerdown', closeOnOutsideClick);
-  }, [clickOnly, open]);
-
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   return (
     <li
-      ref={menu}
       className="relative flex h-full items-center"
-      onMouseEnter={() => !clickOnly && show()}
-      onMouseLeave={() => !clickOnly && hideSoon()}
+      onMouseEnter={show}
+      onMouseLeave={hideSoon}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !open) return;
@@ -107,7 +91,6 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
         <>
           <a href={href} aria-current={isActive ? 'true' : undefined} className={cn(NAV_LINK, tone)}>
             {label}
-            {badge}
             {isActive && UNDERLINE}
           </a>
           <button
@@ -142,74 +125,6 @@ function NavDropdown({ id, label, href, isActive, badge, children, clickOnly = f
         </div>
       )}
     </li>
-  );
-}
-
-/** Desktop Offers and Gifts: salon services open as a compact second-level menu. */
-function LinksMenu({ id, label, href, isActive, menu, badge, clickOnly = true }: { id: string; label: string; href?: string; isActive: boolean; menu: NavMenu; badge?: ReactNode; clickOnly?: boolean }) {
-  const [openSalon, setOpenSalon] = useState<string | null>(null);
-
-  return (
-    <NavDropdown id={id} label={label} href={href} isActive={isActive} badge={badge} clickOnly={clickOnly}>
-      <ul>
-        {menu.items.map((item) => {
-          const hasServices = Boolean(item.links?.length);
-          const salonOpen = openSalon === item.label;
-
-          return (
-            <li
-              key={item.label}
-              className="relative"
-            >
-              {hasServices ? (
-                <button
-                  type="button"
-                  aria-expanded={salonOpen}
-                  aria-controls={`${id}-${item.label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-services`}
-                  onClick={() => setOpenSalon((current) => (current === item.label ? null : item.label))}
-                  onMouseEnter={() => !clickOnly && setOpenSalon(item.label)}
-                  className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-blush focus:bg-blush"
-                >
-                  <span>{item.label}</span>
-                  <ChevronRight aria-hidden className={cn('size-4 text-berry transition-transform', salonOpen && 'translate-x-0.5')} />
-                </button>
-              ) : (
-                <a
-                  href={item.href}
-                  onClick={() => item.highlight && track('nov_nav_click', { placement: 'nav', page: location.pathname })}
-                  className={cn('flex min-h-11 items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blush', item.highlight ? 'bg-blush font-semibold text-berry' : 'text-ink', item.divider && 'mt-1 rounded-t-none border-t border-ink/10')}
-                >
-                  <span>
-                    {item.label}
-                    {item.note && <span className={cn('font-normal', item.highlight ? 'text-berry' : 'text-muted')}> · {item.note}</span>}
-                  </span>
-                  {item.pill && <span className="shrink-0 rounded-full bg-mint px-2 py-0.5 text-xs font-semibold text-success">{item.pill}</span>}
-                </a>
-              )}
-              {hasServices && salonOpen && (
-                <ul
-                  id={`${id}-${item.label.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-services`}
-                  className="absolute left-full top-0 z-10 -ml-px w-48 rounded-card border border-ink/10 bg-cream p-2 shadow-lift"
-                >
-                  {item.links!.map((service) => (
-                    <li key={service.label}>
-                      <a href={service.href} className="flex min-h-10 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-blush hover:text-berry">
-                        {service.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-      {menu.viewAll && (
-        <a href={menu.viewAll.href} className="mt-1 flex min-h-11 items-center justify-center border-t border-ink/10 text-sm font-medium text-berry underline-offset-4 hover:underline">
-          {menu.viewAll.label} →
-        </a>
-      )}
-    </NavDropdown>
   );
 }
 
@@ -370,7 +285,7 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
                 const isActive = active === item.id;
                 if (item.id === SERVICES_ID) return <ServicesMegaMenu key={item.id} label={item.label} isActive={isActive} underline={UNDERLINE} />;
                 if (item.id === SALONS_ID) return <SalonsMenu key={item.id} label={item.label} isActive={isActive} />;
-                if (item.id === OFFERS_ID) return <LinksMenu key={item.id} id="offers" label={item.label} href={offersPath} isActive={isActive} menu={offersMenu()} />;
+                if (item.id === OFFERS_ID) return <OffersMegaMenu key={item.id} label={item.label} isActive={isActive} underline={UNDERLINE} />;
                 if (item.id === GUIDES_ID && hasBlog) return <TopicMenu key={item.id} id="blogs" label={item.label} href="/blog" isActive={isActive} items={blogTopics} viewAll="Explore all blogs" />;
                 if (item.id === FAQ_ID) return <TopicMenu key={item.id} id="faq" label={item.label} href={faqPath} isActive={isActive} items={faqTopics} viewAll="Explore all FAQs" />;
                 return (

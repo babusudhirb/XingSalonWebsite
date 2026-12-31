@@ -4,7 +4,7 @@
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
 import { WhyXing } from '../components/WhyXing';
 import { StaticFaq } from '../components/services/StaticFaq';
-import type { IndividualOfferCategory } from '../data/individualOffers';
+import type { OfferCategoryName } from '../data/offerCategories';
 import { categoryFaqs } from '../data/hubFaqs';
 import { useEffect, useMemo } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
@@ -16,7 +16,7 @@ import { useScrollSpy } from '../hooks/useScrollSpy';
 import { cn } from '../lib/cn';
 
 /** The offer pages for each category's services. Nail care has none. */
-const CATEGORY_OFFERS: Record<string, IndividualOfferCategory[] | undefined> = { 'hair-care': ['Hair Colour', 'Hair Treatments'], 'skin-body': ['Skin & Care'] };
+const CATEGORY_OFFERS: Record<string, OfferCategoryName[] | undefined> = { 'hair-care': ['Hair Colour', 'Hair Treatments'], 'skin-body': ['Skin & Body'] };
 
 const CHIP = 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 text-base font-medium transition-colors duration-150 motion-reduce:transition-none md:text-sm';
 const CHIP_ON = 'border-berry bg-berry text-cream';

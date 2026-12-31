@@ -11,7 +11,7 @@ const only = process.argv.slice(2);
 await Promise.all(
   Object.entries(servicePhotoMap)
     .filter(([slug]) => !only.length || only.includes(slug))
-    .map(async ([slug, { from, box, width }]) => {
+    .map(async ([slug, { from, box, width, file = slug }]) => {
       const source = sharp(`public/images/${from}`);
       const meta = await source.metadata();
       const [left, top, w] = box ?? [0, 0, meta.width];
@@ -19,8 +19,8 @@ await Promise.all(
       if (width > w || left + w > meta.width || top + h > meta.height) throw new Error(`${slug}: the box is outside ${from} (${meta.width}×${meta.height})`);
       const crop = source.extract({ left, top, width: w, height: h });
       const save = (size, name) => crop.clone().resize(size, Math.round((size * 3) / 4)).webp({ quality: 84, effort: 6 }).toFile(`${OUT}/${name}.webp`);
-      await save(width, slug);
-      if (width > 480) await save(480, `${slug}-480`);
+      await save(width, file);
+      if (width > 480) await save(480, `${file}-480`);
     }),
 );
 console.log('Service photos written to', OUT);

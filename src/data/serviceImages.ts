@@ -18,13 +18,15 @@ interface ServicePhoto {
   /** What must stay in view when a frame is wider or taller than 4:3 (CSS object-position). */
   focus?: string;
   xing?: true;
+  /** The finished file's name, when it isn't the slug. Give a replaced photo a new one: browsers keep the old for a week. */
+  file?: string;
 }
 
 export const servicePhotoMap: Record<string, ServicePhoto> = {
   // Category cards on the home page and /services
   'hair-care': { from: 'work-highlights-3.webp', box: [0, 150, 600], width: 600, alt: 'Long, glossy brown waves with soft highlights at Xing Salon Bangalore', xing: true },
   'skin-body': { from: 'svc-facial-cleanup-hero.webp', width: 800, alt: 'Facial mask being brushed onto a woman’s cheek' },
-  'nail-care': { from: 'svc-nail-extensions-hero.webp', width: 800, alt: 'Close-up of glossy deep red almond nails', focus: '70% 50%' },
+  'nail-care': { from: 'nails/client-work/xing-floral-french-tips-1600.webp', box: [0, 315, 1600], width: 800, alt: 'White French tips with delicate floral nail art at Xing Salon Bangalore', file: 'nail-care-floral-french', xing: true },
 
   // Hair care
   'womens-haircut-styling': { from: 'womens-haircut-blow-dry-bangalore.webp', width: 800, alt: 'Women’s layered haircut with a blow dry at Xing Salon Bangalore', xing: true },
@@ -60,14 +62,16 @@ export const servicePhotoMap: Record<string, ServicePhoto> = {
   pedicure: { from: 'gal-manicure-pedicure-5.webp', box: [0, 60, 600], width: 600, alt: 'Feet resting on a towel during a pedicure' },
   'alga-mani-pedi': { from: 'gal-manicure-pedicure-8.webp', box: [0, 150, 600], width: 600, alt: 'Pink polish being painted on toenails beside a foot bath' },
   manicure: { from: 'svc-manicure-pedicure-hero.webp', width: 800, alt: 'Cuticle care on a hand resting on a white towel' },
+  // The Deluxe card on /services/skin-body only; the page itself opens with the photo above.
+  'manicure-card': { from: 'nails/client-work/xing-floral-pedicure-1600.webp', box: [0, 491, 1600], width: 800, alt: 'Pink floral pedicure with nail polish colour samples', file: 'manicure-floral-pedicure', xing: true },
   'crystal-mani-pedi': { from: 'gal-manicure-pedicure-7.webp', box: [0, 100, 600], width: 600, alt: 'Toenails being polished with toe separators in place' },
 
   // Nail care
   'nail-cutting-filing': { from: 'gal-manicure-pedicure-6.webp', box: [0, 130, 600], width: 600, alt: 'Toenail being neatly trimmed by a gloved technician' },
   'nail-polish': { from: 'gal-manicure-pedicure-1.webp', box: [0, 90, 600], width: 600, alt: 'Pink polish being tidied on a hand beside rows of polish bottles' },
-  'gel-polish': { from: 'gal-nails-5.webp', box: [150, 340, 600], width: 600, alt: 'Glossy pink gel nails at Xing Salon Bangalore', xing: true },
+  'gel-polish': { from: 'nails/client-work/xing-burgundy-glossy-nails-1600.webp', box: [80, 533, 1440], width: 800, alt: 'Deep burgundy almond nails with a glossy finish', file: 'gel-polish-burgundy-gloss', xing: true },
   'quick-nail-care': { from: 'gal-manicure-pedicure-4.webp', box: [0, 50, 600], width: 600, alt: 'Neatly shaped hands with soft nude polish' },
-  'nail-extensions': { from: 'svc-nail-extensions-hero.webp', width: 800, alt: 'Glossy deep red almond nail extensions', focus: '70% 50%' },
+  'nail-extensions': { from: 'nails/client-work/xing-nude-almond-nails-1600.webp', box: [0, 341, 1600], width: 800, alt: 'Long nude-pink almond nails with a glossy finish', file: 'nail-extensions-nude-almond', focus: '30% 40%', xing: true },
   'temporary-nail-extensions': { from: 'gal-nail-extensions-2.webp', box: [0, 150, 600], width: 600, alt: 'Long red party nails with gold trim and mehndi' },
   'hard-gel-extensions': { from: 'gal-nail-extensions-3.webp', box: [0, 100, 600], width: 600, alt: 'Structured deep red extensions with sculpted flowers and gold beads' },
   'extension-removal': { from: 'gal-manicure-pedicure-2.webp', box: [0, 60, 600], width: 600, alt: 'Gloved nail technician working on a client’s nails' },
@@ -75,18 +79,20 @@ export const servicePhotoMap: Record<string, ServicePhoto> = {
   'hard-gel-overlay': { from: 'gal-nails-8.webp', box: [70, 400, 690], width: 690, alt: 'Burnt orange gel nails at Xing Salon Bangalore', xing: true },
   'nail-refilling': { from: 'gal-nails-3.webp', box: [70, 340, 700], width: 700, alt: 'Fresh lilac almond nails at Xing Salon Bangalore', xing: true },
   'poly-gel-overlay': { from: 'gal-nails-16.webp', box: [180, 440, 580], width: 580, alt: 'Glossy deep red nails with a chrome accent at Xing Salon Bangalore', xing: true },
-  'nail-art': { from: 'gal-nails-10.webp', box: [90, 420, 600], width: 600, alt: 'Teal mirror-shine chrome nails at Xing Salon Bangalore', xing: true },
+  'nail-art': { from: 'nails/client-work/xing-white-silver-chrome-nails-1600.webp', box: [0, 560, 1600], width: 800, alt: 'White manicure with silver mirror chrome accent nails', file: 'nail-art-white-silver-chrome', xing: true },
+  // The Chrome Nail Art card on /services/nail-care only.
+  'nail-art-card': { from: 'nails/client-work/xing-pearl-pink-chrome-nails-1600.webp', box: [240, 832, 1040], width: 800, alt: 'Iridescent pink chrome nails at Xing Salon Bangalore', file: 'nail-art-pearl-chrome', xing: true },
   // PHOTO NEEDED: a full cat eye set.
   'cat-eye-nail-art': { from: 'gal-nail-extensions-4.webp', box: [150, 262, 450], width: 450, alt: 'Plum almond nails with a cat eye shimmer and crystal details', focus: '80% 70%' },
   'marble-nail-art': { from: 'gal-nail-art-2.webp', box: [0, 150, 600], width: 600, alt: 'Brown marble-effect nails with gold veining' },
-  'french-nail-art': { from: 'gal-nails-4.webp', box: [75, 340, 690], width: 690, alt: 'White French tip nails at Xing Salon Bangalore', xing: true },
+  'french-nail-art': { from: 'nails/client-work/xing-floral-french-tips-1600.webp', box: [0, 315, 1600], width: 800, alt: 'White French tips with delicate floral nail art', file: 'nail-care-floral-french', xing: true },
 };
 
 /** A service's photo, 4:3, with a 480px version: /images/services/<slug>.webp. Falls over at build time if missing. */
 export function serviceImage(slug: string): Img {
   const photo = servicePhotoMap[slug];
   if (!photo) throw new Error(`serviceImages: "${slug}" has no photo`);
-  const file = `/images/services/${slug}`;
+  const file = `/images/services/${photo.file ?? slug}`;
   return {
     src: `${file}.webp`,
     // From scripts/avif-images.mjs.
@@ -98,3 +104,6 @@ export function serviceImage(slug: string): Img {
     focus: photo.focus,
   };
 }
+
+/** The photo on a service's listing card: its own when it has one, otherwise its page's. */
+export const serviceCardImage = (slug: string) => (`${slug}-card` in servicePhotoMap ? serviceImage(`${slug}-card`) : undefined);

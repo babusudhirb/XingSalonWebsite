@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { getContact } from '../../data/branches';
 import { servicePages } from '../../data/pages';
+import { serviceCardImage } from '../../data/serviceImages';
 import type { Service } from '../../data/services';
 import { whatsappLink } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
@@ -9,9 +10,9 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 const CARD_SIZES = '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw';
 
-/** The card photo: the service page's hero photo. An illustration or a missing photo gets a typographic panel. */
+/** The card photo: the service's own card photo, or its page's hero photo. An illustration or a missing photo gets a typographic panel. */
 function CardImage({ service, priority }: { service: Service; priority: boolean }) {
-  const image = servicePages[service.slug]?.hero.image;
+  const image = serviceCardImage(service.slug) ?? servicePages[service.slug]?.hero.image;
   if (!image || image.src.endsWith('.svg')) {
     return (
       <div aria-hidden className="grid aspect-photo place-items-center bg-gradient-to-br from-blush to-[#F2B8C6] px-6 text-center">

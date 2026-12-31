@@ -121,6 +121,8 @@ const generatedHtml = (dir) =>
 for (const source of generatedHtml(DIST)) {
   const pathname = relative(DIST, source).replace(/\\/g, '/');
   if (pathname === 'index.html' || pathname === '404.html' || pathname.endsWith('/index.html')) continue;
+  // Not the retired addresses: Apache adds a slash to a folder's address before any redirect rule runs, a second hop.
+  if (readFileSync(source, 'utf8').includes('http-equiv="refresh"')) continue;
   const path = pathname.slice(0, -'.html'.length);
   const destination = join(DIST, path, 'index.html');
   mkdirSync(dirname(destination), { recursive: true });

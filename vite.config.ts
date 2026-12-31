@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { bookingCatalogue } from './src/data/bookingMenu';
 import { individualOffers } from './src/data/individualOffers';
@@ -172,7 +172,11 @@ function withShell(html: string, path: string) {
 type Blog = ReturnType<typeof loadBlog>;
 
 /** The blog categories that belong with each service category, and the fewest posts a service page should link to. */
-const BLOG_CATEGORIES: Record<string, string[]> = { 'hair-care': ['hair-care', 'hair-colour', 'hair-treatments'], 'skin-body': ['skin-care'] };
+const BLOG_CATEGORIES: Record<string, string[]> = {
+  'hair-care': ['hair-care', 'hair-colour', 'hair-treatments'],
+  'skin-body': ['skin-and-beauty'],
+  'nail-care': ['salon-guides'],
+};
 const MIN_GUIDES = 2;
 
 const INDEX_ID = 'virtual:blog-index';
@@ -424,7 +428,7 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
       }
 
       for (const [from, to] of Object.entries(redirects)) {
-        const html = `<!doctype html>\n<meta charset="UTF-8" />\n<title>Redirecting…</title>\n<meta name="robots" content="noindex,follow" />\n<link rel="canonical" href="${site.url}${to}" />\n<meta http-equiv="refresh" content="0; url=${to}" />\n<a href="${to}">Continue</a>\n`;
+        const html = `<!doctype html>\n<meta charset="UTF-8" />\n<title>Redirecting…</title>\n<meta name="robots" content="noindex,follow" />\n<link rel="canonical" href="${new URL(to, site.url)}" />\n<meta http-equiv="refresh" content="0; url=${to}" />\n<a href="${to}">Continue</a>\n`;
         const file = join(outDir, `${from}.html`);
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, html);
@@ -448,6 +452,19 @@ function seoPlugin(state: { blog: Blog }, options: HeadOptions): Plugin {
           ...pages.map((path) => `${path}.html ${path} 301!`),
           ...Object.entries(redirects).flatMap(([from, to]) => [`${from} ${to} 301!`, `${from}.html ${to} 301!`]),
         ].join('\n')}\n`,
+      );
+
+      // The same list for Hostinger (Apache / LiteSpeed), which reads .htaccess. Pages are folders there and answer at
+      // /page/, so each address goes straight to the slash: one 301, not two. Added after public/.htaccess, if any.
+      const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const hostinger = (to: string) => (/^http|[#?]|\/$/.test(to) ? to : `${to}/`);
+      const htaccess = join(outDir, '.htaccess');
+      const kept = existsSync(htaccess) ? `${(await readFile(htaccess, 'utf8')).trimEnd()}\n\n` : '';
+      await writeFile(
+        htaccess,
+        `${kept}# Retired addresses, from src/data/redirects.ts (written by the build).\n<IfModule mod_rewrite.c>\nRewriteEngine On\n${Object.entries(redirects)
+          .map(([from, to]) => `RewriteRule ^${literal(from.slice(1))}(\\.html)?/?$ ${hostinger(to)} [R=301,L${to.includes('#') ? ',NE' : ''}]`)
+          .join('\n')}\n</IfModule>\n`,
       );
 
       // Content-Security-Policy: the site's own files, Google Tag Manager / Analytics / Ads, Clarity and the Google

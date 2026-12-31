@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Clock, Link2 } from 'lucide-react';
 import { posts } from 'virtual:blog-index';
-import { contactLabel } from '../../data/branches';
+import { contactLabel, locations } from '../../data/branches';
+import { bookingHref } from '../../data/paths';
 import type { BlogPostBody, BlogPostMeta } from '../../blog/types';
 import { BlogCard, formatDate } from '../../components/blog/BlogCard';
 import { RelatedServiceCards } from '../../components/service/Sections';
@@ -13,6 +14,7 @@ import { site } from '../../data/content';
 import { servicePages } from '../../data/pages';
 import { services } from '../../data/services';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { cn } from '../../lib/cn';
 import { serviceHref } from '../../lib/route';
 import { bookingWhatsappHref, whatsappLink } from '../../lib/whatsapp';
 
@@ -28,6 +30,7 @@ function useTarget(post: BlogPostMeta) {
   return {
     label: service?.label,
     href: slug ? serviceHref(slug) : '/#services',
+    booking: bookingHref(service?.label),
     whatsapp: whatsappLink(
       `Hi, I read your article “${post.title}” and I’d like to book ${service ? service.label : 'an appointment'} at Xing ___ (location).`,
     ),
@@ -54,17 +57,27 @@ function CtaCard({ post, tone }: { post: BlogPostMeta; tone: 'light' | 'dark' })
         Brookfield.
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <Button href={target.whatsapp} external arrow={false} variant={dark ? 'light' : 'primary'} className="w-full sm:w-auto">
-          <WhatsAppIcon className="size-4" />
-          Book on WhatsApp
+        <Button href={target.booking} variant={dark ? 'light' : 'primary'} className="w-full sm:w-auto">
+          Book Appointment
         </Button>
-        {target.label && (
-          <Button href={target.href} variant={dark ? 'outlineLight' : 'outline'} className="w-full sm:w-auto">
-            Explore <span className="max-sm:hidden">{target.label}</span>
-            <span className="sm:hidden">this service</span>
-          </Button>
-        )}
+        <Button href={target.whatsapp} external arrow={false} variant={dark ? 'outlineLight' : 'outline'} className="w-full sm:w-auto">
+          <WhatsAppIcon className="size-4" />
+          Chat on WhatsApp
+        </Button>
       </div>
+      <p className={cn('mt-4 flex flex-wrap items-center gap-x-5 text-sm', dark ? 'text-cream/90' : 'text-muted')}>
+        {target.label && (
+          <a href={target.href} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
+            About {target.label}
+          </a>
+        )}
+        {dark &&
+          locations.map((salon) => (
+            <a key={salon.id} href={`/salons/${salon.id}`} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">
+              Xing {salon.name}
+            </a>
+          ))}
+      </p>
     </aside>
   );
 }
@@ -169,6 +182,26 @@ export function BlogPostPage({ post, body }: Props) {
           className="svc-card -mt-2 aspect-video w-full object-cover shadow-lift"
         />
 
+        <div className="prose-blog mt-8" dangerouslySetInnerHTML={{ __html: body.intro }} />
+
+        {body.takeaways.length > 0 && (
+          <aside aria-labelledby="takeaways" className="svc-card mt-8 border-2 border-dashed border-berry/30 bg-mint p-6 sm:p-8">
+            <h2 id="takeaways" className="font-display text-2xl font-medium text-ink">
+              Key Takeaways
+            </h2>
+            <ul className="mt-4 space-y-3">
+              {body.takeaways.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-ink">
+                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-cream text-berry">
+                    <Check aria-hidden className="size-4" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         {body.toc.length > 0 && (
           <details open={wide || undefined} className="group svc-card mt-8 p-5 sm:p-6">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-display text-xl font-medium text-ink [&::-webkit-details-marker]:hidden">
@@ -192,24 +225,6 @@ export function BlogPostPage({ post, body }: Props) {
         <div className="prose-blog mt-10" dangerouslySetInnerHTML={{ __html: body.before }} />
         <CtaCard post={post} tone="light" />
         <div className="prose-blog" dangerouslySetInnerHTML={{ __html: body.after }} />
-
-        {body.takeaways.length > 0 && (
-          <aside aria-labelledby="takeaways" className="svc-card mt-12 border-2 border-dashed border-berry/30 bg-mint p-6 sm:p-8">
-            <h2 id="takeaways" className="font-display text-2xl font-medium text-ink">
-              Key Takeaways
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {body.takeaways.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base leading-relaxed text-ink">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-cream text-berry">
-                    <Check aria-hidden className="size-4" />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )}
 
         {body.faqs.length > 0 && (
           <section aria-labelledby="post-faqs" className="mt-14">

@@ -1,6 +1,6 @@
 // Build-time only (Node): reads /content/blog/*.md, checks each post and renders it to HTML.
 // Used by vite.config.ts. Never import this from the app: it uses the file system.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import matter from 'gray-matter';
 import { Marked, type Token, type Tokens } from 'marked';
@@ -98,6 +98,31 @@ interface Frontmatter {
 
 const isoDate = (value: string | Date) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value));
 
+/** A WebP photo's size, from its header, so the page can keep its space before it loads. */
+function webpSize(file: string) {
+  const b = readFileSync(file);
+  const kind = b.toString('latin1', 12, 16);
+  if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+}
+
+const attr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** A photo inside an article: lazy, with its size and the smaller copies that exist, so phones never load the full file. */
+function photo({ href, text }: Tokens.Image) {
+  const file = join(process.cwd(), 'public', href);
+  if (!href.endsWith('.webp') || !existsSync(file)) throw new Error(`blog: no photo at ${href}`);
+  const { width, height } = webpSize(file);
+  const stem = href.replace(/\.webp$/, '');
+  const small = [320, 480].filter((w) => w < width && existsSync(join(process.cwd(), 'public', `${stem}-${w}.webp`)));
+  const srcset = small.length ? ` srcset="${[...small.map((w) => `${stem}-${w}.webp ${w}w`), `${href} ${width}w`].join(', ')}" sizes="(min-width: 640px) 320px, 45vw"` : '';
+  return `<img src="${href}"${srcset} width="${width}" height="${height}" alt="${attr(text)}" loading="lazy" decoding="async">`;
+}
+
 /** Renders one post. `isLive(slug)` decides whether a link to another post stays a link. */
 function renderBody(
   markdown: string,
@@ -128,6 +153,13 @@ function renderBody(
         if (/^https?:\/\//.test(href)) return `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
         return `<a href="${href}">${text}</a>`;
       },
+      // A paragraph of photos only: side by side, with the last photo's title as the caption.
+      paragraph(this: { parser: { parseInline: (tokens: Token[]) => string } }, { tokens }: Tokens.Paragraph) {
+        const photos = tokens.filter((token): token is Tokens.Image => token.type === 'image');
+        if (!photos.length || tokens.some((token) => token.type !== 'image' && token.raw.trim())) return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+        const caption = photos[photos.length - 1].title;
+        return `<figure class="photos">${photos.map(photo).join('')}${caption ? `<figcaption>${attr(caption)}</figcaption>` : ''}</figure>\n`;
+      },
       table(this: unknown, token: Tokens.Table) {
         // Default table markup, wrapped so wide tables scroll sideways on phones instead of the page.
         const inner = new Marked({ gfm: true }).parser([token as Token]);
@@ -154,9 +186,12 @@ function renderBody(
     seen += sizes[i];
   }
   const part = (slice: Token[]) => marked.parser(Object.assign(slice, { links: tokens.links }));
-  const before = part(tokens.slice(0, split));
+  // The direct answer and its context: everything before the first H2. The key takeaways follow it.
+  const firstHeading = Math.max(0, tokens.findIndex((token) => token.type === 'heading'));
+  const intro = part(tokens.slice(0, firstHeading));
+  const before = part(tokens.slice(firstHeading, split));
   const after = part(tokens.slice(split));
-  return { toc, before, after, takeaways, faqs };
+  return { toc, intro, before, after, takeaways, faqs };
 }
 
 function check(fm: Frontmatter, markdown: string, file: string, services: Set<string>, allSlugs: Set<string>): string[] {

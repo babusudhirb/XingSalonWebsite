@@ -336,6 +336,15 @@
   .prose-blog .read-more > * + * {
     @apply mt-5;
   }
+  .prose-blog .photos {
+    @apply grid max-w-[41rem] grid-cols-2 gap-3 text-sm text-muted;
+  }
+  .prose-blog .photos img {
+    @apply aspect-portrait h-auto w-full rounded-card object-cover;
+  }
+  .prose-blog .photos figcaption {
+    @apply col-span-2;
+  }
   .prose-blog .table-wrap {
     @apply -mx-gutter overflow-x-auto px-gutter sm:mx-0 sm:px-0;
   }

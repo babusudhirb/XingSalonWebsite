@@ -63,6 +63,7 @@ function ReelCard({ reel, playing, preload = 'none', onOpen }: ReelCardProps) {
     else el.pause();
   };
 
+  const small = reel.poster.replace(/\.webp$/, '');
   return (
     <figure className="mx-auto max-w-[18rem] md:max-w-none">
       <button
@@ -72,7 +73,11 @@ function ReelCard({ reel, playing, preload = 'none', onOpen }: ReelCardProps) {
         className="group relative block aspect-[9/16] w-full overflow-hidden rounded-card bg-ink shadow-soft"
       >
         {/* The poster as a lazy image: a video's poster downloads with the page, even far below the screen. */}
-        <img src={reel.poster} alt="" width={reel.width} height={reel.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <picture className="contents">
+          {/* From scripts/avif-images.mjs. The full-size poster is for the open video; a card is never wider than 18rem. */}
+          <source type="image/avif" srcSet={`${small}-360.avif 360w, ${small}-576.avif 576w`} sizes="18rem" />
+          <img src={reel.poster} alt="" width={reel.width} height={reel.height} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        </picture>
         <video
           ref={video}
           src={reel.src}

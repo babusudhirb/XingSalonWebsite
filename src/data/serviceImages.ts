@@ -89,6 +89,8 @@ export function serviceImage(slug: string): Img {
   const file = `/images/services/${slug}`;
   return {
     src: `${file}.webp`,
+    // From scripts/avif-images.mjs.
+    avifSrcSet: `${photo.width > 480 ? `${file}-480.avif 480w, ` : ''}${file}.avif ${photo.width}w`,
     srcSet: photo.width > 480 ? `${file}-480.webp 480w, ${file}.webp ${photo.width}w` : undefined,
     alt: photo.alt,
     width: photo.width,

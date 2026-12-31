@@ -4,7 +4,8 @@ import { ArrowRight, BookOpen, ChevronDown, Search, Sparkles, X } from 'lucide-r
 import { useBooking } from '../context/booking';
 import { serviceMenu, services } from '../data/content';
 import type { IconKey } from '../data/pages/types';
-import { servicesHubPath } from '../data/services';
+import { servicesHubPath } from '../data/paths';
+import { from } from '../lib/motionReady';
 import { cn } from '../lib/cn';
 import { hasPage, serviceHref } from '../lib/route';
 import { ICONS } from './service/icons';
@@ -53,6 +54,7 @@ function ServiceCard({ service }: { service: Service }) {
         )}
         <Picture
           image={service.image}
+          sizes="(min-width: 1024px) 28vw, (min-width: 768px) 32vw, 80vw"
           className="aspect-photo w-full object-cover transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
@@ -259,7 +261,7 @@ function ServiceMenu({ openId, query, scrollTo, onToggle, onQuery }: ServiceMenu
                       id={`service-panel-${category.id}`}
                       role="region"
                       aria-labelledby={`service-card-${category.id}`}
-                      initial={{ height: 0, opacity: 0 }}
+                      initial={from({ height: 0, opacity: 0 })}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}

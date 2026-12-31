@@ -3,6 +3,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { footer, transformations } from '../data/content';
 import { beforeAfter } from '../data/media';
 import { onTabKeyDown } from '../lib/a11y';
+import { from } from '../lib/motionReady';
 import { cn } from '../lib/cn';
 import { BeforeAfterRow } from './BeforeAfter';
 import { ArrowLink } from './ui/Button';
@@ -68,7 +69,7 @@ export function Transformations() {
           <AnimatePresence mode="wait" initial={false}>
             <m.ul
               key={category.label}
-              initial={{ opacity: 0, y: 16 }}
+              initial={from({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.3 }}
@@ -77,7 +78,7 @@ export function Transformations() {
               {category.items.map((item) => (
                 <li key={item.image.src}>
                   <figure>
-                    <Picture image={item.image} className="aspect-portrait w-full rounded-card object-cover shadow-soft" />
+                    <Picture image={item.image} sizes="(min-width: 768px) 25vw, 50vw" className="aspect-portrait w-full rounded-card object-cover shadow-soft" />
                     <figcaption className="mt-3 text-xs font-medium text-ink">{item.caption}</figcaption>
                   </figure>
                 </li>

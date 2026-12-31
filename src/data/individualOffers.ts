@@ -55,7 +55,7 @@ export const offerMessage = (offer: IndividualOffer) =>
   offer.id === 'gift-cards' ? 'Hi Xing! I’d like to buy a Xing Gift Card.' : offer.id === 'membership' ? 'Hi Xing! I’d like to know more about Xing Membership.' : `Hi Xing! I’d like to book the ${offerPhrase(offer.title)}.`;
 
 /** A square poster from the salon (public/images/offers/<name>-480 and -800, WebP and AVIF). For cards that aren't in the list below too. */
-export const offerPoster = (name: string, alt: string): Img => ({ src: `/images/offers/${name}-800.webp`, srcSet: `/images/offers/${name}-480.webp 480w, /images/offers/${name}-800.webp 800w`, avifSrcSet: `/images/offers/${name}-480.avif 480w, /images/offers/${name}-800.avif 800w`, width: 800, height: 800, alt });
+export const offerPoster = (name: string, alt: string): Img => ({ src: `/images/offers/${name}-800.webp`, srcSet: `/images/offers/${name}-480.webp 480w, /images/offers/${name}-800.webp 800w`, avifSrcSet: `/images/offers/${name}-320.avif 320w, /images/offers/${name}-480.avif 480w, /images/offers/${name}-800.avif 800w`, width: 800, height: 800, alt });
 const limited = ['Limited-time offer; availability and final details are confirmed by your salon before starting.', 'One offer per service; offers cannot be combined unless your salon confirms otherwise.'];
 
 type OfferCopy = Omit<IndividualOffer, 'category'>;

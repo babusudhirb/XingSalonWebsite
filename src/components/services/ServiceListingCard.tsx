@@ -19,7 +19,7 @@ function CardImage({ service, priority }: { service: Service; priority: boolean 
       </div>
     );
   }
-  return (
+  const photo = (
     <img
       src={image.src}
       srcSet={image.srcSet}
@@ -33,6 +33,13 @@ function CardImage({ service, priority }: { service: Service; priority: boolean 
       {...(priority && ({ fetchpriority: 'high' } as Record<string, string>))}
       className="aspect-photo w-full object-cover"
     />
+  );
+  if (!image.avifSrcSet) return photo;
+  return (
+    <picture className="contents">
+      <source type="image/avif" srcSet={image.avifSrcSet} sizes={CARD_SIZES} />
+      {photo}
+    </picture>
   );
 }
 

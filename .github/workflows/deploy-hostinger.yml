@@ -216,50 +216,75 @@ jobs:
 
       - name: Verify the deployed homepage and legacy offer pages
         if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}
+        shell: bash
         run: |
-          page="$RUNNER_TEMP/live-page.html"
+          # Directories containing index.html are redirected to a trailing slash.
+          # Follow HTTPS redirects, then check the complete downloaded document.
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
 
-          # check_page URL TEXT...: the page must load, contain every TEXT and not be Vite source. Tries 6 times.
-          # Redirects are followed because Hostinger sends /page to /page/ with a 301.
-          check_page() {
-            local url="$1" attempt problem result text
-            shift
-            echo "Checking $url"
-            for attempt in {1..6}; do
-              problem=''
-              if ! result="$(curl --fail --location --silent --show-error --connect-timeout 10 --max-time 20 \
-                --output "$page" --write-out 'HTTP %{http_code} from %{url_effective}' "$url")"; then
-                problem="request failed ($result)"
-              elif grep -qF '/src/main.tsx' "$page"; then
-                problem='page references the uncompiled /src/main.tsx'
-              else
-                for text in "$@"; do
-                  grep -qF -- "$text" "$page" || { problem="page does not contain '$text' ($result)"; break; }
-                done
+          entry_bundle="$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' dist/index.html | sort -u || true)"
+          [[ -n "$entry_bundle" && "$entry_bundle" != *$'\n'* ]] ||
+            fail 'Expected exactly one compiled entry bundle in dist/index.html.'
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          verify_page() {
+            local path="$1" expected_file="$2" marker="$3" label="$4"
+            local url="https://xingsalons.com$path" status effective reason
+            local attempt output="$tmp/page.html"
+            [[ -s "$expected_file" ]] || fail "Missing build file: $expected_file"
+            grep -Fq "$marker" "$expected_file" || fail "Build marker missing in $expected_file"
+            for attempt in {1..12}; do
+              reason='Request failed'
+              if status="$(curl --fail --silent --show-error --location --max-redirs 5 \
+                --proto '=https' --proto-redir '=https' --connect-timeout 8 --max-time 25 \
+                --header 'Cache-Control: no-cache' --output "$output" \
+                --write-out '%{http_code} %{url_effective}' "$url")"; then
+                effective="${status#* }"
+                if [[ "$status" != '200 '* ]]; then
+                  reason="Unexpected HTTP status: ${status%% *}"
+                elif [[ "$effective" != "https://xingsalons.com$path" &&
+                        "$effective" != "https://www.xingsalons.com$path" &&
+                        "$effective" != "https://xingsalons.com${path%/}/" &&
+                        "$effective" != "https://www.xingsalons.com${path%/}/" ]]; then
+                  reason="Unexpected redirect destination: $effective"
+                elif grep -Fq '/src/main.tsx' "$output"; then
+                  reason='Uncompiled source reference found'
+                elif ! grep -Fq "$marker" "$output"; then
+                  reason="Expected build marker missing"
+                elif [[ "$path" == '/' ]] && ! has_home_assets "$output"; then
+                  reason='Homepage asset missing'
+                elif [[ "$path" != '/' ]] && ! grep -Fq 'data-site-header' "$output"; then
+                  reason='Offer page header marker missing'
+                else
+                  echo "$label: verified ($effective)"
+                  return 0
+                fi
               fi
-              if [[ -z "$problem" ]]; then
-                echo "  PASS: $result, contains: $*"
-                return 0
-              fi
-              echo "  Attempt $attempt of 6: $problem"
-              [[ "$attempt" == 6 ]] || sleep 10
+              echo "$label: attempt $attempt/12 — $reason"
+              if [[ "$attempt" -lt 12 ]]; then sleep 10; fi
             done
-            echo "::error::$url failed verification: $problem"
-            return 1
+            fail "$label verification failed: $reason ($url)"
           }
 
-          failed=0
-          # The exact bundles built in this run, so an older cached homepage does not pass.
-          mapfile -t assets < <(grep -o '/assets/index-[^"]*' dist/index.html | sort -u)
-          [[ "${#assets[@]}" -gt 0 ]] || { echo '::error::dist/index.html has no /assets/index- bundle.'; exit 1; }
-          check_page https://xingsalons.com/ "${assets[@]}" || failed=1
-
-          for path in hair-colour-offers hair-treatment-offers skin-care-offers; do
-            grep -qF 'data-site-header' "dist/$path/index.html" ||
-              { echo "::error::The built page dist/$path/index.html has no data-site-header marker."; exit 1; }
-            check_page "https://xingsalons.com/$path" 'data-site-header' || failed=1
+          mapfile -t assets < <(grep -oE '/assets/index-[A-Za-z0-9_-]+\.(js|css)' dist/index.html | sort -u)
+          has_home_assets() {
+            local asset
+            for asset in "${assets[@]}"; do
+              grep -Fq -- "$asset" "$1" || return 1
+            done
+          }
+          verify_page / dist/index.html "$entry_bundle" Homepage
+          for path in /hair-colour-offers /hair-treatment-offers /skin-care-offers; do
+            local_file="dist$path/index.html"
+            # The header version is unique to this build, so an older cached offer
+            # page cannot accidentally pass verification.
+            header_bundle="$(grep -oE '/embed/site-header\.js\?v=[A-Za-z0-9]+' "$local_file" | sort -u || true)"
+            [[ -n "$header_bundle" && "$header_bundle" != *$'\n'* ]] ||
+              fail "Expected exactly one versioned header in $local_file"
+            verify_page "$path" "$local_file" "$header_bundle" "$path"
           done
-          exit "$failed"
 
       - name: Remove the backup now that the live site is verified
         if: ${{ github.ref == 'refs/heads/main' && !inputs.check_only }}

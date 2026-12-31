@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChevronDown, MapPin, Menu, Phone } from 'lucide-react';
+import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react';
 import { locations, salonMenuName, salonsPath } from '../data/branches';
-import { faqPath, nav } from '../data/content';
-import { offersPath } from '../data/offers';
-import { servicesHubPath } from '../data/services';
+import { nav } from '../data/content';
+import { faqPath, offersPath, servicesHubPath } from '../data/paths';
 import { useHistoryClose } from '../hooks/useHistoryClose';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { cn } from '../lib/cn';
@@ -15,11 +14,12 @@ import { Button } from './ui/Button';
 /** The nav item that stays highlighted on the offers pages, Office Ready and Refer a Friend. */
 const OFFERS_ID = 'offers';
 
-import { MobileMenu } from './nav/MobileMenu';
+import { MobileMenu, preloadMenus } from './nav/lazyMenus';
 import { OffersMegaMenu } from './nav/OffersMegaMenu';
 import { ServicesMegaMenu } from './nav/ServicesMegaMenu';
 import { Logo, WhatsAppIcon } from './ui/Decor';
 import { UtilityBar } from './UtilityBar';
+import { LoadGuard } from './ui/LoadGuard';
 import { Modal } from './ui/Modal';
 
 const NAV_IDS = nav.map((item) => item.id);
@@ -183,6 +183,31 @@ function SalonsMenu({ label, isActive }: { label: string; isActive: boolean }) {
   );
 }
 
+/** The drawer for the moment its menu is still arriving, on a slow connection: the same top row, so Close works at once. With `links`, for a menu that couldn't be fetched, the main pages under it. */
+function MenuLoading({ onClose, links = false }: { onClose: () => void; links?: boolean }) {
+  return (
+    <>
+      <div className="safe-top border-b border-ink/10">
+        <div className="flex h-header-sm items-center justify-between px-4">
+          <Logo priority />
+          <button type="button" aria-label="Close menu" onClick={onClose} className="-mr-2.5 grid size-11 place-items-center rounded-full text-ink active:bg-blush">
+            <X aria-hidden className="size-6" strokeWidth={1.75} />
+          </button>
+        </div>
+      </div>
+      {links && (
+        <nav aria-label="Mobile">
+          {nav.map((item) => (
+            <a key={item.id} href={navHref(item.id)} className="flex min-h-12 items-center px-4 text-base font-medium text-ink active:bg-blush">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </>
+  );
+}
+
 /** `utilityBar={false}` leaves out the desktop bar with every salon's number (the offer pages). */
 export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
   const contact = pageContact();
@@ -204,6 +229,7 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => void preloadMenus(), []);
   const menuButton = useRef<HTMLButtonElement>(null);
   // Where the visitor is in the drawer: [] the first screen, ['services'], then ['services', <category>].
   const [menuPath, setMenuPath] = useState<string[]>([]);
@@ -342,17 +368,21 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
 
       {/* Outside <header>: its backdrop-filter would otherwise trap the fixed drawer. */}
       <Modal open={menuOpen} onClose={closeMenu} label="Site menu" layout="drawer" returnFocus={menuButton}>
-        <MobileMenu
-          path={menuPath}
-          onEnter={(level) => {
-            menuHistory.push();
-            setMenuPath((path) => [...path, level]);
-          }}
-          onUp={menuHistory.back}
-          onClose={closeMenu}
-          onNavigate={navigate}
-          contact={contact}
-        />
+        <LoadGuard fallback={<MenuLoading onClose={closeMenu} links />}>
+          <Suspense fallback={<MenuLoading onClose={closeMenu} />}>
+            <MobileMenu
+              path={menuPath}
+              onEnter={(level) => {
+                menuHistory.push();
+                setMenuPath((path) => [...path, level]);
+              }}
+              onUp={menuHistory.back}
+              onClose={closeMenu}
+              onNavigate={navigate}
+              contact={contact}
+            />
+          </Suspense>
+        </LoadGuard>
       </Modal>
     </>
   );

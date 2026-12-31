@@ -2,12 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Rea
 import { ArrowLeft, ArrowRight, BadgePercent, Briefcase, ChevronRight, Gift, MapPin, Navigation, Phone, Scissors, X, type LucideProps } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { contactLabel, salonsPath } from '../../data/branches';
-import { faqPath } from '../../data/content';
 import { membershipPath } from '../../data/membershipLinks';
 import { popularLinks, salonsMenu, serviceNotes } from '../../data/navMenus';
-import { offersPath } from '../../data/offers';
-import { officeReadyPath } from '../../data/officeReady';
-import { menuName, menuOrder, popularServices, servicesHubPath, visibleCategories, type ServiceCategory } from '../../data/services';
+import { faqPath, offersPath, officeReadyPath, servicesHubPath } from '../../data/paths';
+import { menuName, menuOrder, popularServices, visibleCategories, type ServiceCategory } from '../../data/services';
 import { cn } from '../../lib/cn';
 import type { PageContact } from '../../lib/contact';
 import { blogRoute, currentCategory, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isIndividualOffer, isMembership, isOffers, isOfficeReady, isReferral, isSalons, isServicePage, isServicesHub, isStaticPage, serviceHref } from '../../lib/route';
@@ -191,7 +189,7 @@ function ConcernGrid({ id, links, onNavigate }: { id: string; links: ServiceCate
 const inCategory = (category: ServiceCategory) => category.groups.some((group) => group.services.some((service) => service.slug === currentPage?.slug));
 
 /** The site menu on phones and tablets: a first screen, then one panel at a time over it. */
-export function MobileMenu({ path, onEnter, onUp, onClose, onNavigate, contact }: MobileMenuProps) {
+export default function MobileMenu({ path, onEnter, onUp, onClose, onNavigate, contact }: MobileMenuProps) {
   const root = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   // The panels on screen: a panel gone back from stays until it has slid away. The ones under it keep their scroll.

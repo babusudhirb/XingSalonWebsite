@@ -1,4 +1,4 @@
-import { Children, createContext, useEffect, type MouseEvent, type ReactNode } from 'react';
+import { Children, useEffect, type MouseEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAutoCarousel } from '../../hooks/useAutoCarousel';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -12,8 +12,6 @@ interface SnapRowProps {
   itemWidth?: string;
   /** Slide to the next card by itself every this many milliseconds, without end (see useAutoCarousel). */
   autoPlayMs?: number;
-  /** Steps each card goes through before the row moves on, in milliseconds. A card reads its step from CardPhase. */
-  phases?: readonly number[];
   /** Stay a sliding row on every screen size, with arrows from tablet up, instead of becoming a grid. */
   carousel?: boolean;
   /** Names the row for screen readers when it is a carousel. */
@@ -21,9 +19,6 @@ interface SnapRowProps {
   /** The card the row opens on. */
   startIndex?: number;
 }
-
-/** The step a card is at in a row with `phases`; 0 for every card but the active one. */
-export const CardPhase = createContext(0);
 
 const ARROW =
   'grid size-11 place-items-center rounded-full border border-berry/30 text-berry transition-colors duration-200 hover:bg-berry hover:text-cream motion-reduce:transition-none';
@@ -49,14 +44,14 @@ function clickThrough(e: MouseEvent<HTMLUListElement>) {
  * A row of cards that snaps card by card. Default: swipeable on phones, with the next card peeking in, and a normal
  * grid from tablet up (one or two cards simply stack on phones). `carousel`: a sliding row at every size.
  */
-export function SnapRow({ children, className, itemWidth = 'w-[88%]', autoPlayMs, phases, carousel = false, label, startIndex = 0 }: SnapRowProps) {
+export function SnapRow({ children, className, itemWidth = 'w-[88%]', autoPlayMs, carousel = false, label, startIndex = 0 }: SnapRowProps) {
   const items = Children.toArray(children);
   const swipes = carousel || items.length > 2;
   const isPhone = !useMediaQuery('(min-width: 768px)');
   const loop = swipes && (carousel || isPhone);
   // Phones show one card and a bit; wider carousels up to three and a bit.
   const clones = carousel ? 4 : 2;
-  const { track, looping, move, active, phase } = useAutoCarousel({ interval: autoPlayMs, phases, count: items.length, clones, loop, enabled: loop || !!phases });
+  const { track, looping, move } = useAutoCarousel({ interval: autoPlayMs, count: items.length, clones, enabled: loop });
 
   // Open on the chosen card, without animating there.
   useEffect(() => {
@@ -79,7 +74,7 @@ export function SnapRow({ children, className, itemWidth = 'w-[88%]', autoPlayMs
       {...(clone ? ({ 'data-clone': i, 'aria-hidden': true, inert: '' } as object) : { 'data-card': i })}
       className={cn(swipes && `${itemWidth} shrink-0 snap-start`, !carousel && 'md:w-auto')}
     >
-      <CardPhase.Provider value={i === active ? phase : 0}>{items[i]}</CardPhase.Provider>
+      {items[i]}
     </li>
   );
   /** `clones` cards that carry on from the row's end (side 0) or run up to its start (side -1). */

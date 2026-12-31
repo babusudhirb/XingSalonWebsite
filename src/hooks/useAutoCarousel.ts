@@ -3,7 +3,8 @@ import { isPrerender } from '../lib/prerender';
 import { useMediaQuery } from './useMediaQuery';
 
 const SLIDE_MS = 500;
-const MAX_FRAME_MS = 34;
+/** A next card whose photos are still loading holds the row this much longer, at most. */
+const MAX_WAIT_MS = 3000;
 /** How long the row rests after the visitor has touched, swiped, hovered or focused it. */
 const RESUME_MS = 5000;
 /** Rows start their loop (and add its clones) this close to the screen. */
@@ -19,10 +20,6 @@ interface AutoCarouselOptions {
   count: number;
   /** Clones on each side while the row loops: at least as many as are ever in view, plus one. */
   clones: number;
-  /** False where the cards lie in a grid: nothing slides, but `phases` still run card by card. */
-  loop?: boolean;
-  /** Steps each card goes through before the row moves on, in milliseconds. Default: one, filling `interval`. */
-  phases?: readonly number[];
 }
 
 /**
@@ -30,20 +27,19 @@ interface AutoCarouselOptions {
  * screen and the tab is visible, and rests while the visitor uses it. The caller renders `clones` cards before and
  * after the real ones while `looping`; resting on a clone swaps to its twin unseen. Only the row itself ever scrolls.
  */
-export function useAutoCarousel({ interval, enabled = true, count, clones, loop = true, phases }: AutoCarouselOptions) {
+export function useAutoCarousel({ interval, enabled = true, count, clones }: AutoCarouselOptions) {
   const track = useRef<HTMLUListElement>(null);
   const move = useRef<((by: number) => void) | null>(null);
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [looping, setLooping] = useState(false);
-  const [shown, setShown] = useState({ active: 0, phase: 0 });
   const active = useRef(0);
 
-  const on = enabled && !!(interval || phases) && count > 1 && !reduced && !isPrerender;
-  const steps = phases?.join() ?? String((interval ?? 0) - SLIDE_MS);
+  const on = enabled && !!interval && count > 1 && !reduced && !isPrerender;
+  const holdMs = (interval ?? 0) - SLIDE_MS;
 
   useEffect(() => {
-    if (!on || !loop) setLooping(false);
-  }, [on, loop]);
+    if (!on) setLooping(false);
+  }, [on]);
 
   // The clones have just come or gone: keep the same card in view, before the browser paints.
   useIsomorphicLayoutEffect(() => {
@@ -58,10 +54,9 @@ export function useAutoCarousel({ interval, enabled = true, count, clones, loop 
     if (!el || !on) return;
     const box = el.parentElement!;
     const cards = el.children as HTMLCollectionOf<HTMLElement>;
-    const durations = steps.split(',').map(Number);
     const first = looping ? clones : 0;
     let at = first + active.current;
-    let phase = 0;
+    let waited = 0;
     let timer = 0;
     let frame = 0;
     let near = false;
@@ -83,50 +78,37 @@ export function useAutoCarousel({ interval, enabled = true, count, clones, loop 
         if (img.loading === 'lazy') img.loading = 'eager';
         return img.complete;
       }).every(Boolean);
-    const following = () => (looping ? at + 1 : (at + 1) % count);
 
-    const publish = () => {
-      active.current = at - first;
-      setShown((now) => (now.active === active.current && now.phase === phase ? now : { active: active.current, phase }));
-    };
     const schedule = () => {
       window.clearTimeout(timer);
       if (frame) return;
       // Still between two cards after a swipe.
-      if (looping && Math.abs(el.scrollLeft - left(at)) > 3) {
+      if (!looping) return;
+      if (Math.abs(el.scrollLeft - left(at)) > 3) {
         timer = window.setTimeout(settle, 140);
         return;
       }
       if (!visible || document.hidden || hovered || focused || touching) return;
       // This card's photos, and those of every card the next slide can bring into view.
-      for (let i = 0; i <= clones; i++) loaded(looping ? at + i : (at + i) % count);
-      timer = window.setTimeout(tick, Math.max(durations[phase], resumeAt - Date.now()));
+      for (let i = 0; i <= clones; i++) loaded(at + i);
+      timer = window.setTimeout(tick, Math.max(holdMs, resumeAt - Date.now()));
     };
     const tick = () => {
-      const more = phase < durations.length - 1;
-      // A slow connection: hold this card until the next photo is there, rather than show a blank.
-      if (!loaded(more ? at : following())) {
+      // A slow connection: hold this card until the next photo is there, but not for good.
+      if (!loaded(at + 1) && waited < MAX_WAIT_MS) {
+        waited += 250;
         timer = window.setTimeout(tick, 250);
-      } else if (more) {
-        phase += 1;
-        publish();
-        schedule();
-      } else if (looping) {
-        slide(at + 1);
       } else {
-        at = (at + 1) % count;
-        phase = 0;
-        publish();
-        schedule();
+        slide(at + 1);
       }
     };
     /** The row has come to rest on `i`: swap a clone for its twin, and start that card. */
     const rest = (i: number) => {
       const real = first + ((((i - first) % count) + count) % count);
-      if (real !== at) phase = 0;
+      waited = 0;
       at = real;
+      active.current = at - first;
       if (real !== i) el.scrollLeft = left(real);
-      publish();
       schedule();
     };
     const settle = () => {
@@ -140,14 +122,11 @@ export function useAutoCarousel({ interval, enabled = true, count, clones, loop 
       window.clearTimeout(timer);
       const from = el.scrollLeft;
       const distance = left(to) - from;
-      let last = 0;
-      let elapsed = 0;
+      const start = performance.now();
       el.style.scrollSnapType = 'none';
       const draw = (now: number) => {
-        // A late frame holds the slide up for a moment; it never makes the row leap to catch up.
-        elapsed += last ? Math.min(now - last, MAX_FRAME_MS) : 0;
-        last = now;
-        const t = Math.min(1, elapsed / SLIDE_MS);
+        // By the clock, not by frames, so a slow phone takes no longer than a fast one.
+        const t = Math.min(1, Math.max(0, now - start) / SLIDE_MS);
         el.scrollLeft = from + distance * ease(t);
         if (t < 1) {
           frame = requestAnimationFrame(draw);
@@ -217,7 +196,7 @@ export function useAutoCarousel({ interval, enabled = true, count, clones, loop 
     };
 
     const wantLoop = () => {
-      if (loop && near && !looping && el.scrollWidth > el.clientWidth + 4) setLooping(true);
+      if (near && !looping && el.scrollWidth > el.clientWidth + 4) setLooping(true);
     };
     const nearby = new IntersectionObserver(([entry]) => {
       near = entry.isIntersecting;
@@ -262,7 +241,7 @@ export function useAutoCarousel({ interval, enabled = true, count, clones, loop 
       box.removeEventListener('focusout', onFocusOut);
       document.removeEventListener('visibilitychange', schedule);
     };
-  }, [on, loop, looping, clones, count, steps]);
+  }, [on, looping, clones, count, holdMs]);
 
-  return { track, looping, move, ...shown };
+  return { track, looping, move };
 }

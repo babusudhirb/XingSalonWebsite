@@ -1,5 +1,6 @@
 import { ArrowRight, Briefcase } from 'lucide-react';
-import { officeReady, officeReadyPath } from '../data/officeReady';
+import { officeReadyPath } from '../data/paths';
+import { officeReady } from '../data/officeReady';
 import { Button } from './ui/Button';
 import { Picture } from './ui/Primitives';
 import { Section, SectionHeader } from './service/SectionHeader';

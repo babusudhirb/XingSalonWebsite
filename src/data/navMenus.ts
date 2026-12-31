@@ -1,7 +1,7 @@
 // The menus shared by the desktop header and the mobile drawer. The Offers menu's content is in offerCategories.ts.
 import { locations, salonMenuName, salonsPath, type Salon } from './branches';
 import { categoryFromHash, type CategoryOffer, type OfferCategory } from './offerCategories';
-import { offersPath } from './offers';
+import { offersPath } from './paths';
 import type { GroupId } from './services';
 
 export interface NavMenuItem {

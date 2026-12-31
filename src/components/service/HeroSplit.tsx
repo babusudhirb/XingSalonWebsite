@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight, ChevronRight, Phone } from 'lucide-react';
+import { servicesHubPath } from '../../data/paths';
 import { contactLabel } from '../../data/branches';
 import { SERVICE_HERO_SIZES } from '../../data/content';
 import type { ServicePageContent } from '../../data/pages/types';
-import { servicesHubPath } from '../../data/services';
 import { cn } from '../../lib/cn';
 import { PICK_CALL } from '../../lib/whatsapp';
 import { Button } from '../ui/Button';

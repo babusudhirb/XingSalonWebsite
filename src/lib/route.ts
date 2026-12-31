@@ -1,42 +1,43 @@
 import { categorySlugs, postSlugs } from 'virtual:blog-routes';
 import { salonById, salonsPath } from '../data/branches';
 import { celebrationOffersPath } from '../data/celebrationOffers';
-import { officeReadyPath } from '../data/officeReady';
-import { bookingPath } from '../data/bookingLinks';
-import { faqPath, referralPath } from '../data/content';
+import { bookingPath, faqPath, officeReadyPath, offersPath, privacyPath, referralPath, servicesHubPath } from '../data/paths';
+import { redirects } from '../data/redirects';
 import { membershipPath } from '../data/membershipLinks';
 import type { ServicePageContent } from '../data/pages/types';
-import { privacyPath } from '../data/privacy';
-import { offersPath } from '../data/offers';
-import { categoryBySlug, redirects, servicesHubPath } from '../data/services';
+import type { ServiceCategory } from '../data/services';
 import { staticPages } from '../data/staticOfferPages';
-import { individualOfferById } from '../data/individualOffers';
+import type { IndividualOffer } from '../data/individualOffers';
 
 // Pages are separate documents (plain links, full page loads), so the route is fixed for the page's lifetime.
 const path = window.location.pathname.replace(/\/+$/, '') || '/';
 if (path in redirects) window.location.replace(redirects[path]);
 /** One of the offer pages served as supplied (/hair-colour-offers and the rest), with the site's header embedded. */
 export const isStaticPage = staticPages.includes(path);
+const offerId = path.match(/^\/offers\/([a-z0-9-]+)$/)?.[1] ?? '';
 /** A shareable evergreen offer detail page. */
-export const currentIndividualOffer = individualOfferById(path.match(/^\/offers\/([a-z0-9-]+)$/)?.[1] ?? '');
-export const isIndividualOffer = !!currentIndividualOffer;
+export const isIndividualOffer = __OFFER_IDS__.includes(offerId);
 
 const slug = path.match(/^\/services\/([a-z0-9-]+)$/)?.[1];
 
 /** /services/hair-care and the other category pages. */
-export const currentCategory = slug ? categoryBySlug(slug) : undefined;
+export const isCategoryPage = !!slug && __CATEGORY_SLUGS__.includes(slug);
 
 export const hasPage = (serviceSlug: string) => __SERVICE_PAGE_SLUGS__.includes(serviceSlug);
 
 /** True on a service page, before its copy has loaded. */
-export const isServicePage = !!slug && !currentCategory && hasPage(slug);
+export const isServicePage = !!slug && !isCategoryPage && hasPage(slug);
 
-/** The service page being shown, set by `loadCurrentPage` before the app renders. */
+/** What the page shows, set by `loadCurrentPage` before the app renders: a service's copy, a category or an offer. */
 export let currentPage: ServicePageContent | undefined;
+export let currentCategory: ServiceCategory | undefined;
+export let currentIndividualOffer: IndividualOffer | undefined;
 
-/** The pages' copy is heavy, so only a service page fetches it. */
+/** The catalogue, the offers and the service pages' copy are heavy, so only the page that shows them fetches them. */
 export async function loadCurrentPage() {
   if (isServicePage) currentPage = (await import('../data/pages')).servicePages[slug!];
+  if (isCategoryPage) currentCategory = (await import('../data/services')).categoryBySlug(slug!);
+  if (isIndividualOffer) currentIndividualOffer = (await import('../data/individualOffers')).individualOfferById(offerId);
 }
 
 /** /services, the list of every category. */
@@ -95,9 +96,9 @@ const blogNotLiveYet = !hasBlog && /^\/blog(\/|$)/.test(path);
 
 /** An address no page answers to. */
 export const isNotFound =
-  path !== '/' && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !isIndividualOffer && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !(path in redirects) && !isStaticPage && !blogNotLiveYet;
+  path !== '/' && !isServicePage && !isCategoryPage && !isServicesHub && !isOffers && !isIndividualOffer && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !(path in redirects) && !isStaticPage && !blogNotLiveYet;
 
-export const isHome = !isStaticPage && !isIndividualOffer && !isServicePage && !currentCategory && !isServicesHub && !isOffers && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !isNotFound;
+export const isHome = !isStaticPage && !isIndividualOffer && !isServicePage && !isCategoryPage && !isServicesHub && !isOffers && !blogRoute && !isAbout && !isFaq && !isReferral && !isPrivacy && !isMembership && !isCelebrationOffers && !isOfficeReady && !isBooking && !isSalons && !currentSalon && !isNotFound;
 
 /** Link to a landing-page section such as "#offers", from whichever page we are on. Other paths pass through. */
 export const homeHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);

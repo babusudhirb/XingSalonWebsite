@@ -1,13 +1,14 @@
 // /faq gathers the questions answered across the site. Nothing is copied: every answer still has one home, in
 // the file it is imported from here.
 // Keep this file free of React/asset imports: vite.config.ts also reads it to build SEO tags.
+import { offersPath } from './paths';
 import { about } from './about';
 import { locations } from './branches';
 import { branchPages } from './branchPages';
 import { faq } from './content';
 import { faqs as gmFaqs, membershipPath } from './giftMembership';
 import { novemberOffersPage } from './novemberOffersPage';
-import { campaignNow, isCampaignOpen, novemberCampaign, offersPath, withCampaignFaq } from './offers';
+import { campaignNow, isCampaignOpen, novemberCampaign, withCampaignFaq } from './offers';
 import { offersPage } from './offersPage';
 import { servicePages } from './pages';
 import { CTA } from './style';

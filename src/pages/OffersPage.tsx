@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ChevronDown, Phone } from 'lucide-react';
-import { bookingPath } from '../data/bookingLinks';
+import { bookingPath } from '../data/paths';
 import { otherOffers } from '../data/offerCards';
 import { categoryFromHash, offerCategories, offerCount } from '../data/offerCategories';
 import { offersPage } from '../data/offersPage';

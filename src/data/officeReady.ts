@@ -1,11 +1,11 @@
 // The corporate offer page (/office-ready-packages): two corporate combos, then the Office Ready packages. Everything it
 // shows comes from here. One package for men and one for women, shown without a price: the salon confirms it before
 // starting. Durations are left out until confirmed: add `duration` to a package and the card shows it.
-import { bookingHref } from './bookingLinks';
+import { bookingHref, officeReadyPath } from './paths';
 import { img, type Img } from './content';
 import type { IconKey } from './pages/types';
 
-export const officeReadyPath = '/office-ready-packages';
+export { officeReadyPath };
 
 /** An Office Ready campaign photo (public/images/office-ready-*.webp, with a 480px copy). Originals: media-originals/. */
 const photo = (name: string, alt: string, width: number, height: number): Img => ({

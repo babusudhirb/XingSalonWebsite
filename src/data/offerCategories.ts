@@ -1,8 +1,7 @@
 // The six offer categories: the one map behind the header's Offers menu, the mobile drawer, /offers, the booking page's
 // Offers tab, the campaign pages and "Other … offers". Order here is the order everywhere. Each offer sits in exactly one category.
 // Keep this file free of React and browser code: vite.config.ts also reads it, through individualOffers.ts.
-import { referralPath } from './content';
-import { officeReadyPath } from './officeReady';
+import { officeReadyPath, referralPath } from './paths';
 import type { IconKey } from './pages/types';
 
 export type OfferCategoryName = 'Hair Colour' | 'Hair Treatments' | 'Skin & Body' | 'Corporate' | 'Celebrations' | 'Membership & Gifts';

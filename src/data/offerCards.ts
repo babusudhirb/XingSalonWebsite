@@ -1,7 +1,8 @@
 // The three offers without an /offers/<id> page of their own, by their id in offerCategories.ts.
-import { referralPath, type Img } from './content';
+import { referralPath, officeReadyPath } from './paths';
+import { type Img } from './content';
 import { offerPoster } from './individualOffers';
-import { corporateCombos, officeReadyPath, rupees } from './officeReady';
+import { corporateCombos, rupees } from './officeReady';
 
 export interface OfferCardCopy {
   title: string;

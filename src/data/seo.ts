@@ -1,15 +1,14 @@
 // Per-route <head> data: title, description, canonical and JSON-LD. Read by vite.config.ts at build time.
+import { officeReadyPath, bookingPath, offersPath, faqPath, referralPath, privacyPath, servicesHubPath } from './paths';
 import { about } from './about';
 import { salonsPath, type Salon } from './branches';
 import { celebrationOffersPath } from './celebrationOffers';
-import { comboItemName, corporateCombos, officeReady, officeReadyPath } from './officeReady';
-import { bookingPath } from './bookingLinks';
+import { comboItemName, corporateCombos, officeReady } from './officeReady';
 import { offersPage } from './offersPage';
-import { offersPath } from './offers';
 import { individualOfferById, individualOfferPath, individualOffers, offerHeadline, type IndividualOffer, type OfferAmount } from './individualOffers';
 import { branchPages, salonsPage, type BranchPageContent } from './branchPages';
 import { allFaqs, faqGroups, faqPage } from './faqPage';
-import { faq, faqPath, footer, guidePath, guides, hero, HERO_SIZES, locations, referralPath, seo, SERVICE_HERO_SIZES, signatureColor, site, type Img } from './content';
+import { faq, footer, guidePath, guides, hero, HERO_SIZES, locations, seo, SERVICE_HERO_SIZES, signatureColor, site, type Img } from './content';
 import { faqs as gmFaqs, gmPage, howToVideo, membershipPath, occasions, tiers } from './giftMembership';
 import { notFound } from './notFound';
 import {
@@ -23,10 +22,10 @@ import {
 } from './offers';
 import { fitness } from './fitness';
 import { categoryFaqs, hubFaqs } from './hubFaqs';
-import { privacy, privacyPath } from './privacy';
+import { privacy } from './privacy';
 import { ENTITY_DESCRIPTION } from './style';
 import { servicePages, type ServicePageContent } from './pages';
-import { categories, categoryOf, services, servicesHubPath, servicesIn, type ServiceCategory } from './services';
+import { categories, categoryOf, services, servicesIn, type ServiceCategory } from './services';
 import type { BlogCategory, BlogPostMeta } from '../blog/types';
 
 interface PreloadImage {

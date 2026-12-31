@@ -1,5 +1,6 @@
 import { ReadMore } from './ui/ReadMore';
-import { about, faq, faqPath } from '../data/content';
+import { faqPath } from '../data/paths';
+import { about, faq } from '../data/content';
 import { ArrowLink } from './ui/Button';
 import { Accordion } from './ui/Accordion';
 import { CountUp } from './ui/CountUp';

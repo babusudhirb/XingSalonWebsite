@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { ArrowUp, ChevronDown, Dumbbell, Facebook, Instagram, Mail, Navigation, Phone } from 'lucide-react';
-import { bookingPath } from '../data/bookingLinks';
+import { bookingPath } from '../data/paths';
 import { builtBy, cta, footer, locations, site } from '../data/content';
 import { fitness } from '../data/fitness';
 import { GRIEVANCES, salonsPath } from '../data/branches';

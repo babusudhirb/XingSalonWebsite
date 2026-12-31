@@ -1,11 +1,10 @@
 // The quieter sections of the gift cards & membership page: how it works, reviews, FAQ, the closing call to
 // action, the terms and the optional how-to video.
 import { ArrowRight, ClipboardList, MapPin, MessageCircle, Quote, Star, WalletCards } from 'lucide-react';
+import { servicesHubPath, offersPath } from '../../data/paths';
 import { getContact } from '../../data/branches';
 import { reviews } from '../../data/content';
 import { defaultTier, faqs, gmPage, howToVideo, nearYou, salons, terms, testimonials } from '../../data/giftMembership';
-import { servicesHubPath } from '../../data/services';
-import { offersPath } from '../../data/offers';
 import { cn } from '../../lib/cn';
 import { whatsappLink } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/Decor';

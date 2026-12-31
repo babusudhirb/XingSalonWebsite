@@ -1,6 +1,6 @@
 import { Accordion } from '../ui/Accordion';
+import { faqPath } from '../../data/paths';
 import { contactLabel } from '../../data/branches';
-import { faqPath } from '../../data/content';
 import { cn } from '../../lib/cn';
 import { ArrowLink, Button } from '../ui/Button';
 import { WhatsAppIcon } from '../ui/Decor';

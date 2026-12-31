@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { bookingHref } from '../data/bookingLinks';
+import { bookingHref } from '../data/paths';
 import { currentSalon } from '../lib/route';
 
 interface BookingState {

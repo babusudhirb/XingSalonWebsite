@@ -1,9 +1,10 @@
 import { Fragment } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { offersPath } from '../../data/paths';
 import { salonById } from '../../data/branches';
 import { individualOfferById, individualOfferPath, OFFER_CARD_SIZES, OFFER_IMAGE_FRAME, rotatedIndividualOffers, type IndividualOffer } from '../../data/individualOffers';
 import type { OfferCategoryName } from '../../data/offerCategories';
-import { offersPath, type BranchId } from '../../data/offers';
+import { type BranchId } from '../../data/offers';
 import { cn } from '../../lib/cn';
 import { Section, SectionHeader } from '../service/SectionHeader';
 import { Button } from '../ui/Button';

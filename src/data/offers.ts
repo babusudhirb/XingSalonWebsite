@@ -8,6 +8,7 @@
 import { snapshotTime } from '../lib/hydration';
 import { SALON_ORDER } from './branches';
 import { individualOfferById, individualOfferPath } from './individualOffers';
+import { offersPath } from './paths';
 import { CTA } from './style';
 
 /** Shows the NOW / WAS rows from `prices`. Keep false: the site does not publish prices. */
@@ -586,9 +587,7 @@ export const offerFromHash = (hash: string) => {
 
 /** The Offers section of the home page. */
 const OFFERS_SECTION = '/#offers';
-/** The offers page, where every offer is listed. */
-/** Where an Offers link goes: the home page's offers, with a tab per salon. */
-export const offersPath = '/offers';
+export { offersPath };
 /** An offer's entry on the offers page. */
 export const promoHref = (id: string) => `${campaignOfferById(id) ? novemberCampaign.path : offersPath}#${OFFER_ALIASES[id] ?? id}`;
 

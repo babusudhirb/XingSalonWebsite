@@ -11,13 +11,13 @@ import { CountUp } from '../components/ui/CountUp';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Picture, Reveal } from '../components/ui/Primitives';
 import { SnapRow } from '../components/ui/SnapRow';
+import { servicesHubPath } from '../data/paths';
 import { about } from '../data/about';
 import { locations } from '../data/branches';
 import { site } from '../data/content';
 import { offers, type Offer } from '../data/offers';
 import { servicePages } from '../data/pages';
 import { studio } from '../data/pages/tattoo';
-import { servicesHubPath } from '../data/services';
 import { homeHref, serviceHref } from '../lib/route';
 import { bookingWhatsappHref, whatsappLink } from '../lib/whatsapp';
 

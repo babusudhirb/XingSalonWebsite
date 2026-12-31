@@ -10,7 +10,7 @@ import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { Button } from '../components/ui/Button';
 import { WhatsAppIcon } from '../components/ui/Decor';
 import { Eyebrow, Picture } from '../components/ui/Primitives';
-import { bookingHref } from '../data/bookingLinks';
+import { bookingHref } from '../data/paths';
 import { getContact, ratingHeadline } from '../data/branches';
 import { corporateCombos, officeReady, officeReadyBookingHref, officeReadyWhatsappText, rupees, type CorporateCombo, type OfficeReadyPackage } from '../data/officeReady';
 import { track } from '../lib/analytics';

@@ -13,6 +13,7 @@ import { WhatsAppIcon } from '../components/ui/Decor';
 import { Modal } from '../components/ui/Modal';
 import { Picture, Reveal } from '../components/ui/Primitives';
 import { SnapRow } from '../components/ui/SnapRow';
+import { servicesHubPath, bookingHref } from '../data/paths';
 import { locations, salonMenuName, type Salon } from '../data/branches';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 import { SalonNap } from '../components/SalonNap';
@@ -23,10 +24,8 @@ import { beforeAfter } from '../data/media';
 import { withCampaignFaq, type BranchId } from '../data/offers';
 import { OfferPagesSection } from '../components/offers/OfferPageCards';
 import { servicePages } from '../data/pages';
-import { servicesHubPath } from '../data/services';
 import { cn } from '../lib/cn';
 import { whatsappLink } from '../lib/whatsapp';
-import { bookingHref } from '../data/bookingLinks';
 
 
 

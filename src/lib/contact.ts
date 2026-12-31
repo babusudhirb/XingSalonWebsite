@@ -1,7 +1,7 @@
 // The contact a page's general buttons use: header, drawer, mega menu, hero, floating button and sticky bar.
 // Read when a component renders, never kept: a salon's page uses that salon, and leaving it leaves nothing behind.
 import { getContact } from '../data/branches';
-import { bookingHref } from '../data/bookingLinks';
+import { bookingHref } from '../data/paths';
 import { currentPage, currentSalon } from './route';
 import { bookingWhatsappHref, PICK_DIRECTIONS, whatsappLink } from './whatsapp';
 

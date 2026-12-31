@@ -1,8 +1,9 @@
 // Opening sections of /services and /services/<category>. Text only, so the first screen paints at once. The build
 // also renders these as plain HTML before any script loads (SHELLS in vite.config.ts), so keep them free of state.
 import { ChevronRight } from 'lucide-react';
+import { servicesHubPath } from '../../data/paths';
 import { contactLabel } from '../../data/branches';
-import { servicesHubPath, type ServiceCategory } from '../../data/services';
+import { type ServiceCategory } from '../../data/services';
 import { bookingWhatsappHref } from '../../lib/whatsapp';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 

@@ -46,3 +46,7 @@ _public_html/
 
 # Original photos (web copies live in public/images)
 media-originals/
+
+# Booking database, logs and mail settings: private, never in Git.
+.xing-private/
+*.tsbuildinfo

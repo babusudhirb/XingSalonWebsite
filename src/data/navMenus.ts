@@ -4,7 +4,7 @@ import { categoryFromHash, type CategoryOffer, type OfferCategory } from './offe
 import { offersPath } from './paths';
 import type { GroupId } from './services';
 
-export interface NavMenuItem {
+interface NavMenuItem {
   label: string;
   note?: string;
   /** A salon's row shows whether it is open now. */

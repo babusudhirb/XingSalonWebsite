@@ -1137,7 +1137,7 @@ export const services: Record<string, Service> = Object.fromEntries(
 
 // ---------- Categories: the Services menu, /services and the category pages all render from this.
 
-export interface ServiceGroup {
+interface ServiceGroup {
   key: string;
   /** Null for a category shown as one plain list. */
   title: string | null;

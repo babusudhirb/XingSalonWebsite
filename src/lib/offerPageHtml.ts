@@ -55,7 +55,7 @@ const toRgb = ([h, s, l]: Rgb): Rgb => {
  * lightness, no more saturated than the site's own; near-black becomes ink. Greys, the gold stars and WhatsApp green
  * stay as they are.
  */
-export function siteColour(rgb: Rgb): Rgb {
+function siteColour(rgb: Rgb): Rgb {
   const [h, s, l] = toHsl(rgb);
   if (s < 0.12) return l < 0.16 ? [39, 21, 28] : rgb;
   const pinkish = h >= 250 || h <= 15;
@@ -77,7 +77,7 @@ const mapHex = (value: string) => {
 };
 
 /** Every colour in a piece of CSS, on the site's palette. */
-export function siteColours(css: string) {
+function siteColours(css: string) {
   return css
     .replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, (_, value: string) => mapHex(value))
     .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, (_, r, g, b, alpha = '') => {

@@ -13,7 +13,7 @@ const photo = (name: string, alt: string, width: number, height: number): Img =>
   srcSet: `/images/${name}-480.webp 480w, /images/${name}.webp ${width}w`,
 });
 
-export type OfficeReadyCategory = 'men' | 'women';
+type OfficeReadyCategory = 'men' | 'women';
 
 export interface OfficeReadyPackage {
   /** Also the card's anchor (#office-ready-men). */
@@ -207,9 +207,6 @@ export const officeReadyBookingHref = (pkg?: OfficeReadyPackage, salonId = '') =
 
 /** The package's WhatsApp message: "Hi Xing! I'd like to book Office Ready for Men." */
 export const officeReadyWhatsappText = (pkg: OfficeReadyPackage) => `Hi Xing! I'd like to book ${pkg.title}.`;
-
-/** The combo behind a booking's offer name, if it is one. */
-export const comboNamed = (title: string): CorporateCombo | undefined => corporateCombos.find((combo) => combo.title === title);
 
 /** The booking page with the combo chosen, as the service and at the offer price; and the visitor's salon when known. */
 export const comboBookingHref = (combo: CorporateCombo, salonId = '') => bookingHref(combo.title, salonId, '', combo.title);

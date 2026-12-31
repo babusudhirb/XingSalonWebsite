@@ -155,7 +155,7 @@ export const giftFilters: Array<{ key: 'all' | GiftCategory; label: string }> = 
 ];
 
 /** A period in local dates (YYYY-MM-DD, inclusive). The card is "in season" during it and in the lead-up. */
-export interface DateWindow {
+interface DateWindow {
   start: string;
   end: string;
 }

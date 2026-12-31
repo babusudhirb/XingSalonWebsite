@@ -1,8 +1,6 @@
 // OWNER: legal review. A plain-language starting point, not legal advice.
 import { GRIEVANCES } from './branches';
 
-export { privacyPath } from './paths';
-
 export const privacy = {
   seo: {
     title: 'Privacy Policy for Our Bangalore Salons – Xing Salon',

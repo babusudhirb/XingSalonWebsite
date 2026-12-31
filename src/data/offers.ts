@@ -47,7 +47,7 @@ interface OfferPrice {
   was: number;
 }
 
-export interface SalonOffer {
+interface SalonOffer {
   /** The offer's anchor on /offers (#keratin) and its id in tracking. */
   id: SalonOfferId;
   category: OfferCategory;
@@ -117,7 +117,7 @@ const COLOUR_PRICES: OfferPrice[] = [
 const BEST_COLOUR_SAVING = `${Math.max(...COLOUR_PRICES.map((price) => parseInt(savingPercent(price), 10)))}%`;
 
 /** Every current offer, in page order. */
-export const salonOffers: SalonOffer[] = [
+const salonOffers: SalonOffer[] = [
   {
     id: 'hydra-facial',
     category: 'skin',
@@ -589,7 +589,7 @@ export const offerFromHash = (hash: string) => {
 const OFFERS_SECTION = '/#offers';
 export { offersPath };
 /** An offer's entry on the offers page. */
-export const promoHref = (id: string) => `${campaignOfferById(id) ? novemberCampaign.path : offersPath}#${OFFER_ALIASES[id] ?? id}`;
+const promoHref = (id: string) => `${campaignOfferById(id) ? novemberCampaign.path : offersPath}#${OFFER_ALIASES[id] ?? id}`;
 
 export const offers = {
   hydraFlat: {

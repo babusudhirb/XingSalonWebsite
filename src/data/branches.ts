@@ -263,8 +263,8 @@ export const salonById = (id: string) => locations.find((loc) => loc.id === id);
 export const primaryLocation = salonById('hsr-layout')!;
 
 /** One-tap contact: every general "Call" button rings Sarjapur Road, every general WhatsApp button opens HSR Layout. */
-export const defaultCallSalon = salonById('sarjapur-road')!;
-export const defaultWhatsappSalon = salonById('hsr-layout')!;
+const defaultCallSalon = salonById('sarjapur-road')!;
+const defaultWhatsappSalon = salonById('hsr-layout')!;
 
 export interface Contact {
   /** The salon every link goes to; undefined for the general contact, where Call and WhatsApp reach two salons. */
@@ -300,7 +300,7 @@ export function getContact(salon?: Salon | string | null): Contact {
 }
 
 /** The salon a tel:, wa.me or directions link reaches. Undefined for other links, and for other businesses' numbers. */
-export const salonForHref = (href: string) =>
+const salonForHref = (href: string) =>
   locations.find((loc) => href === loc.phoneHref || href === loc.whatsappHref || href.startsWith(`${loc.whatsappHref}?`) || href === loc.directionsUrl);
 
 /** A contact link's aria-label: its visible words, then the salon it reaches ("Call now, Xing HSR Layout"). */

@@ -20,7 +20,7 @@ export function FloatingActions() {
   const contact = pageContact();
 
   return (
-    <div className="fixed bottom-5 right-5 z-30 hidden flex-col items-center gap-3 md:flex">
+    <div data-floating-actions className="fixed bottom-5 right-5 z-30 hidden flex-col items-center gap-3 md:flex">
       <AnimatePresence>
         {showTop && (
           <m.a

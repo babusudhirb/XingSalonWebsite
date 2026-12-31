@@ -1,31 +1,21 @@
-import { Sparkles } from 'lucide-react';
-import { BookingFlow } from '../components/BookingModal';
-import { bookingPath } from '../data/bookingLinks';
+import { BookingFlow } from '../components/booking/BookingFlow';
 
-/** A standalone, shareable home for the existing booking flow. */
+/** /book-appointment: the booking cart. A link can name a service, salon, offer and detail to start with. */
 export default function BookingPage() {
   const query = new URLSearchParams(window.location.search);
-  const service = query.get('service') ?? '';
-  const location = query.get('salon') ?? '';
-  const detail = query.get('detail') ?? '';
-  const offer = query.get('offer') ?? '';
+  const asked = (name: string) => query.get(name) ?? '';
 
   return (
     <>
-      <section className="bg-berrydark pb-8 pt-[calc(theme(spacing.header-sm)+2rem)] text-cream lg:pb-10 lg:pt-[calc(theme(spacing.header)+2.5rem)]">
+      <section className="bg-berrydark pb-3.5 pt-[calc(theme(spacing.header-sm)+0.875rem)] text-cream lg:pb-6 lg:pt-[calc(theme(spacing.header)+3.25rem)]">
         <div className="container-site">
-          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-gold"><Sparkles aria-hidden className="size-4" /> Xing Premium Salons</p>
-          <h1 className="mt-3 text-balance font-display text-hero leading-none">Book your appointment</h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-cream/85">Choose your service, salon (Sarjapur Road, HSR Layout or Brookfield) and preferred time. Your salon confirms on WhatsApp.</p>
+          <h1 className="text-balance font-display text-[1.75rem] font-medium leading-none min-[360px]:text-[2rem] sm:text-4xl lg:text-5xl">Book your appointment</h1>
+          <p className="mt-1.5 text-sm text-cream/90 min-[360px]:text-base">Pick your services. Choose a time. Done.</p>
         </div>
       </section>
-
-      <section className="bg-cream py-section">
-        <div className="container-site max-w-6xl">
-          <div className="overflow-hidden rounded-card border border-ink/10 bg-white shadow-soft">
-            <BookingFlow service={service} location={location} detail={detail} offer={offer} />
-          </div>
-          <p className="mt-5 text-center text-xs text-muted">You can share this link directly: <a href={bookingPath} className="font-medium text-berry underline underline-offset-2">xingsalons.com{bookingPath}</a></p>
+      <section className="bg-cream">
+        <div className="container-site">
+          <BookingFlow service={asked('service')} location={asked('salon')} detail={asked('detail')} offer={asked('offer')} />
         </div>
       </section>
     </>

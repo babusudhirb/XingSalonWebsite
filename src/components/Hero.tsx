@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { bookingPath } from '../data/bookingLinks';
-import { hero, HERO_SIZES, type HeroSlide } from '../data/content';
-import { servicesHubPath } from '../data/services';
+import { bookingPath, servicesHubPath } from '../data/paths';
+import { hero, HERO_SIZES, type HeroSlide } from '../data/heroSlides';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { track } from '../lib/analytics';
 import { cn } from '../lib/cn';
@@ -112,13 +111,22 @@ export function Hero() {
     move(count - 1);
   };
 
-  // The other photos wait until the page itself has loaded.
+  // The other photos wait until the page itself has loaded and has nothing left to do.
   useEffect(() => {
     if (!many || isPrerender) return;
-    const start = () => setLoadRest(true);
-    if (document.readyState === 'complete') return start();
-    window.addEventListener('load', start);
-    return () => window.removeEventListener('load', start);
+    // Safari has no requestIdleCallback.
+    const idle = window.requestIdleCallback ?? ((done: () => void) => window.setTimeout(done, 200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    let waiting = 0;
+    const start = () => {
+      waiting = idle(() => setLoadRest(true), { timeout: 2000 });
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+    return () => {
+      window.removeEventListener('load', start);
+      cancel(waiting);
+    };
   }, [many]);
 
   useEffect(() => {

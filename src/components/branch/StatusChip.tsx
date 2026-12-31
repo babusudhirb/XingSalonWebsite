@@ -2,7 +2,7 @@ import { Clock, Star } from 'lucide-react';
 import { ratingLabel, type Salon } from '../../data/branches';
 import { useSalonStatus } from '../../hooks/useSalonStatus';
 import { cn } from '../../lib/cn';
-import { isSnapshotRender } from '../../lib/prerender';
+import { useSnapshotRender } from '../../lib/snapshotScope';
 
 const CHIP = 'inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.8125rem] font-semibold sm:px-3 md:text-xs';
 
@@ -12,8 +12,9 @@ const CHIP = 'inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap rounded
  */
 export function StatusChip({ salon, className }: { salon: Salon; className?: string }) {
   const { state } = useSalonStatus(salon);
+  const snapshot = useSnapshotRender();
   // The snapshot must not freeze whatever the time was at build; hydration shows it as written, then the live state.
-  if (isSnapshotRender()) return <span className={cn(CHIP, 'bg-mint text-success', className)}>Open daily {salon.hours.shortLabel}</span>;
+  if (snapshot) return <span className={cn(CHIP, 'bg-mint text-success', className)}>Open daily {salon.hours.shortLabel}</span>;
   const open = state === 'open' || state === 'closing';
   return (
     <span className={cn(CHIP, open ? 'bg-mint text-success' : 'bg-berry/10 text-berrydark', className)}>
@@ -29,7 +30,8 @@ export function StatusChip({ salon, className }: { salon: Salon; className?: str
 /** The header's and drawer's salon rows: a small "Open" or "Closed" pill, with the time in its spoken name. */
 export function StatusPill({ salon }: { salon: Salon }) {
   const { state } = useSalonStatus(salon);
-  if (isSnapshotRender()) return null;
+  const snapshot = useSnapshotRender();
+  if (snapshot) return null;
   const open = state === 'open' || state === 'closing';
   return (
     <span

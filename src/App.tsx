@@ -1,18 +1,18 @@
 import { startTransition, useEffect, useState } from 'react';
-import { LazyMotion, MotionConfig } from 'framer-motion';
 import { BranchPicker } from './components/BranchPicker';
 import { Boundary } from './components/ui/Boundary';
 import { ConsentBar } from './components/ConsentBar';
 import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { BookingProvider } from './context/booking';
+import { Providers } from './components/Providers';
 import { MobileStickyBar } from './components/service/MobileStickyBar';
 import { OfferSheetsProvider } from './components/offers/OfferSheets';
 import { trackContactClicks } from './lib/analytics';
-import { blogRoute, currentCategory, currentIndividualOffer, currentPage, currentSalon, isAbout, isBooking, isCelebrationOffers, isOfficeReady, isFaq, isIndividualOffer, isPrivacy, isReferral, isServicePage, loadCurrentPage, isMembership, isNotFound, isSalons, isServicesHub } from './lib/route';
+import { blogRoute, currentCategory, currentIndividualOffer, currentPage, currentSalon, isAbout, isBooking, isCategoryPage, isCelebrationOffers, isOfficeReady, isFaq, isIndividualOffer, isPrivacy, isReferral, isServicePage, loadCurrentPage, isMembership, isNotFound, isSalons, isServicesHub } from './lib/route';
 import { whenHydrated } from './lib/hydration';
-import { isPrerender, readyLazy, wasPrerendered } from './lib/prerender';
+import { prefetchOnIntent } from './lib/prefetch';
+import { readyLazy } from './lib/prerender';
 import { bookingWhatsappHref } from './lib/whatsapp';
 import { isOffers } from './lib/route';
 
@@ -36,20 +36,8 @@ const BranchPage = readyLazy(() => import('./pages/BranchPage'));
 const NotFoundPage = readyLazy(() => import('./pages/NotFoundPage'));
 const OffersPage = readyLazy(() => import('./pages/OffersPage'));
 const IndividualOfferPage = readyLazy(() => import('./pages/IndividualOfferPage'));
-// Neither is needed to show a page, so both load later: the booking form on its first use, the offer popup
-// once the page has settled.
-
-const loadMotion = () => import('./lib/motionFeatures').then((module) => module.default);
-let motionFeatures: Awaited<ReturnType<typeof loadMotion>> | undefined;
-
-/**
- * Loads this address's page before the app renders, and on a prerendered page the animation engine too: loaded
- * later, it would update every animated element while React is still hydrating them.
- */
-export const preloadPage = () =>
-  Promise.all([loadPage(), wasPrerendered && loadMotion().then((features) => (motionFeatures = features))]);
-
-async function loadPage() {
+/** Loads this address's page before the app renders, so the first render has everything the prerendered HTML has. */
+export async function preloadPage() {
   await loadCurrentPage();
   if (blogRoute) {
     await BlogRoutes.preload();
@@ -62,7 +50,7 @@ async function loadPage() {
     ? OffersPage
     : isServicePage
     ? ServicePage
-    : currentCategory
+    : isCategoryPage
       ? ServiceCategoryPage
       : isServicesHub
         ? ServicesHubPage
@@ -133,6 +121,7 @@ export default function App() {
   }, []);
 
   useEffect(() => trackContactClicks(), []);
+  useEffect(() => prefetchOnIntent(), []);
 
   // Once the page has hydrated, render again: now with the live time, salon and window size in place of the
   // snapshot's.
@@ -140,10 +129,7 @@ export default function App() {
   useEffect(() => whenHydrated(() => startTransition(() => setHydrated(true))), []);
 
   return (
-    // reducedMotion="user" drops transform animations for visitors who prefer reduced motion.
-    <LazyMotion features={motionFeatures ?? loadMotion}>
-    <MotionConfig reducedMotion={isPrerender ? 'always' : 'user'}>
-      <BookingProvider>
+    <Providers>
         <OfferSheetsProvider>
         <span id="page-top" className="absolute top-0" />
         <a
@@ -213,8 +199,6 @@ export default function App() {
         <BranchPicker />
         <ConsentBar />
         </OfferSheetsProvider>
-      </BookingProvider>
-    </MotionConfig>
-    </LazyMotion>
+    </Providers>
   );
 }

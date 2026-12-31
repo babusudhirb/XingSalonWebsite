@@ -33,6 +33,9 @@ export const whenHydrated = (done: () => void) => {
   settle();
 };
 
+/** Resolves once the page has hydrated; at once if it already has, or never needed to. */
+export const afterHydration = () => new Promise<void>((resolve) => (hydrating ? whenHydrated(resolve) : resolve()));
+
 /**
  * When the snapshot was taken, while it is taken and while it is hydrated: scripts/prerender.mjs passes it as
  * ?prerender=<time> and writes it on #root, so both renders count down from the same moment.

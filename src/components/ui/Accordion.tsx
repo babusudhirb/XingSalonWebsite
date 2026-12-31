@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { track } from '../../lib/analytics';
+import { from } from '../../lib/motionReady';
 import { cn } from '../../lib/cn';
 import { isSnapshotRender } from '../../lib/prerender';
 
@@ -59,7 +60,7 @@ export function Accordion({ items, idPrefix, openFirst = false }: AccordionProps
                   id={`${idPrefix}-panel-${i}`}
                   role="region"
                   aria-labelledby={`${idPrefix}-button-${i}`}
-                  initial={{ height: 0, opacity: 0 }}
+                  initial={from({ height: 0, opacity: 0 })}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: 'easeInOut' }}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { from } from '../lib/motionReady';
 import { pageContact } from '../lib/contact';
 import { WhatsAppIcon } from './ui/Decor';
 
@@ -26,7 +27,7 @@ export function FloatingActions() {
           <m.a
             href="#page-top"
             aria-label="Back to top"
-            initial={{ opacity: 0, scale: 0.6 }}
+            initial={from({ opacity: 0, scale: 0.6 })}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
             whileTap={{ scale: 0.9 }}

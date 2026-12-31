@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { m, useAnimationControls } from 'framer-motion';
 import type { Img } from '../../data/content';
 import { cn } from '../../lib/cn';
 import { isPrerender } from '../../lib/prerender';
@@ -33,36 +32,51 @@ interface RevealProps {
   className?: string;
 }
 
-// Side reveals rise too: starting 28px to one side pushed content past the 16px phone gutter, out of the screen.
-const offsets = {
-  bottom: { y: 28 },
-  left: { y: 20 },
-  right: { y: 20 },
-} as const;
+const EASE = 'cubic-bezier(0, 0, 0.58, 1)';
+const SECONDS = 0.3;
 
 /** Fades and slides its children in the first time they scroll into view. */
 export function Reveal({ children, delay = 0, from = 'bottom', className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const controls = useAnimationControls();
 
   // Only what starts below the screen waits to come in: anything already in view stays put, so the prerendered
-  // page doesn't blink as the app takes over.
+  // page doesn't blink as the app takes over. Plain styles: it works before the animation engine has loaded.
   useLayoutEffect(() => {
-    if (!isPrerender && ref.current!.getBoundingClientRect().top >= window.innerHeight) controls.set({ opacity: 0, ...offsets[from] });
-  }, [controls, from]);
+    const el = ref.current!;
+    if (isPrerender || el.getBoundingClientRect().top < window.innerHeight) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const clear = () => {
+      for (const name of ['opacity', 'transform', 'transition']) el.style.removeProperty(name);
+    };
+    el.style.transition = 'none';
+    el.style.opacity = '0';
+    // Side reveals rise too: starting 28px to one side pushed content past the 16px phone gutter, out of the screen.
+    if (!reduced) el.style.transform = `translateY(${from === 'bottom' ? 28 : 20}px)`;
+    // Vertical margin only: a card peeking in from the side of a swipeable row should already be visible.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        el.style.transition = ['opacity', 'transform'].map((name) => `${name} ${SECONDS}s ${EASE} ${delay}s`).join(', ');
+        el.style.opacity = '1';
+        if (!reduced) el.style.transform = 'none';
+        timer = window.setTimeout(clear, (SECONDS + delay) * 1000 + 50);
+      },
+      { rootMargin: '-60px 0px' },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      clear();
+    };
+  }, [from, delay]);
 
   return (
-    <m.div
-      ref={ref}
-      className={className}
-      initial={false}
-      animate={controls}
-      onViewportEnter={() => controls.start({ opacity: 1, x: 0, y: 0, transition: { duration: 0.3, delay, ease: 'easeOut' } })}
-      // Vertical margin only: a card peeking in from the side of a swipeable row should already be visible.
-      viewport={{ once: true, margin: '-60px 0px' }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </m.div>
+    </div>
   );
 }
 

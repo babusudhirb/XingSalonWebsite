@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { AnimatePresence, m, useDragControls, useReducedMotion } from 'framer-motion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { from } from '../../lib/motionReady';
 import { cn } from '../../lib/cn';
 
 /** Dialogs open right now. Only the last one to close unlocks scrolling and restores focus. */
@@ -124,7 +125,7 @@ export function Modal({ open, onClose, labelledBy, label, layout = 'center', ret
         <div className={cn('fixed inset-0 z-50 flex', config.wrapper)}>
           <m.div
             className={cn('absolute inset-0 bg-ink/60', !isDrawer && 'backdrop-blur-sm')}
-            initial={{ opacity: 0 }}
+            initial={from({ opacity: 0 })}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
@@ -138,6 +139,7 @@ export function Modal({ open, onClose, labelledBy, label, layout = 'center', ret
             tabIndex={-1}
             className={cn('relative outline-none', config.panel)}
             {...motionProps}
+            initial={from(motionProps.initial)}
             transition={{ duration: isDrawer ? (reduced ? 0 : 0.25) : 0.3, ease: 'easeOut' }}
             {...(swipeable && {
               drag: 'y' as const,

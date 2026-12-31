@@ -1,32 +1,25 @@
-import { BrandStrip } from '../components/BrandStrip';
-import { BranchesSection } from '../components/BranchesSection';
-import { CtaBand } from '../components/Footer';
 import { Hero } from '../components/Hero';
-import { HomeOfficeReady } from '../components/HomeOfficeReady';
-import { HomepageOffers } from '../components/HomepageOffers';
-import { Reviews } from '../components/Reviews';
-import { Services } from '../components/Services';
-import { HomeResults } from '../components/Transformations';
-import { WhyXing } from '../components/WhyXing';
+import { Island } from '../components/ui/Island';
+
+const deals = () => import('./home/HomeDeals');
+const services = () => import('./home/HomeServices');
+const proof = () => import('./home/HomeProof');
+const salons = () => import('./home/HomeSalons');
 
 /**
  * The landing page's sections. Loaded only on the home page, so other pages don't download them. Kept short on
  * purpose: Reels, SignatureColor, FromOurBlog and MembershipBanner are off the home page (their files
  * stay; the blog and membership are linked from the menu and footer).
+ * Everything under the hero is in the page's HTML from the start and comes to life as the visitor nears it (ui/Island.tsx).
  */
 export default function Landing() {
   return (
     <>
       <Hero />
-      <HomepageOffers />
-      <HomeOfficeReady />
-      <Services />
-      <BrandStrip />
-      <WhyXing />
-      <HomeResults />
-      <Reviews />
-      <BranchesSection id="branches" tone="cream" compact />
-      <CtaBand />
+      <Island load={deals} />
+      <Island load={services} />
+      <Island load={proof} />
+      <Island load={salons} />
     </>
   );
 }

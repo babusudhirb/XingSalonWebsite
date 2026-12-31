@@ -156,7 +156,7 @@ npm start                    # serves dist/ and the API on PORT (default 8787); 
 
 ## Booking form
 
-The booking modal validates the three steps and ends with a summary plus a "Confirm on WhatsApp" button that opens a pre-written message to the WhatsApp number of the salon the client chose. It does **not** send the request anywhere by itself — to store bookings or send notifications, post the form data to your booking system or API in `onSubmit` in `src/components/BookingModal.tsx`.
+The booking form (`src/components/booking/BookingFlow.tsx`, shown on `/book-appointment`) takes the visit step by step and sends it to `public/api/`, which stores it and emails the salon.
 
 ### The Offers page: `/offers/november`
 
@@ -297,7 +297,6 @@ Text that waits behind "Read more" (blog sections, service detail, gift card inc
 
 ## AEO and GEO
 
-- **Quick answers:** service and salon pages open with `QuickAnswers`, built from each page's own FAQ.
 - **`llms.txt` and `llms-full.txt`:** written from the data on every build (`src/data/llms.ts`).
 - **AI crawlers:** allowed in `public/robots.txt`. `GPTBot` is a commented owner decision.
 - **Sitemaps:** `sitemap.xml` is an index of `sitemap-pages.xml`, `sitemap-blog.xml` and `sitemap-images.xml`.
@@ -375,10 +374,6 @@ Set `VITE_GTM_ID`, `VITE_GA4_ID` (only without Tag Manager) and `VITE_CLARITY_ID
 | Salon map chosen (map section tab) | `map_open` |
 
 Form fields carry `data-clarity-mask`, and no event carries personal data.
-
-## Map section
-
-`MapSection` on the home page shows a salon photo until someone taps Show Map, so no map loads with the page. It uses the plain embed in `mapEmbedUrl`, with no API key.
 
 ## Writing a blog post
 

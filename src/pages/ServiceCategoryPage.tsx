@@ -8,6 +8,7 @@ import type { OfferCategoryName } from '../data/offerCategories';
 import { categoryFaqs } from '../data/hubFaqs';
 import { useEffect, useMemo } from 'react';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import { NailGallery, NailGalleryScript } from '../components/nails/NailGallery';
 import { CategoryHero } from '../components/services/CatalogueHero';
 import { ServiceListingCard } from '../components/services/ServiceListingCard';
 import { type ServiceCategory, visibleCategories } from '../data/services';
@@ -27,6 +28,7 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
   const grouped = category.groups.length > 1;
   const others = visibleCategories.filter((entry) => entry.key !== category.key);
   const compactCards = category.key === 'hair';
+  const isNails = category.key === 'nails';
   return (
     <>
       {grouped && (
@@ -54,14 +56,16 @@ export function CategoryBody({ category }: { category: ServiceCategory }) {
             <ul className={cn('grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4', compactCards ? 'mt-4 gap-2' : 'mt-6 gap-5')}>
               {group.services.map((service, j) => (
                 <li key={service.slug}>
-                  {/* The first card's photo can show on the first screen, so it loads straight away. */}
-                  <ServiceListingCard service={service} priority={i === 0 && j === 0} compact={compactCards} />
+                  {/* The first card's photo can show on the first screen, so it loads straight away (Nail Care opens with a photo instead). */}
+                  <ServiceListingCard service={service} priority={i === 0 && j === 0 && !isNails} compact={compactCards} />
                 </li>
               ))}
             </ul>
           </div>
         </section>
       ))}
+
+      {isNails && <NailGallery />}
 
       {CATEGORY_OFFERS[category.slug] && <OfferPagesSection only={CATEGORY_OFFERS[category.slug]} />}
 
@@ -144,10 +148,15 @@ export default function ServiceCategoryPage({ category }: { category: ServiceCat
   const hasShell = useHasShell();
   useChipBar(category);
   // With the build's HTML in place there is nothing to draw; without it, draw the same page.
-  return hasShell ? null : (
+  return (
     <>
-      <CategoryHero category={category} />
-      <CategoryBody category={category} />
+      {!hasShell && (
+        <>
+          <CategoryHero category={category} />
+          <CategoryBody category={category} />
+        </>
+      )}
+      {category.key === 'nails' && <NailGalleryScript />}
     </>
   );
 }

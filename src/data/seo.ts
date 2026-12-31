@@ -27,6 +27,7 @@ import { ENTITY_DESCRIPTION } from './style';
 import { servicePages, type ServicePageContent } from './pages';
 import { categories, categoryOf, services, servicesIn, type ServiceCategory } from './services';
 import type { BlogCategory, BlogPostMeta } from '../blog/types';
+import { NAIL_HERO_SIZES, nailCareHero } from './nailPhotos';
 
 interface PreloadImage {
   src: string;
@@ -526,10 +527,11 @@ const servicesHubMeta: PageMeta = {
 function categoryMeta(category: ServiceCategory): PageMeta {
   const path = category.path;
   // The first card's photo can be on the first screen of a phone: fetch it with the page.
+  // Nail Care opens with its own photo.
   const first = servicePages[servicesIn(category)[0].slug].hero.image;
   return {
     path,
-    preload: { src: first.src, srcSet: first.srcSet, sizes: first.srcSet ? '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : undefined },
+    preload: category.key === 'nails' ? preloadOf(nailCareHero, NAIL_HERO_SIZES) : { src: first.src, srcSet: first.srcSet, sizes: first.srcSet ? '(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : undefined },
     title: `${category.title} Services in Bangalore – Xing Salon`,
     description: category.metaDesc,
     image: OG_BY_GROUP[category.key] ?? OG_IMAGE,

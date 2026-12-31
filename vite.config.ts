@@ -150,8 +150,11 @@ function paintFirst(html: string, css: string) {
     .replace(/\s*<link rel="modulepreload"[^>]*>/g, (tag) => (code.push(tag.trim()), ''))
     .replace(/\s*<script type="module"[^>]*><\/script>/g, (tag) => (code.push(tag.trim()), ''));
   const link = out.match(/<link rel="stylesheet"[^>]*>/)?.[0];
+  // On a page that opens with a photo, the photo has the connection to itself. The fonts are asked for a moment later,
+  // by the styles in the page, and the stand-ins hold their place (index.css).
+  const ready = /<link rel="preload" as="image"/.test(out) ? out.replace(/\s*<link rel="preload" as="font"[^>]*>/g, '') : out;
   if (!link || !code.length) return html;
-  return out
+  return ready
     .replace(link, '')
     .replace('</style>', () => `</style>
     <style>${css}</style>`)

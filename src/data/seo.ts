@@ -578,6 +578,17 @@ const BLOG_TITLE = 'Hair & Skin Care Blog | Xing Premium Salon Bangalore';
 const BLOG_DESCRIPTION =
   'Hair and skin guides from Xing Premium Unisex Salon in Bangalore: keratin, nanoplastia, hair colour, hair spas, facials, aftercare and choosing a salon.';
 
+/** Search descriptions for /blog/category/<slug>. */
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  'hair-treatments': 'Keratin, nanoplastia, smoothening and hair Botox compared: how each works, what it costs, who it suits and how long it lasts. From Xing Salon, Bangalore.',
+  'hair-colour': 'Hair colour guides from Xing Salon, Bangalore: balayage, highlights, global colour, grey coverage, shades for Indian skin tones, cost and upkeep.',
+  'hair-care': 'Hair care guides from Xing Salon, Bangalore: help after colour damage, hair spa, Olaplex and bond repair compared, and haircuts by face shape and texture.',
+  'skin-and-beauty': 'Skin guides from Xing Salon, Bangalore: Hydra Facial, facials and clean-ups, de-tan, body polishing, pre-bridal timing and what home care can do.',
+  'bangalore-concerns': 'How Bangalore affects your hair and skin: hard water, humidity, dust, the monsoon, strong sun and pollution, with simple habits that help. By Xing Salon.',
+  'salon-guides': 'How to choose a salon in Bangalore, what a colour consultation covers, how often to visit, and finding Xing in HSR Layout, Sarjapur Road or Brookfield.',
+  aftercare: 'Aftercare timelines from Xing Salon, Bangalore: what to do and avoid after hair colour, keratin, nanoplastia and a Hydra Facial, and when to call us.',
+};
+
 const organization = {
   '@type': 'Organization',
   name: `${site.name} ${site.tagline}`,
@@ -929,10 +940,7 @@ export function blogRoutes(posts: Array<BlogPostMeta & { faqs: Array<{ q: string
     return {
       path,
       title: `${category.name} Tips & Guides | Xing Salon Blog`.slice(0, 60),
-      description: `${category.name} advice from the team at Xing Premium Unisex Salon, Bangalore: ${inCategory
-        .slice(0, 2)
-        .map((post) => post.title.split(':')[0])
-        .join(', ')} and more.`.slice(0, 155),
+      description: CATEGORY_DESCRIPTIONS[category.slug] ?? `${category.name} guides from the team at Xing Premium Unisex Salon, Bangalore.`,
       image: OG_BLOG,
       preload: { src: inCategory[0].featuredImage.src },
       jsonLd: [
@@ -972,7 +980,8 @@ export function blogRoutes(posts: Array<BlogPostMeta & { faqs: Array<{ q: string
           image: abs(post.featuredImage.src.endsWith('.svg') ? OG_IMAGE.src : post.featuredImage.src),
           datePublished: post.publishDate,
           dateModified: post.updatedDate,
-          author: organization,
+          // The byline on the page.
+          author: { '@type': 'Organization', name: post.author, url: site.url },
           publisher: organization,
           mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
           articleSection: post.category,

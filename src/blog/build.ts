@@ -224,7 +224,7 @@ function check(fm: Frontmatter, markdown: string, file: string, services: Set<st
   if (!has(firstWords)) warnings.push('primary keyword missing from the first 100 words');
   if (!h2s.some(has)) warnings.push('primary keyword missing from every H2');
   if (words < 600 || words > 1850) warnings.push(`body is ${words} words (600–1,850)`);
-  if (!fm.faqs || fm.faqs.length < 3 || fm.faqs.length > 6) warnings.push('needs 3–6 FAQs');
+  if (!fm.faqs || fm.faqs.length < 4 || fm.faqs.length > 6) warnings.push('needs 4–6 FAQs');
   for (const slug of fm.relatedServices ?? []) if (!services.has(slug)) warnings.push(`unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/services\/([a-z0-9-]+)/g)) if (!services.has(slug)) warnings.push(`link to unknown service page "${slug}"`);
   for (const [, slug] of markdown.matchAll(/\]\(\/blog\/([a-z0-9-]+)\)/g)) if (!allSlugs.has(slug)) warnings.push(`link to post "${slug}", which has no file yet (shown as plain text)`);

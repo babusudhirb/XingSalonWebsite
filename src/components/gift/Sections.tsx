@@ -75,7 +75,7 @@ export function Testimonials() {
 const MORE_LINKS = [
   { label: 'All salon services', href: servicesHubPath },
   { label: 'Current offers', href: offersPath },
-  { label: 'Hair spa benefits', href: '/blog/hair-spa-benefits' },
+  { label: 'Hair spa, Olaplex or bond repair?', href: '/blog/hair-spa-vs-olaplex-vs-bond-repair' },
   { label: 'Hydra facial benefits', href: '/blog/hydra-facial-benefits' },
 ];
 

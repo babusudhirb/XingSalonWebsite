@@ -418,7 +418,7 @@ export const novemberCampaign = {
       ],
       terms: novemberTerms('Priced per streak; extra streaks beyond those booked are charged at the same rate.'),
       faq: [{ q: 'Why is it priced per streak?', a: 'You pay only for the streaks you choose. Your colourist recommends a number at the consultation and confirms the total first.' }],
-      relatedBlog: ['make-hair-colour-last', 'what-is-olaplex'],
+      relatedBlog: ['make-hair-colour-last', 'hair-spa-vs-olaplex-vs-bond-repair'],
     },
     {
       id: 'nov-colour-menu',
@@ -447,7 +447,7 @@ export const novemberCampaign = {
       tag: 'Best value',
       terms: novemberTerms('Balayage is a “from” price; your colourist confirms the final price before starting.'),
       faq: [{ q: 'Why is balayage a “from” price?', a: 'Balayage depends on your hair and the look you want. Your colourist confirms the final price before starting.' }],
-      relatedBlog: ['root-touch-up-frequency'],
+      relatedBlog: ['low-maintenance-hair-colour'],
     },
   ] as CampaignOffer[],
 };

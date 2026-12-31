@@ -58,7 +58,7 @@ Hair is mostly protein, held in shape by several kinds of bond. Water and heat s
 
 **Smoothening** (also sold as straightening or rebonding, depending on strength) uses a cream that breaks and resets some of those strong bonds. It is the biggest change of the four, and the treated length cannot simply go back.
 
-**Hair Botox** has no botulinum toxin in it. It is a deep conditioning mask, often with proteins and oils, pressed in with heat. Xing doesn't list it as a service; we include it because so many people ask how it compares. Our full article on [hair Botox vs keratin](/blog/hair-botox-vs-keratin) goes further.
+**Hair Botox** has no botulinum toxin in it. It is a deep conditioning mask, often with proteins and oils, pressed in with heat. Xing doesn't list it as a service; we include it because the name comes up so often in searches. Our full article on [hair Botox vs keratin](/blog/hair-botox-vs-keratin) goes further.
 
 ![Long curly, frizzy hair before a smoothening service at Xing Salon Bangalore](/images/ba-smoothening-1-before.webp) ![The same length straight and smooth after a smoothening service at Xing Salon Bangalore](/images/ba-smoothening-1-after.webp "Before and after a smoothening service at Xing. The curl pattern has gone, not just the frizz: that is the difference from keratin.")
 

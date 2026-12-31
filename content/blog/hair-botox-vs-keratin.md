@@ -35,7 +35,7 @@ faqs:
 
 In hair Botox vs keratin, hair Botox is the better fit for dry, dull lengths that need softness, and keratin is better for frizz that returns every time the air turns damp. If your hair is truly damaged, meaning it stretches, snaps or feels gummy, repair it first and leave both for later.
 
-One thing to be clear about before we go on: Xing doesn't have a service called hair Botox. We're explaining it because clients ask, and because the name confuses people. Nothing here is a pitch for it.
+One thing to be clear about before we go on: Xing doesn't have a service called hair Botox. We're explaining it because the name is everywhere and it confuses people. Nothing here is a pitch for it.
 
 ## What is hair Botox, really?
 
@@ -110,7 +110,7 @@ The [FDA's advice on smoothing products](https://www.fda.gov/cosmetics/cosmetic-
 
 Price for any deep treatment moves with length, thickness and product. For hair Botox, ask the salon that offers it, and ask how many weeks they expect it to last on hair like yours.
 
-At Xing, the current offer on [keratin treatment](/services/keratin-treatment) is {{price:keratin}} for any length, and an [Olaplex bond repair treatment](/offers/olaplex-bond-repair) is {{price:olaplex-bond-repair}}. Seeing the two together helps, because people often come in asking for the first when they need the second.
+At Xing, the current offer on [keratin treatment](/services/keratin-treatment) is {{price:keratin}} for any length, and an [Olaplex bond repair treatment](/offers/olaplex-bond-repair) is {{price:olaplex-bond-repair}}. Seeing the two together helps, because it's easy to ask for the first when you need the second.
 
 ## Keeping the result going
 

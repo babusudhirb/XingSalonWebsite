@@ -133,4 +133,4 @@ If frizz is your reason, aim for late May or early June, just before the wet mon
 
 The city's stop-start showers matter for the first few days as well. If you walk or ride to work, pick a stretch when you can keep your hair dry, perhaps from a Friday to a Monday.
 
-Give yourself the whole morning. It's an appointment to bring a book to, and thick hair can run over. Message the salon a photo beforehand so enough time is held for you. Clients coming to our [Brookfield salon](/salons/brookfield) from Whitefield often find weekday mornings calmer, on the road and in the salon.
+Give yourself the whole morning. It's an appointment to bring a book to, and thick hair can run over. Message the salon a photo beforehand so enough time is held for you. If you're coming to our [Brookfield salon](/salons/brookfield) from Whitefield, a weekday morning avoids the evening traffic on the way home.

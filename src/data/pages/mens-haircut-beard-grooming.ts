@@ -1,4 +1,5 @@
-import { footer, serviceHero, workPhotos } from '../content';
+import { footer, workPhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -22,7 +23,7 @@ export const mensHaircutBeardGrooming: ServicePageContent = {
       { icon: 'pin', label: '3 locations' },
       { icon: 'offer', label: 'Tuesdays: 25% off' },
     ],
-    image: serviceHero('mens-haircut-grooming', 'Man with a textured curly fringe and low taper – men’s haircut in Bangalore'),
+    image: serviceImage('mens-haircut-beard-grooming'),
   },
   whatsappText: 'Hi, I’d like to book a men’s haircut at Xing',
   gallery: {

@@ -1,5 +1,5 @@
-import { serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { IconKey, ServicePageContent } from './types';
 
 type Config = {
@@ -22,7 +22,7 @@ function createSkinBodyPage(config: Config): ServicePageContent {
   return {
     slug: config.slug,
     seo: seoFor(config.slug),
-    hero: { eyebrow: `Skin Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceHero('hydra-facial', `${config.label} at Xing Salon Bangalore`) },
+    hero: { eyebrow: `Skin Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceImage(config.slug) },
     whatsappText: `Hi, I’d like to book ${config.label} at Xing`,
     intro: {
       eyebrow: config.section,

@@ -25,6 +25,8 @@ export type IconKey =
   | 'users'
   | 'crown'
   | 'camera'
+  | 'briefcase'
+  | 'gift'
   | 'nail-square'
   | 'nail-squoval'
   | 'nail-round'
@@ -36,7 +38,8 @@ export type IconKey =
   | 'face'
   | 'polish'
   | 'spa'
-  | 'hand';
+  | 'hand'
+  | 'foot';
 
 export type SectionKey =
   | 'intro'

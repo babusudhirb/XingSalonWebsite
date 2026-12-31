@@ -1,7 +1,8 @@
 // Hair colour: Global Hair Colour, Highlights, Balayage and Crazy Fashion Colour, one page each. They share the gallery,
 // the comparison, the Olaplex add-on and the aftercare; each has its own intro, steps and FAQs. No prices.
-import { footer, img, workPhotos } from '../content';
+import { footer, workPhotos } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -80,7 +81,7 @@ export const globalHairColor: ServicePageContent = {
     sub: 'One rich, even shade from roots to ends, for grey coverage, a fresh tone or a complete change, with ammonia-free options.',
     cta: 'Book a Colour Consultation on WhatsApp',
     chips,
-    image: img('color-global', 'Client with copper global hair colour at Xing Salon Bangalore', 640, 480),
+    image: serviceImage('global-hair-color'),
   },
   whatsappText: 'Hi, I’d like a global hair colour consultation at Xing',
   intro: {
@@ -155,7 +156,7 @@ export const highlights: ServicePageContent = {
     sub: 'Brightness and dimension woven through your hair, from soft face-framing pieces to full, sun-lit highlights.',
     cta: 'Book a Colour Consultation on WhatsApp',
     chips,
-    image: img('work-highlights-1', 'Golden blonde highlights at Xing Salon Bangalore', 600, 800),
+    image: serviceImage('highlights'),
   },
   whatsappText: 'Hi, I’d like a highlights consultation at Xing',
   intro: {
@@ -230,7 +231,7 @@ export const balayage: ServicePageContent = {
     sub: 'Soft, hand-painted, sun-kissed colour that blends from root to tip and grows out beautifully.',
     cta: 'Book a Balayage Consultation on WhatsApp',
     chips,
-    image: { src: '/images/balayage-hair-colour-bangalore.webp', alt: 'Blonde face-framing balayage hair colour at Xing Premium Salon Bangalore', width: 800, height: 600 },
+    image: serviceImage('balayage'),
   },
   whatsappText: 'Hi, I’d like a balayage consultation at Xing',
   intro: {
@@ -305,7 +306,7 @@ export const fashionColor: ServicePageContent = {
     sub: 'Vivid pinks, blues, purples, reds and pastels, from a peek-a-boo strand to a bold statement, done with care.',
     cta: 'Book a Colour Consultation on WhatsApp',
     chips,
-    image: img('color-fashion', 'Purple and lilac crazy fashion colour streaks at Xing Salon Bangalore', 640, 480),
+    image: serviceImage('fashion-color'),
   },
   whatsappText: 'Hi, I’d like a crazy fashion colour consultation at Xing',
   intro: {

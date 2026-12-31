@@ -772,6 +772,7 @@ const list: ServiceEntry[] = [
           {
             name: 'Gel Polish', icon: 'droplets', tags: ['Glossy', 'Long-wearing'],
             text: 'Rich, glossy colour cured under a lamp for a long-wearing finish.',
+            page: 'gel-polish', cta: 'Explore Gel Polish',
           },
           {
             name: 'Chrome', icon: 'sparkles', tags: ['Mirror shine', 'Metallic'],
@@ -835,6 +836,21 @@ const list: ServiceEntry[] = [
         title: 'Polish',
         compact: true,
         items: [{ name: 'Normal Polish', icon: 'brush', tags: ['Fresh colour'], text: 'A fresh coat of colour for hands or feet.' }],
+      },
+    ],
+    notes: [],
+    offers: ['tuesday', 'birthday', 'membership'],
+  },
+  {
+    slug: 'gel-polish',
+    label: 'Gel Polish',
+    group: 'nails',
+    bookAs: 'Nails',
+    lists: [
+      {
+        title: 'Gel Polish',
+        compact: true,
+        items: [{ name: 'Gel Polish', icon: 'droplets', tags: ['Glossy', 'Long-wearing'], text: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.' }],
       },
     ],
     notes: [],
@@ -1080,6 +1096,14 @@ const catalogue: Record<string, ServiceCatalogue> = {
     keywords: ['nail polish Bangalore'],
     isNew: true,
   },
+  'gel-polish': {
+    menuLabel: 'Gel Polish',
+    blurb: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.',
+    metaTitle: 'Gel Polish in Bangalore – Xing Salon',
+    metaDesc: 'Glossy, long-lasting gel polish at Xing Salon in Sarjapur Road, HSR Layout and Brookfield. Choose your shade and book on WhatsApp.',
+    keywords: ['gel polish Bangalore'],
+    isNew: true,
+  },
   'quick-nail-care': {
     menuLabel: 'Cut, File & Polish',
     blurb: 'Cut, file and polish in one quick session.',
@@ -1142,7 +1166,7 @@ export interface ServiceCategory {
   /** Whether this category has its own listing page. */
   hasPage: boolean;
   /** Quick links by concern ("Dandruff"), at the top of the category in the Services menus. */
-  needs: { label: string; href: string }[];
+  needs: { label: string; href: string; icon: IconKey }[];
 }
 
 /** /services, the list of all categories. */
@@ -1161,10 +1185,10 @@ export const categories: ServiceCategory[] = [
     icon: 'hair',
     hasPage: true,
     needs: [
-      { label: 'Frizzy hair', href: '/services/keratin-treatment' },
-      { label: 'Hair fall', href: '/services/anti-hairfall-hair-spa' },
-      { label: 'Dandruff', href: '/services/anti-dandruff-hair-spa' },
-      { label: 'Damaged hair', href: '/services/olaplex-bond-repair' },
+      { label: 'Frizzy hair', icon: 'waves', href: '/services/keratin-treatment' },
+      { label: 'Hair fall', icon: 'hair', href: '/services/anti-hairfall-hair-spa' },
+      { label: 'Dandruff', icon: 'droplets', href: '/services/anti-dandruff-hair-spa' },
+      { label: 'Damaged hair', icon: 'scissors', href: '/services/olaplex-bond-repair' },
     ],
     groups: [
       { key: 'haircuts', title: 'Haircuts & Styling', chip: 'Haircuts', menuTitle: 'Haircuts', icon: 'scissors', services: pick('womens-haircut-styling', 'blow-drying-styling', 'mens-haircut-beard-grooming', 'kids-haircut') },
@@ -1183,10 +1207,10 @@ export const categories: ServiceCategory[] = [
     icon: 'face',
     hasPage: true,
     needs: [
-      { label: 'Remove tan', href: '/services/de-tan' },
-      { label: 'Instant glow', href: '/services/hydra-facial' },
-      { label: 'Unwanted hair', href: '/services/waxing' },
-      { label: 'Rough heels', href: '/services/pedicure' },
+      { label: 'Remove tan', icon: 'sun', href: '/services/de-tan' },
+      { label: 'Instant glow', icon: 'sparkles', href: '/services/hydra-facial' },
+      { label: 'Unwanted hair', icon: 'zap', href: '/services/waxing' },
+      { label: 'Rough heels', icon: 'foot', href: '/services/pedicure' },
     ],
     groups: [
       { key: 'monthly-essentials', title: 'Monthly Essentials', menuTitle: 'Essentials', icon: 'calendar', services: pick('de-tan', 'waxing', 'facial-cleanup', 'threading-detan') },
@@ -1205,13 +1229,13 @@ export const categories: ServiceCategory[] = [
     icon: 'polish',
     hasPage: true,
     needs: [
-      { label: 'Longer nails', href: '/services/nail-extensions' },
-      { label: 'Stronger nails', href: '/services/uv-builder-overlay' },
-      { label: 'Grown-out nails', href: '/services/nail-refilling' },
-      { label: 'Manicure & pedicure', href: '/services/skin-body#manicure-pedicure' },
+      { label: 'Longer nails', icon: 'nail-stiletto', href: '/services/nail-extensions' },
+      { label: 'Stronger nails', icon: 'shield', href: '/services/uv-builder-overlay' },
+      { label: 'Grown-out nails', icon: 'nail-almond', href: '/services/nail-refilling' },
+      { label: 'Mani & pedi', icon: 'hand', href: '/services/skin-body#manicure-pedicure' },
     ],
     groups: [
-      { key: 'file-polish', title: 'File & Polish', menuTitle: 'File & Polish', icon: 'nail-squoval', services: pick('nail-cutting-filing', 'nail-polish', 'quick-nail-care') },
+      { key: 'file-polish', title: 'File & Polish', menuTitle: 'File & Polish', icon: 'nail-squoval', services: pick('nail-cutting-filing', 'nail-polish', 'gel-polish', 'quick-nail-care') },
       { key: 'extensions', title: 'Extensions', menuTitle: 'Extensions', icon: 'nail-coffin', services: pick('nail-extensions', 'temporary-nail-extensions', 'hard-gel-extensions', 'extension-removal') },
       { key: 'overlays', title: 'Overlays', menuTitle: 'Overlays', icon: 'layers', services: pick('uv-builder-overlay', 'hard-gel-overlay', 'nail-refilling', 'poly-gel-overlay') },
       { key: 'nail-art', title: 'Nail Art', menuTitle: 'Nail Art', icon: 'brush', services: pick('nail-art', 'cat-eye-nail-art', 'marble-nail-art', 'french-nail-art') },

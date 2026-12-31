@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -23,7 +24,7 @@ export const kidsHaircut: ServicePageContent = {
       { icon: 'pin', label: '3 salons across Bangalore' },
       { icon: 'star', label: 'Free on qualifying bills' },
     ],
-    image: serviceHero('kids-haircut', 'Boy with a textured cut and side part – kids haircut in Bangalore'),
+    image: serviceImage('kids-haircut'),
   },
   whatsappText: 'Hi, I’d like to book a kids haircut at Xing',
   whatsappSuffix: ' for my child (age __)',

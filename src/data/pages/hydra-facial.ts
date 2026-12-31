@@ -1,4 +1,4 @@
-import { serviceHero } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 export const hydraFacial: ServicePageContent = {
@@ -23,7 +23,7 @@ export const hydraFacial: ServicePageContent = {
       { icon: 'clock', label: '60–90 minute session' },
       { icon: 'offer', label: 'Offer available' },
     ],
-    image: serviceHero('hydra-facial', 'Hydra facial treatment with a skin device for deep cleansing and hydration'),
+    image: serviceImage('hydra-facial'),
   },
   whatsappText: 'Hi, I’d like to book the 7-Step Hydra Facial at Xing',
   whatsappSuffix: '. My skin concern is ___',

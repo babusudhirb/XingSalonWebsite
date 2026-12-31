@@ -6,7 +6,7 @@ import { nanoplastia } from './nanoplastia';
 import { balayage, fashionColor, globalHairColor, highlights } from './hair-color';
 import { hydraFacial } from './hydra-facial';
 import { kidsHaircut } from './kids-haircut';
-import { nailCuttingFiling, nailPolish, quickNailCare } from './nail-care';
+import { gelPolish, nailCuttingFiling, nailPolish, quickNailCare } from './nail-care';
 import { acrylicGelPolish, catEyeNailArt, chromeNailArt, extensionRemoval, frenchNailArt, hardGelExtensions, hardGelOverlay, marbleNailArt, nailRefilling, polyGelOverlay, temporaryNailExtensions, uvBuilderOverlay } from './nailAddons';
 import { mensHaircutBeardGrooming } from './mens-haircut-beard-grooming';
 import { hairSmoothening, keratinTreatment } from './smoothing';
@@ -69,6 +69,7 @@ export const servicePages: Record<string, ServicePageContent> = Object.fromEntri
     frenchNailArt,
     nailCuttingFiling,
     nailPolish,
+    gelPolish,
     quickNailCare,
   ].map((page) => [page.slug, page]),
 );

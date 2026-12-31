@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -31,7 +32,7 @@ export const waxing: ServicePageContent = {
       { icon: 'sparkles', label: 'Face, body & bikini' },
       { icon: 'offer', label: 'Waxing combo available' },
     ],
-    image: serviceHero('waxing', 'Warm wax applied to the leg during a waxing treatment'),
+    image: serviceImage('waxing'),
   },
   whatsappText: 'Hi, I’d like to book waxing (areas: ___) at Xing',
   intro: {

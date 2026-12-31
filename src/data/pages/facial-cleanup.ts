@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -27,7 +28,7 @@ export const facialCleanup: ServicePageContent = {
       { icon: 'layers', label: 'Clean-ups to premium facials' },
       { icon: 'pin', label: '3 salons across Bangalore' },
     ],
-    image: serviceHero('facial-cleanup', 'Facial treatment with a mask brushed onto the skin'),
+    image: serviceImage('facial-cleanup'),
   },
   whatsappText: 'Hi, I’d like to book a facial/clean-up at Xing',
   whatsappSuffix: '. My skin concern is ___',

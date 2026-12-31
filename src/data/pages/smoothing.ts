@@ -1,6 +1,7 @@
 // Keratin and the combined straightening & smoothening page share the gallery, comparison, Acai oil offer and aftercare.
 import { footer, img, workPhotos } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -73,13 +74,7 @@ export const keratinTreatment: ServicePageContent = {
     sub: 'Frizz-free, glossy, manageable hair that keeps its natural body and movement, for months.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: {
-      src: '/images/keratin-hair-treatment-bangalore.webp',
-      srcSet: '/images/keratin-hair-treatment-bangalore-480.webp 480w, /images/keratin-hair-treatment-bangalore.webp 800w',
-      alt: 'Glass-smooth, frizz-free hair after a smoothing treatment at Xing Premium Salon Bangalore',
-      width: 800,
-      height: 600,
-    },
+    image: serviceImage('keratin-treatment'),
   },
   whatsappText: 'Hi, I’d like a keratin treatment consultation at Xing',
   intro: {
@@ -152,7 +147,7 @@ export const hairSmoothening: ServicePageContent = {
     sub: 'Choose soft, natural smoothening or a sleeker straightening finish after an expert consultation for your hair.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: img('work-smoothing-1', 'Sleek, frizz-free lengths at Xing Salon Bangalore', 600, 800),
+    image: serviceImage('hair-smoothening'),
   },
   whatsappText: 'Hi, I’d like a hair straightening and smoothening consultation at Xing',
   intro: {

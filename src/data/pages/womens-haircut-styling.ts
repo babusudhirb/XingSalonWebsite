@@ -1,4 +1,5 @@
 import { footer, workPhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -22,12 +23,7 @@ export const womensHaircutStyling: ServicePageContent = {
       { icon: 'pin', label: '3 salons across Bangalore' },
       { icon: 'sparkles', label: 'All hair lengths' },
     ],
-    image: {
-      src: '/images/womens-haircut-blow-dry-bangalore.webp',
-      alt: 'Women’s layered haircut with a blow dry at Xing Premium Salon Bangalore',
-      width: 800,
-      height: 600,
-    },
+    image: serviceImage('womens-haircut-styling'),
   },
   whatsappText: 'Hi, I’d like to book a women’s haircut/styling at Xing',
   gallery: {

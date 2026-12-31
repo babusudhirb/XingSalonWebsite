@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -51,7 +52,7 @@ export const threadingDetan: ServicePageContent = {
       { label: 'Threading', href: '#threading' },
       { label: 'De-tan', href: '#detan' },
     ],
-    image: serviceHero('threading-detan', 'Eyebrow threading to shape the brows'),
+    image: serviceImage('threading-detan'),
   },
   whatsappText: 'Hi, I’d like to book threading/de-tan (___) at Xing',
   intro: {

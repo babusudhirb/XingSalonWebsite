@@ -1,5 +1,5 @@
-import { img, serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { IconKey, ServicePageContent } from './types';
 
 type HairCarePageConfig = {
@@ -12,7 +12,6 @@ type HairCarePageConfig = {
   menuTitle: string;
   concern: string;
   benefits: Array<{ icon: IconKey; title: string }>;
-  heroImage?: ServicePageContent['hero']['image'];
   related: Array<{ slug: string; text: string }>;
 };
 
@@ -31,7 +30,7 @@ function createHairCarePage(config: HairCarePageConfig): ServicePageContent {
       h1: h1For(config.slug),
       sub: config.sub,
       chips: standardChips,
-      image: config.heroImage ?? serviceHero('hair-spa', 'Relaxing hair spa wash and scalp massage at Xing Salon'),
+      image: serviceImage(config.slug),
     },
     whatsappText: `Hi, I’d like to book ${config.label} at Xing`,
     whatsappSuffix: '. My hair concern is ___.',
@@ -90,7 +89,6 @@ export const blowDryingStyling = createHairCarePage({
   introTitle: 'Blow Drying & Hair Styling in Sarjapur Road, HSR Layout & Brookfield',
   intro: 'Choose smooth volume, sleek straight hair, soft waves or defined curls. Xing stylists create a finish that suits your hair texture and your plans for the day.',
   menuTitle: 'Blow Drying & Styling Services', concern: 'desired finish',
-  heroImage: img('svc-hair', 'Professional blow dry and hair styling at Xing Salon Bangalore', 640, 480),
   benefits: [{ icon: 'sun', title: 'Smooth volume' }, { icon: 'waves', title: 'Curls and waves' }, { icon: 'sparkles', title: 'Event-ready finish' }],
   related: [{ slug: 'womens-haircut-styling', text: 'Haircuts, layers and complete styling.' }, { slug: 'keratin-treatment', text: 'Frizz control and glossy manageability.' }],
 });

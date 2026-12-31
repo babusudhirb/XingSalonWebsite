@@ -1,4 +1,5 @@
-import { footer, serviceHero, servicePhotos } from '../content';
+import { footer, servicePhotos } from '../content';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 // OWNER: confirm before publishing:
@@ -32,7 +33,7 @@ export const bodyPolish: ServicePageContent = {
       { icon: 'offer', label: 'Free head massage with full body polish' },
       { icon: 'pin', label: '3 salons across Bangalore' },
     ],
-    image: serviceHero('body-polish', 'Body polish scrub being massaged over the back'),
+    image: serviceImage('body-polish'),
   },
   whatsappText: 'Hi, I’d like to book a body polish (___ full body / area) at Xing',
   intro: {

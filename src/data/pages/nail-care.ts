@@ -10,6 +10,7 @@
 //   4. "Walk-ins welcome" (search copy for manicure, nail cutting and quick nail care): confirm.
 import { footer, serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 const instagram = footer.socials.find((social) => social.icon === 'instagram')!;
@@ -255,6 +256,7 @@ const quickRelated = (exclude: string): ServicePageContent['related'] => ({
     { slug: 'quick-nail-care', text: 'Cut, file and polish in one quick session.' },
     { slug: 'nail-cutting-filing', text: 'Neat trimming and shaping in minutes.' },
     { slug: 'nail-polish', text: 'A fresh coat of colour, neatly applied.' },
+    { slug: 'gel-polish', text: 'Glossy, chip-resistant colour, cured to last longer.' },
     { slug: 'manicure', text: 'The full ritual: cuticle care, massage and polish.' },
   ]
     .filter((item) => item.slug !== exclude)
@@ -271,7 +273,7 @@ export const nailCuttingFiling: ServicePageContent = {
     sub: 'Neat trimming and shaping for hands or feet, in a quick visit that fits any day.',
     cta: 'Book on WhatsApp',
     chips: quickChips,
-    image: photo(5, 'Nail filing', 'Toenails filed and shaped during a pedicure'),
+    image: serviceImage('nail-cutting-filing'),
   },
   whatsappText: 'Hi, I’d like to book nail cutting & filing at Xing',
   intro: {
@@ -333,7 +335,7 @@ export const nailPolish: ServicePageContent = {
     sub: 'A fresh coat of colour in your favourite shade, neatly applied on hands or feet.',
     cta: 'Book on WhatsApp',
     chips: quickChips,
-    image: photo(4, 'Nude polish', 'Hands with a neat nude polish finish'),
+    image: serviceImage('nail-polish'),
   },
   whatsappText: 'Hi, I’d like to book a nail polish at Xing',
   intro: {
@@ -348,12 +350,12 @@ export const nailPolish: ServicePageContent = {
     eyebrow: 'Quick Service',
     title: 'Regular Nail Polish',
     askText: 'Looking for a particular shade? Ask us on WhatsApp.',
-    moreLink: { slug: 'quick-nail-care', text: 'Want your nails shaped too?', label: 'Quick Nail Care combo', also: [{ slug: 'nail-art', label: 'Gel polish & nail art' }] },
+    moreLink: { slug: 'quick-nail-care', text: 'Want your nails shaped too?', label: 'Quick Nail Care combo', also: [{ slug: 'gel-polish', label: 'Gel Polish' }, { slug: 'nail-art', label: 'Nail art' }] },
   },
   audience: {
     title: 'Who It’s For',
     items: ['Anyone who wants fresh colour without a full manicure', 'Last-minute plans: meetings, dinners and functions', 'Toenails that are tricky to paint neatly yourself'],
-    note: 'Prefer longer-lasting colour? Ask about gel polish on our nail art menu.',
+    note: 'Prefer longer-lasting colour? Choose our Gel Polish instead.',
   },
   process: {
     title: 'What to Expect',
@@ -385,6 +387,62 @@ export const nailPolish: ServicePageContent = {
   cta: 'Fresh colour, neatly done. Book a nail polish at Xing today.',
 };
 
+export const gelPolish: ServicePageContent = {
+  slug: 'gel-polish',
+  order: quickOrder,
+  seo: seoFor('gel-polish', { serviceType: 'Gel Polish Application', providerType: 'NailSalon' }),
+  hero: {
+    eyebrow: 'Nail Care · File & Polish',
+    h1: h1For('gel-polish'),
+    sub: 'Glossy, chip-resistant colour, cured for a longer-lasting finish.',
+    cta: 'Book on WhatsApp',
+    chips: [
+      { icon: 'sparkles', label: 'Glossy finish' },
+      { icon: 'sun', label: 'Cured under a lamp' },
+      { icon: 'pin', label: '3 salons across Bangalore' },
+    ],
+    image: serviceImage('gel-polish'),
+  },
+  whatsappText: 'Hi, I’d like to book gel polish at Xing',
+  intro: {
+    eyebrow: 'Gel Polish',
+    title: 'Gel Polish in Sarjapur Road, HSR Layout & Brookfield',
+    paragraphs: [
+      'Gel polish gives you rich, glossy colour that stays neat for longer than regular polish. Your technician shapes and preps your nails, applies the shade you choose in thin coats and cures each one under a lamp, so it is set before you leave.',
+      'It’s a good choice before a holiday, a wedding or a busy few weeks when you don’t want to think about chips. Want a design on top? Pair it with nail art. Prefer to change colours often? Regular polish is quicker to take off at home.',
+    ],
+  },
+  menu: {
+    eyebrow: 'File & Polish',
+    title: 'Gel Polish',
+    askText: 'Looking for a particular shade? Ask us on WhatsApp.',
+    moreLink: { slug: 'nail-polish', text: 'Prefer regular polish?', label: 'Normal Polish', also: [{ slug: 'nail-art', label: 'Nail art' }] },
+  },
+  audience: {
+    title: 'Who It’s For',
+    items: ['Anyone who wants glossy colour that lasts longer than regular polish', 'Weddings, holidays and busy weeks', 'Natural nails that you want to keep neat between visits'],
+    note: 'Cuts, a nail infection or a past reaction to gel products? Tell your technician first.',
+  },
+  process: {
+    title: 'What to Expect',
+    steps: [{ title: 'Pick your shade' }, { title: 'Prep and shape' }, { title: 'Apply and cure' }, { title: 'Glossy top coat' }],
+  },
+  aftercare: {
+    title: 'Make Your Gel Polish Last',
+    tips: ['Use a cuticle oil a few times a week.', 'Wear gloves for cleaning and washing dishes.', 'Avoid using your nails as tools.', 'Don’t peel or pick the polish. Book a professional removal.'],
+  },
+  offerBand,
+  locationsTitle: 'Gel Polish Near You in Bangalore',
+  faqTitle: 'Gel Polish FAQs',
+  faqs: [
+    { q: 'How long does gel polish last?', a: 'Often around two weeks. It varies with your nails, your routine and how you care for them.' },
+    { q: 'How is it different from normal polish?', a: 'Gel polish is cured under a lamp and lasts longer. Normal polish air-dries, chips sooner and is easier to change often.' },
+    { q: 'How is it removed?', a: 'Have it removed professionally at the salon. Don’t peel it, as that can damage your natural nails.' },
+  ],
+  related: quickRelated('gel-polish'),
+  cta: 'Glossy colour that lasts. Book gel polish at Xing today.',
+};
+
 export const quickNailCare: ServicePageContent = {
   slug: 'quick-nail-care',
   order: quickOrder,
@@ -396,7 +454,7 @@ export const quickNailCare: ServicePageContent = {
     cta: 'Book on WhatsApp',
     badge: 'Combo',
     chips: quickChips,
-    image: photo(3, 'Soft, groomed hands', 'Soft, well-groomed hands after a manicure'),
+    image: serviceImage('quick-nail-care'),
   },
   whatsappText: 'Hi, I’d like to book Quick Nail Care (cut, file & polish) at Xing',
   intro: {

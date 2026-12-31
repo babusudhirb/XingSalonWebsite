@@ -14,7 +14,7 @@ function CardImage({ service, priority }: { service: Service; priority: boolean 
   const image = servicePages[service.slug]?.hero.image;
   if (!image || image.src.endsWith('.svg')) {
     return (
-      <div aria-hidden className="grid aspect-video place-items-center bg-gradient-to-br from-blush to-[#F2B8C6] px-6 text-center">
+      <div aria-hidden className="grid aspect-photo place-items-center bg-gradient-to-br from-blush to-[#F2B8C6] px-6 text-center">
         <span className="font-display text-3xl font-medium italic leading-tight text-berry">{service.menuLabel}</span>
       </div>
     );
@@ -24,13 +24,14 @@ function CardImage({ service, priority }: { service: Service; priority: boolean 
       src={image.src}
       srcSet={image.srcSet}
       sizes={image.srcSet ? CARD_SIZES : undefined}
-      alt={`${service.label} at Xing salon Bangalore`}
+      alt={image.alt}
+      style={image.focus ? { objectPosition: image.focus } : undefined}
       width={image.width}
       height={image.height}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
       {...(priority && ({ fetchpriority: 'high' } as Record<string, string>))}
-      className="aspect-video w-full object-cover"
+      className="aspect-photo w-full object-cover"
     />
   );
 }

@@ -1,5 +1,5 @@
-import { serviceHero } from '../content';
 import { h1For, seoFor } from './catalogue';
+import { serviceImage } from '../serviceImages';
 import type { IconKey, ServicePageContent } from './types';
 
 type Config = { slug: string; label: string; section: string; intro: string; benefits: Array<{ icon: IconKey; title: string }>; related: Array<{ slug: string; text: string }> };
@@ -9,7 +9,7 @@ const chips: ServicePageContent['hero']['chips'] = [{ icon: 'sparkles', label: '
 function page(config: Config): ServicePageContent {
   return {
     slug: config.slug, seo: seoFor(config.slug),
-    hero: { eyebrow: `Nail Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceHero('nail-art', `${config.label} at Xing Salon Bangalore`) },
+    hero: { eyebrow: `Nail Care · ${config.section}`, h1: h1For(config.slug), sub: config.intro, chips, image: serviceImage(config.slug) },
     whatsappText: `Hi, I’d like to book ${config.label} at Xing`,
     intro: { eyebrow: config.section, title: `${config.label} in Sarjapur Road, HSR Layout & Brookfield`, paragraphs: ['Available at all three Xing salons in Bangalore. Your nail artist starts with the finish, shape or support you want, then recommends the right option for your natural nails.'] },
     menu: { title: config.label, askText: 'Not sure which nail service suits you? Ask us on WhatsApp.' },

@@ -1,7 +1,8 @@
 // Hair treatments: Nanoplastia. No prices.
-import { img, workPhotos } from '../content';
+import { workPhotos } from '../content';
 import { h1For, seoFor } from './catalogue';
 import { chips, compare, crossNoteLink, instagramMore, shared } from './hairTreatments';
+import { serviceImage } from '../serviceImages';
 import type { ServicePageContent } from './types';
 
 export const nanoplastia: ServicePageContent = {
@@ -14,7 +15,7 @@ export const nanoplastia: ServicePageContent = {
     sub: 'Next-level smoothing for frizzy, wavy or curly hair, with silky, straighter results that still look natural.',
     cta: 'Book a Consultation on WhatsApp',
     chips,
-    image: img('work-nanoplastia-1', 'Sleek V-cut lengths at Xing Salon Bangalore', 600, 800),
+    image: serviceImage('nanoplastia'),
   },
   whatsappText: 'Hi, I’d like a nanoplastia consultation at Xing',
   whatsappSuffix: '. My hair concern is ___',

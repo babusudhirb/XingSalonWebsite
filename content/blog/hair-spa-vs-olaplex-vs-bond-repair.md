@@ -1,7 +1,7 @@
 ---
 title: "Hair Spa vs Olaplex vs Bond Repair: Which Treatment Does Your Hair Need?"
 slug: hair-spa-vs-olaplex-vs-bond-repair
-metaTitle: "Hair Spa vs Olaplex vs Bond Repair: Which One?"
+metaTitle: "Hair Spa vs Olaplex vs Bond Repair: Which One? – Xing Salon"
 metaDescription: "Hair spa vs Olaplex vs bond repair: one softens the surface, the others work on weak bonds. Use a two-minute test to see which your hair needs first."
 primaryKeyword: "hair spa vs olaplex"
 secondaryKeywords: ["bond repair treatment", "olaplex or hair spa", "hair spa for dry hair", "olaplex for bleached hair"]

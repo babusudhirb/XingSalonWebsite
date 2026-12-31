@@ -1,7 +1,7 @@
 ---
 title: "Hydra Facial Aftercare: What to Do and Avoid After Your Facial"
 slug: hydra-facial-aftercare
-metaTitle: "Hydra Facial Aftercare: What to Do and Avoid"
+metaTitle: "Hydra Facial Aftercare: What to Do and Avoid – Xing Salon"
 metaDescription: "Hydra Facial aftercare on a timeline: what to do and avoid in the first 24 hours, days two and three, and week one, plus signs you should call for help."
 primaryKeyword: "hydra facial aftercare"
 secondaryKeywords: ["what to do after hydra facial", "can i wear makeup after hydra facial", "what not to do after hydra facial"]

@@ -84,7 +84,7 @@ It often costs more than a basic facial because of the equipment and serums. It'
 
 A Hydra Facial is a **good choice if** you've had regular facials and still feel congested a day later. A regular facial is a **good choice if** suction or gadgets put you off.
 
-Our [Hydra Facial](/services/hydra-facial) is {{price:hydra-facial}} on the current offer. For [facials and clean-ups](/services/facial-cleanup), your salon confirms the price after a consultation, since there are several kinds. You can see all the current ones on the [skin care offers page](/skin-care-offers).
+Our [Hydra Facial](/services/hydra-facial) is {{price:hydra-facial}} on the current offer. For [facials and clean-ups](/services/facial-cleanup), your salon confirms the price after a consultation, since there are several kinds. If you pick the Hydra Facial, read [what to avoid afterwards](/blog/hydra-facial-aftercare) before you book a day. You can see all the current ones on the [skin care offers page](/skin-care-offers).
 
 ## How long do the results last?
 

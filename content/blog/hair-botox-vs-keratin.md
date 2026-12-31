@@ -108,7 +108,7 @@ The [FDA's advice on smoothing products](https://www.fda.gov/cosmetics/cosmetic-
 
 ## What about cost?
 
-Price for any deep treatment moves with length, thickness and product. For hair Botox, ask the salon that offers it, and ask how many weeks they expect it to last on hair like yours.
+Price for any deep treatment moves with length, thickness and product; our guide to [what decides a keratin quote](/blog/keratin-treatment-cost-bangalore) explains each factor. For hair Botox, ask the salon that offers it, and ask how many weeks they expect it to last on hair like yours.
 
 At Xing, the current offer on [keratin treatment](/services/keratin-treatment) is {{price:keratin}} for any length, and an [Olaplex bond repair treatment](/offers/olaplex-bond-repair) is {{price:olaplex-bond-repair}}. Seeing the two together helps, because it's easy to ask for the first when you need the second.
 

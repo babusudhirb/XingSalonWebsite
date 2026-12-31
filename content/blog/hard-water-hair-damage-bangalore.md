@@ -43,7 +43,7 @@ Some of it is. The city uses a mix: piped river water in many areas, and borewel
 
 Groundwater varies enormously. A city-wide survey by the state's Department of Mines and Geology, [summarised by India Water Portal](https://www.indiawaterportal.org/articles/hydrology-and-quality-groundwater-and-around-bangalore-city-review-and-excerpts-report), found that about 8.5 per cent of over 2,000 samples went past the permissible limit for hardness. So most samples were within it, and a noticeable minority were well above. Your neighbour's experience may not match yours.
 
-That's why one-size advice fails here. An apartment on tanker water in summer can have very different water from the same building during the rains.
+That's why one-size advice fails here. An apartment on tanker water in summer can have very different water from the same building [during the rains](/blog/monsoon-hair-care-bangalore).
 
 ## How does hard water affect hair?
 

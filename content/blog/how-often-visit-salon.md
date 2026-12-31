@@ -1,7 +1,7 @@
 ---
 title: "How Often Should You Visit a Salon? A Practical Hair, Skin and Nail Maintenance Calendar"
 slug: how-often-visit-salon
-metaTitle: "How Often Should You Visit a Salon? A Calendar"
+metaTitle: "How Often Should You Visit a Salon? A Calendar – Xing Salon"
 metaDescription: "How often should you visit a salon? Use this simple hair, skin and nail calendar with ranges for cuts, colour, facials and nails, and skip what you can."
 primaryKeyword: "how often should you visit a salon"
 secondaryKeywords: ["how often to cut hair", "how often to get a facial", "salon maintenance schedule", "how often to do manicure"]

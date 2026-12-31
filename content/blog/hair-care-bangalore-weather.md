@@ -1,7 +1,7 @@
 ---
 title: "Hair Care in Bangalore: Managing Frizz, Humidity, Dust and Seasonal Changes"
 slug: hair-care-bangalore-weather
-metaTitle: "Hair Care in Bangalore: Frizz, Dust and Seasons"
+metaTitle: "Hair Care in Bangalore: Frizz, Dust and Seasons – Xing Salon"
 metaDescription: "Hair care in Bangalore through the year: manage frizz in the rains, dryness in winter and dust on the commute with simple routines and the right treatment."
 primaryKeyword: "hair care in Bangalore"
 secondaryKeywords: ["frizzy hair in humid weather", "hair care by season", "dust and hair", "hair care for bangalore weather"]

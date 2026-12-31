@@ -101,7 +101,7 @@ Allergy and damage are separate problems. The [NHS page on dye reactions](https:
 
 ## What does repair cost?
 
-It depends on length, thickness and how many visits you need. Our current offer on an Olaplex bond repair treatment is {{price:olaplex-bond-repair}}; the [offer page](/offers/olaplex-bond-repair) shows what's included. For a trim, toner or combined plan, your salon confirms the price after a consultation.
+It depends on length, thickness and how many visits you need. Our current offer on an Olaplex bond repair treatment is {{price:olaplex-bond-repair}}; the [offer page](/offers/olaplex-bond-repair) shows what's included. If the damaged ends have to go, choose [a cut that suits your face and texture](/blog/haircut-for-face-shape-women). For a trim, toner or combined plan, your salon confirms the price after a consultation.
 
 Ask for a plan in stages so you can stop when your hair feels right. You shouldn't have to buy a full course on the first day.
 

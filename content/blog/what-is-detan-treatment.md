@@ -1,7 +1,7 @@
 ---
 title: "De-Tan Treatment in Bangalore: What to Expect and How to Maintain Results"
 slug: what-is-detan-treatment
-metaTitle: "De-Tan Treatment in Bangalore: What to Expect"
+metaTitle: "De-Tan Treatment in Bangalore: What to Expect – Xing Salon"
 metaDescription: "A de-tan treatment in Bangalore can freshen sun-dulled skin. See how it works, how many visits help, who should avoid it and how to keep the results."
 primaryKeyword: "de-tan treatment in Bangalore"
 secondaryKeywords: ["how to remove tan", "de-tan for face", "de-tan for hands", "tan removal facial"]

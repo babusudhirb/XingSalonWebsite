@@ -104,7 +104,7 @@ There is a second ingredient to know about. Several "formaldehyde-free" straight
 
 ## How do the costs compare?
 
-Nanoplastia tends to cost more, since it takes finer sections and more ironing. At Xing, [keratin](/services/keratin-treatment) is {{price:keratin}} for any length on the current offer, while [nanoplastia](/services/nanoplastia) starts from {{price:nanoplastia}} and moves with length and thickness.
+Nanoplastia tends to cost more, since it takes finer sections and more ironing. See [how keratin is priced](/blog/keratin-treatment-cost-bangalore) for the details. At Xing, [keratin](/services/keratin-treatment) is {{price:keratin}} for any length on the current offer, while [nanoplastia](/services/nanoplastia) starts from {{price:nanoplastia}} and moves with length and thickness.
 
 Think about value over the months, not the bill on the day. If nanoplastia ends a daily twenty-minute ironing habit, the extra is easy to justify. If you mostly tie your hair up for work, it isn't.
 

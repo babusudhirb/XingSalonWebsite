@@ -93,7 +93,7 @@ Ask what they'd leave out for you. That question gets better answers than "what 
 
 ## Who is a salon facial right for?
 
-It's a **good choice if** your skin is generally healthy, you want it to look fresher, and you're willing to use sunscreen afterwards.
+It's a **good choice if** your skin is generally healthy, you want it to look fresher, and you're willing to follow simple [aftercare](/blog/hydra-facial-aftercare) and use sunscreen.
 
 **Avoid or wait if** you have active infection, cold sores, open or sunburnt skin, painful acne, or a flare of eczema, rosacea or psoriasis. Leave a gap after peels, laser or injectables, and follow the advice of whoever did them. If you're pregnant, ask for a fragrance-free facial and check the ingredients with your doctor.
 

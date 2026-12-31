@@ -1,7 +1,7 @@
 ---
 title: "What Happens During a Professional Hair Colour Consultation? A Real Customer Journey"
 slug: first-time-hair-colour-consultation-questions
-metaTitle: "Hair Colour Consultation: What Really Happens"
+metaTitle: "Hair Colour Consultation: What Really Happens – Xing Salon"
 metaDescription: "What happens in a professional hair colour consultation? Follow each step, from hair history and patch test to shade, price and plan, and what to ask."
 primaryKeyword: "professional hair colour consultation"
 secondaryKeywords: ["hair colour consultation questions", "first time hair colour", "strand test", "what to ask a hair colourist"]

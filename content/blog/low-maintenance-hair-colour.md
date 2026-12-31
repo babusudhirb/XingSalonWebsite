@@ -1,7 +1,7 @@
 ---
 title: "How to Choose a Low-Maintenance Hair Colour for Your Lifestyle"
 slug: low-maintenance-hair-colour
-metaTitle: "Low-Maintenance Hair Colour for Busy Lives"
+metaTitle: "Low-Maintenance Hair Colour for Busy Lives – Xing Salon"
 metaDescription: "Choose a low-maintenance hair colour by matching shade, placement and grow-out to your week. See which options last and how often you'll need to return."
 primaryKeyword: "low-maintenance hair colour"
 secondaryKeywords: ["hair colour that grows out well", "low upkeep hair colour", "hair colour for working women"]

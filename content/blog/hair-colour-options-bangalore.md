@@ -50,7 +50,7 @@ These ranges vary with your natural shade, how fast your hair grows and how ofte
 
 ## Global colour: one shade everywhere
 
-This is the simplest idea. Your stylist mixes one shade and applies it from root to end. It's the usual choice for covering grey, deepening faded lengths, or moving from black to a warm brown or burgundy.
+This is the simplest idea. Your stylist mixes one shade and applies it from root to end. It's the usual choice for [covering grey](/blog/grey-hair-coverage-options), deepening faded lengths, or moving from black to a warm brown or burgundy.
 
 Dark, rich shades can often be done without bleach. Light caramel or blonde on black hair cannot. Colour can only lift natural hair a few levels by itself, and it can't lift old colour much at all.
 

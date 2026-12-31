@@ -1,3 +1,4 @@
+import { BrandStrip } from '../components/BrandStrip';
 import { BranchesSection } from '../components/BranchesSection';
 import { CtaBand } from '../components/Footer';
 import { Hero } from '../components/Hero';
@@ -20,6 +21,7 @@ export default function Landing() {
       <HomepageOffers />
       <HomeOfficeReady />
       <Services />
+      <BrandStrip />
       <WhyXing />
       <HomeResults />
       <Reviews />

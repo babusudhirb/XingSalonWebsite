@@ -94,6 +94,7 @@ export function Picture({ image, eager = false, decorative = false, sizes, prior
       {...(priority && ({ fetchpriority: 'high' } as Record<string, string>))}
       decoding="async"
       draggable={false}
+      style={image.focus ? { objectPosition: image.focus } : undefined}
       className={className}
     />
   );

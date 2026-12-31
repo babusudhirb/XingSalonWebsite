@@ -17,6 +17,8 @@ interface WhyXingProps {
   tone?: 'blush' | 'cream';
   /** One salon's own features, as a chip row under the promises. */
   atThisSalon?: string[];
+  /** Less space and smaller icons from 768px; the words are the same. */
+  compact?: boolean;
 }
 
 /**
@@ -25,9 +27,9 @@ interface WhyXingProps {
  * here is under 13px, and only utility classes and `heavy` are used, as the offer pages get just those
  * (lib/whyXingHtml.ts).
  */
-export function WhyXing({ heading = whyXing.heading, tone = 'blush', atThisSalon }: WhyXingProps) {
+export function WhyXing({ heading = whyXing.heading, tone = 'blush', atThisSalon, compact = false }: WhyXingProps) {
   return (
-    <section id="why-xing" data-why-xing="" aria-labelledby="why-xing-title" className={cn('relative py-8 md:py-section', tone === 'blush' ? 'bg-blush' : 'bg-cream')}>
+    <section id="why-xing" data-why-xing="" aria-labelledby="why-xing-title" className={cn(compact ? 'relative py-8 md:py-12' : 'relative py-8 md:py-section', tone === 'blush' ? 'bg-blush' : 'bg-cream')}>
       <div className="mx-auto w-full max-w-site px-gutter">
         <div className="max-w-3xl md:mx-auto md:text-center">
           <p className="text-sm font-medium uppercase leading-snug tracking-[0.22em] text-berry">{whyXing.eyebrow}</p>
@@ -37,12 +39,12 @@ export function WhyXing({ heading = whyXing.heading, tone = 'blush', atThisSalon
           <p className="heavy mt-1.5 text-balance text-[1.0625rem] leading-snug tracking-[-0.02em] text-ink max-[389px]:tracking-[-0.04em] md:mt-3 md:tracking-normal md:text-[1.375rem]">{whyXing.vision}</p>
         </div>
 
-        <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-3 p-0 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+        <ul className={cn('m-0 mt-5 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 md:gap-x-8', compact ? 'md:mt-8 md:gap-y-6' : 'md:mt-12 md:gap-y-12')}>
           {whyXing.items.map((item) => {
             const Icon = ICON[item.icon];
             return (
               <li key={item.title} className="min-w-0 md:text-center">
-                <Icon aria-hidden className="block size-6 text-berry md:mx-auto md:size-10" strokeWidth={1.5} />
+                <Icon aria-hidden className={cn('block size-6 text-berry md:mx-auto', compact ? 'md:size-8' : 'md:size-10')} strokeWidth={1.5} />
                 <h3 className="heavy mt-1.5 text-balance text-[1rem] leading-[1.2] text-ink md:mt-4 md:text-[1.125rem] lg:text-[1.25rem]">{item.title}</h3>
                 <p className="mt-0.5 text-balance text-[0.8125rem] leading-[1.35] text-muted md:mt-1.5 md:text-[0.9375rem]">{item.text}</p>
               </li>

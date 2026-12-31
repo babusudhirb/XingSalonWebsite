@@ -1,9 +1,10 @@
 // Single source of truth for all site copy, links and image references.
 // Keep this file free of React/asset imports: vite.config.ts also reads it to build SEO tags.
 import { CTA } from './style';
-import { allHoursText, bookingSlots, ratingHeadline, SALON_HOURS, topRating, totalReviewsLabel, totalReviewsRounded } from './branches';
+import { allHoursText, ratingHeadline, SALON_HOURS, topRating, totalReviewsLabel, totalReviewsRounded } from './branches';
 import { offerPagePaths } from './staticOfferPages';
 import type { IconKey } from './pages/types';
+import { serviceImage } from './serviceImages';
 
 export interface Img {
   src: string;
@@ -14,6 +15,8 @@ export interface Img {
   avifSrcSet?: string;
   /** Smaller versions for small screens, e.g. "/images/hero-480.webp 480w, …". */
   srcSet?: string;
+  /** CSS object-position: what stays in view when the frame crops the photo. */
+  focus?: string;
 }
 
 /** An image in /public/images, by file name (without .webp). */
@@ -114,7 +117,6 @@ const heroSlide = (name: string, lines: HeroSlide['lines'], position: string, he
  * a line here. Keep the face clear of the lower left, where the quote sits.
  */
 const heroSlides: HeroSlide[] = [
-  heroSlide('turn', ['Turn', 'every head.'], '40% 0%', 1308, 'Woman with long, glossy brunette waves looking over her shoulder in a red satin dress'),
   heroSlide('quiet', ['Quietly', 'unforgettable.'], '50% 0%', 1104, 'Woman with voluminous chestnut waves and a side-swept fringe, wearing black'),
   heroSlide('mood', ['Good hair.', 'Great mood.'], '45% 0%', 1104, 'Laughing woman with long, layered brunette hair in a black top'),
   heroSlide('glow', ['Glow like', 'you mean it.'], '60% 0%', 1104, 'Smiling woman with closed eyes and highlighted brunette waves in a cream knit'),
@@ -148,7 +150,7 @@ export const services = {
       title: 'Hair Care',
       text: 'Cuts, colour, smoothing and treatments.',
       href: '/services/hair-care',
-      image: img('svc-hair', 'Styling stations with round lit mirrors at Xing HSR Layout', 640, 480),
+      image: serviceImage('hair-care'),
     },
     {
       title: 'Skin Care',
@@ -156,13 +158,13 @@ export const services = {
       href: '/services/skin-body',
       // Shown over the card photo.
       badge: 'Bestseller',
-      image: img('svc-skin', 'Pedicure lounge with armchairs at Xing HSR Layout', 640, 480),
+      image: serviceImage('skin-body'),
     },
     {
       title: 'Nail Care',
       text: 'Mani-pedi, extensions and nail art.',
       href: '/services/nail-care',
-      image: img('svc-nails', 'The Nail Bar with neon signs at Xing HSR Layout', 640, 480),
+      image: serviceImage('nail-care'),
     },
   ],
 };
@@ -317,7 +319,7 @@ const serviceMenuSource = [
     page: 'nail-extensions',
     note: '',
     sections: [
-      { title: 'File & Polish', items: ['Cut & File', 'Normal Polish', 'Cut, File & Polish'] },
+      { title: 'File & Polish', items: ['Cut & File', 'Normal Polish', 'Gel Polish', 'Cut, File & Polish'] },
       {
         title: 'Extensions',
         items: ['Acrylic with Gel Polish', 'Temporary', 'Poly Gel', 'UV Builder Hard Gel', 'Builder in a Bottle'],
@@ -498,7 +500,7 @@ export const guides = {
         'Healthy hair stays nourished with one session a month.',
         'Pair spa sessions with regular trims to keep ends strong and smooth.',
       ],
-      image: img('guide-hair-spa', 'Stylist blow-drying a client’s hair after a spa treatment', 640, 400),
+      image: serviceImage('anti-hairfall-hair-spa'),
     },
   ],
 };
@@ -1004,12 +1006,6 @@ export const footer = {
 };
 
 export const booking = {
-  title: 'Book Your Appointment',
-  steps: ['Service', 'Visit', 'Details'],
-  /** Legacy CTA names retained for offer validation; the appointment builder renders the detailed menu above. */
+  /** The names booking links may use (`bookAs`); data/bookingMenu.ts turns each into a cart item. */
   services: ['Haircut & Styling', 'Hair Colour', 'Global Hair Colour', 'Balayage', 'Highlights', 'Crazy Fashion Colour', 'Hair Treatment', 'Keratin Treatment', 'Hair Spa', 'Skin & Facial', 'Body Polish', 'Waxing', 'Threading & De-tan', 'Manicure & Pedicure', 'Nails', 'Men Grooming', 'Consultation'],
-  // Each salon's hourly slots; with no salon chosen, the widest range.
-  slotsFor: (salon?: Parameters<typeof bookingSlots>[0]) => bookingSlots(salon),
-  successTitle: 'Request received!',
-  successText: 'Send it to us on WhatsApp to confirm your slot — our team will reply shortly.',
 };

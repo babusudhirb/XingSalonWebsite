@@ -574,9 +574,9 @@ export function metaFor(url: string, extra: PageMeta[] = []) {
 
 // ---------- Blog
 
-const BLOG_TITLE = 'Hair, Skin & Nail Care Blog | Xing Premium Salon Bangalore';
+const BLOG_TITLE = 'Hair & Skin Care Blog | Xing Premium Salon Bangalore';
 const BLOG_DESCRIPTION =
-  'Practical hair, skin and nail care advice from Xing Premium Unisex Salon in Bangalore: hair spas, keratin, colour, facials, waxing and nails.';
+  'Hair and skin guides from Xing Premium Unisex Salon in Bangalore: keratin, nanoplastia, hair colour, hair spas, facials, aftercare and choosing a salon.';
 
 const organization = {
   '@type': 'Organization',

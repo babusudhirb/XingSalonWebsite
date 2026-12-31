@@ -245,10 +245,13 @@ export function Header({ utilityBar = true }: { utilityBar?: boolean } = {}) {
     setMenuOpen(true);
   };
   const blogTopics = [
-    { label: 'Hair Care', href: '/blog/category/hair-care' },
     { label: 'Hair Treatments', href: '/blog/category/hair-treatments' },
     { label: 'Hair Colour', href: '/blog/category/hair-colour' },
-    { label: 'Skin Care & Waxing', href: '/blog/category/skin-care' },
+    { label: 'Hair Care', href: '/blog/category/hair-care' },
+    { label: 'Skin & Beauty', href: '/blog/category/skin-and-beauty' },
+    { label: 'Bangalore Concerns', href: '/blog/category/bangalore-concerns' },
+    { label: 'Salon Guides', href: '/blog/category/salon-guides' },
+    { label: 'Aftercare', href: '/blog/category/aftercare' },
   ];
   const faqTopics = [
     { label: 'Smoothing & Treatments', href: `${faqPath}#treatments` },

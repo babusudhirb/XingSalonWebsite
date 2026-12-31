@@ -92,7 +92,7 @@ export function BlogListPage({ category }: { category?: BlogCategory }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search articles, e.g. keratin, dandruff"
+              placeholder="Search articles, e.g. keratin, hard water"
               className="w-full bg-transparent py-3 text-base text-ink outline-none placeholder:text-muted"
             />
           </label>

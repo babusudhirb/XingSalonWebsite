@@ -1,202 +1,129 @@
 ---
-title: "Grey Hair Coverage: Global Colour vs Root Touch-Up"
+title: "Grey Hair Coverage: Root Touch-Up vs Global Hair Colour"
 slug: grey-hair-coverage-options
-metaTitle: "Grey Hair Coverage: Global Colour or Root Touch-Up?"
-metaDescription: "Compare grey hair coverage options: global colour, root touch-ups, ammonia-free colour and highlights for blending, for men and women, plus upkeep tips."
+metaTitle: "Grey Hair Coverage: Root Touch-Up or Global Colour?"
+metaDescription: "Grey hair coverage compared: root touch-up, global colour or blending with highlights. See how often you'd return, what each needs and how to choose."
 primaryKeyword: "grey hair coverage"
-secondaryKeywords: ["root touch up", "global colour"]
+secondaryKeywords: ["root touch up or global colour", "how to cover grey hair", "grey blending highlights", "hair colour for men grey"]
 category: "Hair Colour"
-tags: ["grey coverage", "global colour", "root touch-up", "men's colour"]
+tags: ["grey hair", "root touch-up", "global hair colour"]
 author: "Xing Salon Team"
 publishDate: 2026-12-10
-updatedDate: 2026-12-28
+updatedDate: 2026-12-31
 featuredImage: { src: "/og/blog/grey-hair-coverage-options.webp", width: 1200, height: 630, srcSet: "/images/blog/grey-hair-coverage-options-card.webp 640w, /og/blog/grey-hair-coverage-options.webp 1200w" }
-featuredImageAlt: "Warm brown global hair colour on layered hair at Xing Salon Bangalore"
-relatedServices: ["global-hair-color", "mens-haircut-beard-grooming"]
-relatedPosts: ["root-touch-up-frequency", "ammonia-free-hair-colour", "make-hair-colour-last"]
+featuredImageAlt: "Even warm brown global hair colour on layered hair at Xing Salon Bangalore"
+relatedServices: ["global-hair-color"]
+relatedPosts: ["hair-colour-cost-bangalore", "low-maintenance-hair-colour", "make-hair-colour-last"]
 draft: false
 takeaways:
-  - "Global colour gives one even shade from roots to ends; a root touch-up colours only new growth."
-  - "Most people book a root touch-up every 4–6 weeks to keep greys covered."
-  - "Ammonia-free versions of global colour and root touch-up are available."
-  - "Highlights can help blend greys for a softer, lower-maintenance look."
-  - "Men's grey coverage follows the same principles, with beard colour as an option."
+  - "A root touch-up colours new growth only; global colour refreshes the full length."
+  - "Most people alternate: several root visits, then one full colour when lengths fade."
+  - "Blending with fine highlights can stretch the gap between visits."
+  - "Coarse grey hair resists colour, so processing time and shade choice matter."
 faqs:
-  - q: "What's the best way to cover grey hair?"
-    a: "Global colour and root touch-ups are the most popular ways to cover greys. Global colour gives an even shade all over; root touch-ups keep regrowth covered between global colours."
-  - q: "How often do I need a root touch-up for greys?"
-    a: "Most people book one every 4–6 weeks, depending on how fast their hair grows and how visible their greys or regrowth are."
-  - q: "Is ammonia-free colour good for grey coverage?"
-    a: "Both global colour and root touch-up are available in ammonia-free versions at Xing. Your stylist will recommend the right formula and shade for your greys."
-  - q: "Can men cover greys in their hair and beard?"
-    a: "Yes. Our men's grooming services include global colour, ammonia-free options, highlights and beard colour to even out greys."
+  - q: "How often should I touch up grey roots?"
+    a: "Every three to six weeks is typical, depending on contrast. White regrowth against a dark shade shows soonest at the parting. If you find yourself booking every two weeks, the shade is probably too dark for the amount of grey you have. Going one level lighter, or adding a few highlights, usually buys extra time."
+  - q: "Can global colour cover 100% grey hair?"
+    a: "Usually, with a permanent shade that has enough depth and the right processing time. Natural browns do this best. Very light, red or fashion shades look more transparent on white strands. If your temples always resist, tell your stylist so they can start there. You may need a second visit to perfect it."
+  - q: "Is henna better than salon colour for grey?"
+    a: "It's a different trade. Pure henna coats strands in an orange-red tone and lasts well, but shade control is limited and it can block later salon colour. Products sold as black henna may contain strong dyes that trigger allergies. If you already use henna, tell your stylist before any permanent colour or lightening."
+  - q: "Can stress or diet reverse grey hair?"
+    a: "Greying is driven mostly by age and family history. Some medical issues, such as a vitamin deficiency, may contribute, so early or sudden greying is worth mentioning to a doctor. No salon service can bring your natural pigment back. What we can do is cover it, blend it or help you grow it out neatly."
+  - q: "How do I stop colouring and go grey?"
+    a: "Slowly, or with one brave haircut. Fine highlights and lowlights can blur the line between old colour and new growth over several visits. A shorter cut speeds it up. Allow several months to a year for long hair. Use a moisturising mask, because grey hair often feels drier than what you're used to."
 ---
 
-Greys are a natural part of life, and how you handle them is entirely your choice. If you'd like to cover them, there are several ways to do it, each with a different look and level of upkeep. Understanding your **grey hair coverage** options helps you choose the one that suits your hair, your lifestyle and how often you want to visit the salon.
+For grey hair coverage, choose a root touch-up if your lengths still look good and only the new growth shows, and choose global hair colour if you've never coloured before, the lengths have faded, or you want a new shade. Most people end up using both, in turn.
 
-This guide compares global colour, root touch-ups, ammonia-free options and blending techniques, for both women and men.
+The rest is about timing, how much grey you have and where it sits. Those three facts tell you more than your age does.
 
-## The Main Grey Hair Coverage Options
+## Which option gives better grey hair coverage?
 
-At Xing Premium Unisex Salon, the main ways to cover greys are:
+| | Root touch-up | Global colour | Grey blending |
+| --- | --- | --- | --- |
+| **Covers** | New growth, 1–3 cm | Root to tip | Softens, doesn't hide |
+| **Best for** | Keeping an existing shade | First colour, faded lengths | Scattered grey |
+| **How often** | Every 3–6 weeks | A few times a year | Every 2–4 months |
+| **Limit** | Won't fix dull ends | More product on lengths | Some grey stays visible |
 
-1. **Global colour:** one even shade from roots to ends
-2. **Root touch-up:** colour only on the new growth
-3. **Ammonia-free versions** of both
-4. **Highlights to blend greys** for a softer look
+The gaps vary. Hair grows roughly a centimetre a month, so someone with a dark shade and a white hairline will notice regrowth sooner than someone with mixed grey and medium-brown colour.
 
-## Global Colour
+## Why is grey hair harder to colour?
 
-**What it is:** one even shade applied from roots to ends.
+Grey strands have lost their pigment, and many also feel wirier. The surface can be tightly closed, which makes them slow to take colour. You may have seen this at home, when most of your hair turns brown and the temples stay silvery.
 
-**Best for:**
+Salons deal with it in a few ways: a permanent colour with enough depth, a longer processing time, applying to the most stubborn zones first, and mixing in a neutral base shade so that greys don't turn too bright or see-through.
 
-- Covering greys across your whole head
-- First-time colour
-- A full colour change
-- A uniform, polished finish
+It's also why fashion shades and pale colours don't cover grey well. They tint it. That can look lovely, but it's a different goal.
 
-**Grow-out:** a visible root line as your hair grows, so you'll need root touch-ups to maintain it.
+## What happens during a root touch-up?
 
-## Root Touch-Up
+Your stylist matches the shade you already have, sections your hair and applies colour only to the new growth. Overlap is kept small. Covering coloured lengths again and again makes them darker, and drier, than the roots.
 
-**What it is:** colour applied only to the new growth at the roots, matched to your existing shade.
+Near the end, some colour may be combed through for a few minutes to refresh the lengths. That's reasonable now and then. It shouldn't happen every time.
 
-**Best for:**
+Tell them about any home colour you've used since your last visit, even just around the hairline. It changes the formula.
 
-- Keeping greys covered between global colours
-- Maintaining your shade without recolouring your lengths
+## What happens with global colour?
 
-**How often:** most people book one every 4–6 weeks. Our guide to [how often you need a root touch-up](/blog/root-touch-up-frequency) explains what affects the timing.
+The full head is coloured in one shade. On first-time grey coverage, the roots, mid-lengths and ends may go on at different times because they take colour differently. Allow one to two hours at Xing.
 
-## Global Colour vs Root Touch-Up
+![Even warm brown colour on long, waved hair at Xing Salon Bangalore](/images/work-global-5.webp) ![Rich dark brown colour in loose curls at Xing Salon Bangalore](/images/work-global-6.webp "Lighter and darker global browns done at Xing. The lighter one would show less contrast as grey regrowth comes in.")
 
-| | Global Colour | Root Touch-Up |
-| --- | --- | --- |
-| **What's coloured** | All hair, roots to ends | New growth only |
-| **Best for** | Full grey coverage, first-time colour, a colour change | Maintaining coverage between global colours |
-| **Effect on lengths** | Lengths are coloured again | Lengths are left alone |
-| **Upkeep** | Root touch-ups as hair grows | Every 4–6 weeks for most people |
+This is also the time to rethink your shade. Many people keep dyeing their hair the near-black they had at twenty. A brown one or two levels lighter often looks softer against the skin and hides regrowth longer, because white against medium brown is less obvious than white against black.
 
-Most people use both: a global colour to start, then regular root touch-ups, with an occasional global colour when the lengths look faded.
+## Could you blend grey instead of covering it?
 
-Comparing costs as well? See what affects [global hair colour prices](/blog/global-hair-colour-price-bangalore).
+Blending uses thin highlights, sometimes with a few darker strands, to mix grey into the pattern. Nothing is hidden, but nothing stands out either. It works nicely when grey is scattered or gathered at the front.
 
-## Ammonia-Free Options
+Because there's no solid line of colour, you can leave it for months. It's also the most comfortable route if you're thinking of going fully grey, since it bridges the gap. People with only a few white strands may find [low-maintenance colour](/blog/low-maintenance-hair-colour) covers what they need.
 
-Both global colour and root touch-up are available in ammonia-free versions at Xing. They give full, even colour with an ammonia-free formula, and are a popular choice if you colour often and prefer a gentler option. Read our guide to [ammonia-free hair colour](/blog/ammonia-free-hair-colour) to understand the pros and limits.
+## Which one is right for you?
 
-If it's your first time colouring or you have sensitive skin, ask about a patch test before your appointment.
+**A root touch-up is a good choice if:**
 
-## Blending Greys With Highlights
+- you like your current shade;
+- the ends are still glossy;
+- your grey is mostly at the parting and temples.
 
-Not everyone wants full coverage. If you have some greys and want a softer, lower-maintenance look, highlights can help blend them. Lighter strands make regrowth less obvious, so greys growing in look more natural.
+**Global colour is a good choice if:**
 
-**Choose blending if:**
+- this is your first time covering grey;
+- you can see bands of different colour;
+- you'd like to go a little lighter, darker or warmer.
 
-- You have a moderate number of greys
-- You want a softer grow-out
-- You'd like fewer salon visits
-- You want a natural, multi-tonal look
+**Blending is a good choice if** less than about a third of your hair is grey, or you're tired of the monthly routine.
 
-Your stylist can tell you whether blending suits the number and placement of your greys.
+**Avoid or wait if** your scalp is sore or being treated, you've had itching or swelling after dye, or your hair is breaking. During pregnancy, ask your doctor; some people switch to highlights, which touch the scalp less.
 
-## Which Shade Is Right for Grey Coverage?
+## Why does patch testing matter more with regular colour?
 
-The shade makes a big difference to how coverage looks and grows out:
+Frequent colouring means frequent contact with dye. An allergy can appear after years without trouble, and permanent dark shades often contain PPD, a known cause. The [NHS suggests](https://www.nhs.uk/conditions/hair-dye-reactions/) testing before each use and waiting 48 hours, even for a brand you know.
 
-- **A shade close to your natural base** usually looks the most natural and grows out more softly.
-- **Very dark shades** can make regrowth show sharply against grey roots.
-- **Warm or cool tones** should suit your skin undertone. Our guide to [hair colour for Indian skin](/blog/hair-colour-indian-skin-tone) explains how to choose.
+If your scalp tingles, tightens or burns during a service, say so straight away. Don't push through it to finish. Swelling of the face, or trouble breathing, needs emergency care.
 
-## Grey Hair Coverage for Men
+## What affects the price?
 
-Men's grey coverage follows the same principles, with a few differences.
+Regrowth length, thickness, the range used, and whether banding needs correcting. Root touch-ups cost less per visit but happen more often, so compare a full year and not a single bill.
 
-### Hair
+At Xing, [global hair colour](/services/global-hair-color) is {{price:global-hair-colour}} for any length on the current offer; the details are on the [offer page](/offers/global-hair-colour). For a root touch-up, your salon confirms the price after looking at your regrowth. Our [guide to colour costs](/blog/hair-colour-cost-bangalore) shows how to add up a year.
 
-- **Global colour** evens out greys all over
-- **Ammonia-free global colour** offers a gentler formula
-- **Highlights** can blend greys for a natural, textured look
+## How do you stretch the time between visits?
 
-Short haircuts often show regrowth faster, because there's less length to hide it, so regular upkeep keeps coverage looking natural.
+- **Change your parting.** Moving it by a finger's width can hide a fortnight of growth.
+- **Use a root spray or powder.** It washes out and won't interfere with colour if you shampoo first.
+- **Keep the front fresh.** Ask for a hairline-only touch-up when the rest is fine.
+- **Wash less, and cooler.** Colour on grey strands can slip out faster than on the rest.
+- **Go half a shade lighter** each time, until regrowth stops being a daily worry.
 
-### Beard
+Home box dye between salon visits is the one shortcut that tends to backfire. It rarely matches, and it builds up in layers that are slow to remove.
 
-Greys often appear in the beard first. **Beard colour** evens out greys or patchy tones for a fuller-looking beard, and can be matched to your hair colour.
+## What about men and grey?
 
-Explore our [men's grooming services](/services/mens-haircut-beard-grooming), including global colour, ammonia-free colour, highlights and beard colour.
+The same choices apply, on a shorter timetable, since haircuts remove colour every few weeks. A full, dark shade on short hair can look like a cap. A semi-permanent colour or a partial blend that leaves some grey at the temples usually looks more natural. Beards need their own shade and patch test, because facial skin is more easily upset.
 
-## What Happens at Your Appointment?
+## Planning around a Bangalore calendar
 
-Every [hair colour service at Xing](/services/global-hair-color) starts with a consultation:
+The city's long festive run, from Varamahalakshmi through Deepavali and into wedding season, is when regrowth seems to appear overnight. Work backwards: have a full colour about ten days before the main event, then a quick touch-up at the front if you need one.
 
-1. **Consultation:** how many greys you have, your natural base, your colour history and the look you want
-2. **Shade and technique plan**
-3. **Colour application:** all over for global colour, or roots only for a touch-up
-4. **Process and rinse**
-5. **Condition, style and aftercare tips**
-
-## Keeping Grey Coverage Looking Fresh
-
-Fading colour makes greys show sooner. To keep coverage fresh:
-
-- Use a colour-safe, sulphate-free shampoo
-- Wash with cool or lukewarm water
-- Protect your hair from strong sun
-- Use a heat protectant before styling
-- Book root touch-ups before regrowth becomes obvious
-- Add a hair spa or Olaplex to keep coloured hair healthy
-
-Our guide on [how to make hair colour last longer](/blog/make-hair-colour-last) has more tips.
-
-## Embracing Your Greys
-
-Covering greys is a personal choice. If you decide to grow them out, your stylist can help with a cut or blending technique that makes the transition easier. Either way, the goal is hair you feel good about.
-
-## Questions to Ask Your Stylist
-
-- Should I start with global colour or a root touch-up?
-- Is ammonia-free right for me?
-- Which shade will grow out most naturally?
-- Would highlights help blend my greys?
-- How often will I need to come back?
-
-## Planning Your Grey Coverage Year
-
-A simple rhythm that works for many people:
-
-| When | What to book |
-| --- | --- |
-| Start | Global colour, to even out greys all over |
-| Every 4–6 weeks | Root touch-up, regular or ammonia-free |
-| Every few months | Global colour again if your lengths look faded |
-| Every few weeks | A hair spa to keep coloured hair soft |
-
-Your own rhythm depends on how fast your hair grows and how visible your greys are. Your stylist will help you find it.
-
-## When Does Your Grey Coverage Need Attention?
-
-- A line of grey at your parting or hairline
-- Greys showing at the temples, often the first place they appear
-- Coloured lengths that look dull or faded compared with fresh roots
-- Coverage that looks flat or slightly different in tone
-
-Booking just before these become obvious keeps your colour looking natural.
-
-## Common Grey Coverage Mistakes
-
-- **Choosing a shade much darker than your natural colour,** which makes grey regrowth stand out
-- **Recolouring the lengths every time,** which can dry them out
-- **Waiting too long between touch-ups**
-- **Mixing home colour and salon colour** without telling your stylist
-
-## Grey Coverage and Your Haircut
-
-Your cut affects how quickly greys show. Centre partings and sleek, pulled-back styles reveal regrowth sooner, while side partings and soft layers hide it a little longer. If you want to stretch the time between touch-ups, ask your stylist whether a small change in your parting or cut would help. Pairing your colour appointment with a haircut is also a good way to keep both looking fresh at the same time.
-
-## Choose Your Grey Coverage in Bangalore
-
-The right grey hair coverage depends on how many greys you have, the look you want and how often you want to visit. Global colour gives full, even coverage; root touch-ups maintain it; ammonia-free options offer a gentler formula; and highlights blend greys softly.
-
-Book a colour consultation at Xing Premium Unisex Salon in Sarjapur Road, HSR Layout or Brookfield. Send us a photo of your hair on WhatsApp and we'll help you choose.
+If you work around Bellandur, a root visit fits into a weekday evening better than a full colour does. Our [Sarjapur Road salon](/salons/sarjapur-road) is on the Marathahalli side, on the way home for many people, and open until 9:30 PM. Ask on WhatsApp for the last sensible start time for colour, since it needs time to process and rinse.

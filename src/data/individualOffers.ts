@@ -102,10 +102,10 @@ const offerCopy: OfferCopy[] = [
     id: 'balayage', title: 'Premium Balayage Hair Colour', kicker: 'Hand-painted colour',
     amount: { price: 5499, from: true },
     description: 'Soft, hand-painted colour that’s easy to wear as it grows out.',
-    photo: 'balayage-offer', service: 'balayage', duration: '2–3 hours',
+    photo: 'balayage-poster', service: 'balayage', duration: '2–3 hours',
     includes: ['Colour consultation', 'Personalised placement', 'Toning where needed', 'Finish styling'],
     bestFor: ['Low-maintenance colour', 'Soft brightness', 'A lived-in dimension'],
-    campaign: { anchor: 'balayage', tab: 'Balayage', poster: '/images/offers/2026-hair-colour/balayage.webp' },
+    campaign: { anchor: 'balayage', tab: 'Balayage' },
   }),
   serviceOffer({
     id: 'crazy-fashion-colour', title: 'Crazy Fashion Colour', kicker: 'Priced per streak',

@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import { contactLabel, salonsPath } from '../../data/branches';
 import { faqPath } from '../../data/content';
 import { membershipPath } from '../../data/membershipLinks';
-import { offersMenu, popularLinks, salonsMenu, serviceNotes } from '../../data/navMenus';
+import { popularLinks, salonsMenu, serviceNotes } from '../../data/navMenus';
 import { offersPath } from '../../data/offers';
 import { officeReadyPath } from '../../data/officeReady';
 import { menuName, menuOrder, popularServices, servicesHubPath, visibleCategories, type ServiceCategory } from '../../data/services';
@@ -12,6 +12,7 @@ import { cn } from '../../lib/cn';
 import type { PageContact } from '../../lib/contact';
 import { blogRoute, currentCategory, currentPage, currentSalon, hasBlog, homeHref, isAbout, isCelebrationOffers, isFaq, isHome, isIndividualOffer, isMembership, isOffers, isOfficeReady, isReferral, isSalons, isServicePage, isServicesHub, isStaticPage, serviceHref } from '../../lib/route';
 import { StatusPill } from '../branch/StatusChip';
+import { OffersAccordion } from './OffersAccordion';
 import { ICONS } from '../service/icons';
 import { Button } from '../ui/Button';
 import { Logo, WhatsAppIcon } from '../ui/Decor';
@@ -42,6 +43,7 @@ const GROUP_LABEL = 'text-[0.75rem] font-semibold uppercase leading-4 tracking-[
 /** A thin rule between two rows, none after the last. */
 const DIVIDED = "relative [&+li]:before:absolute [&+li]:before:inset-x-4 [&+li]:before:top-0 [&+li]:before:h-px [&+li]:before:bg-ink/10";
 const CHIP = 'inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-berry/25 px-[var(--chip-x,1rem)] text-[0.875rem] font-medium active:bg-blush';
+const CONCERN = 'flex min-h-12 items-center gap-1.5 whitespace-nowrap rounded-xl bg-blush px-2.5 text-[0.875rem] font-medium leading-tight tracking-[-0.01em] text-ink transition-colors duration-100 active:bg-berry/20 min-[390px]:gap-2 min-[390px]:px-3 max-[359px]:gap-1 max-[359px]:px-1.5';
 const TEXT_LINK = 'inline-flex min-h-12 items-center gap-1.5 text-[0.9375rem] font-semibold text-berry active:opacity-60';
 
 interface MenuRowProps {
@@ -151,6 +153,31 @@ function ChipRow({ id, label, links, onNavigate }: { id: string; label: string; 
           return (
             <li key={link.label} className="shrink-0">
               <a href={link.href} onClick={onNavigate} aria-current={current} className={cn(CHIP, current ? 'bg-blush/50 text-berry' : 'text-ink')}>
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Every concern in a category, two to a row; an odd last one takes the whole row. */
+function ConcernGrid({ id, links, onNavigate }: { id: string; links: ServiceCategory['needs']; onNavigate: () => void }) {
+  return (
+    <div className="px-4 pb-3 pt-4">
+      <p id={id} className={GROUP_LABEL}>
+        Find by concern
+      </p>
+      <ul aria-labelledby={id} data-concerns className="mt-2 grid grid-cols-2 gap-2 max-[359px]:-mx-1">
+        {links.map((link) => {
+          const Icon = ICONS[link.icon];
+          const current = here(link.href === `/services/${currentPage?.slug}`);
+          return (
+            <li key={link.label} className="min-w-0 last:odd:col-span-2">
+              <a href={link.href} onClick={onNavigate} aria-current={current} className={cn(CONCERN, current && 'ring-1 ring-berry/40')}>
+                <Icon aria-hidden className="size-[1.125rem] shrink-0 text-berry max-[359px]:size-4" strokeWidth={1.75} />
                 {link.label}
               </a>
             </li>
@@ -305,7 +332,7 @@ export function MobileMenu({ path, onEnter, onUp, onClose, onNavigate, contact }
         </a>
       </div>
       <div className="mx-4 border-t border-ink/10" />
-      <ChipRow id={`menu-concern-${category.key}`} label="Find by concern" links={category.needs} onNavigate={onNavigate} />
+      <ConcernGrid id={`menu-concern-${category.key}`} links={category.needs} onNavigate={onNavigate} />
       {category.groups.map((group) => (
         <section key={group.key} aria-label={group.title ?? category.title}>
           {/* Group names stay at the top of the panel while their services scroll under them. */}
@@ -334,13 +361,7 @@ export function MobileMenu({ path, onEnter, onUp, onClose, onNavigate, contact }
 
   const offersPanel = () => (
     <>
-      <ul>
-        {offersMenu().items.map((item) => (
-          <li key={item.label} className={DIVIDED}>
-            <MenuRow icon={ICONS[item.icon!]} label={item.label} note={item.drawerNote} href={item.href} onNavigate={onNavigate} />
-          </li>
-        ))}
-      </ul>
+      <OffersAccordion onNavigate={onNavigate} />
       <div className="mx-4 border-t border-ink/10 py-2">
         <a href={offersPath} onClick={onNavigate} aria-current={here(isOffers)} className={TEXT_LINK}>
           View All Offers

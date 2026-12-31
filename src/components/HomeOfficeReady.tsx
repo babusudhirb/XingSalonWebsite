@@ -5,10 +5,10 @@ import { Picture } from './ui/Primitives';
 import { Section, SectionHeader } from './service/SectionHeader';
 
 const [men, women] = officeReady.hero.images;
-/** "For Men, from ₹1,999": each package, with its price from the data. */
+/** "For Men" and "For Women": each package's card. */
 const packageLinks = officeReady.packages.map((pkg) => ({
   href: `${officeReadyPath}#${pkg.id}`,
-  label: `For ${pkg.category === 'men' ? 'Men' : 'Women'}${pkg.price ? `, ${pkg.price.replace(/^From/, 'from')}` : ''}`,
+  label: pkg.label,
 }));
 
 /** Home page introduction to XING Office Ready, using the same campaign photos as its page. */
@@ -44,6 +44,10 @@ export function HomeOfficeReady() {
               For Teams
             </Button>
           </div>
+          <a href={`${officeReadyPath}#corporate-offers`} className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-berry underline-offset-4 hover:underline">
+            See Corporate Offers
+            <ArrowRight aria-hidden className="size-4" />
+          </a>
         </div>
       </div>
     </Section>

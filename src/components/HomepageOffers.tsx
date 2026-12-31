@@ -34,6 +34,7 @@ export function HomepageOffers() {
               <h3 className="mt-2 font-display text-2xl font-medium leading-tight sm:text-3xl text-ink">{offer.title}</h3>
               <OfferValue offer={offer} className="mt-2 text-base font-semibold leading-snug text-berry sm:text-lg" />
               {offer.condition && <p className="mt-1 text-sm text-ink">{offer.condition}</p>}
+              <p className="mt-2 text-sm leading-relaxed text-muted">{offer.description}</p>
               {/* Stacked, booking first, until the card has room for two equal columns (480px screens and up). */}
               <div className="mt-auto grid gap-2.5 pt-5 min-[480px]:grid-cols-2 [&>*]:min-w-0 [&>*]:!px-3">
                 <Button href={offerBookingHref(offer)} arrow={false}>

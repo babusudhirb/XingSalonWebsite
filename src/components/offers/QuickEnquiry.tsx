@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { getContact, locations, primaryLocation } from '../../data/branches';
+import { cn } from '../../lib/cn';
 import { Button } from '../ui/Button';
 import { SalonContactLinks } from '../ui/SalonContactLinks';
 
@@ -72,7 +73,7 @@ export function QuickEnquiry({
   const chosenSalon = getContact(salon).salon;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-card border border-ink/10 bg-white p-5 shadow-soft sm:p-6">
+    <form onSubmit={onSubmit} className={cn('grid gap-4 rounded-card border border-ink/10 bg-white p-5 shadow-soft sm:p-6', corporate && 'md:grid-cols-2 md:gap-5 md:p-8')}>
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" hidden aria-hidden />
       <label className="text-sm font-medium text-ink">
         Your name
@@ -83,7 +84,7 @@ export function QuickEnquiry({
         <input name="phone" type="tel" inputMode="tel" required maxLength={20} autoComplete="tel" placeholder="98765 43210" onInput={(e) => e.currentTarget.setCustomValidity('')} className={FIELD} />
       </label>
       {corporate && (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <>
           <label className="text-sm font-medium text-ink">
             Company
             <input name="company" required maxLength={80} autoComplete="organization" className={FIELD} />
@@ -92,7 +93,7 @@ export function QuickEnquiry({
             Team size <span className="font-normal text-muted">(optional)</span>
             <input name="teamSize" type="number" inputMode="numeric" min={1} max={100000} className={FIELD} />
           </label>
-        </div>
+        </>
       )}
       <label className="text-sm font-medium text-ink">
         {serviceLabel}
@@ -109,8 +110,8 @@ export function QuickEnquiry({
           <option>{NOT_SURE}</option>
         </select>
       </label>
-      <Button type="submit" className={state === 'sending' ? 'pointer-events-none opacity-70' : undefined}>{state === 'sending' ? 'Sending…' : submitLabel}</Button>
-      <p role="status" className="text-sm text-ink empty:hidden">
+      <Button type="submit" className={cn(corporate && 'md:col-span-2', state === 'sending' && 'pointer-events-none opacity-70')}>{state === 'sending' ? 'Sending…' : submitLabel}</Button>
+      <p role="status" className={cn('text-sm text-ink empty:hidden', corporate && 'md:col-span-2')}>
         {state === 'sent' ? 'Thank you. We’ll call you back soon.' : state === 'failed' ? 'We couldn’t send that just now. Please call or WhatsApp us.' : ''}
       </p>
       {state === 'failed' && <SalonContactLinks salon={chosenSalon} text={`Hi Xing${chosenSalon ? ` ${chosenSalon.name}` : ''}! I’d like to ask about ${service}.`} />}

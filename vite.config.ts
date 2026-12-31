@@ -322,14 +322,14 @@ function lastCommit(paths: string[]) {
 
 /** The data file a route's content comes from, for its sitemap date. */
 function contentFiles(path: string) {
-  if (path === '/') return ['src/data/content.ts'];
+  if (path === '/') return ['src/data/homeContent.ts', 'src/data/heroSlides.ts', 'src/data/reviews.ts', 'src/data/workPhotos.ts', 'src/data/moreContent.ts'];
   if (path === '/about') return ['src/data/about.ts'];
   if (path === '/faq') return ['src/data/faqPage.ts'];
-  if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/content.ts'];
+  if (path === '/referral') return ['src/pages/ReferralPage.tsx', 'src/data/moreContent.ts'];
   if (path === membershipPath) return ['src/data/giftMembership.ts'];
   if (path === celebrationOffersPath) return ['src/data/celebrationOffers.ts'];
   if (path === officeReadyPath) return ['src/data/officeReady.ts'];
-  if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/BookingModal.tsx'];
+  if (path === bookingPath) return ['src/data/bookingLinks.ts', 'src/components/booking/BookingFlow.tsx'];
   if (path === offersPath) return ['src/data/individualOffers.ts', 'src/data/offerCategories.ts', 'src/data/offerCards.ts', 'src/data/offersPage.ts'];
   if (path.startsWith('/offers/')) return ['src/data/individualOffers.ts'];
   if (path === '/salons') return ['src/data/branchPages/index.ts', 'src/data/branches.ts'];

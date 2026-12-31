@@ -66,7 +66,7 @@ describe('offers', () => {
     expect(campaignPage(offerPagePaths['hair-treatment'])).toContain('id="hair-spa"');
     expect(campaignPage(offerPagePaths['skin-care'])).not.toMatch(/Hair Spa/);
     expect(offerPrice(lowestPrice('Hair Treatments'))).toBe('₹1,999');
-    expect(offerPrice(lowestPrice('Skin & Care'))).toBe('₹2,499');
+    expect(offerPrice(lowestPrice('Skin & Body'))).toBe('₹2,499');
     expect(offerPrice(lowestPrice('Hair Colour'))).toBe('₹399 per streak');
   });
 });

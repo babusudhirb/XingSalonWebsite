@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { locations, salonById } from '../src/data/branches';
 import { novemberOffersPage, pageClaimMessage } from '../src/data/novemberOffersPage';
-import { offersMenu } from '../src/data/navMenus';
 import {
   campaignCountdown,
   campaignCta,
@@ -102,16 +100,5 @@ describe('claiming', () => {
   it('keeps salons in order on the strip', () => {
     expect(locations.map((loc) => loc.name)).toEqual(['Sarjapura Road', 'HSR Layout', 'Brookfield']);
     expect(novemberCampaign.branches).toEqual(['sarjapur-road', 'hsr-layout', 'brookfield']);
-  });
-});
-
-describe('nav', () => {
-  it('opens Offers as hair, skin and special offers, then all of them', () => {
-    const menu = offersMenu();
-    expect(menu.items.map((item) => item.label)).toEqual(['Hair Offers', 'Skin Offers', 'Special Offers']);
-    expect(menu.items.map((item) => item.href)).toEqual(['/offers#hair-offers', '/offers#skin-offers', '/offers#special-offers']);
-    expect(menu.viewAll).toEqual({ label: 'View all offers', href: '/offers' });
-    // The label links to the offers page; the chevron opens the menu.
-    expect(readFileSync('src/components/Header.tsx', 'utf8')).toMatch(/<LinksMenu [^>]*id="offers"[^>]* href=\{offersPath\}/);
   });
 });

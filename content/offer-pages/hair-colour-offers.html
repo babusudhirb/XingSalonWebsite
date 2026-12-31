@@ -209,7 +209,7 @@ h1, h2, h3, h4, .title, .section-title,
           </div>
           <div class="hero-visual">
             <div class="hero-visual-top"><span>YOUR NEXT LOOK</span><span>{{offers.count}} COLOR OFFERS ↗</span></div>
-            <figure class="hero-art"><img id="heroOfferImage" src="images/offers/2026-hair-colour/global-colour.webp" alt="Xing hair color offer creative" width="1000" height="1000" fetchpriority="high" loading="eager"></figure>
+            <figure class="hero-art"><img id="heroOfferImage" src="/images/offers/global-hair-colour-poster-800.webp" alt="Xing hair color offer creative" width="1000" height="1000" fetchpriority="high" loading="eager"></figure>
             <div class="hero-picker" role="group" aria-label="Preview a hair color offer"><button type="button" data-offer-preview="all" aria-pressed="true">All offers</button>{{offers.picker}}</div>
             <div class="hero-visual-foot"><span id="heroOfferLabel" aria-live="polite">{{offers.count.word}} ways to make it yours.</span><button class="hero-enquire" id="heroOfferEnquire" type="button" data-lead-open>Enquire ↗</button></div>
           </div>
@@ -422,7 +422,7 @@ h1, h2, h3, h4, .title, .section-title,
   const label = document.getElementById('heroOfferLabel');
   const enquiry = document.getElementById('heroOfferEnquire');
   const offers = {{offers.preview}};
-  offers.all = {src:'images/offers/2026-hair-colour/global-colour.webp',label:'{{offers.count.word}} ways to make it yours.',service:'',alt:'Xing hair color offer creative'};
+  offers.all = {src:'/images/offers/global-hair-colour-poster-800.webp',label:'{{offers.count.word}} ways to make it yours.',service:'',alt:'Xing hair color offer creative'};
   const buttons = document.querySelectorAll('[data-offer-preview]');
   buttons.forEach(button => button.addEventListener('click', () => {
     const offer = offers[button.dataset.offerPreview];

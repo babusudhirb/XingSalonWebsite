@@ -1,0 +1,7 @@
+# Code used by form-submit.php and the cron jobs. Nothing here is a web address.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>
